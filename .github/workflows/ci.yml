@@ -25,6 +25,10 @@ jobs:
         run: |
           test -z "$(gofmt -l .)" || { gofmt -l .; echo "gofmt needed"; exit 1; }
           go mod tidy -diff
+      - name: Check text files are UTF-8
+        run: |
+          bad=$(git ls-files -z | xargs -0 -I{} sh -c 'file -b --mime-encoding "{}" | grep -qvE "^(us-ascii|utf-8|binary)$" && echo "{}"' || true)
+          test -z "$bad" || { echo "not UTF-8: $bad"; exit 1; }
       - run: go build ./...
       - run: go vet ./...
       - run: go test ./... -race -count=1
