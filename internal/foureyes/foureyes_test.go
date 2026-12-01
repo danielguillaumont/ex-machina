@@ -7,6 +7,7 @@ import (
 
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
 	"github.com/danielguillaumont/ex-machina/internal/model"
+	"github.com/danielguillaumont/ex-machina/internal/reach"
 	"github.com/danielguillaumont/ex-machina/internal/store"
 )
 
@@ -17,6 +18,10 @@ func mustCatalog(t *testing.T) *catalog.Catalog {
 		t.Fatal(err)
 	}
 	return c
+}
+
+func analyze(snap *store.Snapshot, cat *catalog.Catalog) *Result {
+	return Analyze(snap, reach.Analyze(snap, cat, reach.Options{}), cat)
 }
 
 func TestCoverageAndExclusions(t *testing.T) {
@@ -35,7 +40,7 @@ func TestCoverageAndExclusions(t *testing.T) {
 		},
 		ServicePrincipals: []store.ServicePrincipal{{ID: "sp-a", AppID: "app-a"}},
 	}
-	r := Analyze(snap, mustCatalog(t))
+	r := Analyze(snap, reach.Analyze(snap, mustCatalog(t), reach.Options{}), mustCatalog(t))
 	var names []string
 	for _, p := range r.Policies {
 		names = append(names, p.Name+"/"+p.ID)
@@ -72,11 +77,11 @@ func TestCoverageAndExclusions(t *testing.T) {
 
 func TestNoExclusionsWarning(t *testing.T) {
 	cat := mustCatalog(t)
-	if r := Analyze(&store.Snapshot{}, cat); r.HasPolicies() || len(r.Warnings) != 0 {
+	if r := analyze(&store.Snapshot{}, cat); r.HasPolicies() || len(r.Warnings) != 0 {
 		t.Errorf("empty tenant: policies %v, warnings %v", r.HasPolicies(), r.Warnings)
 	}
-	r := Analyze(&store.Snapshot{MAAPolicies: []store.MAAPolicy{{ID: "p", PolicyType: "deviceWipe"}}}, cat)
-	if len(r.Warnings) != 1 || !strings.Contains(r.Warnings[0], "--maa-exclusions") {
+	r := analyze(&store.Snapshot{MAAPolicies: []store.MAAPolicy{{ID: "p", PolicyType: "deviceWipe"}}}, cat)
+	if all := strings.Join(r.Warnings, "\n"); !strings.Contains(all, "--maa-exclusions") || !strings.Contains(all, "has no approver group") {
 		t.Errorf("warnings = %v", r.Warnings)
 	}
 	if r.Policies[0].Name != "p" {

@@ -9,6 +9,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Four Eyes forgery model (`internal/foureyes`): approver groups, their
+  direct approvers, who can add members (owners and active member-power
+  holders, by the Reach rule `reach.MemberPowers`), PIM-eligible holders,
+  and principals that can create their own approver. New catalog
+  `catalogs/auth_methods.yaml` of phishing-resistant methods (values
+  unverified, V-019).
 - Four Eyes coverage findings EXM-F-001..006 (`internal/foureyes`): actions
   with no MAA access policy, no policy at all, and apps excluded from a
   policy with what they bypass. All are `status: modelled`. Findings carry

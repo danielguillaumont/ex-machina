@@ -249,17 +249,23 @@ func (a *analyzer) next(s *state, hold *held, seen map[position]bool) []*state {
 	return out
 }
 
+// MemberPowers returns the powers that let their holder add members to g:
+// add_role_assignable_group_member for a role-assignable group, otherwise
+// add_group_member, plus add_security_group_member for a security group
+// (docs/methodology.md section 4). Four Eyes uses the same rule.
+func MemberPowers(g store.Group) []catalog.Power {
+	if g.IsAssignableToRole {
+		return []catalog.Power{catalog.PowerAddRoleAssignableGroupMember}
+	}
+	if g.SecurityEnabled {
+		return []catalog.Power{catalog.PowerAddGroupMember, catalog.PowerAddSecurityGroupMember}
+	}
+	return []catalog.Power{catalog.PowerAddGroupMember}
+}
+
 // memberPower returns the power that lets its holder add members to g.
 func (a *analyzer) memberPower(g store.Group, powers map[catalog.Power]Origin) (catalog.Power, Origin, bool) {
-	var options []catalog.Power
-	if g.IsAssignableToRole {
-		options = []catalog.Power{catalog.PowerAddRoleAssignableGroupMember}
-	} else {
-		options = []catalog.Power{catalog.PowerAddGroupMember}
-		if g.SecurityEnabled {
-			options = append(options, catalog.PowerAddSecurityGroupMember)
-		}
-	}
+	options := MemberPowers(g)
 	var found []catalog.Power
 	var origins []Origin
 	for _, p := range options {

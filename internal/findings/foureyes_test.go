@@ -14,7 +14,7 @@ const privOps = "DeviceManagementManagedDevices.PrivilegedOperations.All"
 func fourEyes(t *testing.T, snap *store.Snapshot) []Finding {
 	t.Helper()
 	cat := mustCatalog(t)
-	return FourEyes(snap, reach.Analyze(snap, cat, reach.Options{}), foureyes.Analyze(snap, cat), cat, Options{Threshold: 10})
+	return FourEyes(snap, reach.Analyze(snap, cat, reach.Options{}), foureyes.Analyze(snap, reach.Analyze(snap, cat, reach.Options{}), cat), cat, Options{Threshold: 10})
 }
 
 func devices(n int) []store.ManagedDevice {
