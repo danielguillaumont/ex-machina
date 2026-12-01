@@ -1,0 +1,82 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals?$select=id,appId,displayName,servicePrincipalType,accountEnabled,appOwnerOrganizationId,keyCredentials,passwordCredentials\u0026$top=100"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "accountEnabled": true,
+            "appId": "00000003-0000-0000-c000-000000000000",
+            "appOwnerOrganizationId": "3d15ea0d-5828-5dc5-b459-4a96ae679662",
+            "displayName": "Microsoft Graph",
+            "id": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+            "keyCredentials": [],
+            "passwordCredentials": [],
+            "servicePrincipalType": "Application"
+          },
+          {
+            "accountEnabled": true,
+            "appId": "86523047-3e24-50d0-bd72-f1ce128c7652",
+            "appOwnerOrganizationId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
+            "displayName": "BlueBook Autopatch",
+            "id": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": [],
+            "servicePrincipalType": "Application"
+          },
+          {
+            "accountEnabled": true,
+            "appId": "c83e108c-755f-55c2-916f-3c34e4b9e070",
+            "appOwnerOrganizationId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
+            "displayName": "BlueBook Reports",
+            "id": "468fb903-b31a-54f5-8cff-1b9a84445723",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": [],
+            "servicePrincipalType": "Application"
+          },
+          {
+            "accountEnabled": true,
+            "appId": "de4387d6-83cc-50cd-9946-0579559391d0",
+            "appOwnerOrganizationId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
+            "displayName": "exmachina-reader",
+            "id": "da595146-e538-51dd-9677-62889a89883c",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": [],
+            "servicePrincipalType": "Application"
+          }
+        ]
+      }
+    }
+  }
+]

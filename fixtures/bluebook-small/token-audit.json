@@ -1,0 +1,12 @@
+{
+  "principal": "exmachina-reader",
+  "appOnly": true,
+  "permissions": [
+    "Application.Read.All",
+    "DeviceManagementConfiguration.Read.All",
+    "DeviceManagementManagedDevices.Read.All",
+    "DeviceManagementRBAC.Read.All",
+    "Directory.Read.All",
+    "RoleManagement.Read.Directory"
+  ]
+}

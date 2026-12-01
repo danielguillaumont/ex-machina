@@ -1,0 +1,63 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications?$select=id,appId,displayName,keyCredentials,passwordCredentials\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "appId": "86523047-3e24-50d0-bd72-f1ce128c7652",
+            "displayName": "BlueBook Autopatch",
+            "id": "f815ee1a-1310-534d-97ce-c65138c9691c",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": []
+          },
+          {
+            "appId": "c83e108c-755f-55c2-916f-3c34e4b9e070",
+            "displayName": "BlueBook Reports",
+            "id": "627bd6e5-d6a2-53bc-a92e-9216bff792e2",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": []
+          },
+          {
+            "appId": "de4387d6-83cc-50cd-9946-0579559391d0",
+            "displayName": "exmachina-reader",
+            "id": "74121e97-5b54-54ec-8372-c89cb4ac4c33",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": []
+          }
+        ]
+      }
+    }
+  }
+]

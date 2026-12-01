@@ -1,0 +1,415 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/users?$select=id,userPrincipalName,displayName,accountEnabled,userType,onPremisesSyncEnabled\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "accountEnabled": true,
+            "displayName": "Nathan Bateman",
+            "id": "8241dae2-982b-56d7-bf91-177bff3ac947",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "nathan@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Kyoko",
+            "id": "3718805e-9064-5e78-8b08-0a6634c74ecb",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "kyoko@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Ava",
+            "id": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "ava@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Caleb Smith",
+            "id": "609fe33c-82d1-5049-a02a-8404d4ffb79d",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "caleb@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Jay Hughes",
+            "id": "4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "jay@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Lena Ortiz",
+            "id": "1e8246fe-7dcc-5eb3-8e0c-772e4ee52781",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "lena@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Sam Patel",
+            "id": "bc198316-0611-58c3-afa0-90db7a383e73",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "sam@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Audrey Lim",
+            "id": "7d12b66c-a8b9-579f-bb93-bb8ae0de260d",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "audrey@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 001",
+            "id": "6b9fb141-c737-513b-8533-9cc691e625dc",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff001@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 002",
+            "id": "be79bff7-4e07-5163-941e-1b53003614da",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff002@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 003",
+            "id": "d31f54a8-854b-50be-8288-580ac012e0c9",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff003@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 004",
+            "id": "aab31698-2c13-5244-9f2e-b6a00dcb272e",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff004@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 005",
+            "id": "aa580f4a-a93b-55d4-b052-57dd5393894f",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff005@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 006",
+            "id": "05933e61-7ada-5320-90bc-8b3476894e29",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff006@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 007",
+            "id": "4a66807c-8571-5377-93fd-978efcd76e1b",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff007@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 008",
+            "id": "61c148e2-3ebb-5b1b-8c36-944c444d1fc0",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff008@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 009",
+            "id": "e86cb167-d980-5e67-b56d-b356df6c1acd",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff009@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 010",
+            "id": "01deee86-9276-59f5-8d6a-f54fc733fe98",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff010@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 011",
+            "id": "b1df4969-8240-5c08-aada-81ff15e66807",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff011@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 012",
+            "id": "782b6471-5c04-5e06-bb01-08c8848ab729",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff012@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 013",
+            "id": "e4e57ee1-b899-514c-bec2-b1b8efc24cce",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff013@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 014",
+            "id": "a8ba4f22-ca88-5281-b313-fc3f1fdcd5ef",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff014@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 015",
+            "id": "96fd893c-1b0b-5fea-8fa9-6b21c33ba4dd",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff015@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 016",
+            "id": "e95f0718-d29e-56fb-9def-28fcdc085a4f",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff016@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 017",
+            "id": "995df68b-d0ea-5ecd-96db-8f812fd01190",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff017@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 018",
+            "id": "6c4dbd44-ba00-53e9-bdaf-8d9b299ff4ff",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff018@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 019",
+            "id": "63812a53-0d57-56ea-b22e-d51d11c19a10",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff019@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 020",
+            "id": "0e3dc901-f92c-598d-8e44-c82430b635fa",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff020@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 021",
+            "id": "f23822a3-157a-5e68-9838-4fc535d3af71",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff021@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 022",
+            "id": "76afb9bf-8370-5a8f-af32-9ec47d48172c",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff022@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 023",
+            "id": "a1939aaf-d567-55dc-9963-04f40eedd36c",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff023@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 024",
+            "id": "a5958083-f080-5d75-9bce-f38a7f220782",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff024@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 025",
+            "id": "957c73e7-5357-5dee-a047-de494723eeba",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff025@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 026",
+            "id": "31376600-0435-5e35-9902-e1a749c5fd45",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff026@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 027",
+            "id": "cd54e9de-28be-5328-a8c6-9fbf2a1e0db5",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff027@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 028",
+            "id": "df709a87-f29e-5e2f-b6b8-e669fc321b57",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff028@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 029",
+            "id": "9b3a4b4f-1a81-5609-98ed-1e14d3496e53",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff029@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 030",
+            "id": "0ad6dce5-2123-5ea1-8793-90cc5411540a",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff030@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 031",
+            "id": "c423513e-17f8-5d0f-af16-f293f4f49e55",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff031@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 032",
+            "id": "a4429551-fbc6-53ff-badd-5ac0beeffe6c",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff032@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 033",
+            "id": "25899101-48e7-5996-aa9d-9cebb188c402",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff033@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 034",
+            "id": "b827fca0-7b52-589f-9ab1-294c1ca4e3e8",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff034@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 035",
+            "id": "fce8185f-6248-5e07-bfd2-9f371d66a2e9",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff035@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 036",
+            "id": "a991ca34-e209-5bb4-9e57-8fac2402bd67",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff036@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 037",
+            "id": "27622330-3b1b-5abc-8074-d3661abf10a2",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff037@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 038",
+            "id": "1339258f-dcf7-5200-a774-6164a3a515ef",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff038@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 039",
+            "id": "f803079e-adc0-52c6-b77f-8fa85c59a314",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff039@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 040",
+            "id": "eae67c01-4713-59e1-833d-8e9cf1a40092",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff040@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 041",
+            "id": "bc108acf-75ec-5801-93cb-414a41637e9d",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff041@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 042",
+            "id": "8b68d52b-c89f-5cf4-b96f-0e422eec39b0",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff042@bluebook.test",
+            "userType": "Member"
+          }
+        ]
+      }
+    }
+  }
+]

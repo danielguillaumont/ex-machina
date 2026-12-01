@@ -1,0 +1,45 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Helpdesk L2 - EU",
+            "id": "7bb9ea2a-1a32-5d60-8a38-ea58e40d0693",
+            "members": [
+              "a1e27cce-4feb-50de-a84c-e7db6469d04b"
+            ],
+            "resourceScopes": [
+              "97b4addb-b4de-57ab-afb0-89c49e15d58d"
+            ],
+            "roleScopeTagIds": [
+              "0cc89a93-3740-5678-996e-af492f612c82"
+            ],
+            "scopeMembers": [],
+            "scopeType": "resourceScope"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Auditors - all devices",
+            "id": "d836066b-01f0-5e5a-ac82-53886b2945a6",
+            "members": [
+              "67ea907c-99a0-5ed9-a7ef-10cceac4271f"
+            ],
+            "resourceScopes": [],
+            "roleScopeTagIds": [],
+            "scopeMembers": [],
+            "scopeType": "allDevices"
+          }
+        ]
+      }
+    }
+  }
+]

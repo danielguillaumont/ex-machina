@@ -1,0 +1,189 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals(appId='00000003-0000-0000-c000-000000000000')?$select=id,appId,displayName,appRoles"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "appId": "00000003-0000-0000-c000-000000000000",
+        "appRoles": [
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementManagedDevices.PrivilegedOperations.All",
+            "id": "76b31531-2613-5996-b297-a56ac7f01b9a",
+            "isEnabled": true,
+            "value": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementManagedDevices.ReadWrite.All",
+            "id": "6ac9536f-978e-570e-a115-d6e2ba23897e",
+            "isEnabled": true,
+            "value": "DeviceManagementManagedDevices.ReadWrite.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementManagedDevices.Read.All",
+            "id": "9188bce6-076f-5dfa-9684-b899d1940526",
+            "isEnabled": true,
+            "value": "DeviceManagementManagedDevices.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementConfiguration.ReadWrite.All",
+            "id": "06e01ed7-92b7-5956-8f89-bfc1ad8af9c5",
+            "isEnabled": true,
+            "value": "DeviceManagementConfiguration.ReadWrite.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementConfiguration.Read.All",
+            "id": "cfaddf8c-7322-57c0-a6fe-74ede46beae6",
+            "isEnabled": true,
+            "value": "DeviceManagementConfiguration.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementApps.ReadWrite.All",
+            "id": "8b4aa69a-a6dd-51dd-b1fa-214d0cae8873",
+            "isEnabled": true,
+            "value": "DeviceManagementApps.ReadWrite.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementScripts.ReadWrite.All",
+            "id": "d28b11f0-caa9-5915-b160-15b002e4b215",
+            "isEnabled": true,
+            "value": "DeviceManagementScripts.ReadWrite.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementRBAC.ReadWrite.All",
+            "id": "a0711daa-5e53-5f55-8d7a-7f9157623988",
+            "isEnabled": true,
+            "value": "DeviceManagementRBAC.ReadWrite.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementRBAC.Read.All",
+            "id": "521ca1c8-c2cf-552f-b38b-87068ddf6278",
+            "isEnabled": true,
+            "value": "DeviceManagementRBAC.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "Directory.Read.All",
+            "id": "610d2e7e-7031-56b0-8fef-b53335dc1874",
+            "isEnabled": true,
+            "value": "Directory.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "RoleManagement.Read.Directory",
+            "id": "934ec570-7cd6-5b0c-b21f-2bf27c066350",
+            "isEnabled": true,
+            "value": "RoleManagement.Read.Directory"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "Application.Read.All",
+            "id": "7cca313c-8245-56bd-be9a-998ecd499083",
+            "isEnabled": true,
+            "value": "Application.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "GroupMember.ReadWrite.All",
+            "id": "9168ad3d-c9b4-5e60-90ea-3fb250d73e94",
+            "isEnabled": true,
+            "value": "GroupMember.ReadWrite.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "Group.ReadWrite.All",
+            "id": "5233b702-3d06-521a-9975-39b42bbfeff2",
+            "isEnabled": true,
+            "value": "Group.ReadWrite.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "RoleManagement.ReadWrite.Directory",
+            "id": "1a1ea52a-d9c1-5b7a-a82a-c0bf39a82d25",
+            "isEnabled": true,
+            "value": "RoleManagement.ReadWrite.Directory"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "AppRoleAssignment.ReadWrite.All",
+            "id": "149539d7-0ec7-53c5-9d75-c6a65af0c2af",
+            "isEnabled": true,
+            "value": "AppRoleAssignment.ReadWrite.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "Application.ReadWrite.All",
+            "id": "bb2c290b-a69e-53cb-ac4c-4931752c36b1",
+            "isEnabled": true,
+            "value": "Application.ReadWrite.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "User.ReadWrite.All",
+            "id": "9749af70-4007-5c13-b9e9-25471ef30f04",
+            "isEnabled": true,
+            "value": "User.ReadWrite.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "User.Create",
+            "id": "77dda4f5-1d17-5d3f-9b5f-a0032247341f",
+            "isEnabled": true,
+            "value": "User.Create"
+          }
+        ],
+        "displayName": "Microsoft Graph",
+        "id": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9"
+      }
+    }
+  }
+]
