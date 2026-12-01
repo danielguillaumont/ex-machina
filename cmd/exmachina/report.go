@@ -1,0 +1,184 @@
+package main
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/spf13/cobra"
+
+	"github.com/danielguillaumont/ex-machina/internal/findings"
+	"github.com/danielguillaumont/ex-machina/internal/report"
+	"github.com/danielguillaumont/ex-machina/internal/store"
+	"github.com/danielguillaumont/ex-machina/internal/version"
+)
+
+func newReportCmd(opts *globalOptions) *cobra.Command {
+	var format, out, failOn string
+	cmd := &cobra.Command{
+		Use:   "report <snapshot.exm.db>",
+		Short: "Render findings as terminal, json, md, html or sarif",
+		Long: `Report renders the analysis stored in a snapshot. If the snapshot has not
+been analyzed by this version of Ex Machina, or --threshold differs from
+the stored analysis, it is analyzed first (offline) and the result stored.
+
+Findings are listed with EXM-F-016 first, then by severity.
+
+Exit codes: 0 no findings at or above --fail-on; 1 findings at or above it;
+2 usage error; 3 the snapshot is from a partial collection.`,
+		Args: cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if err := checkReportFlags([]string{format}, failOn); err != nil {
+				return err
+			}
+			r, err := loadReport(cmd.Context(), opts, args[0], cmd.Flags().Changed("threshold"))
+			if err != nil {
+				return err
+			}
+			hint := "Each finding ID has a page: https://github.com/danielguillaumont/ex-machina/tree/main/docs/findings"
+			if err := writeReport(opts, r, format, out, hint); err != nil {
+				return err
+			}
+			return reportExit(r, failOn)
+		},
+	}
+	cmd.Flags().StringVar(&format, "format", "terminal", "output format: "+strings.Join(report.Formats, "|"))
+	cmd.Flags().StringVar(&out, "out", "", "output path (default: stdout)")
+	cmd.Flags().StringVar(&failOn, "fail-on", report.FailOnNone, "exit 1 when a finding is at or above this severity: none|critical|high|medium|low")
+	return cmd
+}
+
+func checkReportFlags(formats []string, failOn string) error {
+	for _, f := range formats {
+		if !contains(report.Formats, f) {
+			return withCode(exitUsage, fmt.Errorf("--format %q: want one of %s", f, strings.Join(report.Formats, ", ")))
+		}
+	}
+	if err := report.CheckFailOn(failOn); err != nil {
+		return withCode(exitUsage, err)
+	}
+	return nil
+}
+
+// loadReport opens a sealed snapshot and returns its report. It reuses the
+// stored analysis when this build wrote it with the same threshold, and
+// analyzes the snapshot otherwise.
+func loadReport(ctx context.Context, opts *globalOptions, path string, thresholdSet bool) (*report.Report, error) {
+	st, err := store.Open(ctx, path)
+	if err != nil {
+		return nil, withCode(exitUsage, err)
+	}
+	defer func() { _ = st.Close() }()
+	a, err := storedAnalysis(ctx, st)
+	if err != nil {
+		return nil, err
+	}
+	if a == nil || (thresholdSet && a.Threshold != opts.threshold) {
+		if a, err = analyzeSnapshot(ctx, st, opts.threshold); err != nil {
+			return nil, err
+		}
+		for _, w := range a.Warnings {
+			_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", w)
+		}
+	}
+	return reportFor(ctx, st, a)
+}
+
+// storedAnalysis returns the analysis stored in st if this build wrote it
+// for the snapshot as it is now, or nil.
+func storedAnalysis(ctx context.Context, st *store.Store) (*findings.Analysis, error) {
+	raw, err := st.Analysis(ctx, store.AnalysisKey)
+	if errors.Is(err, store.ErrNoAnalysis) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var a findings.Analysis
+	if err := json.Unmarshal(raw, &a); err != nil {
+		return nil, nil //nolint:nilerr // an unreadable old analysis is replaced, not fatal
+	}
+	sealed, err := st.Meta(ctx, store.MetaContentHash)
+	if err != nil || a.Version != findings.AnalysisVersion || a.ToolVersion != version.Version || a.SnapshotHash != sealed {
+		return nil, nil //nolint:nilerr // analyzeSnapshot reports an unsealed snapshot
+	}
+	return &a, nil
+}
+
+func reportFor(ctx context.Context, st *store.Store, a *findings.Analysis) (*report.Report, error) {
+	r := &report.Report{Analysis: a, Snapshot: report.Snapshot{Name: filepath.Base(st.Path()), Hash: a.SnapshotHash}}
+	for key, dst := range map[string]*string{
+		store.MetaCreatedAt: &r.Snapshot.CollectedAt,
+		store.MetaSource:    &r.Snapshot.Source,
+		store.MetaTenantID:  &r.Snapshot.TenantID,
+	} {
+		v, err := st.Meta(ctx, key)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return nil, err
+		}
+		*dst = v
+	}
+	return r, nil
+}
+
+// writeReport renders r to out, or to stdout when out is empty.
+func writeReport(opts *globalOptions, r *report.Report, format, out, hint string) error {
+	if out == "" {
+		if format == "terminal" {
+			return report.Terminal(opts.stdout, r, report.TerminalOptions{Color: useColor(opts, opts.stdout), Hint: hint})
+		}
+		return report.Render(opts.stdout, r, format, false)
+	}
+	if strings.HasSuffix(out, store.Extension) {
+		return withCode(exitUsage, fmt.Errorf("--out %s: refusing to write a report over a snapshot", out))
+	}
+	f, err := os.Create(out)
+	if err != nil {
+		return withCode(exitUsage, fmt.Errorf("report: %w", err))
+	}
+	if err := report.Render(f, r, format, false); err != nil {
+		_ = f.Close()
+		return err
+	}
+	return f.Close()
+}
+
+// reportExit maps a rendered report to the exit code: 3 for a partial
+// collection, else 1 when findings are at or above failOn.
+func reportExit(r *report.Report, failOn string) error {
+	if r.Partial() {
+		return withCode(exitPartial, errors.New("partial collection: the report is missing data (see Collection)"))
+	}
+	if n := r.AtOrAbove(failOn); n > 0 {
+		return withCode(exitFindings, fmt.Errorf("%d %s at or above %s (--fail-on)", n, plural(n, "finding", "findings"), failOn))
+	}
+	return nil
+}
+
+// useColor reports whether terminal output to w should be colored: not
+// with --no-color or NO_COLOR (https://no-color.org), and only on a
+// terminal.
+func useColor(opts *globalOptions, w io.Writer) bool {
+	if opts.noColor || os.Getenv("NO_COLOR") != "" {
+		return false
+	}
+	f, ok := w.(*os.File)
+	if !ok {
+		return false
+	}
+	fi, err := f.Stat()
+	return err == nil && fi.Mode()&os.ModeCharDevice != 0
+}
+
+func plural(n int, one, many string) string {
+	if n == 1 {
+		return one
+	}
+	return many
+}
