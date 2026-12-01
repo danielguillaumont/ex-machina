@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danielguillaumont/ex-machina/schemas/diff.v1.json",
+  "title": "Ex Machina diff, version 1",
+  "description": "Output of `exmachina diff --format json`: what changed between two analyzed snapshots of one tenant. Findings are matched by the fingerprint SARIF uses (ID, principal, capability, role, target); principals by ID. Breaking changes mean a new version and a new schema file. Finding objects follow report.v1.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "version", "tool", "old", "new", "threshold", "totals", "summary", "principals", "findings", "coverage", "notice"],
+  "properties": {
+    "$schema": { "const": "https://github.com/danielguillaumont/ex-machina/schemas/diff.v1.json" },
+    "version": { "const": 1 },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "informationUri", "methodology"],
+      "properties": {
+        "name": { "const": "exmachina" },
+        "version": { "type": "string" },
+        "informationUri": { "type": "string", "format": "uri" },
+        "methodology": { "type": "string", "format": "uri" }
+      }
+    },
+    "old": { "$ref": "#/$defs/snapshot" },
+    "new": { "$ref": "#/$defs/snapshot" },
+    "threshold": { "type": "number", "minimum": 0, "maximum": 100, "description": "EXM-R-001 fleet share in percent, the same for both analyses." },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["devices", "personal", "principalsWithReach", "widestReach", "findings", "bySeverity"],
+      "properties": {
+        "devices": { "$ref": "#/$defs/pair" },
+        "personal": { "$ref": "#/$defs/pair" },
+        "principalsWithReach": { "$ref": "#/$defs/pair" },
+        "widestReach": { "$ref": "#/$defs/pair" },
+        "findings": { "$ref": "#/$defs/pair" },
+        "bySeverity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["critical", "high", "medium", "low"],
+          "properties": {
+            "critical": { "$ref": "#/$defs/pair" },
+            "high": { "$ref": "#/$defs/pair" },
+            "medium": { "$ref": "#/$defs/pair" },
+            "low": { "$ref": "#/$defs/pair" }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["newFindings", "resolvedFindings", "changedFindings", "changedPrincipals", "changedCoverage", "noChange"],
+      "properties": {
+        "newFindings": { "type": "integer", "minimum": 0 },
+        "resolvedFindings": { "type": "integer", "minimum": 0 },
+        "changedFindings": { "type": "integer", "minimum": 0 },
+        "changedPrincipals": { "type": "integer", "minimum": 0 },
+        "changedCoverage": { "type": "integer", "minimum": 0 },
+        "noChange": { "type": "boolean" }
+      }
+    },
+    "principals": {
+      "type": "array",
+      "description": "Principals added to or removed from the doomsday list, or whose devices, brake or second key changed. Largest device change first.",
+      "items": { "$ref": "#/$defs/principalChange" }
+    },
+    "findings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["new", "resolved", "changed"],
+      "properties": {
+        "new": { "type": "array", "items": { "$ref": "report.v1.json#/$defs/finding" } },
+        "resolved": { "type": "array", "items": { "$ref": "report.v1.json#/$defs/finding" } },
+        "changed": { "type": "array", "items": { "$ref": "#/$defs/findingChange" } }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "description": "Capabilities whose Four Eyes coverage status changed.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capability", "label", "old", "new"],
+        "properties": {
+          "capability": { "$ref": "report.v1.json#/$defs/capability" },
+          "label": { "type": "string" },
+          "old": { "$ref": "#/$defs/coverageStatus" },
+          "new": { "$ref": "#/$defs/coverageStatus" }
+        }
+      }
+    },
+    "notice": { "const": "Read-only. No changes were made to your tenant." }
+  },
+  "$defs": {
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["old", "new"],
+      "properties": {
+        "old": { "type": "integer", "minimum": 0 },
+        "new": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "hash", "analyzedAt", "partial"],
+      "properties": {
+        "name": { "type": "string" },
+        "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "collectedAt": { "type": "string", "format": "date-time" },
+        "source": { "type": "string" },
+        "tenantId": { "type": "string" },
+        "analyzedAt": { "type": "string" },
+        "partial": { "type": "boolean", "description": "True when a required collector failed for this snapshot." }
+      }
+    },
+    "reach": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["devices", "personal", "score", "brake"],
+      "properties": {
+        "devices": { "type": "integer", "minimum": 0 },
+        "personal": { "type": "integer", "minimum": 0 },
+        "score": { "$ref": "report.v1.json#/$defs/score" },
+        "brake": { "enum": ["none", "maa", "forgeable"] },
+        "secondKey": { "enum": ["forge", "add"] }
+      }
+    },
+    "principalChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principal", "principalId", "principalKind", "change"],
+      "properties": {
+        "principal": { "type": "string" },
+        "principalId": { "type": "string" },
+        "principalKind": { "type": "string" },
+        "change": { "enum": ["added", "removed", "changed"] },
+        "old": { "$ref": "#/$defs/reach" },
+        "new": { "$ref": "#/$defs/reach" }
+      },
+      "allOf": [
+        { "if": { "properties": { "change": { "const": "added" } } }, "then": { "required": ["new"], "not": { "required": ["old"] } } },
+        { "if": { "properties": { "change": { "const": "removed" } } }, "then": { "required": ["old"], "not": { "required": ["new"] } } },
+        { "if": { "properties": { "change": { "const": "changed" } } }, "then": { "required": ["old", "new"] } }
+      ]
+    },
+    "findingChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding", "old"],
+      "properties": {
+        "finding": { "$ref": "report.v1.json#/$defs/finding" },
+        "old": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["severity"],
+          "properties": {
+            "severity": { "$ref": "report.v1.json#/$defs/severity" },
+            "devices": { "type": "integer", "minimum": 0 },
+            "personal": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "coverageStatus": { "enum": ["covered", "unproven", "none"] }
+  }
+}
