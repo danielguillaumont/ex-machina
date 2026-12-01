@@ -12,22 +12,6 @@ import (
 // implementation; the command tree and flags are fixed here so that the CLI
 // surface in BUILD_PLAN.md §1.12 is visible from M0.
 
-func newAuthCmd(_ *globalOptions) *cobra.Command {
-	auth := &cobra.Command{
-		Use:   "auth",
-		Short: "Inspect the identity Ex Machina runs as",
-	}
-	auth.AddCommand(&cobra.Command{
-		Use:   "check",
-		Short: "Show who you are and which permissions your token holds; warn on write permissions",
-		Args:  cobra.NoArgs,
-		RunE: func(_ *cobra.Command, _ []string) error {
-			return errNotImplemented("M1")
-		},
-	})
-	return auth
-}
-
 func newCollectCmd(_ *globalOptions) *cobra.Command {
 	var out string
 	cmd := &cobra.Command{

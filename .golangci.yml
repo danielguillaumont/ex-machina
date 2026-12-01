@@ -38,6 +38,8 @@ linters:
           - gosec
           - unparam
           - noctx
+          # Test fakes construct *http.Response values; the client under test closes them.
+          - bodyclose
 
 formatters:
   enable:

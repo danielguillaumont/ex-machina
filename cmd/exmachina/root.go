@@ -9,6 +9,8 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/danielguillaumont/ex-machina/internal/auth"
+	"github.com/danielguillaumont/ex-machina/internal/graphhttp"
 	"github.com/danielguillaumont/ex-machina/internal/version"
 )
 
@@ -20,6 +22,12 @@ type globalOptions struct {
 	threshold float64
 	noColor   bool
 	logLevel  string
+	clientID  string
+	certPath  string
+
+	// tokenSource builds the token source for live Graph calls. Tests
+	// replace it; production uses azidentity (see newTokenSource).
+	tokenSource func(*globalOptions) (graphhttp.TokenSource, error)
 
 	stdout io.Writer
 	stderr io.Writer
@@ -59,10 +67,25 @@ func contains(list []string, s string) bool {
 	return false
 }
 
+// newTokenSource builds a live token source from the global auth flags.
+func newTokenSource(o *globalOptions) (graphhttp.TokenSource, error) {
+	cred, err := auth.NewCredential(auth.Config{
+		Mode:     auth.Mode(o.auth),
+		TenantID: o.tenant,
+		ClientID: o.clientID,
+		CertPath: o.certPath,
+		Prompt:   o.stderr,
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &auth.TokenSource{Credential: cred}, nil
+}
+
 // newRootCmd builds the full command tree. It is a function, not a package
 // variable, so tests get a fresh tree with no shared flag state.
 func newRootCmd(stdout, stderr io.Writer) (*cobra.Command, *globalOptions) {
-	opts := &globalOptions{stdout: stdout, stderr: stderr}
+	opts := &globalOptions{stdout: stdout, stderr: stderr, tokenSource: newTokenSource}
 
 	root := &cobra.Command{
 		Use:   "exmachina",
@@ -97,6 +120,8 @@ Session 1 is read-only. It never writes to your tenant.`,
 	pf.Float64Var(&opts.threshold, "threshold", 10, "fleet share in percent at which an unprotected destructive capability is reported (EXM-R-001)")
 	pf.BoolVar(&opts.noColor, "no-color", false, "disable colored terminal output")
 	pf.StringVar(&opts.logLevel, "log-level", "warn", "log level: debug|info|warn|error")
+	pf.StringVar(&opts.clientID, "client-id", "", "application (client) ID of your Ex Machina app registration (cert, optional for devicecode)")
+	pf.StringVar(&opts.certPath, "cert", "", "certificate file (PEM or PKCS#12) for --auth cert; password via "+auth.CertPasswordEnv)
 
 	root.AddCommand(
 		newAuthCmd(opts),
