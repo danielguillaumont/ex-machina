@@ -57,6 +57,16 @@
             "principalType": "ServicePrincipal",
             "resourceDisplayName": "Microsoft Graph",
             "resourceId": "140f2640-5abf-53aa-a245-d184fa541d29"
+          },
+          {
+            "appRoleId": "26c63c31-1a14-5d36-bf6f-3775fb8b63fe",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "b4b95af5-aee5-5f08-b063-ddbacfd4083a",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "140f2640-5abf-53aa-a245-d184fa541d29"
           }
         ]
       }

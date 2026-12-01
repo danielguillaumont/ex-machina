@@ -5,10 +5,13 @@
   "graphToken": true,
   "permissions": [
     "Application.Read.All",
+    "DeviceManagementManagedDevices.PrivilegedOperations.All",
     "DeviceManagementManagedDevices.Read.All",
     "DeviceManagementRBAC.Read.All",
     "Directory.Read.All",
     "RoleManagement.Read.Directory"
   ],
-  "writePermissions": null
+  "writePermissions": [
+    "DeviceManagementManagedDevices.PrivilegedOperations.All"
+  ]
 }

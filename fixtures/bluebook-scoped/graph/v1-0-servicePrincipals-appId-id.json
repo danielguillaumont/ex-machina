@@ -53,6 +53,15 @@
             "id": "7b902927-8a6d-5ca2-9681-913f90874871",
             "isEnabled": true,
             "value": "DeviceManagementManagedDevices.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementManagedDevices.PrivilegedOperations.All",
+            "id": "26c63c31-1a14-5d36-bf6f-3775fb8b63fe",
+            "isEnabled": true,
+            "value": "DeviceManagementManagedDevices.PrivilegedOperations.All"
           }
         ],
         "displayName": "Microsoft Graph",

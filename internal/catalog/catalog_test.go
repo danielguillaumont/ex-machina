@@ -167,6 +167,7 @@ func TestLoadRejects(t *testing.T) {
 		"bad version":      {perm, "version: 2\npermissions: []\n"},
 		"weights sum":      {"scoring.yaml", "version: 1\nweights: {blast_share: 0.5, personal: 0.5, no_brake: 0.5, standing: 0, app_only: 0, closeness: 0}\n"},
 		"bad severity":     {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-001, title: t, severity: apocalyptic}\n"},
+		"unknown role":     {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-005, title: t, severity: high, roles: [00000000-0000-0000-0000-000000000000]}\n"},
 		"rule both":        {"intune_actions.yaml", "version: 1\nrules:\n  - {capability: wipe, power: manage_maa, all_of: [x], source: s, verified: null}\n"},
 		"rule empty":       {"intune_actions.yaml", "version: 1\nrules:\n  - {capability: wipe, all_of: [], source: s, verified: null}\n"},
 		"role no guid":     {"entra_roles.yaml", "version: 1\nroles:\n  - {template_id: ga, name: GA, source: s, verified: null}\n"},

@@ -22,6 +22,8 @@
 #         12 >= 12, so exactly at the threshold
 # fred    Field-Users = field1..5; their primary devices SC-0111..0115 = 5, 5 personal
 # lars    allLicensedUsers: devices with a primary user = SC-0111..0115 = 5, 5 personal
+# exmachina-reader  app-only PrivilegedOperations.All = wipe and retire on all
+#         120 devices, 20 personal; its token holds that write permission
 
 fixture: bluebook-scoped
 threshold: 10
@@ -39,16 +41,25 @@ must_find:
   - { id: EXM-R-001, principal: nora@scoped.bluebook.test, capability: retire, devices: 40, personal: 0 }
   - { id: EXM-R-001, principal: nina@scoped.bluebook.test, capability: wipe, devices: 12, personal: 0 }
   - { id: EXM-R-001, principal: nina@scoped.bluebook.test, capability: retire, devices: 12, personal: 0 }
+  - { id: EXM-R-001, principal: exmachina-reader, capability: wipe, devices: 120, personal: 20 }
+  - { id: EXM-R-001, principal: exmachina-reader, capability: retire, devices: 120, personal: 20 }
+
+  - { id: EXM-R-002, principal: exmachina-reader, capability: wipe, devices: 120, personal: 20 }
+  - { id: EXM-R-002, principal: exmachina-reader, capability: retire, devices: 120, personal: 20 }
 
   - { id: EXM-R-004, principal: olivia@scoped.bluebook.test, personal: 5 }
   - { id: EXM-R-004, principal: gary@scoped.bluebook.test, personal: 20 }
   - { id: EXM-R-004, principal: fred@scoped.bluebook.test, personal: 5 }
   - { id: EXM-R-004, principal: lars@scoped.bluebook.test, personal: 5 }
+  - { id: EXM-R-004, principal: exmachina-reader, personal: 20 }
 
   # Scoped to all devices or all users, with a role that grants a capability.
   - { id: EXM-R-006, principal: Delete - All devices }
   - { id: EXM-R-006, principal: Wipe - All devices South tag }
   - { id: EXM-R-006, principal: Wipe - All licensed users }
+
+  # The token used to collect this snapshot can write.
+  - { id: EXM-R-008, principal: exmachina-reader }
 
 must_not_find:
   - { id: EXM-R-001, principal: eve@scoped.bluebook.test, capability: wipe, note: empty intersection }
@@ -61,3 +72,4 @@ must_not_find:
   - { id: EXM-R-006, principal: Wipe - North, note: resourceScope }
   - { id: EXM-R-006, principal: Wipe - Nested, note: resourceScope }
   - { id: EXM-R-005, principal: gary@scoped.bluebook.test, note: no Entra roles in this tenant }
+  - { id: EXM-R-001, principal: exmachina-reader, capability: delete, note: PrivilegedOperations.All does not grant delete }

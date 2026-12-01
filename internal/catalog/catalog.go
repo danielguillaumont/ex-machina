@@ -124,6 +124,9 @@ type FindingDef struct {
 	Title        string `yaml:"title"`
 	Severity     string `yaml:"severity"`
 	Experimental bool   `yaml:"experimental"`
+	// Roles lists Entra role template IDs the finding is about (EXM-R-005).
+	// Each must be in entra_roles.yaml.
+	Roles []string `yaml:"roles"`
 }
 
 // Catalog is the loaded, validated set of catalogs.
@@ -398,6 +401,11 @@ func (c *Catalog) loadFindings(raw []byte) error {
 		}
 		if !slices.Contains(Severities, d.Severity) {
 			return fmt.Errorf("finding %s: severity %q not in %v", d.ID, d.Severity, Severities)
+		}
+		for _, r := range d.Roles {
+			if _, ok := c.EntraRoles[r]; !ok {
+				return fmt.Errorf("finding %s: role %s is not in entra_roles.yaml", d.ID, r)
+			}
 		}
 		if _, dup := c.Findings[d.ID]; dup {
 			return fmt.Errorf("%s listed twice", d.ID)

@@ -10,6 +10,9 @@
 #   - allLicensedUsers scope (lars) [modelled]
 #   - untagged devices count as Default (SC-0071..0075)
 #   - no PIM (Entra ID P2 absent): PIM endpoints answer 403
+#   - Ex Machina's own app was also granted PrivilegedOperations.All, so the
+#     scanner's token holds a write permission (EXM-R-008) and the scanner
+#     itself can wipe every device
 #
 # Device layout:
 #   SC-0001..0100  company, Windows
@@ -36,6 +39,7 @@ token:
     - RoleManagement.Read.Directory
     - DeviceManagementRBAC.Read.All
     - DeviceManagementManagedDevices.Read.All
+    - DeviceManagementManagedDevices.PrivilegedOperations.All
 
 users:
   - { key: olivia, name: Olivia North }
@@ -85,6 +89,7 @@ apps:
       - RoleManagement.Read.Directory
       - DeviceManagementRBAC.Read.All
       - DeviceManagementManagedDevices.Read.All
+      - DeviceManagementManagedDevices.PrivilegedOperations.All
   - key: exmachina-reader
     name: exmachina-reader
     registration: true
@@ -94,6 +99,7 @@ apps:
       - RoleManagement.Read.Directory
       - DeviceManagementRBAC.Read.All
       - DeviceManagementManagedDevices.Read.All
+      - DeviceManagementManagedDevices.PrivilegedOperations.All
     key_credentials: 1
 
 # Intune resource action strings are community-sourced (V-008).

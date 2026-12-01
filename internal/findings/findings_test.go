@@ -1,0 +1,222 @@
+package findings
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/danielguillaumont/ex-machina/internal/auth"
+	"github.com/danielguillaumont/ex-machina/internal/bluebook"
+	"github.com/danielguillaumont/ex-machina/internal/catalog"
+	"github.com/danielguillaumont/ex-machina/internal/reach"
+	"github.com/danielguillaumont/ex-machina/internal/store"
+)
+
+const fixturesRoot = "../../fixtures"
+
+func mustCatalog(t *testing.T) *catalog.Catalog {
+	t.Helper()
+	c, err := catalog.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return c
+}
+
+// fixtureSnapshot returns a fixture's oracle snapshot with the token audit
+// that collect would record.
+func fixtureSnapshot(t *testing.T, dir string) *store.Snapshot {
+	t.Helper()
+	tn, err := bluebook.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	snap := tn.Snapshot()
+	raw, err := os.ReadFile(filepath.Join(dir, bluebook.TokenAuditFile))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var a auth.Audit
+	if err := json.Unmarshal(raw, &a); err != nil {
+		t.Fatal(err)
+	}
+	snap.TokenAudits = []store.TokenAudit{{Principal: a.Principal, AppOnly: a.AppOnly, Permissions: a.Permissions,
+		WritePermissions: auth.WritePermissionsOf(a.Permissions)}}
+	return snap
+}
+
+func derive(t *testing.T, snap *store.Snapshot, threshold float64) []Finding {
+	t.Helper()
+	cat := mustCatalog(t)
+	return Reach(snap, reach.Analyze(snap, cat, reach.Options{}), cat, Options{Threshold: threshold})
+}
+
+func asExpectations(fs []Finding) []bluebook.Expectation {
+	var out []bluebook.Expectation
+	for _, f := range fs {
+		out = append(out, bluebook.Expectation{ID: f.ID, Principal: f.Principal, Capability: f.Capability, Role: f.Role,
+			Devices: f.Devices, Personal: f.Personal})
+	}
+	return out
+}
+
+// TestAnswerKeys is the M4 gate at package level: every fixture's Reach
+// findings match its answer key exactly. `exmachina fixtures verify` runs
+// the same check through replay and the store.
+func TestAnswerKeys(t *testing.T) {
+	dirs, err := bluebook.Dirs(fixturesRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, dir := range dirs {
+		t.Run(filepath.Base(dir), func(t *testing.T) {
+			key, err := bluebook.LoadAnswerKey(filepath.Join(dir, bluebook.AnswerKeyFile))
+			if err != nil {
+				t.Fatal(err)
+			}
+			got := derive(t, fixtureSnapshot(t, dir), key.Threshold)
+			for _, p := range key.Check(asExpectations(got)) {
+				t.Error(p)
+			}
+		})
+	}
+}
+
+func find(fs []Finding, id, principal, capability string) *Finding {
+	for i := range fs {
+		if fs[i].ID == id && fs[i].Principal == principal && fs[i].Capability == capability {
+			return &fs[i]
+		}
+	}
+	return nil
+}
+
+func TestFindingContent(t *testing.T) {
+	fs := derive(t, fixtureSnapshot(t, filepath.Join(fixturesRoot, "bluebook-small")), 10)
+	cat := mustCatalog(t)
+	for _, f := range fs {
+		def := cat.Findings[f.ID]
+		if f.Title != def.Title || f.Severity != def.Severity || f.Detail == "" {
+			t.Errorf("%s %s: title/severity/detail not set: %+v", f.ID, f.Principal, f)
+		}
+	}
+
+	caleb := find(fs, ReachEscalation, "caleb@bluebook.test", "wipe")
+	if caleb == nil || len(caleb.Paths) == 0 {
+		t.Fatal("caleb escalation finding has no path")
+	}
+	var names []string
+	for _, s := range caleb.Paths[0].Steps {
+		names = append(names, s.FromName+" -"+s.Kind+"-> "+s.ToName)
+	}
+	want := "caleb@bluebook.test -OwnerOf-> BlueBook Autopatch | caleb@bluebook.test -CanBecome-> BlueBook Autopatch | BlueBook Autopatch -HasAppPermission-> Microsoft Graph"
+	if got := strings.Join(names, " | "); got != want {
+		t.Errorf("caleb path:\n got  %s\n want %s", got, want)
+	}
+	if caleb.Score != 86.7 {
+		t.Errorf("caleb score = %v, want 86.7 (docs/methodology.md section 5)", caleb.Score)
+	}
+
+	// EXM-R-001 keeps direct paths only; EXM-R-003 escalation paths only.
+	for _, p := range find(fs, ReachUnprotected, "nathan@bluebook.test", "wipe").Paths {
+		if len(p.Steps) != 1 {
+			t.Errorf("nathan R-001 path has %d steps", len(p.Steps))
+		}
+	}
+	if f := find(fs, ReachUnprotected, "jay@bluebook.test", "wipe"); f.Score != 78.5 || !strings.Contains(f.Detail, "95 of 300 devices (31.7%), 5 of them personal") {
+		t.Errorf("jay R-001: score %v, detail %q", f.Score, f.Detail)
+	}
+	if f := find(fs, ReachStandingAdmin, "nathan@bluebook.test", ""); f == nil || f.Role != "Global Administrator" {
+		t.Errorf("nathan R-005 = %+v", f)
+	}
+	for i := 1; i < len(fs); i++ {
+		if less(fs[i], fs[i-1]) {
+			t.Fatalf("findings not sorted at %d: %s %s after %s %s", i, fs[i].ID, fs[i].Principal, fs[i-1].ID, fs[i-1].Principal)
+		}
+	}
+}
+
+func TestThreshold(t *testing.T) {
+	snap := fixtureSnapshot(t, filepath.Join(fixturesRoot, "bluebook-scoped"))
+	// nina reaches 12 of 120 devices: exactly 10%.
+	if find(derive(t, snap, 10), ReachUnprotected, "nina@scoped.bluebook.test", "wipe") == nil {
+		t.Error("12 of 120 at a 10% threshold should be reported")
+	}
+	if find(derive(t, snap, 10.1), ReachUnprotected, "nina@scoped.bluebook.test", "wipe") != nil {
+		t.Error("12 of 120 at a 10.1% threshold should not be reported")
+	}
+}
+
+func TestMAAProtectionSuppressesR001(t *testing.T) {
+	snap := fixtureSnapshot(t, filepath.Join(fixturesRoot, "bluebook-small"))
+	snap.MAAPolicies = []store.MAAPolicy{{ID: "wipe-policy", DisplayName: "Wipe needs approval", PolicyType: "deviceWipe"}}
+	fs := derive(t, snap, 10)
+	if find(fs, ReachUnprotected, "nathan@bluebook.test", "wipe") != nil {
+		t.Error("wipe is protected by an MAA policy; EXM-R-001 must not be reported")
+	}
+	if find(fs, ReachUnprotected, "nathan@bluebook.test", "retire") == nil {
+		t.Error("retire is not protected; EXM-R-001 must still be reported")
+	}
+	// The app-only finding does not depend on MAA, and its paths say what
+	// protects them.
+	f := find(fs, ReachAppOnly, "BlueBook Autopatch", "wipe")
+	if f == nil || len(f.Paths) == 0 || len(f.Paths[0].ProtectedBy) != 1 {
+		t.Errorf("Autopatch R-002 = %+v", f)
+	}
+}
+
+func TestStandingAdminThroughGroup(t *testing.T) {
+	const ga = "62e90394-69f5-4237-9190-012177145e10"
+	snap := &store.Snapshot{
+		Users:                []store.User{{ID: "u", UserPrincipalName: "u@t.test"}},
+		Groups:               []store.Group{{ID: "g", DisplayName: "Tier0", IsAssignableToRole: true}},
+		GroupMembers:         []store.GroupMember{{GroupID: "g", MemberID: "u", Transitive: true, MemberType: "user"}},
+		EntraRoleDefinitions: []store.EntraRoleDefinition{{ID: "d", TemplateID: ga, DisplayName: "Global Administrator"}},
+		EntraRoleAssignments: []store.EntraRoleAssignment{
+			{ID: "a1", Kind: store.AssignmentActive, PrincipalID: "g", RoleDefinitionID: "d", DirectoryScopeID: "/"},
+			{ID: "a2", Kind: store.AssignmentActive, PrincipalID: "u", RoleDefinitionID: "d", DirectoryScopeID: "/", AssignmentType: "Activated"},
+		},
+	}
+	fs := derive(t, snap, 10)
+	f := find(fs, ReachStandingAdmin, "u@t.test", "")
+	if f == nil || !strings.Contains(f.Detail, "through the group Tier0") {
+		t.Fatalf("R-005 = %+v", f)
+	}
+	n := 0
+	for _, x := range fs {
+		if x.ID == ReachStandingAdmin {
+			n++
+		}
+	}
+	if n != 1 {
+		t.Errorf("%d R-005 findings, want 1 (one per principal and role)", n)
+	}
+}
+
+func TestBroadScopeNameFallback(t *testing.T) {
+	snap := &store.Snapshot{
+		ManagedDevices:        []store.ManagedDevice{{ID: "d1"}},
+		IntuneRoleDefinitions: []store.IntuneRoleDefinition{{ID: "r", DisplayName: "Wiper", AllowedActions: []string{"Microsoft.Intune_RemoteTasks_Wipe"}}},
+		IntuneRoleAssignments: []store.IntuneRoleAssignment{{ID: "assignment-1", RoleDefinitionID: "r", ScopeType: reach.ScopeAllLicensedUsers}},
+	}
+	f := find(derive(t, snap, 10), ReachBroadScope, "assignment-1", "")
+	if f == nil || *f.Devices != 0 || !strings.Contains(f.Detail, "Wiper (wipe) with scope allLicensedUsers") {
+		t.Errorf("R-006 = %+v", f)
+	}
+}
+
+func TestNoDevicesNoFleetFindings(t *testing.T) {
+	const ga = "62e90394-69f5-4237-9190-012177145e10"
+	snap := &store.Snapshot{
+		Users:                []store.User{{ID: "u", UserPrincipalName: "u@t.test"}},
+		EntraRoleDefinitions: []store.EntraRoleDefinition{{ID: "d", TemplateID: ga}},
+		EntraRoleAssignments: []store.EntraRoleAssignment{{ID: "a", Kind: store.AssignmentActive, PrincipalID: "u", RoleDefinitionID: "d", DirectoryScopeID: "/"}},
+	}
+	for _, f := range derive(t, snap, 10) {
+		if f.ID != ReachStandingAdmin {
+			t.Errorf("empty fleet produced %s for %s", f.ID, f.Principal)
+		}
+	}
+}

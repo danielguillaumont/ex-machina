@@ -9,6 +9,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Reach findings EXM-R-001 to -006 and -008 (`internal/findings`) with
+  details, scores and named paths, and `AnswerKey.Check` for exact
+  answer-key comparison. ADR-006 records the finding rules. EXM-R-005 roles
+  are listed in `catalogs/findings.yaml`.
+- `bluebook-scoped` now plants EXM-R-008: the scanner app holds
+  `PrivilegedOperations.All`.
 - Reach escalation paths: breadth-first search from every principal over
   ownership, credential, password-reset, group-membership and self-grant
   hops (depth 4, shortest path plus 3 alternatives). About 1.7 s for a
