@@ -1,0 +1,26 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/140f2640-5abf-53aa-a245-d184fa541d29/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  }
+]

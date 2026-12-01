@@ -1,0 +1,68 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions/19fc9895-56a6-5860-be3a-8d0a280b903f/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Wipe - North",
+            "id": "545dc04b-37c7-5711-8749-5c22cacb6009"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Wipe - South",
+            "id": "0b6e6afd-5191-5546-94f1-4db8a2ed102f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Wipe - South devices North tag",
+            "id": "c62f868c-ba84-542a-91e8-577c72ac7383"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Wipe - All devices South tag",
+            "id": "fa1f0c1d-7f01-5d45-ba2d-05743f41541c"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Wipe - Nested",
+            "id": "6eff8ed4-98e2-51eb-9fc7-ec23c5a9efa3"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Wipe - Field users",
+            "id": "8076f038-96c1-5c88-8a4f-83db74673245"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Wipe - All licensed users",
+            "id": "b8bbe9cf-9369-5f71-8a46-7b6930eae77a"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions/7b3db2bb-cc09-5a67-8e82-3b1cfa2bd3d0/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Delete - All devices",
+            "id": "a5cedfd0-fdb0-504b-bd1e-f21bc88bce23"
+          }
+        ]
+      }
+    }
+  }
+]

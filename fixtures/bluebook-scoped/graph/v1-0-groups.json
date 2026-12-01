@@ -1,0 +1,132 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups?$select=id,displayName,isAssignableToRole,securityEnabled,mailEnabled,groupTypes,membershipRule\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "displayName": "Ops-North",
+            "groupTypes": [],
+            "id": "40bcdf0e-a712-58da-847a-b67a96a66543",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Ops-South",
+            "groupTypes": [],
+            "id": "a70420ed-fb96-574c-ab9d-13af52747a71",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Ops-Empty",
+            "groupTypes": [],
+            "id": "48c06d1e-6f69-5dee-a9f1-68d5f6f124a8",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Ops-Global",
+            "groupTypes": [],
+            "id": "083469c1-68a4-5db4-b57b-3505e47809dd",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Ops-South-AllDevices",
+            "groupTypes": [],
+            "id": "29feb5f6-2949-5026-bef6-dac3e6d3af61",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Ops-Nested",
+            "groupTypes": [],
+            "id": "f92dfb3b-8af0-53b3-84b4-e211ce2a7897",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Ops-Field",
+            "groupTypes": [],
+            "id": "4f9cb621-f9b4-5b23-86dc-ff71218b9b1d",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Ops-Licensed",
+            "groupTypes": [],
+            "id": "f369130a-539f-58a7-8a50-dd6454f8a322",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "North-Devices",
+            "groupTypes": [],
+            "id": "f335db31-b10c-5e62-a3c0-8488689e1510",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "South-Devices",
+            "groupTypes": [],
+            "id": "ec70926c-43ae-5d55-b8bb-8f12df250b06",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Inner-Devices",
+            "groupTypes": [],
+            "id": "6ed6bf6a-2b7a-5604-9321-ee7362475c1d",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Outer-Devices",
+            "groupTypes": [],
+            "id": "c8e4adb4-d1ec-5c00-8552-a271604900f7",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Field-Users",
+            "groupTypes": [],
+            "id": "f961256b-6b11-5f78-a2c9-22c248602aba",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          }
+        ]
+      }
+    }
+  }
+]

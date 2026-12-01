@@ -1,0 +1,17 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/roleManagement/directory/roleAssignmentScheduleInstances?$select=id,principalId,roleDefinitionId,directoryScopeId,assignmentType,endDateTime,roleAssignmentOriginId"
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "Authorization_RequestDenied",
+          "message": "BlueBook fixture: PIM is not available in this tenant"
+        }
+      }
+    }
+  }
+]

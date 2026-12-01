@@ -9,6 +9,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `bluebook-scoped` fixture (120 devices, 20 personal) and hand-worked answer
+  key: overlapping and empty scope tag/group intersections, all-devices
+  assignments, nested scope groups, primary-user scope, `allLicensedUsers`,
+  untagged devices and a tenant without PIM.
 - M4 catalogs (`catalogs/*.yaml`, embedded in the binary) and their loader
   (`internal/catalog`): Microsoft Graph app permissions, Intune role
   permissions, nine Entra built-in roles, MAA policy types, scoring weights

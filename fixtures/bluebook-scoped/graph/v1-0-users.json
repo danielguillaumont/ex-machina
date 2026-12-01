@@ -1,0 +1,119 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/users?$select=id,userPrincipalName,displayName,accountEnabled,userType,onPremisesSyncEnabled\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "accountEnabled": true,
+            "displayName": "Olivia North",
+            "id": "026fb6eb-b7fc-5f21-9f30-420708fb5ad8",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "olivia@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Sven South",
+            "id": "0f3d8c7a-8cc0-5953-ac9c-b537af116e3b",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "sven@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Eve Empty",
+            "id": "71c67ffe-c7e6-5239-a1c6-0ccb9852fd33",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "eve@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Gary Global",
+            "id": "42391804-a888-5f37-a18f-1541cd1ae9fe",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "gary@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Nora Tagged",
+            "id": "bf16078c-b3dc-5c18-90ac-7a9618e67c26",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "nora@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Nina Nested",
+            "id": "1533e1f6-3b0b-59ba-9da5-2619eed493f8",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "nina@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Fred Field",
+            "id": "d94b1a7c-47f8-552e-b52b-3d695ca853b0",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "fred@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Lars Licensed",
+            "id": "5e1a76f8-8c2e-5be1-9924-8e15dd0051eb",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "lars@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Field Worker 1",
+            "id": "2de87f1b-151b-53ad-93ec-f8c64b7a6580",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "field1@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Field Worker 2",
+            "id": "94c64a00-5c9e-5bfd-8cb2-509f95555f53",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "field2@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Field Worker 3",
+            "id": "954e6b90-0bcb-5035-a709-011dce5ca568",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "field3@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Field Worker 4",
+            "id": "3ce4f64f-54af-50e4-ae53-bc23a47ba656",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "field4@scoped.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Field Worker 5",
+            "id": "14c4dd39-2a12-5b78-8a51-f616819080c5",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "field5@scoped.bluebook.test",
+            "userType": "Member"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -318,3 +318,49 @@ func TestGeneratedJSONHasNoRealLookingSecrets(t *testing.T) {
 		}
 	}
 }
+
+// TestScopedLayout checks the tag and group sets the bluebook-scoped answer
+// key is built on.
+func TestScopedLayout(t *testing.T) {
+	tn := loadFixture(t, "bluebook-scoped")
+	north, south := tn.tags["north"].ID, tn.tags["south"].ID
+	count := func(pred func(*Device) bool) (n, personal int) {
+		for _, d := range tn.Devices {
+			if pred(d) {
+				n++
+				if d.Owner == "personal" {
+					personal++
+				}
+			}
+		}
+		return n, personal
+	}
+	has := func(d *Device, id string) bool {
+		for _, x := range d.TagIDs {
+			if x == id {
+				return true
+			}
+		}
+		return false
+	}
+	checks := []struct {
+		name          string
+		pred          func(*Device) bool
+		want, wantPer int
+	}{
+		{"north", func(d *Device) bool { return has(d, north) }, 45, 5},
+		{"south", func(d *Device) bool { return has(d, south) }, 40, 0},
+		{"both tags", func(d *Device) bool { return has(d, north) && has(d, south) }, 10, 0},
+		{"untagged", func(d *Device) bool { return len(d.TagIDs) == 0 }, 5, 0},
+		{"primary user", func(d *Device) bool { return d.UserID != "" }, 5, 5},
+		{"all", func(*Device) bool { return true }, 120, 20},
+	}
+	for _, c := range checks {
+		if n, p := count(c.pred); n != c.want || p != c.wantPer {
+			t.Errorf("%s: %d devices (%d personal), want %d (%d)", c.name, n, p, c.want, c.wantPer)
+		}
+	}
+	if got := len(tn.groupByKey("outer-devices").transitiveDevices); got != 12 {
+		t.Errorf("Outer-Devices transitive devices = %d, want 12", got)
+	}
+}

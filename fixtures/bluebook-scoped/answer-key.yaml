@@ -1,0 +1,63 @@
+# Answer key for bluebook-scoped. Worked out by hand from tenant.yaml.
+#
+# Fleet: 120 devices, 20 personal (SC-0101..0120). Threshold 10% of 120 = 12.
+#
+# Rule (docs/methodology.md, modelled): an Intune assignment reaches
+#   (devices in its scope groups, transitively, plus devices whose primary
+#    user is in them; or every device for allDevices; or every device with a
+#    primary user for allLicensedUsers)
+#   AND (a device has at least one of the assignment's tags; no tags = no filter;
+#        an untagged device counts as Default).
+#
+# olivia  North-Devices = SC-0001..0050, SC-0101..0110
+#         north-tagged  = SC-0001..0040, SC-0101..0105
+#         both          = SC-0001..0040 (40) + SC-0101..0105 (5 personal) = 45, 5
+# sven    South-Devices = SC-0041..0080; south-tagged = SC-0031..0070
+#         both          = SC-0041..0070 = 30, 0 personal
+#         (SC-0071..0075 are untagged = Default, so not South)
+# eve     South-Devices AND north tag = nothing
+# gary    all devices, no tag filter = 120, 20 personal (delete only)
+# nora    all devices AND south tag = SC-0031..0070 = 40, 0 personal
+# nina    Outer-Devices contains Inner-Devices = SC-0089..0100 = 12, 0 personal
+#         12 >= 12, so exactly at the threshold
+# fred    Field-Users = field1..5; their primary devices SC-0111..0115 = 5, 5 personal
+# lars    allLicensedUsers: devices with a primary user = SC-0111..0115 = 5, 5 personal
+
+fixture: bluebook-scoped
+threshold: 10
+fleet:
+  devices: 120
+  personal: 20
+
+must_find:
+  - { id: EXM-R-001, principal: olivia@scoped.bluebook.test, capability: wipe, devices: 45, personal: 5 }
+  - { id: EXM-R-001, principal: olivia@scoped.bluebook.test, capability: retire, devices: 45, personal: 5 }
+  - { id: EXM-R-001, principal: sven@scoped.bluebook.test, capability: wipe, devices: 30, personal: 0 }
+  - { id: EXM-R-001, principal: sven@scoped.bluebook.test, capability: retire, devices: 30, personal: 0 }
+  - { id: EXM-R-001, principal: gary@scoped.bluebook.test, capability: delete, devices: 120, personal: 20 }
+  - { id: EXM-R-001, principal: nora@scoped.bluebook.test, capability: wipe, devices: 40, personal: 0 }
+  - { id: EXM-R-001, principal: nora@scoped.bluebook.test, capability: retire, devices: 40, personal: 0 }
+  - { id: EXM-R-001, principal: nina@scoped.bluebook.test, capability: wipe, devices: 12, personal: 0 }
+  - { id: EXM-R-001, principal: nina@scoped.bluebook.test, capability: retire, devices: 12, personal: 0 }
+
+  - { id: EXM-R-004, principal: olivia@scoped.bluebook.test, personal: 5 }
+  - { id: EXM-R-004, principal: gary@scoped.bluebook.test, personal: 20 }
+  - { id: EXM-R-004, principal: fred@scoped.bluebook.test, personal: 5 }
+  - { id: EXM-R-004, principal: lars@scoped.bluebook.test, personal: 5 }
+
+  # Scoped to all devices or all users, with a role that grants a capability.
+  - { id: EXM-R-006, principal: Delete - All devices }
+  - { id: EXM-R-006, principal: Wipe - All devices South tag }
+  - { id: EXM-R-006, principal: Wipe - All licensed users }
+
+must_not_find:
+  - { id: EXM-R-001, principal: eve@scoped.bluebook.test, capability: wipe, note: empty intersection }
+  - { id: EXM-R-004, principal: eve@scoped.bluebook.test, note: empty intersection }
+  - { id: EXM-R-001, principal: fred@scoped.bluebook.test, capability: wipe, note: 5 devices is below the threshold }
+  - { id: EXM-R-001, principal: lars@scoped.bluebook.test, capability: wipe, note: 5 devices is below the threshold }
+  - { id: EXM-R-001, principal: gary@scoped.bluebook.test, capability: wipe, note: the delete role cannot wipe }
+  - { id: EXM-R-004, principal: sven@scoped.bluebook.test, note: no personal devices in scope }
+  - { id: EXM-R-004, principal: nora@scoped.bluebook.test, note: no personal devices in scope }
+  - { id: EXM-R-006, principal: Wipe - North, note: resourceScope }
+  - { id: EXM-R-006, principal: Wipe - Nested, note: resourceScope }
+  - { id: EXM-R-005, principal: gary@scoped.bluebook.test, note: no Entra roles in this tenant }
