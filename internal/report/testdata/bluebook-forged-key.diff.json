@@ -1,0 +1,805 @@
+{
+  "$schema": "https://github.com/danielguillaumont/ex-machina/schemas/diff.v1.json",
+  "version": 1,
+  "tool": {
+    "name": "exmachina",
+    "version": "v0.0.0-test",
+    "informationUri": "https://github.com/danielguillaumont/ex-machina",
+    "methodology": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md"
+  },
+  "old": {
+    "name": "bluebook-forged-key.exm.db",
+    "hash": "9bca47f32e3c040ccb70a2a0c1722cd63c30966afa4e991b99e48fb69efd2471",
+    "collectedAt": "2026-12-01T00:00:00Z",
+    "source": "replay:fixtures/bluebook-forged-key",
+    "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
+    "analyzedAt": "2026-12-01T00:00:00Z",
+    "partial": false
+  },
+  "new": {
+    "name": "bluebook-forged-key-next.exm.db",
+    "hash": "1a7f116a703c67a48dffeb176e861004747096c2ec57e323bace671a33f1ba54",
+    "collectedAt": "2026-12-08T00:00:00Z",
+    "source": "replay:fixtures/bluebook-forged-key",
+    "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
+    "analyzedAt": "2026-12-08T00:00:00Z",
+    "partial": false
+  },
+  "threshold": 10,
+  "totals": {
+    "devices": {
+      "old": 100,
+      "new": 104
+    },
+    "personal": {
+      "old": 10,
+      "new": 10
+    },
+    "principalsWithReach": {
+      "old": 3,
+      "new": 4
+    },
+    "widestReach": {
+      "old": 100,
+      "new": 104
+    },
+    "findings": {
+      "old": 36,
+      "new": 32
+    },
+    "bySeverity": {
+      "critical": {
+        "old": 16,
+        "new": 13
+      },
+      "high": {
+        "old": 17,
+        "new": 16
+      },
+      "low": {
+        "old": 0,
+        "new": 0
+      },
+      "medium": {
+        "old": 3,
+        "new": 3
+      }
+    }
+  },
+  "summary": {
+    "newFindings": 1,
+    "resolvedFindings": 5,
+    "changedFindings": 8,
+    "changedPrincipals": 4,
+    "changedCoverage": 1,
+    "noChange": false
+  },
+  "principals": [
+    {
+      "principal": "zed@forged.bluebook.test",
+      "principalId": "4c1d9c0e-0000-4000-8000-00000000a2ed",
+      "principalKind": "User",
+      "change": "added",
+      "new": {
+        "devices": 40,
+        "personal": 0,
+        "score": 48.4,
+        "brake": "maa"
+      }
+    },
+    {
+      "principal": "BlueBook Autopatch",
+      "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+      "principalKind": "ServicePrincipal",
+      "change": "changed",
+      "old": {
+        "devices": 100,
+        "personal": 10,
+        "score": 100,
+        "brake": "none"
+      },
+      "new": {
+        "devices": 104,
+        "personal": 10,
+        "score": 100,
+        "brake": "none"
+      }
+    },
+    {
+      "principal": "nathan@forged.bluebook.test",
+      "principalId": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+      "principalKind": "User",
+      "change": "changed",
+      "old": {
+        "devices": 100,
+        "personal": 10,
+        "score": 90,
+        "brake": "none",
+        "secondKey": "forge"
+      },
+      "new": {
+        "devices": 104,
+        "personal": 10,
+        "score": 90,
+        "brake": "none",
+        "secondKey": "forge"
+      }
+    },
+    {
+      "principal": "hal@forged.bluebook.test",
+      "principalId": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+      "principalKind": "User",
+      "change": "changed",
+      "old": {
+        "devices": 40,
+        "personal": 0,
+        "score": 63.7,
+        "brake": "none",
+        "secondKey": "forge"
+      },
+      "new": {
+        "devices": 40,
+        "personal": 0,
+        "score": 48.4,
+        "brake": "forgeable",
+        "secondKey": "forge"
+      }
+    }
+  ],
+  "findings": {
+    "new": [
+      {
+        "id": "EXM-F-017",
+        "title": "Approver takeover: a principal can reset an approver's credentials",
+        "severity": "critical",
+        "principal": "zed@forged.bluebook.test",
+        "principalId": "4c1d9c0e-0000-4000-8000-00000000a2ed",
+        "principalKind": "User",
+        "target": "MAA-Approvers",
+        "detail": "zed@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Retire needs approval, Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025)."
+      }
+    ],
+    "resolved": [
+      {
+        "id": "EXM-F-017",
+        "title": "Approver takeover: a principal can reset an approver's credentials",
+        "severity": "critical",
+        "principal": "pia@forged.bluebook.test",
+        "principalId": "ac381b48-f0dd-5eeb-9115-69a4538e251a",
+        "principalKind": "User",
+        "target": "MAA-Approvers",
+        "detail": "pia@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025)."
+      },
+      {
+        "id": "EXM-R-001",
+        "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+        "severity": "critical",
+        "principal": "BlueBook Autopatch",
+        "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+        "principalKind": "ServicePrincipal",
+        "capability": "retire",
+        "devices": 100,
+        "personal": 10,
+        "score": 100,
+        "detail": "BlueBook Autopatch can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.",
+        "paths": [
+          {
+            "capability": "retire",
+            "steps": [
+              {
+                "kind": "HasAppPermission",
+                "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+                "fromName": "BlueBook Autopatch",
+                "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
+                "toName": "Microsoft Graph",
+                "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+              }
+            ],
+            "devices": 100,
+            "personal": 10,
+            "hops": 0,
+            "requiresPIMActivation": false,
+            "requiresHumanSignIn": false,
+            "standing": true,
+            "protectedBy": [],
+            "score": 100
+          }
+        ]
+      },
+      {
+        "id": "EXM-R-001",
+        "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+        "severity": "critical",
+        "principal": "hal@forged.bluebook.test",
+        "principalId": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+        "principalKind": "User",
+        "capability": "retire",
+        "devices": 40,
+        "personal": 0,
+        "score": 63.7,
+        "detail": "hal@forged.bluebook.test can retire 40 of 100 devices (40.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
+        "paths": [
+          {
+            "capability": "retire",
+            "steps": [
+              {
+                "kind": "MemberOf",
+                "from": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+                "fromName": "hal@forged.bluebook.test",
+                "to": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+                "toName": "Ops-Wipe"
+              },
+              {
+                "kind": "HasIntuneRole",
+                "from": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+                "fromName": "Ops-Wipe",
+                "to": "intunerole.7a4af47a-8538-54b2-8dee-62942ebafedc",
+                "toName": "BlueBook Remote Wipe",
+                "via": "BlueBook Remote Wipe"
+              }
+            ],
+            "devices": 40,
+            "personal": 0,
+            "hops": 0,
+            "requiresPIMActivation": false,
+            "requiresHumanSignIn": true,
+            "standing": true,
+            "protectedBy": [],
+            "score": 63.7
+          }
+        ]
+      },
+      {
+        "id": "EXM-R-001",
+        "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+        "severity": "critical",
+        "principal": "nathan@forged.bluebook.test",
+        "principalId": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+        "principalKind": "User",
+        "capability": "retire",
+        "devices": 100,
+        "personal": 10,
+        "score": 90,
+        "detail": "nathan@forged.bluebook.test can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.",
+        "paths": [
+          {
+            "capability": "retire",
+            "steps": [
+              {
+                "kind": "HasEntraRole",
+                "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                "fromName": "nathan@forged.bluebook.test",
+                "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                "toName": "Global Administrator",
+                "via": "Global Administrator"
+              }
+            ],
+            "devices": 100,
+            "personal": 10,
+            "hops": 0,
+            "requiresPIMActivation": false,
+            "requiresHumanSignIn": true,
+            "standing": true,
+            "protectedBy": [],
+            "score": 90
+          }
+        ]
+      },
+      {
+        "id": "EXM-F-001",
+        "title": "No MAA policy covers device wipe / retire / delete",
+        "severity": "high",
+        "principal": "",
+        "principalKind": "Tenant",
+        "capability": "retire",
+        "detail": "No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval."
+      }
+    ],
+    "changed": [
+      {
+        "finding": {
+          "id": "EXM-F-016",
+          "title": "A destructive principal and its forgery path both exist: the combined finding \"this identity can wipe N devices and can also supply its own approval\"",
+          "severity": "critical",
+          "principal": "nathan@forged.bluebook.test",
+          "principalId": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+          "principalKind": "User",
+          "devices": 104,
+          "personal": 10,
+          "score": 75,
+          "detail": "nathan@forged.bluebook.test can wipe or retire 104 of 104 devices (10 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers); retire under Retire needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021).",
+          "paths": [
+            {
+              "capability": "wipe",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [
+                "0a2619a8-0901-59ec-8de7-e2c04d20c8b3"
+              ],
+              "score": 75
+            },
+            {
+              "capability": "retire",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [
+                "retire-next"
+              ],
+              "score": 75
+            }
+          ]
+        },
+        "old": {
+          "severity": "critical",
+          "devices": 100,
+          "personal": 10
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-R-001",
+          "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+          "severity": "critical",
+          "principal": "BlueBook Autopatch",
+          "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+          "principalKind": "ServicePrincipal",
+          "capability": "wipe",
+          "devices": 104,
+          "personal": 10,
+          "score": 100,
+          "detail": "BlueBook Autopatch can wipe 104 of 104 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers wipe.",
+          "paths": [
+            {
+              "capability": "wipe",
+              "steps": [
+                {
+                  "kind": "HasAppPermission",
+                  "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "fromName": "BlueBook Autopatch",
+                  "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
+                  "toName": "Microsoft Graph",
+                  "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": false,
+              "standing": true,
+              "protectedBy": [],
+              "score": 100
+            }
+          ]
+        },
+        "old": {
+          "severity": "critical",
+          "devices": 100,
+          "personal": 10
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-R-001",
+          "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+          "severity": "critical",
+          "principal": "nathan@forged.bluebook.test",
+          "principalId": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+          "principalKind": "User",
+          "capability": "delete",
+          "devices": 104,
+          "personal": 10,
+          "score": 90,
+          "detail": "nathan@forged.bluebook.test can delete 104 of 104 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete.",
+          "paths": [
+            {
+              "capability": "delete",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [],
+              "score": 90
+            }
+          ]
+        },
+        "old": {
+          "severity": "critical",
+          "devices": 100,
+          "personal": 10
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-F-006",
+          "title": "MAA policy has exclusions (list each excluded object and what it bypasses)",
+          "severity": "high",
+          "principal": "BlueBook Autopatch",
+          "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+          "principalKind": "ServicePrincipal",
+          "capability": "wipe",
+          "target": "Wipe needs approval",
+          "devices": 104,
+          "personal": 10,
+          "detail": "BlueBook Autopatch is excluded from the access policy Wipe needs approval, so its app-only calls bypass approval for wipe. It can wipe 104 devices (10 personal) app-only with no approval."
+        },
+        "old": {
+          "severity": "high",
+          "devices": 100,
+          "personal": 10
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-R-002",
+          "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+          "severity": "high",
+          "principal": "BlueBook Autopatch",
+          "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+          "principalKind": "ServicePrincipal",
+          "capability": "retire",
+          "devices": 104,
+          "personal": 10,
+          "score": 85,
+          "detail": "BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 104 devices (10 personal) without signing in.",
+          "paths": [
+            {
+              "capability": "retire",
+              "steps": [
+                {
+                  "kind": "HasAppPermission",
+                  "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "fromName": "BlueBook Autopatch",
+                  "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
+                  "toName": "Microsoft Graph",
+                  "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": false,
+              "standing": true,
+              "protectedBy": [
+                "retire-next"
+              ],
+              "score": 85
+            }
+          ]
+        },
+        "old": {
+          "severity": "high",
+          "devices": 100,
+          "personal": 10
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-R-002",
+          "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+          "severity": "high",
+          "principal": "BlueBook Autopatch",
+          "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+          "principalKind": "ServicePrincipal",
+          "capability": "wipe",
+          "devices": 104,
+          "personal": 10,
+          "score": 100,
+          "detail": "BlueBook Autopatch is an app-only identity. Anyone holding its credentials can wipe 104 devices (10 personal) without signing in.",
+          "paths": [
+            {
+              "capability": "wipe",
+              "steps": [
+                {
+                  "kind": "HasAppPermission",
+                  "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "fromName": "BlueBook Autopatch",
+                  "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
+                  "toName": "Microsoft Graph",
+                  "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": false,
+              "standing": true,
+              "protectedBy": [],
+              "score": 100
+            }
+          ]
+        },
+        "old": {
+          "severity": "high",
+          "devices": 100,
+          "personal": 10
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-R-004",
+          "title": "Personal devices fall inside a destructive blast radius",
+          "severity": "high",
+          "principal": "BlueBook Autopatch",
+          "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+          "principalKind": "ServicePrincipal",
+          "devices": 104,
+          "personal": 10,
+          "score": 100,
+          "detail": "BlueBook Autopatch can wipe, retire or delete 10 personal devices (of 104 devices in reach). Personal devices hold employees' own data.",
+          "paths": [
+            {
+              "capability": "wipe",
+              "steps": [
+                {
+                  "kind": "HasAppPermission",
+                  "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "fromName": "BlueBook Autopatch",
+                  "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
+                  "toName": "Microsoft Graph",
+                  "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": false,
+              "standing": true,
+              "protectedBy": [],
+              "score": 100
+            },
+            {
+              "capability": "retire",
+              "steps": [
+                {
+                  "kind": "HasAppPermission",
+                  "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "fromName": "BlueBook Autopatch",
+                  "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
+                  "toName": "Microsoft Graph",
+                  "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": false,
+              "standing": true,
+              "protectedBy": [
+                "retire-next"
+              ],
+              "score": 85
+            }
+          ]
+        },
+        "old": {
+          "severity": "high",
+          "devices": 100,
+          "personal": 10
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-R-004",
+          "title": "Personal devices fall inside a destructive blast radius",
+          "severity": "high",
+          "principal": "nathan@forged.bluebook.test",
+          "principalId": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+          "principalKind": "User",
+          "devices": 104,
+          "personal": 10,
+          "score": 90,
+          "detail": "nathan@forged.bluebook.test can wipe, retire or delete 10 personal devices (of 104 devices in reach). Personal devices hold employees' own data.",
+          "paths": [
+            {
+              "capability": "wipe",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [
+                "0a2619a8-0901-59ec-8de7-e2c04d20c8b3"
+              ],
+              "score": 75
+            },
+            {
+              "capability": "wipe",
+              "steps": [
+                {
+                  "kind": "CanBecome",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "toName": "BlueBook Autopatch",
+                  "via": "add_app_credential (Global Administrator)"
+                },
+                {
+                  "kind": "HasAppPermission",
+                  "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "fromName": "BlueBook Autopatch",
+                  "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
+                  "toName": "Microsoft Graph",
+                  "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 1,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [],
+              "score": 87.5
+            },
+            {
+              "capability": "retire",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [
+                "retire-next"
+              ],
+              "score": 75
+            },
+            {
+              "capability": "retire",
+              "steps": [
+                {
+                  "kind": "CanBecome",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "toName": "BlueBook Autopatch",
+                  "via": "add_app_credential (Global Administrator)"
+                },
+                {
+                  "kind": "HasAppPermission",
+                  "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "fromName": "BlueBook Autopatch",
+                  "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
+                  "toName": "Microsoft Graph",
+                  "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 1,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [
+                "retire-next"
+              ],
+              "score": 72.5
+            },
+            {
+              "capability": "delete",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [],
+              "score": 90
+            },
+            {
+              "capability": "delete",
+              "steps": [
+                {
+                  "kind": "CanGrant",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "grant.entra-role",
+                  "toName": "any Entra role",
+                  "via": "grant_entra_role (Global Administrator)"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 1,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [],
+              "score": 90
+            }
+          ]
+        },
+        "old": {
+          "severity": "high",
+          "devices": 100,
+          "personal": 10
+        }
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "capability": "retire",
+      "label": "retire",
+      "old": "none",
+      "new": "covered"
+    }
+  ],
+  "notice": "Read-only. No changes were made to your tenant."
+}

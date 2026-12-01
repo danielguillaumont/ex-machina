@@ -9,6 +9,13 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Snapshot diff model (`report.Compare`) and JSON (`schemas/diff.v1.json`, ADR-014). It covers:
+  - fleet and blast-radius totals;
+  - principals added, removed or changed (devices, brake, second key);
+  - findings that are new, resolved or changed, matched by the SARIF fingerprint;
+  - Four Eyes coverage status changes.
+
+  A golden test diffs `bluebook-forged-key` against a "next week" version with four planted changes. M7 diff, part 1 of 2.
 - `exmachina export opengraph <snapshot>` writes `exmachina.opengraph.json` (the `ExMachina` source) and `exmachina.opengraph.az-links.json` (links to AzureHound nodes).
   - Flags: `--out`, `--az-links`, `--no-az-links`. The command refuses to write over a snapshot.
   - It runs `opengraph.Check` on both payloads before writing.
