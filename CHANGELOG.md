@@ -9,6 +9,15 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `exmachina diff old.exm.db new.exm.db` (replaces the M0 stub).
+  - Formats: `terminal`, `json`, `md`.
+  - The old snapshot is analyzed with the new one's threshold.
+  - Snapshots from different tenants are refused.
+  - `--fail-on` counts new findings only; a partial collection exits 3.
+  - Text and Markdown golden tests, and CLI tests on a before and after pair: forged-key without and with the Autopatch exclusion.
+  - Every command in BUILD_PLAN §1.12 is now implemented, so the not-implemented stub helper is removed.
+
+  M7 diff, part 2 of 2.
 - Snapshot diff model (`report.Compare`) and JSON (`schemas/diff.v1.json`, ADR-014). It covers:
   - fleet and blast-radius totals;
   - principals added, removed or changed (devices, brake, second key);

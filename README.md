@@ -62,6 +62,13 @@ It needs BloodHound CE v8.0.0+ on PostgreSQL. See
 [`docs/bloodhound.md`](docs/bloodhound.md) for upload steps and Cypher
 queries.
 
+`exmachina diff old.exm.db new.exm.db` shows how the blast radius moved
+between two snapshots of one tenant. It lists new, resolved and changed
+findings, and principals whose reach or brake changed. Use `--format
+terminal|json|md`; the JSON follows
+[`schemas/diff.v1.json`](schemas/diff.v1.json). With `--fail-on`, exit 1
+means a *new* finding at or above that severity.
+
 Exit codes: 0 no findings at or above `--fail-on` (default `none`), 1
 findings at or above it, 2 usage or auth error, 3 partial collection. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
 

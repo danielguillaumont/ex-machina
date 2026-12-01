@@ -45,8 +45,3 @@ func codeFor(err error) int {
 	}
 	return exitUsage
 }
-
-// errNotImplemented is returned by commands whose milestone has not shipped.
-func errNotImplemented(milestone string) error {
-	return withCode(exitUsage, fmt.Errorf("not implemented yet (planned for %s)", milestone))
-}

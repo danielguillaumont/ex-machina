@@ -246,3 +246,44 @@ func TestDiffSchemaIsStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestDiffTerminalAndMarkdownGolden(t *testing.T) {
+	d := forgedDiff(t)
+	for _, format := range []string{"terminal", "md"} {
+		var b bytes.Buffer
+		if err := RenderDiff(&b, d, format, false); err != nil {
+			t.Fatal(err)
+		}
+		out := b.String()
+		coverage := map[string]string{"terminal": "none -> covered", "md": "| none | covered |"}[format]
+		for _, want := range []string{"zed@forged.bluebook.test", "EXM-F-017", coverage, ReadOnlyFooter} {
+			if !strings.Contains(out, want) {
+				t.Errorf("%s has no %q", format, want)
+			}
+		}
+		golden(t, "bluebook-forged-key.diff."+map[string]string{"terminal": "terminal.txt", "md": "md"}[format], b.Bytes())
+	}
+	var b bytes.Buffer
+	if err := RenderDiff(&b, d, "terminal", true); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(b.String(), "\x1b[") {
+		t.Error("no color codes with color on")
+	}
+	if RenderDiff(&b, d, "sarif", false) == nil {
+		t.Error("unknown format accepted")
+	}
+}
+
+func TestDiffRenderNoChange(t *testing.T) {
+	r := fixtureReport(t, "bluebook-forged-key")
+	for _, format := range []string{"terminal", "md"} {
+		var b bytes.Buffer
+		if err := RenderDiff(&b, Compare(r, r), format, false); err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(b.String(), noChange) || strings.Contains(b.String(), "PRINCIPALS") || strings.Contains(b.String(), "## Findings") {
+			t.Errorf("%s:\n%s", format, b.String())
+		}
+	}
+}
