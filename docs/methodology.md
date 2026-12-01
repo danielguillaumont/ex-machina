@@ -123,11 +123,41 @@ Sources: [scope tags](https://learn.microsoft.com/intune/fundamentals/role-based
 [RBAC overview](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview),
 quoted in `docs/research/permissions.md` §4.
 
-## 4. Paths
+## 4. Escalation paths
 
 A **path** leads from a principal to a role or permission that holds a
-capability. For each (principal, capability), Reach keeps the shortest path
-and up to 3 alternatives. A direct holding is always first.
+capability. Reach runs a breadth-first search from every user and service
+principal. Each **hop** is one way to gain more access:
+
+| Hop | Edge | Who | Rule |
+|---|---|---|---|
+| Owner of an app registration or service principal | `OwnerOf`, `CanBecome` | users; service principals with `add_owned_app_credential` | Owners "are allowed to modify this object", and `addPassword` lists "owner (non-admin)" among the roles that can call it. A service principal acts through Graph, so it needs `Application.ReadWrite.OwnedBy` |
+| `add_app_credential` | `CanBecome` | any | Becomes any service principal except managed identities |
+| `reset_any_auth_method` | `CanBecome` | users only | Becomes any user. Password reset is "not supported" for application permissions |
+| Owner of a group, or `add_group_member`, `add_security_group_member`, `add_role_assignable_group_member` | `CanAddMember`, `MemberOf` | any | Non-dynamic groups only. A role-assignable group needs `add_role_assignable_group_member`: "the *RoleManagement.ReadWrite.Directory* permission is required to be able to manage the membership of role-assignable groups. The *Group.ReadWrite.All* permission won't work." Only users get Intune grants from a group; a service principal that also has `create_user` can add a new user that a human signs in with |
+| `grant_entra_role` | `CanGrant` | any | Assigns itself any catalogued Entra role |
+| `grant_app_permission` | `CanGrant` | service principals | Grants itself any catalogued Graph app permission |
+| `grant_intune_role` | `CanGrant` | users | Assigns itself any Intune role over all devices (worst case, V-016) |
+
+Sources: [application addPassword](https://learn.microsoft.com/graph/api/application-addpassword),
+[authenticationMethod resetPassword](https://learn.microsoft.com/graph/api/authenticationmethod-resetpassword),
+[role-assignable groups](https://learn.microsoft.com/entra/identity/role-based-access-control/groups-concept),
+quoted in `docs/research/permissions.md` and `docs/research/graph-endpoints.md` §4c.
+
+Rules:
+
+- The search depth is at most 4 hops. Membership and role steps inside a hop
+  do not count toward the depth.
+- Only objects that hold a grant or own something are hop targets. Others
+  cannot extend a path.
+- Each position (a principal, a joined group or a self-assigned role) is
+  visited once per search, at its shortest distance.
+- For each (principal, capability), Reach keeps the shortest path and up to 3
+  alternatives, in breadth-first order. A direct holding is always first.
+- **Reach over any path** is the union of devices for a capability across
+  every position the search visits, not only the kept paths. EXM-R-003 uses
+  it when it is larger than direct reach. EXM-R-004 uses it for personal
+  devices.
 
 Each path carries:
 
@@ -168,5 +198,6 @@ MAA):
 |---|---|---|
 | Autopatch app holds `PrivilegedOperations.All` | 0.45 + 0.15 + 0.15 + 0.10 + 0.10 + 0.05 | 100.0 |
 | nathan, standing Global Administrator | 0.45 + 0.15 + 0.15 + 0.10 + 0 + 0.05 | 90.0 |
+| caleb owns the Autopatch registration (3 steps) | 0.45 + 0.15 + 0.15 + 0.10 + 0 + 0.05 / 3 | 86.7 |
 | ava, PIM-eligible Intune Administrator | 0.45 + 0.15 + 0.15 + 0 + 0 + 0.05 | 80.0 |
 | jay, help desk over 95 devices (2 steps) | 0.45 × log10(96) / log10(301) + 0.15 + 0.15 + 0.10 + 0 + 0.05 / 2 | 78.5 |
