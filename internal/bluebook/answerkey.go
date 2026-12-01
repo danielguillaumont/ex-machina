@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 	"regexp"
+	"slices"
+	"sort"
 
 	"go.yaml.in/yaml/v3"
 )
@@ -71,4 +73,59 @@ func LoadAnswerKey(path string) (*AnswerKey, error) {
 		}
 	}
 	return &k, nil
+}
+
+// Check compares what an analysis found with the answer key. It returns one
+// line per problem: a must-find entry that is missing or has the wrong
+// counts, a finding that is not in must-find (a false positive), a
+// must-not-find entry that was found, or a finding reported twice. An empty
+// result means the analysis matches the key exactly.
+func (k *AnswerKey) Check(got []Expectation) []string {
+	var problems []string
+	found := map[string]Expectation{}
+	for _, g := range got {
+		if _, dup := found[g.Key()]; dup {
+			problems = append(problems, "reported twice: "+g.Key())
+		}
+		found[g.Key()] = g
+	}
+	want := map[string]bool{}
+	for _, e := range k.MustFind {
+		want[e.Key()] = true
+		g, ok := found[e.Key()]
+		if !ok {
+			problems = append(problems, "missing: "+e.Key())
+			continue
+		}
+		if c := countMismatch("devices", e.Devices, g.Devices); c != "" {
+			problems = append(problems, e.Key()+": "+c)
+		}
+		if c := countMismatch("personal", e.Personal, g.Personal); c != "" {
+			problems = append(problems, e.Key()+": "+c)
+		}
+	}
+	for _, e := range k.MustNotFind {
+		if _, ok := found[e.Key()]; ok {
+			problems = append(problems, "must not find: "+e.Key())
+		}
+	}
+	for _, g := range got {
+		if !want[g.Key()] && !slices.ContainsFunc(k.MustNotFind, func(e Expectation) bool { return e.Key() == g.Key() }) {
+			problems = append(problems, "not in the answer key: "+g.Key())
+		}
+	}
+	sort.Strings(problems)
+	return slices.Compact(problems)
+}
+
+func countMismatch(what string, want, got *int) string {
+	switch {
+	case want == nil:
+		return ""
+	case got == nil:
+		return fmt.Sprintf("%s not reported, want %d", what, *want)
+	case *got != *want:
+		return fmt.Sprintf("%s = %d, want %d", what, *got, *want)
+	}
+	return ""
 }

@@ -21,6 +21,11 @@ findings:
   - id: EXM-R-005
     title: Standing (non-PIM) Global Admin / Intune Admin assignments
     severity: high
+    # Global Administrator, Intune Administrator (template IDs from
+    # entra_roles.yaml).
+    roles:
+      - 62e90394-69f5-4237-9190-012177145e10
+      - 3a2c62db-5318-420d-8d74-23affee5d9d5
   - id: EXM-R-006
     title: Intune role assignment scoped to all devices or all users
     severity: medium
