@@ -1,0 +1,49 @@
+# MAA access policy types -> what they protect.
+#
+# Graph beta operationApprovalPolicyType values and the Intune MAA protected
+# resource list. Research: docs/research/permissions.md §5.
+
+version: 1
+policy_types:
+  - policy_type: deviceWipe
+    protects: [wipe]
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval
+    verified: 2026-12-01
+    note: '"Device actions: Applies to wipe, retire, and delete device actions."'
+
+  - policy_type: deviceRetire
+    protects: [retire]
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval
+    verified: 2026-12-01
+
+  - policy_type: deviceDelete
+    protects: [delete]
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval
+    verified: 2026-12-01
+
+  - policy_type: script
+    protects: [run_script]
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval
+    verified: 2026-12-01
+    note: >-
+      "Applies to deploying scripts to devices that run Windows." macOS shell
+      scripts and on-demand remediation are not listed, so a script policy
+      does not protect every run_script path.
+    partial: true
+
+  - policy_type: app
+    protects: [deploy_app]
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval
+    verified: 2026-12-01
+
+  - policy_type: role
+    protects: [change_rbac]
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval
+    verified: 2026-12-01
+    note: '"Applies to changes to roles, including modifications to role permissions, admin groups, or member group assignments."'
+
+  - policy_type: operationApprovalPolicy
+    protects_powers: [manage_maa]
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval
+    verified: 2026-12-01
+    note: Access policies are protected automatically.

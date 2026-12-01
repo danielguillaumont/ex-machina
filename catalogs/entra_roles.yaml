@@ -1,0 +1,99 @@
+# Microsoft Entra built-in roles -> capabilities and powers.
+#
+# Keyed by the documented role template ID (built-in role definitions use it
+# as their ID). Capabilities from Entra roles reach every Intune device:
+# "Intune RBAC doesn't apply to Microsoft Entra roles". Only tenant-wide
+# assignments (directoryScopeId "/") are counted; others are reported as
+# warnings.
+#
+# Research with verbatim quotes: docs/research/permissions.md §2.
+# Sources: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference
+#          https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview
+
+version: 1
+roles:
+  - template_id: 62e90394-69f5-4237-9190-012177145e10
+    name: Global Administrator
+    capabilities: [wipe, retire, delete, run_script, deploy_app, change_rbac]
+    powers:
+      - grant_entra_role
+      - grant_app_permission
+      - add_app_credential
+      - add_group_member
+      - add_role_assignable_group_member
+      - create_user
+      - reset_any_auth_method
+      - manage_maa
+    source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#global-administrator
+    verified: 2026-12-01
+    note: Holds microsoft.intune/allEntities/allTasks and every directory permission.
+
+  - template_id: 3a2c62db-5318-420d-8d74-23affee5d9d5
+    name: Intune Administrator
+    capabilities: [wipe, retire, delete, run_script, deploy_app, change_rbac]
+    powers: [add_security_group_member, manage_maa]
+    source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#intune-administrator
+    verified: 2026-12-01
+    note: >-
+      microsoft.intune/allEntities/allTasks. Updates members of security
+      groups, excluding role-assignable groups. Cannot create users or reset
+      passwords. Named "Intune Service Administrator" in Graph.
+
+  - template_id: e8611ab8-c189-46e8-94e1-60213ab1f814
+    name: Privileged Role Administrator
+    powers: [grant_entra_role, add_role_assignable_group_member, grant_app_permission]
+    source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator
+    verified: 2026-12-01
+    note: >-
+      "Users assigned to this role can grant themselves or others additional
+      privilege by assigning additional roles." Least-privileged role for
+      granting Microsoft Graph app roles.
+
+  - template_id: 7be44c8a-adaf-4e2a-84d6-ab2649e08a13
+    name: Privileged Authentication Administrator
+    powers: [reset_any_auth_method]
+    source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator
+    verified: 2026-12-01
+    note: '"Set or reset any authentication method (including passwords) for any user, including Global Administrators."'
+
+  - template_id: 9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3
+    name: Application Administrator
+    powers: [add_app_credential]
+    source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#application-administrator
+    verified: 2026-12-01
+    note: >-
+      "Users assigned this role can add credentials to an application, and use
+      those credentials to impersonate the application's identity." No
+      documented exception for privileged apps. Its app-role consent excludes
+      Microsoft Graph application permissions, so no grant_app_permission.
+
+  - template_id: 158c047a-c907-4556-b7ef-446551a6b5f7
+    name: Cloud Application Administrator
+    powers: [add_app_credential]
+    source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator
+    verified: 2026-12-01
+    note: Same as Application Administrator, excluding application proxy.
+
+  - template_id: fdd7a751-b60b-444a-984c-02652fe8fa1c
+    name: Groups Administrator
+    powers: [add_group_member]
+    source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#groups-administrator
+    verified: 2026-12-01
+    note: '"Update members of Security groups and Microsoft 365 groups, excluding role-assignable groups."'
+
+  - template_id: fe930be7-5e62-47db-91af-98c3a49a38b1
+    name: User Administrator
+    powers: [add_group_member, create_user]
+    source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#user-administrator
+    verified: 2026-12-01
+    note: >-
+      Creates users and manages groups, excluding role-assignable groups. Its
+      password reset covers non-admins and a few roles but not MFA methods,
+      so it is not modelled as taking over accounts.
+
+  - template_id: 9360feb5-f418-4baa-8175-e2a00bac4301
+    name: Directory Writers
+    powers: [add_group_member, create_user]
+    source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#directory-writers
+    verified: 2026-12-01
+    note: users/create; group member update excluding role-assignable groups.

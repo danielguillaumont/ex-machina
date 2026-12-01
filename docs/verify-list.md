@@ -21,6 +21,8 @@ the source, and move the item to **Resolved** with the date.
 | V-008 | Intune `allowedResourceActions` strings such as `Microsoft.Intune_RemoteTasks_Wipe` | `fixtures/*/tenant.yaml`; catalogs from M4 | Community sources only. Export a built-in role definition from a real tenant. `docs/research/permissions.md` |
 | V-009 | The built-in Default scope tag has ID `"0"` | `fixtures/*/tenant.yaml` | Microsoft MAA Graph sample and community exports. Confirm with `GET /beta/deviceManagement/roleScopeTags` |
 | V-010 | `managedDevice.azureADDeviceId` equals `device.deviceId` (not `device.id`) | `internal/bluebook` (device generation); device-group scoping from M4 | `docs/research/graph-endpoints.md`; confirm on one enrolled device |
+| V-012 | App-only Graph permissions (for example `PrivilegedOperations.All`) act on every Intune device, not bound by scope tags or scope groups | `catalogs/graph_app_permissions.yaml` | No doc found either way. Permission descriptions name all "devices managed by Microsoft Intune". Lab test in Session 2. `docs/research/permissions.md` §4 |
+| V-013 | `DeviceManagementConfiguration.ReadWrite.All` can create and assign apps and Windows scripts (v1.0 pages say yes, beta pages list only the Apps or Scripts permission) | `catalogs/graph_app_permissions.yaml` | `docs/research/permissions.md` §1b, §1c; lab test |
 
 ## Resolved
 

@@ -1,0 +1,102 @@
+# Intune role permissions (allowedResourceActions) -> capabilities and powers.
+#
+# A rule matches when a role definition allows every action in all_of.
+# Several rules for the same capability mean "any of these sets".
+#
+# The UI permission names ("Remote tasks / Wipe") are documented. The wire
+# strings ("Microsoft.Intune_RemoteTasks_Wipe") are not published by
+# Microsoft; they come from community exports of real role definitions, so
+# every rule is verified: null until a lab tenant confirms them (V-008).
+# Research: docs/research/permissions.md §3.
+
+version: 1
+rules:
+  - capability: wipe
+    all_of: [Microsoft.Intune_RemoteTasks_Wipe]
+    ui: Remote tasks / Wipe
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: UI permission documented; wire string from community exports (V-008).
+
+  - capability: retire
+    all_of: [Microsoft.Intune_RemoteTasks_Retire]
+    ui: Remote tasks / Retire
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: UI permission documented; wire string from community exports (V-008).
+
+  - capability: delete
+    all_of: [Microsoft.Intune_ManagedDevices_Delete]
+    ui: Managed devices / Delete
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: UI permission documented; wire string from community exports (V-008).
+
+  - capability: run_script
+    all_of: [Microsoft.Intune_DeviceConfigurations_Create, Microsoft.Intune_DeviceConfigurations_Assign]
+    ui: Device configurations / Create + Assign
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: >-
+      The macOS shell scripts and Remediations pages say these need Device
+      configurations permissions. The Windows PowerShell scripts page states
+      no permission (V-008).
+
+  - capability: run_script
+    all_of: [Microsoft.Intune_RemoteTasks_OnDemandProactiveRemediation]
+    ui: Remote tasks / Run Remediation
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: Runs an existing remediation script on demand (V-008).
+
+  - capability: deploy_app
+    all_of: [Microsoft.Intune_MobileApps_Create, Microsoft.Intune_MobileApps_Assign]
+    ui: Mobile apps / Create + Assign
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: Assign alone can only deploy apps that already exist (V-008).
+
+  - capability: change_rbac
+    all_of: [Microsoft.Intune_Roles_Update]
+    ui: Roles / Update
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: '"Update custom role permissions and role assignments for built-in or custom roles." (V-008)'
+
+  - capability: change_rbac
+    all_of: [Microsoft.Intune_Roles_Assign]
+    ui: Roles / Assign
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: (V-008)
+
+  - capability: change_rbac
+    all_of: [Microsoft.Intune_Roles_Create]
+    ui: Roles / Create
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: (V-008)
+
+  # Roles / Assign lets the holder assign any Intune role, including one with
+  # wipe over all devices, to an admin group. Intune Role Administrator "is
+  # the only Intune role that can assign permissions to Administrators".
+  - power: grant_intune_role
+    all_of: [Microsoft.Intune_Roles_Assign]
+    ui: Roles / Assign
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/ref-built-in-roles
+    verified: null
+    note: (V-008)
+
+  - power: manage_maa
+    all_of: [Microsoft.Intune_MultiAdminApproval_UpdateAccessPolicy]
+    ui: Multi Admin Approval / Update access policy
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: (V-008)
+
+  - power: manage_maa
+    all_of: [Microsoft.Intune_MultiAdminApproval_DeleteAccessPolicy]
+    ui: Multi Admin Approval / Delete access policy
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: (V-008)

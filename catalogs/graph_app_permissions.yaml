@@ -1,0 +1,107 @@
+# Microsoft Graph application permissions -> Ex Machina capabilities and powers.
+#
+# Permission NAMES only. IDs are resolved at runtime from the Microsoft Graph
+# service principal's appRoles (CLAUDE.md rule 3).
+#
+# capabilities: device actions the permission allows on every Intune device.
+#   App-only Graph permissions are modelled as tenant-wide: their descriptions
+#   cover "devices managed by Microsoft Intune" with no scope (V-012).
+# powers: ways the permission lets its holder gain more access.
+#
+# verified: the date the source was checked, or null when the source is
+# community-only, unclear or in conflict (see note and docs/verify-list.md).
+# Research with verbatim quotes: docs/research/permissions.md §1.
+
+version: 1
+permissions:
+  - permission: DeviceManagementManagedDevices.PrivilegedOperations.All
+    capabilities: [wipe, retire]
+    source: https://learn.microsoft.com/graph/api/intune-devices-manageddevice-wipe
+    verified: 2026-12-01
+    note: The wipe and retire pages list it as the only application permission.
+
+  - permission: DeviceManagementManagedDevices.ReadWrite.All
+    capabilities: [delete]
+    source: https://learn.microsoft.com/graph/api/intune-devices-manageddevice-delete
+    verified: 2026-12-01
+    note: Documented permission for DELETE managedDevice. Its description excludes "high impact operations such as remote wipe".
+
+  - permission: DeviceManagementScripts.ReadWrite.All
+    capabilities: [run_script]
+    source: https://learn.microsoft.com/graph/api/intune-shared-devicemanagementscript-create?view=graph-rest-beta
+    verified: 2026-12-01
+    note: Create and assign device management, shell and health scripts (beta pages).
+
+  - permission: DeviceManagementConfiguration.ReadWrite.All
+    capabilities: [run_script, deploy_app]
+    source: https://learn.microsoft.com/graph/api/intune-apps-mobileapp-assign
+    verified: null
+    note: >-
+      DOC-CONFLICT. The v1.0 app create and assign pages and the beta
+      deviceManagementScript pages list it; the beta app pages list only
+      DeviceManagementApps.ReadWrite.All. Modelled as worst case (V-013).
+
+  - permission: DeviceManagementApps.ReadWrite.All
+    capabilities: [deploy_app]
+    source: https://learn.microsoft.com/graph/api/intune-apps-mobileapp-assign
+    verified: 2026-12-01
+
+  - permission: DeviceManagementRBAC.ReadWrite.All
+    capabilities: [change_rbac]
+    powers: [manage_maa]
+    source: https://learn.microsoft.com/graph/api/intune-rbac-roleassignment-create
+    verified: 2026-12-01
+    note: Creates Intune role definitions and assignments, and MAA policies (beta operationApprovalPolicy pages).
+
+  - permission: RoleManagement.ReadWrite.Directory
+    powers: [grant_entra_role]
+    source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments
+    verified: 2026-12-01
+    note: Only permission listed for creating directory role assignments. The permissions reference warns it lets an app grant itself more privilege.
+
+  - permission: AppRoleAssignment.ReadWrite.All
+    powers: [grant_app_permission]
+    source: https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignedto
+    verified: 2026-12-01
+    note: Grants application permissions on any API, including Microsoft Graph, to any service principal.
+
+  - permission: Application.ReadWrite.All
+    powers: [add_app_credential]
+    source: https://learn.microsoft.com/graph/api/application-addpassword
+    verified: 2026-12-01
+    note: Adds credentials to any application or service principal, so the holder can act as it.
+
+  - permission: Application.ReadWrite.OwnedBy
+    powers: [add_owned_app_credential]
+    source: https://learn.microsoft.com/graph/api/application-addpassword
+    verified: 2026-12-01
+    note: Same as Application.ReadWrite.All, but only for apps and service principals the caller owns.
+
+  - permission: GroupMember.ReadWrite.All
+    powers: [add_group_member]
+    source: https://learn.microsoft.com/graph/api/group-post-members
+    verified: 2026-12-01
+    note: Not role-assignable groups; those also need RoleManagement.ReadWrite.Directory.
+
+  - permission: Group.ReadWrite.All
+    powers: [add_group_member]
+    source: https://learn.microsoft.com/graph/permissions-reference
+    verified: 2026-12-01
+    note: Not role-assignable groups ("The Group.ReadWrite.All permission won't work", groups-concept).
+
+  - permission: Directory.ReadWrite.All
+    powers: [add_group_member, add_app_credential, create_user]
+    source: https://learn.microsoft.com/graph/permissions-reference
+    verified: 2026-12-01
+    note: Listed as a higher-privileged permission on add member, addPassword and create user.
+
+  - permission: User.Create
+    powers: [create_user]
+    source: https://learn.microsoft.com/graph/api/user-post-users
+    verified: 2026-12-01
+
+  - permission: User.ReadWrite.All
+    powers: [create_user]
+    source: https://learn.microsoft.com/graph/api/user-post-users
+    verified: 2026-12-01
+    note: Higher-privileged permission for creating users. It cannot update passwordProfile.
