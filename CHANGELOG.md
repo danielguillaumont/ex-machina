@@ -9,6 +9,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `opengraph.Export` builds the BloodHound OpenGraph payloads (ADR-013). It writes an isolated `ExMachina` graph with `EXM_` kinds and `EXM.` IDs, plus a links payload of `EXM_SameAs` edges from AzureHound nodes.
+  - Capability edges run from the assignment holder to `EXM_DeviceSet` nodes. They carry `devices`, `personal`, `maaprotected` and `maapolicies`.
+  - It also emits escalation edges, with per-principal `EXM_NewUser` and `EXM_SelfGrant` placeholders, and the Four Eyes edges `EXM_CanApprove`, `EXM_CanAddMember` and `EXM_CanResetCredentials`.
+  - Principal nodes carry doomsday properties.
+  - Tests validate every fixture's export against BloodHound's schemas and `Check`. A golden file covers `bluebook-forged-key`.
+  - Reach now exposes grants per holder and MAA protection per origin. M7 OpenGraph, part 2 of 3.
 - `internal/opengraph`: BloodHound OpenGraph payload types and `Check`. `Check` applies BloodHound's ingest rules: 1 to 3 kinds with the source kind, no colons in IDs, no `objectid`, no null or nested properties, and ID-only edge matching. It also enforces Ex Machina's own rules: `EXM_` kinds and uppercase `EXM.` IDs. BloodHound v9.10.1's node, edge and metadata schemas are vendored for tests (Apache-2.0, with SHA-256 sums). M7 OpenGraph, part 1 of 3.
 - EXM-F-017 "Approver takeover" (critical, modelled): a principal that can
   reset an enabled approver's password or authentication methods, by

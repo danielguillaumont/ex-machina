@@ -63,6 +63,9 @@ const (
 	EdgeCanChangeRBAC EdgeKind = "CanChangeRBAC"
 	EdgeProtectedBy   EdgeKind = "ProtectedBy"
 	EdgeCanApprove    EdgeKind = "CanApprove"
+	// EdgeCanResetCredentials: can reset an approver's password or
+	// authentication methods (EXM-F-017).
+	EdgeCanResetCredentials EdgeKind = "CanResetCredentials" //nolint:gosec // an edge kind name, not a credential
 )
 
 // Capability is a destructive power over devices.
