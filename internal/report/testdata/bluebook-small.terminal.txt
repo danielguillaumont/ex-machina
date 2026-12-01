@@ -1,0 +1,59 @@
+Ex Machina  When your defense turns on you.
+Snapshot 8bcca5545d77  bluebook-small.exm.db  2026-12-01T00:00:00Z
+Fleet    300 devices, 20 personal. EXM-R-001 threshold 10% of the fleet.
+
+DOOMSDAY LIST  top 8 of 8 principals, by score
+    # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN
+    1 100.0  BlueBook Autopatch                     300       20  none      -        wipe, retire +1
+             top path: wipe 300 devices via BlueBook Autopatch -HasAppPermission
+               (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph
+    2  90.0  kyoko@bluebook.test                    300       20  none      -        wipe, retire +6
+             top path: wipe 300 devices via kyoko@bluebook.test -HasEntraRole-> Intune Administrator
+    3  90.0  nathan@bluebook.test                   300       20  none      -        wipe, retire +6
+             top path: wipe 300 devices via nathan@bluebook.test -HasEntraRole-> Global
+               Administrator
+    4  86.7  caleb@bluebook.test                    300       20  none      -        wipe, retire +1
+             top path: wipe 300 devices via caleb@bluebook.test -OwnerOf-> BlueBook Autopatch, then
+               caleb@bluebook.test -CanBecome (owner adds a credential)-> BlueBook Autopatch
+               -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)->
+               Microsoft Graph
+    5  80.0  ava@bluebook.test                      300       20  none      -        wipe, retire +6
+             top path: wipe 300 devices via ava@bluebook.test -EligibleForEntraRole-> Intune
+               Administrator
+    6  78.5  jay@bluebook.test                       95        5  none      -        wipe, retire
+             top path: wipe 95 devices via jay@bluebook.test -MemberOf-> Helpdesk-L2
+               -HasIntuneRole-> BlueBook Helpdesk L2
+    7  78.5  lena@bluebook.test                      95        5  none      -        wipe, retire
+             top path: wipe 95 devices via lena@bluebook.test -MemberOf-> Helpdesk-L2
+               -HasIntuneRole-> BlueBook Helpdesk L2
+    8  77.7  sam@bluebook.test                       95        5  none      -        wipe, retire
+             top path: wipe 95 devices via sam@bluebook.test -CanAddMember (add_group_member (Groups
+               Administrator))-> Helpdesk-L2, then sam@bluebook.test -MemberOf-> Helpdesk-L2
+               -HasIntuneRole-> BlueBook Helpdesk L2
+  BRAKE: none = no MAA policy on the top path; forgeable = it can supply its own approval.
+  2ND KEY: forge = can create an approver (EXM-F-012); add = can add approvers (EXM-F-010).
+
+FOUR EYES COVERAGE  (Multi Admin Approval access policies)
+  wipe                       none        6 holders  no access policy
+  retire                     none        6 holders  no access policy
+  delete                     none        3 holders  no access policy
+  Windows platform scripts   none        3 holders  no access policy
+  Remediations               none        4 holders  no access policy
+  macOS shell scripts        none        3 holders  no access policy
+  apps                       none        3 holders  no access policy
+  Intune RBAC                none        3 holders  no access policy
+
+FINDINGS  38 (critical 15, high 22, medium 1, low 0)
+  CRITICAL EXM-R-001   15  Principal can wipe / retire / delete >= threshold % of fleet with no M...
+  HIGH     EXM-F-001    3  No MAA policy covers device wipe / retire / delete
+  HIGH     EXM-F-002    1  No MAA policy covers scripts
+  HIGH     EXM-F-003    1  No MAA policy covers apps
+  HIGH     EXM-F-004    1  No MAA policy covers Intune RBAC role changes
+  HIGH     EXM-R-002    2  App-only identity holds a destructive capability (no human sign-in nee...
+  HIGH     EXM-R-003    4  Self-grant escalation: can give itself a destructive capability
+  HIGH     EXM-R-004    8  Personal devices fall inside a destructive blast radius
+  HIGH     EXM-R-005    2  Standing (non-PIM) Global Admin / Intune Admin assignments
+  MEDIUM   EXM-F-005    1  No MAA policy protects MAA policy changes themselves
+
+hint line
+Read-only. No changes were made to your tenant.

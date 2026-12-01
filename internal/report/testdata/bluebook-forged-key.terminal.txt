@@ -1,0 +1,66 @@
+Ex Machina  When your defense turns on you.
+Snapshot 9e7212ba50a9  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
+Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
+
+THE SECOND KEY CAN BE FORGED
+  CRITICAL EXM-F-016  hal@forged.bluebook.test
+    hal@forged.bluebook.test can wipe 40 of 100 devices (0 personal) and can also supply its own
+    approval: it can create an account and add it to the approver group. Covered actions: wipe under
+    Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering
+    policy's approver group is enough, which Microsoft does not document (V-021).
+  CRITICAL EXM-F-016  nathan@forged.bluebook.test
+    nathan@forged.bluebook.test can wipe 100 of 100 devices (10 personal) and can also supply its
+    own approval: it can create an account and add it to the approver group. Covered actions: wipe
+    under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering
+    policy's approver group is enough, which Microsoft does not document (V-021).
+  Other second-key weaknesses:
+  CRITICAL EXM-F-012    3  A principal can create a new account and make it an approver (for exam...
+  HIGH     EXM-F-010    6  A principal outside the approver group can add members to it: group ow...
+  HIGH     EXM-F-014    1  Approvers without phishing-resistant MFA registered (when `auth_method...
+  MEDIUM   EXM-F-011    1  Approver group is not role-assignable (`isAssignableToRole = false`), ...
+  MEDIUM   EXM-F-013    1  A principal is PIM-eligible for a role that grants approver membership...
+  MEDIUM   EXM-F-015    1  Approver group has fewer than 2 enabled human members (operational and...
+
+DOOMSDAY LIST  top 3 of 3 principals, by score
+    # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN
+    1 100.0  BlueBook Autopatch                     100       10  none      -        wipe, retire +1
+             top path: wipe 100 devices via BlueBook Autopatch -HasAppPermission
+               (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph
+    2  90.0  nathan@forged.bluebook.test            100       10  none      forge    wipe, retire +6
+             top path: retire 100 devices via nathan@forged.bluebook.test -HasEntraRole-> Global
+               Administrator
+    3  63.7  hal@forged.bluebook.test                40        0  none      forge    wipe, retire
+             top path: retire 40 devices via hal@forged.bluebook.test -MemberOf-> Ops-Wipe
+               -HasIntuneRole-> BlueBook Remote Wipe
+  BRAKE: none = no MAA policy on the top path; forgeable = it can supply its own approval.
+  2ND KEY: forge = can create an approver (EXM-F-012); add = can add approvers (EXM-F-010).
+
+FOUR EYES COVERAGE  (Multi Admin Approval access policies)
+  wipe                       covered     3 holders  Wipe needs approval; excluded: BlueBook Autopatch
+  retire                     none        3 holders  no access policy
+  delete                     none        1 holder   no access policy
+  Windows platform scripts   covered     1 holder   Scripts need approval
+  Remediations               unproven    2 holders  not documented as covered by Scripts need approval
+  macOS shell scripts        unproven    1 holder   not documented as covered by Scripts need approval
+  apps                       covered     1 holder   Apps need approval
+  Intune RBAC                none        1 holder   no access policy
+
+FINDINGS  30 (critical 10, high 17, medium 3, low 0)
+  CRITICAL EXM-F-016    2  A destructive principal and its forgery path both exist: the combined ...
+  CRITICAL EXM-F-012    3  A principal can create a new account and make it an approver (for exam...
+  CRITICAL EXM-R-001    5  Principal can wipe / retire / delete >= threshold % of fleet with no M...
+  HIGH     EXM-F-001    2  No MAA policy covers device wipe / retire / delete
+  HIGH     EXM-F-004    1  No MAA policy covers Intune RBAC role changes
+  HIGH     EXM-F-006    1  MAA policy has exclusions (list each excluded object and what it bypas...
+  HIGH     EXM-F-007    1  Script approval gap: some script channels are not proven to be covered
+  HIGH     EXM-F-010    6  A principal outside the approver group can add members to it: group ow...
+  HIGH     EXM-F-014    1  Approvers without phishing-resistant MFA registered (when `auth_method...
+  HIGH     EXM-R-002    2  App-only identity holds a destructive capability (no human sign-in nee...
+  HIGH     EXM-R-004    2  Personal devices fall inside a destructive blast radius
+  HIGH     EXM-R-005    1  Standing (non-PIM) Global Admin / Intune Admin assignments
+  MEDIUM   EXM-F-011    1  Approver group is not role-assignable (`isAssignableToRole = false`), ...
+  MEDIUM   EXM-F-013    1  A principal is PIM-eligible for a role that grants approver membership...
+  MEDIUM   EXM-F-015    1  Approver group has fewer than 2 enabled human members (operational and...
+
+hint line
+Read-only. No changes were made to your tenant.
