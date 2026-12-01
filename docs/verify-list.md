@@ -12,9 +12,10 @@ the source, and move the item to **Resolved** with the date.
 
 | # | What | Where in code | How to check |
 |---|---|---|---|
-| V-001 | The Microsoft Graph application ID `00000003-0000-0000-c000-000000000000` used as a token audience | `internal/auth/claims.go` (`GraphAudiences`) | Graph docs on the Microsoft Graph service principal / `appRoleAssignment` examples |
 | V-002 | Graph permission names follow `Resource.Operation[.Constraint]`, so the second segment tells read from write | `internal/auth/permissions.go` | <https://learn.microsoft.com/graph/permissions-overview> naming section |
 
 ## Resolved
 
-_None yet._
+| # | What | Resolution | Date |
+|---|---|---|---|
+| V-001 | The Microsoft Graph application ID `00000003-0000-0000-c000-000000000000` | The Graph permissions reference resolves permission IDs with `GET /servicePrincipals(appId='00000003-0000-0000-c000-000000000000')`. Source: <https://learn.microsoft.com/graph/permissions-reference> | 2026-12-01 |
