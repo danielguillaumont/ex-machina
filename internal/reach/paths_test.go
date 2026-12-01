@@ -144,3 +144,19 @@ func TestDirectPathAndProtection(t *testing.T) {
 		t.Errorf("retire protectedBy = %v, want none", got)
 	}
 }
+
+func TestExclusionBypassesProtectionForAppOnlyPaths(t *testing.T) {
+	b := newTB(4).user("u").entra("u", tmplGA, false)
+	b.s.ServicePrincipals = []store.ServicePrincipal{{ID: "sp", AppID: "app-sp", DisplayName: "sp"}}
+	b.s.AppRoleAssignments = []store.AppRoleAssignment{{ID: "a", PrincipalID: "sp", ResourceID: "graph", PermissionName: "DeviceManagementManagedDevices.PrivilegedOperations.All"}}
+	b.s.MAAPolicies = []store.MAAPolicy{{ID: "p-wipe", PolicyType: "deviceWipe"}}
+	b.s.MAAExclusions = []store.MAAExclusion{{PolicyID: "p-wipe", AppID: "app-sp"}}
+	res := Analyze(b.s, mustCatalog(t), Options{})
+	if got := res.Principal("sp").Paths[model.CapWipe][0].ProtectedBy; len(got) != 0 {
+		t.Errorf("excluded app's wipe protectedBy = %v, want none", got)
+	}
+	// Exclusions apply only to app-only calls: the GA user is still protected.
+	if got := res.Principal("u").Paths[model.CapWipe][0].ProtectedBy; !reflect.DeepEqual(got, []string{"p-wipe"}) {
+		t.Errorf("user's wipe protectedBy = %v, want [p-wipe]", got)
+	}
+}

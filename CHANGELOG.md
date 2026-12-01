@@ -9,6 +9,11 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- MAA exclusions: `collect --maa-exclusions <file>` (and `maa-exclusions.yaml`
+  in a replay directory) records apps excluded from access policies, which
+  Graph does not expose. Reach no longer counts a policy as protecting an
+  app-only path of an app excluded from it. Fixtures can plant exclusions
+  with `maa_exclusions:`.
 - `exmachina analyze`: checks that the snapshot is sealed and unchanged, runs
   Reach, and stores the findings in an `analysis` table outside the content
   hash (ADR-007). It prints a summary per finding ID.

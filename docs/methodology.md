@@ -167,7 +167,7 @@ Each path carries:
 | `requiresPIMActivation` | Some step relies on a PIM-eligible Entra role |
 | `requiresHumanSignIn` | A user signs in somewhere on the path. False only when every actor is a service principal (app-only) |
 | `standing` | No PIM activation is needed, and no step relies on a PIM-activated (time-bound) assignment |
-| `protectedBy` | IDs of MAA policies whose type protects the capability (`catalogs/maa_policy_types.yaml`). Four Eyes (M5) checks whether they can be defeated |
+| `protectedBy` | IDs of MAA policies whose type protects the capability (`catalogs/maa_policy_types.yaml`). A policy does not protect an app permission held by a service principal that is excluded from it: "Excluding an application bypasses MAA protection for the affected resource type", and exclusions apply only to app-only calls ([MAA docs](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval)). Four Eyes (M5) checks whether the remaining policies can be defeated |
 
 Device counts on a path are the union over every grant of that capability
 at the path's last position.

@@ -122,6 +122,9 @@ type analyzer struct {
 	fleet      *Fleet
 	grants     *Grants
 	protection map[model.Capability][]string // capability -> MAA policy IDs
+	// excluded holds, per MAA policy, the service principals excluded from
+	// it. Exclusions apply only to app-only calls (methodology section 4).
+	excluded map[string]map[string]bool
 
 	// at caches what each position holds; it does not depend on the
 	// principal the search started from.
@@ -139,7 +142,19 @@ type held struct {
 func newAnalyzer(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *analyzer {
 	fleet := NewFleet(snap)
 	a := &analyzer{cat: cat, opts: opts, fleet: fleet, grants: BuildGrants(snap, fleet, cat),
-		protection: map[model.Capability][]string{}, at: map[position]*held{}}
+		protection: map[model.Capability][]string{}, excluded: map[string]map[string]bool{}, at: map[position]*held{}}
+	spByAppID := map[string]string{}
+	for _, sp := range snap.ServicePrincipals {
+		spByAppID[sp.AppID] = sp.ID
+	}
+	for _, x := range snap.MAAExclusions {
+		if a.excluded[x.PolicyID] == nil {
+			a.excluded[x.PolicyID] = map[string]bool{}
+		}
+		if sp, ok := spByAppID[x.AppID]; ok {
+			a.excluded[x.PolicyID][sp] = true
+		}
+	}
 	for _, c := range model.Capabilities {
 		types := cat.Protection(c)
 		for _, p := range snap.MAAPolicies {
@@ -248,12 +263,30 @@ func (a *analyzer) collect(p *Principal, s *state, hold *held) {
 		}
 		path := Path{Capability: c, Steps: steps, Devices: r.Devices, Escalation: s.escalation,
 			RequiresPIMActivation: s.pim || o.Eligible, RequiresHumanSignIn: s.human,
-			ProtectedBy: a.protection[c]}
+			ProtectedBy: a.protectedBy(c, o)}
 		path.Standing = !path.RequiresPIMActivation && !s.activated && !o.Activated
 		path.DeviceCount, path.Personal = a.fleet.Count(r.Devices)
 		path.Score = Score(a.cat.Weights, path, a.fleet.Size())
 		p.Paths[c] = append(p.Paths[c], path)
 	}
+}
+
+// protectedBy returns the MAA policies that protect capability c when used
+// through origin o. A policy does not protect an app permission held by a
+// service principal excluded from it: "Excluding an application bypasses
+// MAA protection for the affected resource type", for app-only calls.
+func (a *analyzer) protectedBy(c model.Capability, o Origin) []string {
+	all := a.protection[c]
+	if o.Kind != OriginAppPermission {
+		return all
+	}
+	var out []string
+	for _, id := range all {
+		if !a.excluded[id][o.Holder] {
+			out = append(out, id)
+		}
+	}
+	return out
 }
 
 func holdKind(o Origin) model.EdgeKind {

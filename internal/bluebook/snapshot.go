@@ -136,6 +136,9 @@ func (t *Tenant) Snapshot() *store.Snapshot {
 	for _, p := range t.MAAPolicies {
 		s.MAAPolicies = append(s.MAAPolicies, store.MAAPolicy{ID: p.ID, DisplayName: p.Name, PolicyType: p.Type, PolicyPlatform: p.Platform, ApproverGroupIDs: p.ApproverIDs})
 	}
+	for _, x := range t.MAAExclusions {
+		s.MAAExclusions = append(s.MAAExclusions, store.MAAExclusion{PolicyID: x.Policy.ID, AppID: x.App.AppID, Source: "file:" + ExclusionsFile})
+	}
 	for _, am := range t.Spec.AuthMethods {
 		keys, _ := expandAll(am.Users) // validated by Entries
 		for _, k := range keys {

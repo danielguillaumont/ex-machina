@@ -101,3 +101,29 @@ func TestCollectWarnsOnWritePermissions(t *testing.T) {
 		t.Errorf("stderr = %q, want a write-permission warning", errOut)
 	}
 }
+
+func TestCollectExclusionsErrors(t *testing.T) {
+	dir := t.TempDir()
+	bad := filepath.Join(dir, "bad.yaml")
+	if err := os.WriteFile(bad, []byte("version: 1\nexclusions:\n  - {policy: p, app_id: not-a-guid}\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, _, stderr := runCLI(t, "collect", "--replay", smallFixture, "--maa-exclusions", bad, "--out", filepath.Join(dir, "a.exm.db"))
+	if code != exitUsage || !strings.Contains(stderr, "application (client) ID") {
+		t.Errorf("bad file: exit %d, stderr %q", code, stderr)
+	}
+	// bluebook-small has no MAA policies, so any exclusion names an unknown
+	// policy. The snapshot is left unsealed, and analyze refuses it.
+	unknown := filepath.Join(dir, "unknown.yaml")
+	if err := os.WriteFile(unknown, []byte("version: 1\nexclusions:\n  - {policy: Wipe, app_id: 11111111-2222-3333-4444-555555555555}\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	out := filepath.Join(dir, "b.exm.db")
+	code, _, stderr = runCLI(t, "collect", "--replay", smallFixture, "--maa-exclusions", unknown, "--out", out)
+	if code != exitUsage || !strings.Contains(stderr, "no access policy") {
+		t.Errorf("unknown policy: exit %d, stderr %q", code, stderr)
+	}
+	if code, _, stderr := runCLI(t, "analyze", out); code != exitUsage || !strings.Contains(stderr, "not sealed") {
+		t.Errorf("analyze after failed exclusions: exit %d, stderr %q", code, stderr)
+	}
+}

@@ -45,6 +45,9 @@ type Spec struct {
 	Devices           []DeviceSpec           `yaml:"devices"`
 	DeviceTags        []DeviceTagSpec        `yaml:"device_tags"`
 	MAAPolicies       []MAAPolicySpec        `yaml:"maa_policies"`
+	// MAAExclusions are rendered to maa-exclusions.yaml, the file a tenant
+	// owner writes because Graph does not expose exclusions (V-017).
+	MAAExclusions []MAAExclusionSpec `yaml:"maa_exclusions"`
 }
 
 // TokenSpec is the token Ex Machina "collected" with.
@@ -163,6 +166,12 @@ type MAAPolicySpec struct {
 	Type      string   `yaml:"type"`     // operationApprovalPolicyType value
 	Platform  string   `yaml:"platform"` // default notApplicable
 	Approvers []string `yaml:"approvers"`
+}
+
+// MAAExclusionSpec excludes an app from an MAA access policy.
+type MAAExclusionSpec struct {
+	Policy string `yaml:"policy"` // MAA policy key
+	App    string `yaml:"app"`    // app key
 }
 
 // AuthMethodSpec is a user's registered methods.

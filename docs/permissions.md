@@ -70,6 +70,28 @@ Why one call to `appRoleAssignedTo` instead of `appRoleAssignments` per service
 principal: it lists every app permission granted on Microsoft Graph in one
 paged read, so the cost does not grow with the number of apps.
 
+## MAA exclusions file
+
+Intune lets you exclude up to 50 enterprise applications from each Multi
+Admin Approval access policy. Excluded apps bypass the policy for app-only
+calls. Microsoft Graph documents no property for exclusions (V-017), so Ex
+Machina cannot read them. List them in a YAML file and pass it to
+`collect --maa-exclusions <file>`:
+
+```yaml
+version: 1
+exclusions:
+  - policy: Wipe needs approval                     # access policy display name or ID
+    app_id: 11111111-2222-3333-4444-555555555555    # application (client) ID
+    note: patch automation                          # optional
+```
+
+Copy the entries from each access policy's **Exclusions** tab in the Intune
+admin center. `collect` matches each entry to a collected policy. An unknown
+policy name, or a name shared by two policies, stops the collection, so an
+exclusion is never silently dropped. The exclusions are stored in the
+snapshot and counted in its hash.
+
 ## What is never collected
 
 - Secret or certificate values. Only the number of credentials on each app.

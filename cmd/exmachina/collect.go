@@ -22,7 +22,7 @@ import (
 )
 
 func newCollectCmd(opts *globalOptions) *cobra.Command {
-	var out, replay string
+	var out, replay, exclusions string
 	cmd := &cobra.Command{
 		Use:   "collect",
 		Short: "Collect a read-only snapshot of Entra and Intune into a .exm.db file",
@@ -31,6 +31,10 @@ Every request is a read; the client refuses anything else.
 
 With --replay, no network is used: responses come from a fixture directory
 (fixtures/<name>, or any directory of recorded Graph JSON).
+
+Multi Admin Approval exclusions are not in Microsoft Graph. List them in a
+file and pass it with --maa-exclusions (format: docs/permissions.md). With
+--replay, maa-exclusions.yaml in the fixture directory is used by default.
 
 Exit code 3 means some collectors failed; the snapshot says which.`,
 		Args: cobra.NoArgs,
@@ -42,11 +46,15 @@ Exit code 3 means some collectors failed; the snapshot says which.`,
 			if err != nil {
 				return err
 			}
+			if err := src.loadExclusions(exclusions, replay); err != nil {
+				return withCode(exitUsage, err)
+			}
 			return runCollect(cmd.Context(), opts, src, out)
 		},
 	}
 	cmd.Flags().StringVar(&out, "out", "tenant.exm.db", "snapshot path (must end in .exm.db; never overwritten)")
 	cmd.Flags().StringVar(&replay, "replay", "", "collect from a fixture directory instead of the network")
+	cmd.Flags().StringVar(&exclusions, "maa-exclusions", "", "YAML file listing apps excluded from MAA access policies")
 	return cmd
 }
 
@@ -55,6 +63,33 @@ type source struct {
 	client *graphhttp.Client
 	audit  auth.Audit
 	name   string // "live" or "replay:<dir>"
+
+	exclusions     *collect.Exclusions // nil when no file was given
+	exclusionsFrom string              // "file:<name>"
+}
+
+// loadExclusions reads the MAA exclusions file: path if set, otherwise
+// maa-exclusions.yaml in the replay directory if it exists.
+func (s *source) loadExclusions(path, replay string) error {
+	if path == "" && replay != "" {
+		p := filepath.Join(replay, collect.ExclusionsFile)
+		if _, err := os.Stat(p); err == nil {
+			path = p
+		}
+	}
+	if path == "" {
+		return nil
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return fmt.Errorf("maa exclusions: %w", err)
+	}
+	e, err := collect.ParseExclusions(raw)
+	if err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	s.exclusions, s.exclusionsFrom = e, "file:"+filepath.Base(path)
+	return nil
 }
 
 func openSource(ctx context.Context, opts *globalOptions, replay string) (*source, error) {
@@ -160,6 +195,23 @@ func collectInto(ctx context.Context, opts *globalOptions, src *source, st *stor
 	res, err := collect.Run(ctx, collect.Options{Client: src.client, Sink: st, Logger: opts.logger})
 	if err != nil {
 		return nil, "", fmt.Errorf("collect: %w", err)
+	}
+	if src.exclusions != nil {
+		// Exclusions name policies, so they are resolved after collection.
+		// On error the snapshot stays unsealed and analyze refuses it.
+		snap, err := st.Load(ctx)
+		if err != nil {
+			return nil, "", err
+		}
+		recs, err := src.exclusions.Resolve(snap.MAAPolicies, src.exclusionsFrom)
+		if err != nil {
+			return nil, "", withCode(exitUsage, err)
+		}
+		for _, r := range recs {
+			if err := st.Insert(ctx, r); err != nil {
+				return nil, "", err
+			}
+		}
 	}
 	hash, err := st.Seal(ctx)
 	if err != nil {

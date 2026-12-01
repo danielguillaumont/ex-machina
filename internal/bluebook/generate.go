@@ -10,6 +10,8 @@ import (
 	"sort"
 	"strings"
 
+	"go.yaml.in/yaml/v3"
+
 	"github.com/danielguillaumont/ex-machina/internal/auth"
 	"github.com/danielguillaumont/ex-machina/internal/graphhttp"
 )
@@ -20,6 +22,10 @@ const (
 	AnswerKeyFile  = "answer-key.yaml"
 	GraphDir       = "graph"
 	TokenAuditFile = "token-audit.json" //nolint:gosec // a file name, not a credential
+	// ExclusionsFile holds the fixture's MAA exclusions. It has the same
+	// name and format as the file a tenant owner passes to collect
+	// (collect.ExclusionsFile).
+	ExclusionsFile = "maa-exclusions.yaml"
 )
 
 // Load reads and resolves the fixture in dir.
@@ -62,7 +68,36 @@ func (t *Tenant) Render() (map[string][]byte, error) {
 		return nil, fmt.Errorf("bluebook: encode token audit: %w", err)
 	}
 	out[TokenAuditFile] = append(tok, '\n')
+	if len(t.MAAExclusions) > 0 {
+		b, err := t.exclusionsFile()
+		if err != nil {
+			return nil, err
+		}
+		out[ExclusionsFile] = b
+	}
 	return out, nil
+}
+
+// exclusionsFile renders maa-exclusions.yaml the way a tenant owner would
+// write it: policy display names and application (client) IDs.
+func (t *Tenant) exclusionsFile() ([]byte, error) {
+	type entry struct {
+		Policy string `yaml:"policy"`
+		AppID  string `yaml:"app_id"`
+		Note   string `yaml:"note,omitempty"`
+	}
+	doc := struct {
+		Version    int     `yaml:"version"`
+		Exclusions []entry `yaml:"exclusions"`
+	}{Version: 1}
+	for _, x := range t.MAAExclusions {
+		doc.Exclusions = append(doc.Exclusions, entry{Policy: x.Policy.Name, AppID: x.App.AppID, Note: x.App.Name})
+	}
+	b, err := yaml.Marshal(doc)
+	if err != nil {
+		return nil, fmt.Errorf("bluebook: encode %s: %w", ExclusionsFile, err)
+	}
+	return append([]byte("# Generated from tenant.yaml by `exmachina fixtures generate`. Do not edit.\n"), b...), nil
 }
 
 var (
@@ -90,6 +125,9 @@ func (t *Tenant) Write(dir string) error {
 	}
 	if err := os.RemoveAll(filepath.Join(dir, GraphDir)); err != nil {
 		return fmt.Errorf("bluebook: clear graph dir: %w", err)
+	}
+	if err := os.Remove(filepath.Join(dir, ExclusionsFile)); err != nil && !os.IsNotExist(err) {
+		return fmt.Errorf("bluebook: clear %s: %w", ExclusionsFile, err)
 	}
 	for rel, content := range files {
 		path := filepath.Join(dir, filepath.FromSlash(rel))
