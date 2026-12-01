@@ -13,7 +13,7 @@ findings:
     title: App-only identity holds a destructive capability (no human sign-in needed)
     severity: high
   - id: EXM-R-003
-    title: "Two-hop escalation: principal can grant itself a destructive capability (RBAC write, role management, app ownership)"
+    title: "Self-grant escalation: can give itself a destructive capability"
     severity: high
   - id: EXM-R-004
     title: Personal devices fall inside a destructive blast radius
@@ -49,7 +49,7 @@ findings:
     severity: high
   - id: EXM-F-004
     title: No MAA policy covers Intune RBAC role changes
-    severity: medium
+    severity: high
   - id: EXM-F-005
     title: No MAA policy protects MAA policy changes themselves
     severity: medium
@@ -70,7 +70,7 @@ findings:
     severity: medium
   - id: EXM-F-014
     title: Approvers without phishing-resistant MFA registered (when `auth_methods` is available)
-    severity: medium
+    severity: high
   - id: EXM-F-015
     title: Approver group has fewer than 2 enabled human members (operational and safety risk)
     severity: medium

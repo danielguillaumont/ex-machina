@@ -1,4 +1,4 @@
-# EXM-R-003: Two-hop escalation: principal can grant itself a destructive capability (RBAC write, role management, app ownership)
+# EXM-R-003: Self-grant escalation: can give itself a destructive capability
 
 | | |
 |---|---|
@@ -9,8 +9,9 @@
 ## What it is
 
 The principal cannot wipe, retire or delete these devices today, but it can
-give itself that power. The title says two hops because that is the common
-case; the search goes up to four. Typical hops:
+give itself that power. The search goes up to four hops, and the detail
+gives the fewest hops on any path ("in 2 steps at the shortest"). Typical
+hops:
 
 - owning an app registration whose service principal can wipe, then adding a
   credential to it,

@@ -29,10 +29,13 @@ would have stopped such an actor.
 - It is the EXM-R-001 that MAA silenced. The principal directly holds the
   action over at least the threshold share of the fleet (ADR-006), and the
   action is covered by at least one access policy.
-- For every policy that covers the principal's direct paths to the action,
-  the principal can forge one of the policy's approver groups (EXM-F-012).
-  If two policies cover the same action, the model assumes both must
-  approve (ADR-008 decision 9).
+- For at least one policy that covers the principal's direct paths to the
+  action, the principal can forge one of the policy's approver groups
+  (EXM-F-012).
+- If two policies cover the same action, Microsoft does not document
+  whether both must approve. Ex Machina assumes one approval from any
+  covering policy's approver group is enough, because that is the weaker
+  protection (ADR-008 decisions 9 and 14, V-021). The detail says so.
 - An app excluded from the policy is not covered, so it raises EXM-R-001
   and EXM-F-006 instead.
 

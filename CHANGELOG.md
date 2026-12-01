@@ -9,6 +9,9 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `docs/findings-wording.md`: every finding's title, severity and example
+  details, generated from the catalog and the fixtures. A test fails when it
+  is out of date.
 - Four Eyes forgery findings EXM-F-010..016: outside principals that can
   add approvers, approver groups that are not role-assignable, principals
   that can create their own approver, PIM-eligible roles that add approvers
@@ -131,6 +134,17 @@ is a Session (see `BUILD_PLAN.md`).
   golangci-lint configuration and CI (build, race tests, lint, Windows tests).
 - `LICENSE` (MIT), `SECURITY.md`, threat model draft, ADR-001 (Go, SQLite
   snapshots, YAML catalogs), verify list.
+
+### Changed
+
+- EXM-R-003 is renamed "Self-grant escalation: can give itself a
+  destructive capability". Its detail gives the fewest hops on any path
+  (paths go up to 4), and paths carry a `hops` count.
+- Severities: EXM-F-004 and EXM-F-014 are now high.
+- EXM-F-016 is raised when the principal can forge the approver group of
+  any covering policy, not every one: the weaker protection, because
+  Microsoft does not document it (V-021). ADR-008 decision 14 makes "assume
+  the weaker protection when unverified" the general rule.
 
 ### Fixed
 

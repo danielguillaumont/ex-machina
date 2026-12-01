@@ -31,6 +31,7 @@ the source, and move the item to **Resolved** with the date.
 | V-018 | MAA protects access policy changes even before the first access policy exists | EXM-F-005 (raised only when no policy exists) | "Because this resource type is automatically protected, it isn't available as a selectable profile type." Silent on the empty tenant. ADR-008. Lab test |
 | V-019 | Which `userRegistrationDetails.methodsRegistered` values are phishing-resistant methods | EXM-F-014 | Learn lists the methods by name (authentication strengths page) but `methodsRegistered` gives only examples ("such as mobilePhone, email, passKeyDeviceBound"). ADR-008 |
 | V-020 | A role-assignable group can be an MAA approver group | EXM-F-011 fix advice; `fixtures/bluebook-forged-key` (App-Approvers) | MAA requires "a security group" and says nothing about role-assignable groups. Lab test |
+| V-021 | When two MAA access policies cover the same action, one approval from either policy's approver group is enough | EXM-F-016 (weakest reading, ADR-008 decisions 9 and 14) | Not documented. Lab test: two `deviceWipe` policies with different approver groups |
 
 ## Resolved
 

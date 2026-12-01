@@ -44,11 +44,14 @@ type Path struct {
 	Capability model.Capability
 	// Steps lead from the principal to the role or permission that holds
 	// the capability. The capability edge itself is not a step.
-	Steps                 []Step
-	Devices               Set
-	DeviceCount           int
-	Personal              int
-	Escalation            bool // the path uses CanBecome, CanAddMember or CanGrant
+	Steps       []Step
+	Devices     Set
+	DeviceCount int
+	Personal    int
+	Escalation  bool // the path uses CanBecome, CanAddMember or CanGrant
+	// Hops is the number of escalation hops (0 for a direct path, at most
+	// Options.MaxDepth). One hop can take several steps.
+	Hops                  int
 	RequiresPIMActivation bool
 	RequiresHumanSignIn   bool
 	Standing              bool // no PIM activation, now or earlier
@@ -261,7 +264,7 @@ func (a *analyzer) collect(p *Principal, s *state, hold *held) {
 			}
 			steps = append(steps, Step{Kind: holdKind(o), From: o.Holder, To: o.RoleID, Via: o.Name})
 		}
-		path := Path{Capability: c, Steps: steps, Devices: r.Devices, Escalation: s.escalation,
+		path := Path{Capability: c, Steps: steps, Devices: r.Devices, Escalation: s.escalation, Hops: s.depth,
 			RequiresPIMActivation: s.pim || o.Eligible, RequiresHumanSignIn: s.human,
 			ProtectedBy: a.protectedBy(c, o)}
 		path.Standing = !path.RequiresPIMActivation && !s.activated && !o.Activated

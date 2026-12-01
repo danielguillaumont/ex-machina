@@ -267,7 +267,7 @@ func (d *deriver) eligible(fe *foureyes.Result) {
 }
 
 // EXM-F-016: the EXM-R-001 that MAA silenced, when the principal can
-// supply its own approval for every policy that covers the action
+// supply its own approval through any policy that covers the action
 // (ADR-008 decision 9).
 func (d *deriver) forgedKey(fe *foureyes.Result) {
 	fleet := d.res.Fleet.Size()
@@ -292,18 +292,20 @@ func (d *deriver) forgedKey(fe *foureyes.Result) {
 					}
 				}
 			}
-			forged := len(ids) > 0
+			// One approval from any covering policy's approver group is
+			// assumed to be enough (ADR-008 decision 9, V-021): the weakest
+			// reading, because more protection is not documented.
 			var via []string
 			for id := range ids {
 				pol := fe.Policy(id)
-				x, ok := fe.CanForge(p.ID, pol)
-				if pol == nil || !ok {
-					forged = false
-					break
+				if pol == nil {
+					continue
 				}
-				via = append(via, fmt.Sprintf("%s (approvers %s)", pol.Name, x.Group.Name))
+				if x, ok := fe.CanForge(p.ID, pol); ok {
+					via = append(via, fmt.Sprintf("%s (approvers %s)", pol.Name, x.Group.Name))
+				}
 			}
-			if !forged {
+			if len(via) == 0 {
 				continue
 			}
 			sort.Strings(via)
@@ -319,7 +321,7 @@ func (d *deriver) forgedKey(fe *foureyes.Result) {
 		}
 		f := d.forPrincipal(p)
 		f.Devices, f.Personal, f.Paths, f.Score = intp(n), intp(personal), paths, score
-		f.Detail = fmt.Sprintf("%s can %s %d of %d devices (%d personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: %s.",
+		f.Detail = fmt.Sprintf("%s can %s %d of %d devices (%d personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: %s. This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021).",
 			p.Name, strings.Join(verbs, " or "), n, fleet, personal, strings.Join(how, "; "))
 		d.add(FourEyesForgedKey, f)
 	}

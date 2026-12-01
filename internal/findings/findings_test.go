@@ -115,6 +115,9 @@ func TestFindingContent(t *testing.T) {
 	if got := strings.Join(names, " | "); got != want {
 		t.Errorf("caleb path:\n got  %s\n want %s", got, want)
 	}
+	if caleb.Paths[0].Hops != 1 || !strings.Contains(caleb.Detail, "in 1 step at the shortest") {
+		t.Errorf("caleb hops %d, detail %q", caleb.Paths[0].Hops, caleb.Detail)
+	}
 	if caleb.Score != 86.7 {
 		t.Errorf("caleb score = %v, want 86.7 (docs/methodology.md section 5)", caleb.Score)
 	}
