@@ -1,0 +1,65 @@
+# Ex Machina
+
+> **When your defense turns on you.**
+
+Ex Machina shows who can turn your Microsoft Intune and Entra management plane
+into a weapon: who can wipe, retire, delete, run scripts on or deploy apps to
+your devices, how many devices each identity can reach, and every way the
+Multi Admin Approval (MAA) second key can be forged.
+
+It is read-only. It never writes to your tenant.
+
+> **Status:** under active development towards v1.0 ("Session 1: Know").
+> See [`BUILD_PLAN.md`](BUILD_PLAN.md) for scope and milestones and
+> [`CHANGELOG.md`](CHANGELOG.md) for what has shipped.
+
+## Why
+
+On 11 March 2026 attackers reportedly used Intune's own remote wipe to erase
+tens of thousands of Stryker devices, with no malware involved (as reported by
+[BleepingComputer](https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/)
+and [Security Affairs](https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html),
+March 2026). One identity with Intune power was enough.
+
+Ex Machina answers two questions for your tenant:
+
+1. **Reach:** which identities can destroy devices, how many, and by which path?
+2. **Four Eyes:** if MAA protects those actions, can an attacker supply the
+   second approval themselves?
+
+## Commands
+
+```
+exmachina auth check                       # who am I, which permissions, warn on write perms
+exmachina collect --out tenant.exm.db      # read-only collection
+exmachina analyze tenant.exm.db            # run Reach and Four Eyes
+exmachina report tenant.exm.db --format terminal|json|md|html|sarif
+exmachina export opengraph tenant.exm.db   # BloodHound OpenGraph
+exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
+exmachina stryker-test                     # collect + analyze + report in one shot
+exmachina fixtures verify --all            # check the BlueBook answer keys
+```
+
+## Development
+
+Requirements:
+
+| Tool | Version | Used for |
+|---|---|---|
+| Go | 1.27+ | build and test |
+| [golangci-lint](https://golangci-lint.run/) | v2.15+ | lint (`go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest`) |
+
+```bash
+go build ./...
+go test ./... -race     # -race needs a C toolchain; CI runs it on Linux
+golangci-lint run
+```
+
+## Security
+
+Authorized use only. See [`SECURITY.md`](SECURITY.md) and the
+[threat model](docs/threat-model.md).
+
+## License
+
+[MIT](LICENSE)

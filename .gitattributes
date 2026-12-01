@@ -1,0 +1,8 @@
+# Normalise line endings so fixture hashes and golden files are identical on
+# every OS.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
