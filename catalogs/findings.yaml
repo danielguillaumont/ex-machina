@@ -56,3 +56,25 @@ findings:
   - id: EXM-F-006
     title: MAA policy has exclusions (list each excluded object and what it bypasses)
     severity: high
+  - id: EXM-F-010
+    title: "A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`"
+    severity: high
+  - id: EXM-F-011
+    title: Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership
+    severity: medium
+  - id: EXM-F-012
+    title: 'A principal can create a new account and make it an approver (for example Global Admin or User Administrator plus a membership path). This is the "attacker brings their own second key" path'
+    severity: critical
+  - id: EXM-F-013
+    title: A principal is PIM-eligible for a role that grants approver membership or MAA policy management
+    severity: medium
+  - id: EXM-F-014
+    title: Approvers without phishing-resistant MFA registered (when `auth_methods` is available)
+    severity: medium
+  - id: EXM-F-015
+    title: Approver group has fewer than 2 enabled human members (operational and safety risk)
+    severity: medium
+  # BUILD_PLAN adds "(top of the report)": reports sort EXM-F-016 first (M6).
+  - id: EXM-F-016
+    title: 'A destructive principal and its forgery path both exist: the combined finding "this identity can wipe N devices and can also supply its own approval"'
+    severity: critical

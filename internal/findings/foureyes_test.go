@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/danielguillaumont/ex-machina/internal/foureyes"
+	"github.com/danielguillaumont/ex-machina/internal/model"
 	"github.com/danielguillaumont/ex-machina/internal/reach"
 	"github.com/danielguillaumont/ex-machina/internal/store"
 )
@@ -81,5 +82,79 @@ func TestExclusionFindings(t *testing.T) {
 	unknown := find(fs, FourEyesExclusion, "a9", "run_script")
 	if unknown == nil || unknown.Target != "Scripts" || !strings.Contains(unknown.Detail, "No service principal") {
 		t.Errorf("uncollected app: %+v", unknown)
+	}
+}
+
+// Role template IDs (catalogs/entra_roles.yaml).
+const (
+	tmplIntuneAdmin = "3a2c62db-5318-420d-8d74-23affee5d9d5"
+	tmplUserAdmin   = "fe930be7-5e62-47db-91af-98c3a49a38b1"
+)
+
+// forgeTenant: w holds Intune Administrator (wipe over every device) and
+// User Administrator (create_user, add members to groups that are not
+// role-assignable). The wipe policy's approvers are G1, which w can forge.
+func forgeTenant() *store.Snapshot {
+	s := &store.Snapshot{ManagedDevices: devices(10)}
+	s.Users = []store.User{
+		{ID: "w", UserPrincipalName: "w@t.test", AccountEnabled: true},
+		{ID: "a1", UserPrincipalName: "a1@t.test", AccountEnabled: true},
+		{ID: "bot", UserPrincipalName: "bot@t.test", AccountEnabled: true, ODataType: model.ODataAgentUser},
+	}
+	for _, tmpl := range []string{tmplIntuneAdmin, tmplUserAdmin} {
+		s.EntraRoleDefinitions = append(s.EntraRoleDefinitions, store.EntraRoleDefinition{ID: "def-" + tmpl, TemplateID: tmpl, DisplayName: tmpl})
+		s.EntraRoleAssignments = append(s.EntraRoleAssignments, store.EntraRoleAssignment{ID: "w" + tmpl, Kind: store.AssignmentActive,
+			PrincipalID: "w", RoleDefinitionID: "def-" + tmpl, DirectoryScopeID: "/"})
+	}
+	s.Groups = []store.Group{{ID: "G1", DisplayName: "G1", SecurityEnabled: true}, {ID: "G2", DisplayName: "G2", SecurityEnabled: true, IsAssignableToRole: true}}
+	for _, m := range []string{"a1", "bot"} {
+		s.GroupMembers = append(s.GroupMembers, store.GroupMember{GroupID: "G1", MemberID: m, MemberType: "user"})
+	}
+	s.MAAPolicies = []store.MAAPolicy{{ID: "P1", DisplayName: "Wipe 1", PolicyType: "deviceWipe", ApproverGroupIDs: []string{"G1"}}}
+	return s
+}
+
+func TestForgedKeyNeedsEveryCoveringPolicy(t *testing.T) {
+	s := forgeTenant()
+	f := find(fourEyes(t, s), FourEyesForgedKey, "w@t.test", "")
+	if f == nil || *f.Devices != 10 || !strings.Contains(f.Detail, "can wipe 10 of 10 devices") ||
+		!strings.Contains(f.Detail, "wipe under Wipe 1 (approvers G1)") || len(f.Paths) == 0 {
+		t.Fatalf("EXM-F-016: %+v", f)
+	}
+	// Retire and delete are not covered: they are EXM-R-001, not part of
+	// this finding.
+	if strings.Contains(f.Detail, "retire") {
+		t.Errorf("uncovered actions in the detail: %s", f.Detail)
+	}
+	// A second wipe policy approved by a role-assignable group that w
+	// cannot change: both must approve, so the key cannot be forged.
+	s.MAAPolicies = append(s.MAAPolicies, store.MAAPolicy{ID: "P2", DisplayName: "Wipe 2", PolicyType: "deviceWipe", ApproverGroupIDs: []string{"G2"}})
+	fs := fourEyes(t, s)
+	if f := find(fs, FourEyesForgedKey, "w@t.test", ""); f != nil {
+		t.Errorf("EXM-F-016 with an unforgeable second policy: %s", f.Detail)
+	}
+	if find(fs, FourEyesOwnSecondKey, "w@t.test", "") == nil {
+		t.Error("w can still forge G1 (EXM-F-012)")
+	}
+}
+
+func TestApproverChecks(t *testing.T) {
+	s := forgeTenant()
+	// The agent user is not human, so G1 has one approver.
+	fs := fourEyes(t, s)
+	if f := find(fs, FourEyesFewApprovers, "", ""); f == nil || f.Target != "G1" || !strings.Contains(f.Detail, "1 enabled human approver") {
+		t.Errorf("EXM-F-015: %+v", f)
+	}
+	// No registration details at all: EXM-F-014 is skipped.
+	if f := find(fs, FourEyesWeakMFA, "a1@t.test", ""); f != nil {
+		t.Errorf("EXM-F-014 without auth methods: %+v", f)
+	}
+	s.AuthMethods = []store.AuthMethods{{UserID: "a1", IsMfaRegistered: true, MethodsRegistered: []string{"sms"}}}
+	if f := find(fourEyes(t, s), FourEyesWeakMFA, "a1@t.test", ""); f == nil || !strings.Contains(f.Detail, "registered: sms") {
+		t.Errorf("EXM-F-014: %+v", f)
+	}
+	s.AuthMethods[0].MethodsRegistered = []string{"sms", "passKeyDeviceBound"}
+	if f := find(fourEyes(t, s), FourEyesWeakMFA, "a1@t.test", ""); f != nil {
+		t.Errorf("EXM-F-014 with a passkey: %+v", f)
 	}
 }

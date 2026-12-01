@@ -30,6 +30,7 @@ the source, and move the item to **Resolved** with the date.
 | V-017 | Microsoft Graph has no property for MAA access policy exclusions | `collect --maa-exclusions` (user-supplied file); EXM-F-006 | Not on the beta `operationApprovalPolicy` resource page; the Intune admin center shows an Exclusions tab. `docs/research/graph-endpoints.md` §MAA. Re-check the resource page each release |
 | V-018 | MAA protects access policy changes even before the first access policy exists | EXM-F-005 (raised only when no policy exists) | "Because this resource type is automatically protected, it isn't available as a selectable profile type." Silent on the empty tenant. ADR-008. Lab test |
 | V-019 | Which `userRegistrationDetails.methodsRegistered` values are phishing-resistant methods | EXM-F-014 | Learn lists the methods by name (authentication strengths page) but `methodsRegistered` gives only examples ("such as mobilePhone, email, passKeyDeviceBound"). ADR-008 |
+| V-020 | A role-assignable group can be an MAA approver group | EXM-F-011 fix advice; `fixtures/bluebook-forged-key` (App-Approvers) | MAA requires "a security group" and says nothing about role-assignable groups. Lab test |
 
 ## Resolved
 

@@ -32,6 +32,13 @@ permission model, not from a lab test. The rules are in
 | [EXM-F-004](EXM-F-004.md) | medium | No MAA policy covers Intune RBAC role changes |
 | [EXM-F-005](EXM-F-005.md) | medium | No MAA policy protects MAA policy changes themselves |
 | [EXM-F-006](EXM-F-006.md) | high | MAA policy has exclusions (list each excluded object and what it bypasses) |
+| [EXM-F-010](EXM-F-010.md) | high | A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All` |
+| [EXM-F-011](EXM-F-011.md) | medium | Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership |
+| [EXM-F-012](EXM-F-012.md) | critical | A principal can create a new account and make it an approver (for example Global Admin or User Administrator plus a membership path). This is the "attacker brings their own second key" path |
+| [EXM-F-013](EXM-F-013.md) | medium | A principal is PIM-eligible for a role that grants approver membership or MAA policy management |
+| [EXM-F-014](EXM-F-014.md) | medium | Approvers without phishing-resistant MFA registered (when `auth_methods` is available) |
+| [EXM-F-015](EXM-F-015.md) | medium | Approver group has fewer than 2 enabled human members (operational and safety risk) |
+| [EXM-F-016](EXM-F-016.md) | critical | A destructive principal and its forgery path both exist: the combined finding "this identity can wipe N devices and can also supply its own approval" |
 
 ## Status values
 
