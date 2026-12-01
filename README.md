@@ -51,8 +51,9 @@ prints the doomsday list: who can destroy how many devices, by which path,
 and who can forge the MAA second key. The snapshot is kept, so you can
 report it again with `exmachina report <snapshot>.exm.db`.
 
-`exmachina report <snapshot> --format md|json|sarif` writes the full
-report. JSON follows the versioned schema
+`stryker-test` also writes `exmachina-report.html`, a self-contained page
+that opens offline. `exmachina report <snapshot> --format md|json|html|sarif`
+writes any format again. JSON follows the versioned schema
 [`schemas/report.v1.json`](schemas/report.v1.json), and SARIF 2.1.0 is for
 GitHub code scanning.
 

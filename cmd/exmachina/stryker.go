@@ -30,8 +30,9 @@ func newStrykerTestCmd(opts *globalOptions) *cobra.Command {
 		Use:   "stryker-test",
 		Short: "Collect, analyze and print the doomsday list in one read-only shot",
 		Long: `Stryker-test collects a read-only snapshot, analyzes it, and prints the
-doomsday list and the forged-key summary. With --format it also writes
-report files (exmachina-report.<ext>) to --report-dir.
+doomsday list and the forged-key summary. It also writes report files
+(exmachina-report.<ext>) to --report-dir: HTML by default, or the
+formats listed in --format (for example --format html,sarif).
 
 With --replay, no network is used: try it on a BlueBook fixture with
   exmachina stryker-test --replay fixtures/bluebook-forged-key
@@ -48,7 +49,7 @@ collectors failed).`,
 	cmd.Flags().StringVar(&f.exclusions, "maa-exclusions", "", "YAML file listing apps excluded from MAA access policies")
 	cmd.Flags().StringVar(&f.out, "out", "", "snapshot path (default: exmachina-<UTC time>.exm.db; never overwritten)")
 	cmd.Flags().StringVar(&f.reportDir, "report-dir", ".", "directory for report files")
-	cmd.Flags().StringSliceVar(&f.formats, "format", nil, "report files to write besides the terminal output (comma-separated)")
+	cmd.Flags().StringSliceVar(&f.formats, "format", []string{"html"}, "report files to write besides the terminal output (comma-separated: json,md,html,sarif)")
 	cmd.Flags().StringVar(&f.failOn, "fail-on", report.FailOnNone, "exit 1 when a finding is at or above this severity: none|critical|high|medium|low")
 	return cmd
 }

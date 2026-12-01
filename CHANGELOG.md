@@ -9,6 +9,13 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `--format html`: one self-contained page (template, CSS and data
+  inside, no scripts or external loads) with the forged-key callout,
+  doomsday table, per-principal path cards, Four Eyes coverage matrix,
+  personal-device exposure, all findings, collection status, methodology
+  link and snapshot hash. It has light and dark themes, keyboard-friendly
+  `<details>` cards and table captions. `stryker-test` writes
+  `exmachina-report.html` by default.
 - `--format md`: the full report as Markdown (forged-key findings, whole
   doomsday list, coverage matrix, every finding grouped by ID with its top
   path and a link to its docs page).

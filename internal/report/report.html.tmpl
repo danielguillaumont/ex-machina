@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ex Machina report: {{.Snapshot.Name}}</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1a1a1a; --muted: #555555; --line: #d0d0d0; --panel: #f5f5f5;
+  --crit: #a3001b; --high: #b34000; --med: #7a5c00; --low: #1f5f8b; --ok: #1d6b33; --link: #0b57a4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212; --fg: #ececec; --muted: #b0b0b0; --line: #3a3a3a; --panel: #1e1e1e;
+    --crit: #ff8a95; --high: #ffab70; --med: #f2cc60; --low: #8cc8ff; --ok: #7ee2a0; --link: #8cc8ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; background: var(--bg); padding: 6px 10px; z-index: 1; }
+header { border-bottom: 1px solid var(--line); padding: 24px 0 12px; }
+h1 { margin: 0; font-size: 28px; }
+.tagline { margin: 2px 0 12px; color: var(--muted); }
+h2 { margin: 36px 0 8px; font-size: 21px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 16px; margin: 0; display: inline; }
+nav ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+code, .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; }
+.tiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.tiles li { border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; min-width: 110px; background: var(--panel); }
+.tiles .n { display: block; font-size: 24px; font-weight: 700; }
+.sev { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; }
+.sev-critical { color: var(--crit); } .sev-high { color: var(--high); } .sev-medium { color: var(--med); } .sev-low { color: var(--low); }
+.bad { color: var(--crit); font-weight: 600; } .warn { color: var(--med); font-weight: 600; } .good { color: var(--ok); font-weight: 600; }
+.callout { border: 2px solid var(--crit); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.callout.partial { border-color: var(--med); }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+caption { text-align: left; color: var(--muted); padding: 4px 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--panel); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; }
+details { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; padding: 8px 12px; }
+details[open] { background: var(--panel); }
+summary { cursor: pointer; }
+ol.steps { margin: 6px 0; padding-left: 22px; }
+ul.findings { padding-left: 20px; }
+ul.findings li { margin: 6px 0; }
+.muted { color: var(--muted); }
+footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<a class="skip" href="#doomsday">Skip to the doomsday list</a>
+<main>
+<header>
+  <h1>Ex Machina report</h1>
+  <p class="tagline">When your defense turns on you.</p>
+  <dl class="facts">
+    <dt>Snapshot</dt><dd class="mono">{{.Snapshot.Name}}</dd>
+    <dt>Content hash</dt><dd class="mono">{{.Snapshot.Hash}}</dd>
+    {{- if .Snapshot.CollectedAt}}<dt>Collected</dt><dd>{{.Snapshot.CollectedAt}}</dd>{{end}}
+    <dt>Fleet</dt><dd>{{.Analysis.Fleet.Devices}} devices, {{.Analysis.Fleet.Personal}} personal</dd>
+    <dt>EXM-R-001 threshold</dt><dd>{{.Analysis.Threshold}}% of the fleet</dd>
+    <dt>Tool</dt><dd>exmachina {{.Analysis.ToolVersion}}</dd>
+  </dl>
+  <ul class="tiles" aria-label="Findings by severity">
+    <li><span class="n">{{len .Analysis.Findings}}</span> findings</li>
+    {{- range .Severities}}
+    <li><span class="n sev-{{.Severity}}">{{.Count}}</span> {{.Severity}}</li>
+    {{- end}}
+    <li><span class="n">{{len .Analysis.Doomsday}}</span> principals can reach devices</li>
+  </ul>
+  <nav aria-label="Sections">
+    <ul>
+      {{- if .Forged}}<li><a href="#forged">Forged second key</a></li>{{end}}
+      <li><a href="#doomsday">Doomsday list</a></li>
+      <li><a href="#paths">Path cards</a></li>
+      <li><a href="#coverage">Four Eyes coverage</a></li>
+      <li><a href="#personal">Personal devices</a></li>
+      <li><a href="#findings">All findings</a></li>
+      {{- if .Analysis.Collection}}<li><a href="#collection">Collection</a></li>{{end}}
+    </ul>
+  </nav>
+</header>
+
+{{- if .Partial}}
+<div class="callout partial" role="alert"><strong>Partial collection.</strong> Some data is missing, so findings may be incomplete. See <a href="#collection">Collection</a>.</div>
+{{- end}}
+
+{{- if .Forged}}
+<section id="forged" aria-labelledby="forged-h">
+  <h2 id="forged-h">The second key can be forged</h2>
+  {{- range .Forged}}
+  <div class="callout">
+    <span class="sev sev-{{.Severity}}">{{.Severity}}</span> <a href="{{docURL .ID}}">{{.ID}}</a> <strong>{{.Principal}}</strong>
+    <p>{{.Detail}}</p>
+  </div>
+  {{- end}}
+</section>
+{{- end}}
+
+<section id="doomsday" aria-labelledby="doomsday-h">
+  <h2 id="doomsday-h">Doomsday list</h2>
+  {{- if .Analysis.Doomsday}}
+  <div class="table-wrap">
+  <table>
+    <caption>Every principal that can reach a managed device, by its highest path score (0 to 100). Brake is the top path's Multi Admin Approval protection. 2nd key: <em>forge</em> can create an approver (EXM-F-012), <em>add</em> can add approvers (EXM-F-010).</caption>
+    <thead><tr><th scope="col" class="num">#</th><th scope="col" class="num">Score</th><th scope="col">Principal</th><th scope="col" class="num">Devices</th><th scope="col" class="num">Personal</th><th scope="col">Brake</th><th scope="col">2nd key</th><th scope="col">Capabilities</th></tr></thead>
+    <tbody>
+    {{- range $i, $r := .Analysis.Doomsday}}
+    <tr>
+      <td class="num">{{inc $i}}</td>
+      <td class="num">{{score $r.Score}}</td>
+      <th scope="row"><a href="#{{anchor $r.PrincipalID}}">{{$r.Principal}}</a> <span class="muted">{{$r.PrincipalKind}}</span></th>
+      <td class="num">{{$r.Devices}} <span class="muted">({{percent $r.Devices $.Analysis.Fleet.Devices}})</span></td>
+      <td class="num">{{$r.Personal}}</td>
+      <td>{{if eq $r.Brake "maa"}}<span class="good">MAA</span>{{else if eq $r.Brake "forgeable"}}<span class="bad">forgeable</span>{{else}}<span class="bad">none</span>{{end}}</td>
+      <td>{{if $r.SecondKey}}<span class="bad">{{$r.SecondKey}}</span>{{else}}-{{end}}</td>
+      <td class="mono">{{join $r.Capabilities ", "}}</td>
+    </tr>
+    {{- end}}
+    </tbody>
+  </table>
+  </div>
+  {{- else}}
+  <p>No principal can reach a managed device.</p>
+  {{- end}}
+</section>
+
+<section id="paths" aria-labelledby="paths-h">
+  <h2 id="paths-h">Path cards</h2>
+  <p class="muted">One card per principal: its top path step by step, and every finding about it.</p>
+  {{- range .Cards}}
+  <details id="{{.Anchor}}">
+    <summary><h3>{{.Rank.Principal}}</h3> <span class="muted">score {{score .Rank.Score}}, {{.Rank.Devices}} devices, {{len .Findings}} {{plural (len .Findings) "finding" "findings"}}</span></summary>
+    <p>Top path: <strong>{{.Rank.Best.Capability}}</strong> on {{.Rank.Best.Devices}} devices ({{.Rank.Best.Personal}} personal){{if .Rank.Best.ProtectedBy}}, covered by an MAA policy{{else}}, no MAA policy{{end}}{{if .Rank.Best.RequiresPIMActivation}}, needs PIM activation{{end}}{{if not .Rank.Best.RequiresHumanSignIn}}, app-only{{end}}.</p>
+    <ol class="steps">
+      {{- range .Rank.Best.Steps}}
+      <li><span class="mono">{{.FromName}}</span> <strong>{{.Kind}}</strong>{{if and .Via (ne .Via .ToName)}} ({{.Via}}){{end}} <span class="mono">{{.ToName}}</span></li>
+      {{- end}}
+    </ol>
+    {{- if .Findings}}
+    <ul class="findings">
+      {{- range .Findings}}
+      <li><span class="sev sev-{{.Severity}}">{{.Severity}}</span> <a href="{{docURL .ID}}">{{.ID}}</a> {{.Detail}}</li>
+      {{- end}}
+    </ul>
+    {{- end}}
+  </details>
+  {{- end}}
+</section>
+
+<section id="coverage" aria-labelledby="coverage-h">
+  <h2 id="coverage-h">Four Eyes coverage</h2>
+  <div class="table-wrap">
+  <table>
+    <caption>Multi Admin Approval access policies per capability. <em>Unproven</em> means Microsoft does not document coverage, so it gets no protection credit (EXM-F-007).</caption>
+    <thead><tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col" class="num">Holders</th><th scope="col">Policies</th><th scope="col">Not documented</th><th scope="col">Excluded apps</th></tr></thead>
+    <tbody>
+    {{- range .Analysis.Coverage}}
+    <tr>
+      <th scope="row">{{.Label}}</th>
+      <td>{{if eq .Status "covered"}}<span class="good">covered</span>{{else if eq .Status "unproven"}}<span class="warn">unproven</span>{{else}}<span class="bad">none</span>{{end}}</td>
+      <td class="num">{{.Holders}}</td>
+      <td>{{if .Policies}}{{join .Policies ", "}}{{else}}-{{end}}</td>
+      <td>{{if .UnprovenBy}}{{join .UnprovenBy ", "}}{{else}}-{{end}}</td>
+      <td>{{if .Excluded}}<span class="bad">{{join .Excluded ", "}}</span>{{else}}-{{end}}</td>
+    </tr>
+    {{- end}}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="personal" aria-labelledby="personal-h">
+  <h2 id="personal-h">Personal-device exposure</h2>
+  <p>The fleet has {{.Analysis.Fleet.Personal}} personal {{plural .Analysis.Fleet.Personal "device" "devices"}} of {{.Analysis.Fleet.Devices}}. Personal devices hold employees' own data.</p>
+  {{- if .Personal}}
+  <ul class="findings">
+    {{- range .Personal}}
+    <li><span class="sev sev-{{.Severity}}">{{.Severity}}</span> <a href="{{docURL .ID}}">{{.ID}}</a> {{.Detail}}</li>
+    {{- end}}
+  </ul>
+  {{- else}}
+  <p>No principal can wipe, retire or delete a personal device.</p>
+  {{- end}}
+</section>
+
+<section id="findings" aria-labelledby="findings-h">
+  <h2 id="findings-h">All findings</h2>
+  {{- if not .Analysis.Findings}}<p>No findings.</p>{{end}}
+  {{- range $s := .ByID}}
+  <details>
+    <summary><span class="sev sev-{{$s.Severity}}">{{$s.Severity}}</span> <h3>{{$s.ID}}: {{$s.Title}}</h3> <span class="muted">({{$s.Count}})</span></summary>
+    <p><a href="{{docURL $s.ID}}">What {{$s.ID}} is and how to fix it</a></p>
+    <ul class="findings">
+      {{- range $.Ordered}}{{if eq .ID $s.ID}}
+      <li>{{.Detail}}{{if .Paths}}<br><span class="muted">Path:</span> <span class="mono">{{path (index .Paths 0)}}</span>{{end}}</li>
+      {{- end}}{{end}}
+    </ul>
+  </details>
+  {{- end}}
+</section>
+
+{{- if .Analysis.Collection}}
+<section id="collection" aria-labelledby="collection-h">
+  <h2 id="collection-h">Collection</h2>
+  <table>
+    <caption>Collectors that failed or were skipped.</caption>
+    <thead><tr><th scope="col">Collector</th><th scope="col">Status</th><th scope="col">Error</th></tr></thead>
+    <tbody>
+    {{- range .Analysis.Collection}}
+    <tr><th scope="row" class="mono">{{.Name}}</th><td>{{if eq .Status "failed"}}<span class="bad">failed</span>{{else}}<span class="warn">{{.Status}}</span>{{end}}</td><td>{{.Error}}</td></tr>
+    {{- end}}
+    </tbody>
+  </table>
+</section>
+{{- end}}
+
+{{- if .Analysis.Warnings}}
+<section aria-labelledby="warnings-h">
+  <h2 id="warnings-h">Warnings</h2>
+  <ul>{{range .Analysis.Warnings}}<li>{{.}}</li>{{end}}</ul>
+</section>
+{{- end}}
+
+<footer>
+  <p>How findings are derived: <a href="{{.Methodology}}">methodology</a>. Snapshot <span class="mono">{{.Snapshot.Hash}}</span>.</p>
+  <p><strong>{{.Footer}}</strong></p>
+</footer>
+</main>
+</body>
+</html>
