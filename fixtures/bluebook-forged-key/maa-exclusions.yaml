@@ -1,0 +1,6 @@
+# Generated from tenant.yaml by `exmachina fixtures generate`. Do not edit.
+version: 1
+exclusions:
+    - policy: Wipe needs approval
+      app_id: 1597c84b-6dda-5b7f-9c40-17086523a03c
+      note: BlueBook Autopatch

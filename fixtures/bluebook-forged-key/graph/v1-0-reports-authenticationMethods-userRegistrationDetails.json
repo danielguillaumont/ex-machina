@@ -1,0 +1,98 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/reports/authenticationMethods/userRegistrationDetails"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "id": "ecb29819-1ca2-5125-99d3-b816631aad77",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "fido2SecurityKey",
+              "microsoftAuthenticatorPush"
+            ],
+            "userPrincipalName": "ana@forged.bluebook.test",
+            "userType": "member"
+          },
+          {
+            "id": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "microsoftAuthenticatorPush",
+              "softwareOneTimePasscode"
+            ],
+            "userPrincipalName": "ben@forged.bluebook.test",
+            "userType": "member"
+          },
+          {
+            "id": "ac22b93a-c20e-5337-ad57-6ba4a153287a",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "windowsHelloForBusiness"
+            ],
+            "userPrincipalName": "carl@forged.bluebook.test",
+            "userType": "member"
+          },
+          {
+            "id": "ea8df077-885d-5573-8e17-a218fab39a82",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "mobilePhone"
+            ],
+            "userPrincipalName": "dora@forged.bluebook.test",
+            "userType": "member"
+          },
+          {
+            "id": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "microsoftAuthenticatorPush"
+            ],
+            "userPrincipalName": "nathan@forged.bluebook.test",
+            "userType": "member"
+          },
+          {
+            "id": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "microsoftAuthenticatorPush"
+            ],
+            "userPrincipalName": "hal@forged.bluebook.test",
+            "userType": "member"
+          },
+          {
+            "id": "eed462ef-a089-5356-84ec-3e5680c170b7",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "microsoftAuthenticatorPush"
+            ],
+            "userPrincipalName": "uma@forged.bluebook.test",
+            "userType": "member"
+          },
+          {
+            "id": "87c6b46b-7e07-544d-ad29-ada1b47e962f",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "microsoftAuthenticatorPush"
+            ],
+            "userPrincipalName": "gina@forged.bluebook.test",
+            "userType": "member"
+          },
+          {
+            "id": "119b99b8-50af-58f9-a25d-fbbc38e95967",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "microsoftAuthenticatorPush"
+            ],
+            "userPrincipalName": "oscar@forged.bluebook.test",
+            "userType": "member"
+          }
+        ]
+      }
+    }
+  }
+]

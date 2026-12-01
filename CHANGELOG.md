@@ -9,6 +9,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `bluebook-forged-key` fixture: MAA on wipe, scripts and apps, with
+  forgeable approver groups, an excluded app and a PIM-eligible User
+  Administrator. Its answer key covers Reach; Four Eyes entries follow with
+  their checks. ADR-008 fixes the Four Eyes model.
 - MAA exclusions: `collect --maa-exclusions <file>` (and `maa-exclusions.yaml`
   in a replay directory) records apps excluded from access policies, which
   Graph does not expose. Reach no longer counts a policy as protecting an

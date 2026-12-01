@@ -1,0 +1,1329 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/managedDevices?$select=id,deviceName,operatingSystem,managedDeviceOwnerType,roleScopeTagIds,azureADDeviceId,deviceEnrollmentType,userId"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "@odata.nextLink": "https://graph.microsoft.com/beta/deviceManagement/managedDevices?$skiptoken=page1",
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "4d00526b-ff49-5834-a761-0f44eb74bc0d",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0001",
+            "id": "37ebb1f1-a3ca-523a-81fc-909486070b5c",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "27708798-02d7-5268-845d-1e4d23675a5b",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0002",
+            "id": "cffc5335-6060-5032-984c-261986373c77",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "f6a719db-c56c-5315-a849-09355d0008fa",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0003",
+            "id": "ca06cf4c-202b-5803-b01a-9de72f4e6f9e",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "e7d17ac3-5f9c-5324-ac77-b27e97d69c32",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0004",
+            "id": "c2cb045a-1ae3-5fd9-bba8-20b0f8f587d9",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "8bdd43f9-5b5c-500c-b7e5-d6777a3ca989",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0005",
+            "id": "1c567e50-74ea-5548-a063-971795c7aa96",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "60f0e6ce-b2c3-5459-9587-8d583692e387",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0006",
+            "id": "417b13c8-63cf-5c4e-8bed-a4bb51516ed3",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "5b573abd-bceb-5406-a716-56fcd254dc00",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0007",
+            "id": "a742f69d-b784-5eaf-8e59-6242fe96e999",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "4f4d5e4f-b2b2-5e91-a00a-803d1a43bc8c",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0008",
+            "id": "aa78c0c9-4646-5ce4-88e3-96239a8d51a9",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "b6c422c7-82d1-534d-81e4-73083d5c3dda",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0009",
+            "id": "ccf6ffd8-346b-52b5-a940-808eab28e16f",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "5a27f284-4664-554b-b75c-4079831c6d71",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0010",
+            "id": "7202e719-817e-52b1-bbce-fb07c6d28d5e",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "78d8105a-501e-5d4b-a03e-65fb7a0e425b",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0011",
+            "id": "b1a19e7a-ced5-5a8a-a9f9-5bf90ed3b856",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "86156b96-cf9c-50c0-900e-c382cea2716a",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0012",
+            "id": "2350e9bf-ec13-53ac-b1ef-2e22045f88a2",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "2a33cae8-475c-5917-849f-a210640bd9fe",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0013",
+            "id": "56ace577-aed9-5e68-9b15-21baa7fad260",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "dc97bb5b-bfc3-58f0-8c04-4d20e0f5b8ea",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0014",
+            "id": "571c879f-8a85-5375-a579-673ec0d217b7",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "a9ebef7a-298c-5572-b4d4-e60f0e3a3269",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0015",
+            "id": "33e99e04-f025-5a58-81ca-921009029977",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "8fc3aa62-ef5c-5aab-9d00-29450ae52a03",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0016",
+            "id": "7f05808b-ea49-5d59-b761-bd99d656319e",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "dfbe21ea-e80e-5775-b761-c4bb0638cfc4",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0017",
+            "id": "d8d53f81-62ba-5e28-a736-5a42e6e34c7a",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "c89b2e8b-eea4-5bba-8a6e-d45fe178ed51",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0018",
+            "id": "edaf45e5-e2d4-5c4a-98cb-a175a727bed7",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "827ad2f2-07f2-55d7-aba6-34aa31a8fa3f",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0019",
+            "id": "c343bb51-d416-56bf-a84a-4c9169a55f7a",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "4fc18ec8-2d29-50a2-bb9f-10446e11bd67",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0020",
+            "id": "b75c3075-b96c-5968-9799-cfecf23fed32",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "bfc4c02c-9543-5ae6-82a2-10b7e8f112ac",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0021",
+            "id": "3cf6313f-95ba-5216-8de2-ed6afb28be65",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "3d65aa4b-877e-553d-96b5-eea38a50222e",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0022",
+            "id": "f1a86bec-c46f-51cc-bb4c-133b327d49d9",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "da483ecd-0601-540d-8580-ee19e7a2e162",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0023",
+            "id": "ee8c2128-5762-5ff9-9069-a08370ff504a",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "45d8abf5-19bf-55a3-bba2-02b03d8fbfe5",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0024",
+            "id": "4c36faf5-13cb-58da-aacd-8872594a6692",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "c994a81b-339c-59f9-9cd1-442b94cc35cf",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0025",
+            "id": "53c5f3b8-9028-5acb-82f7-f0d52a478d57",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "56bd662b-621c-56e7-bd7f-dec14176eeac",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0026",
+            "id": "8463a7a3-a970-5fbe-a2e0-56e9c87ac28b",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "2bf19ac8-1129-5f64-870b-4b4b31812970",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0027",
+            "id": "eeca9ac1-a875-5114-a0be-553011b2e138",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "1625df89-acd2-525c-a2f5-229de43e5ba8",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0028",
+            "id": "53fa949d-d350-5d80-aea4-91791bb79176",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "6cfd0ea1-898a-5af1-9b24-107130742a7e",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0029",
+            "id": "6d6275d6-bbcc-553e-9f6f-2c47c73093bf",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "0ac87d66-bc53-59f5-9c22-3606a68f3f02",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0030",
+            "id": "2e20c57b-57ec-5a8d-8487-d9023a06c821",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "b917cb6b-3239-56d6-9bc3-e46165b2664e",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0031",
+            "id": "fe95352f-1761-5114-a8db-501355a33aaf",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "aff3c0ca-e9e5-512b-abc9-6bb0762bedc0",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0032",
+            "id": "a4b9344f-300a-5381-a24b-7a61dc3accd3",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "1d70a2de-6418-5413-9592-e7a5ffc4fdd8",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0033",
+            "id": "37c3ca07-8f5b-55fe-b6e9-3c684a9b29a7",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "7ece400d-1fed-5883-a9d1-08f208748455",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0034",
+            "id": "08577e8c-ec0a-5135-a999-09889760d7ff",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "22e5daca-623a-5705-a5a0-6286559dd0a3",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0035",
+            "id": "6cd59e86-90cb-50af-839b-735ee6eff7d3",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "f35f8824-048a-5b79-9f96-c23308f87a2d",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0036",
+            "id": "527516a8-52eb-517d-8f2d-c41979792063",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "511c3b7d-ac0a-55d5-b70e-a75fa04d8bc2",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0037",
+            "id": "dd738f27-137c-58ca-9cb0-89bab604cd88",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "05d23cb0-ea62-5dfd-98d3-039b697d232b",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0038",
+            "id": "aa41ec87-5631-5a8b-bfb2-8d0a231c1dd8",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "acfa009d-d1db-500d-9948-db52a87ae368",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0039",
+            "id": "2fe28497-3a22-5dea-8c92-5dbb1e02e1b3",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "68897c64-52d4-5e4f-8bfa-1e6ddb984ff7",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0040",
+            "id": "03d85fb9-fecf-5fe0-a520-88ea5556e3a5",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "f4bd6193-75a0-51d1-ba9d-182ed9362b70",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0041",
+            "id": "d40e198b-65ec-5990-9e76-d115bdbc0dc5",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "76343d05-096c-533e-bb1a-5e273259d79e",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0042",
+            "id": "4550f4a3-5ab4-59ac-9a8f-2f00d5a2d86b",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "0a527a65-34b5-59de-9003-334f9a83b6cf",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0043",
+            "id": "dfbe9cd0-4e42-52f9-93f7-18d86564dd20",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "b38dd0fe-40e4-59c9-92ef-593a76835de0",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0044",
+            "id": "c5df1fe4-ed8e-572a-bcaa-0d8530bcae29",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "dc18c707-cf4f-5dfb-8d64-03a93c4ee553",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0045",
+            "id": "8ef7d683-6541-5d4b-8e82-a542f791af1d",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "65dceed8-01ca-5ad7-8356-9b76d2fad222",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0046",
+            "id": "667b1aea-a528-56ee-8f23-aafbe519dcbe",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "7afd541e-9fc3-57de-96d6-dd7c53baa138",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0047",
+            "id": "79aa3f1d-57b2-525e-8c6a-3a63ecec124a",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "be50949b-3de7-54c8-8b86-b9f6fae79f16",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0048",
+            "id": "2fbba361-5e26-5a92-b22e-a189145862a0",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "319d8dc2-76ed-5d4e-b89e-321853fc32e7",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0049",
+            "id": "a79c6b8f-67e6-5a73-900c-74864b6c1d5c",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "46be4297-be92-5eee-bf33-091fae077869",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0050",
+            "id": "b6b17f88-0d27-591d-ae80-2172368ff0e3",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/managedDevices?$skiptoken=page1"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "706a5d8c-6df9-532d-9041-a6e296704d75",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0051",
+            "id": "7ded3243-7bbf-531d-ba0d-80c413445ef1",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "17b8907a-09d2-567b-8c74-1516eb682a27",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0052",
+            "id": "0d84dab9-05de-520f-9799-ae3983bff32a",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "8289a4f4-fbaa-5042-be0d-c47989cf0b3f",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0053",
+            "id": "5c268f3b-7e0d-5f4a-9f89-745a8072ee22",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "eae9fd95-cafa-532a-a2d1-baeea8c8473b",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0054",
+            "id": "f832d159-3150-5822-9ade-cf2a98022543",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "c01fe60d-783f-5f13-bc0d-ce49ba562d9c",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0055",
+            "id": "8e78e3c8-5f18-5dbc-9efb-5b6a9d92248a",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "2503b322-1a4e-53d8-bddb-91ce820cc69b",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0056",
+            "id": "9de867c3-9b8d-5486-98d4-9d7529bd4a5d",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "c2263da2-bdab-58ad-8ca6-36822b6cb370",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0057",
+            "id": "d55cebe7-d948-5b9f-94dd-d828e527b965",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "3bda087f-9bfc-5d77-94ae-20adcf4be57c",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0058",
+            "id": "41f80d32-bd05-5394-b492-c1779a87da64",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "fe35045c-c60e-584a-aa7c-38cf4b2cd04c",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0059",
+            "id": "c795f278-cfe2-55e3-8190-dbad420d9e9d",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "9f5e3340-1600-51cf-9dc5-7d36b2370d9c",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0060",
+            "id": "ea8b461e-c1a5-5d55-a5a1-67bee77e8652",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "8a92ab91-893a-58db-88ad-6f6632a2b9f3",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0061",
+            "id": "bbe17390-5776-509d-a70c-ddeb30d5cfda",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "62d2f2b4-2275-5104-8b0f-90cd865f0c0d",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0062",
+            "id": "3d2a4a51-d964-5903-82d0-a5911c0c01cb",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "c2359976-5e7c-5e8b-b30f-872014745dbc",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0063",
+            "id": "5b279a2b-b00b-53a6-aaab-bab74afab6f1",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "4c1bea81-77d3-52fb-9f55-23e3d7a2ac42",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0064",
+            "id": "afdb1224-45a5-5920-9c51-fee1d154bb7d",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "ab1afcc6-e13c-51be-b667-d3e856a8642c",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0065",
+            "id": "2e1098c3-60f0-5a7e-8238-be1f86617765",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "755a76fb-03bf-52f6-842f-5e0f61e390c4",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0066",
+            "id": "27eca78e-046c-5964-9d1d-ee88c347a8c4",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "106ee200-87ef-5eee-a930-eb700aefb583",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0067",
+            "id": "62f47cb9-bd62-5dd0-bdf1-bd480e70a0a4",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "16a43e96-15bd-5c50-9fc2-7f7a827bb9e9",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0068",
+            "id": "b91c3ba2-b501-5970-9b12-7da7698f8f9d",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "e23dcb1a-af1d-52b3-a39c-faa8f597f4ce",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0069",
+            "id": "89730296-d298-5bc4-95f3-04c1643ef77d",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "cfe57adf-96ed-51df-bb0f-46fe943f344a",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0070",
+            "id": "d9f7c457-a195-5038-8d07-344839fdd3ea",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "c38fd93a-4c49-59ad-b82a-6a99f1bc027d",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0071",
+            "id": "ba4bdf18-e734-527c-9eae-993356d601cc",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "3eb5f173-bc6c-5071-b5b6-44b1a6113e40",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0072",
+            "id": "e272dd21-5d75-52fd-9e0c-507cc72aafd3",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "341ff5c8-fc52-5601-a12c-5bda326b65a3",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0073",
+            "id": "3376f2a9-c25a-5fd1-8cdf-648c3eea3731",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "e145a010-af73-541f-b6ca-b5cf995cd945",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0074",
+            "id": "f027c171-6453-5d15-a6e9-57427bc65cdd",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "ed6fc595-7407-5886-8dd5-c6c1b0d4ab27",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0075",
+            "id": "5c9fae4f-c6a7-5865-9847-7cd6e99e3ca9",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "4d387cb6-8615-5e8e-871a-4e94b1dcc2fc",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0076",
+            "id": "4d0d58f4-340c-5491-8908-7337c7cd407a",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "6e63f4ed-ef60-564b-9938-c18810b1b25d",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0077",
+            "id": "02e9a1a8-06e7-523f-81ce-01d2a92105fa",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "ab4e7ce0-0065-5921-ae59-e2c2b45ee09d",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0078",
+            "id": "19a220d0-987b-5ca7-9af3-4676a6d5fc47",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "17665903-0dc3-52d6-a743-4054bdb12bfa",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0079",
+            "id": "0b39ede4-2dcd-5be7-92de-073176d3330a",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "1ca78797-ebd6-5213-9964-709e312c7597",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0080",
+            "id": "a922ae96-40a6-5fa5-bf2d-4772f395bea3",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "3ccf6e91-fb07-5b07-a189-64327bdeb121",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0081",
+            "id": "b4d553d1-77d3-530b-af43-b942b8b72ecf",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "3408e09d-6d25-565b-8aa8-078badfe983a",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0082",
+            "id": "f4aaa49c-9e90-5b68-9209-67078930481d",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "552d254b-7910-5d53-8bf6-9de7df9aafca",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0083",
+            "id": "80049aa3-1252-5007-ac52-a77ebef1d3ba",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "e82584d4-82bc-570b-b214-0396d48f9d1d",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0084",
+            "id": "0bfaf10b-0ec1-577d-a22d-5e8e9be182a8",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "004c9d1b-6aef-59a2-b57e-e752f9e4b523",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0085",
+            "id": "65f45c7b-3ae6-517e-837e-f52a47ea6a13",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "79614783-b3c4-51c1-a377-f3dc2f6321bc",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0086",
+            "id": "e946b658-5f78-5599-8ea7-c76c70e01fb5",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "30103953-d020-5e9c-934f-980b056e3f5c",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0087",
+            "id": "0962cdbf-7f7c-52bb-aca6-18b2cde6e771",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "a954af52-708f-5f3a-8a4d-0aea56a97ba6",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0088",
+            "id": "e39c3d30-5c92-5da0-bba0-f76365378576",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "22d6129f-6735-591b-b5f9-2b46752c8baf",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0089",
+            "id": "86ccfe0e-9d35-54f0-9188-97ad5822e30b",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "96e45e1e-4988-5b0a-8478-3e8732935ec0",
+            "deviceEnrollmentType": "windowsAzureADJoin",
+            "deviceName": "FK-0090",
+            "id": "955f4aeb-c6e3-5044-8444-d1713272ca8f",
+            "managedDeviceOwnerType": "company",
+            "operatingSystem": "Windows",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "0bcf9a3b-4d02-52e4-b104-92bb994ebffe",
+            "deviceEnrollmentType": "userEnrollment",
+            "deviceName": "FK-0091",
+            "id": "c5980de1-9810-58ac-897f-24be378ba3f5",
+            "managedDeviceOwnerType": "personal",
+            "operatingSystem": "iOS",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "2f5124ea-27da-5198-a98d-b90cfa486e74",
+            "deviceEnrollmentType": "userEnrollment",
+            "deviceName": "FK-0092",
+            "id": "49fc1c55-a7fa-5d7b-8661-76a650b2aab9",
+            "managedDeviceOwnerType": "personal",
+            "operatingSystem": "iOS",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "7c209f38-ae9c-54c6-9542-f1e4f88b1003",
+            "deviceEnrollmentType": "userEnrollment",
+            "deviceName": "FK-0093",
+            "id": "f0bd4957-f1e4-5a82-800e-3fe9af907c5f",
+            "managedDeviceOwnerType": "personal",
+            "operatingSystem": "iOS",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "66c885c8-aaf0-55d9-b4d7-58ce9162d18c",
+            "deviceEnrollmentType": "userEnrollment",
+            "deviceName": "FK-0094",
+            "id": "007fb0da-5bd4-59cf-92db-8c6202431cb1",
+            "managedDeviceOwnerType": "personal",
+            "operatingSystem": "iOS",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "2edaaf34-ed58-50ac-9843-c805a2820bfc",
+            "deviceEnrollmentType": "userEnrollment",
+            "deviceName": "FK-0095",
+            "id": "85d57634-cac2-5503-ad24-a075680537da",
+            "managedDeviceOwnerType": "personal",
+            "operatingSystem": "iOS",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "2c9b5a47-bf84-52dd-93bb-d607fe572833",
+            "deviceEnrollmentType": "userEnrollment",
+            "deviceName": "FK-0096",
+            "id": "61d3def6-27e3-5e9c-b8e5-55ef4f942419",
+            "managedDeviceOwnerType": "personal",
+            "operatingSystem": "iOS",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "8b7c5ce6-8461-5ca7-b1ee-c114dbe4b685",
+            "deviceEnrollmentType": "userEnrollment",
+            "deviceName": "FK-0097",
+            "id": "f5bd8b63-ae16-54e2-82c9-f028768b6d6a",
+            "managedDeviceOwnerType": "personal",
+            "operatingSystem": "iOS",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "8001e481-7a4b-5638-8621-addab98456dc",
+            "deviceEnrollmentType": "userEnrollment",
+            "deviceName": "FK-0098",
+            "id": "b67efcfc-f0ce-5228-a807-f382c79e4a97",
+            "managedDeviceOwnerType": "personal",
+            "operatingSystem": "iOS",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "0f4928cf-19b5-5b7a-92d5-b2f53329ab52",
+            "deviceEnrollmentType": "userEnrollment",
+            "deviceName": "FK-0099",
+            "id": "4e83d05e-91eb-5b9f-b867-35b4f567dd2c",
+            "managedDeviceOwnerType": "personal",
+            "operatingSystem": "iOS",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          },
+          {
+            "@odata.type": "#microsoft.graph.managedDevice",
+            "azureADDeviceId": "b623d683-f3ce-51fd-80b3-6e92cfbc23a3",
+            "deviceEnrollmentType": "userEnrollment",
+            "deviceName": "FK-0100",
+            "id": "0ba8d77e-04c9-5054-9aee-8280d195cd28",
+            "managedDeviceOwnerType": "personal",
+            "operatingSystem": "iOS",
+            "roleScopeTagIds": [
+              "0"
+            ],
+            "userId": null
+          }
+        ]
+      }
+    }
+  }
+]

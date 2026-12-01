@@ -1,0 +1,38 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions/7a4af47a-8538-54b2-8dee-62942ebafedc/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Wipe - Scope",
+            "id": "7ea51c33-d35d-5689-b73a-2ea8beb898e9"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions/a3ba02d2-df60-5005-840c-f5dfecafd078/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "MAA approvers - read",
+            "id": "cb4c1f98-5e48-5acc-b222-c40d7a09bf67"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleScopeTags"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.roleScopeTag",
+            "description": "",
+            "displayName": "Default",
+            "id": "0",
+            "isBuiltIn": true
+          }
+        ]
+      }
+    }
+  }
+]

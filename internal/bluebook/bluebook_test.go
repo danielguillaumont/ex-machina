@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"sort"
 	"testing"
 
@@ -362,5 +363,56 @@ func TestScopedLayout(t *testing.T) {
 	}
 	if got := len(tn.groupByKey("outer-devices").transitiveDevices); got != 12 {
 		t.Errorf("Outer-Devices transitive devices = %d, want 12", got)
+	}
+}
+
+// TestForgedKeyLayout pins what bluebook-forged-key plants for Four Eyes, so
+// a spec edit cannot quietly remove a scenario the answer key relies on.
+func TestForgedKeyLayout(t *testing.T) {
+	tn := loadFixture(t, "bluebook-forged-key")
+	keys := func(refs []ref) []string {
+		var out []string
+		for _, r := range refs {
+			out = append(out, r.Key)
+		}
+		return out
+	}
+	maa, apps := tn.groupByKey("maa-approvers"), tn.groupByKey("app-approvers")
+	if maa.RoleAssignable || !maa.Security {
+		t.Error("MAA-Approvers must be a security group that is not role-assignable")
+	}
+	if got := keys(maa.Owners); !slices.Contains(got, "oscar") || slices.Contains(keys(maa.Direct), "oscar") {
+		t.Errorf("MAA-Approvers owners %v, members %v: want oscar as an owner outside the group", got, keys(maa.Direct))
+	}
+	if !apps.RoleAssignable {
+		t.Error("App-Approvers must be role-assignable")
+	}
+	enabledUser := map[string]bool{}
+	for _, u := range tn.Users {
+		enabledUser[u.Key] = u.Enabled
+	}
+	enabled := 0
+	for _, r := range apps.Direct {
+		if enabledUser[r.Key] {
+			enabled++
+		}
+	}
+	if enabled != 1 {
+		t.Errorf("App-Approvers has %d enabled members, want 1", enabled)
+	}
+	types := map[string][]string{}
+	for _, p := range tn.MAAPolicies {
+		for _, g := range p.ApproverIDs {
+			types[g] = append(types[g], p.Type)
+		}
+	}
+	if want := []string{"deviceWipe", "script"}; !reflect.DeepEqual(types[maa.ID], want) {
+		t.Errorf("MAA-Approvers approves %v, want %v", types[maa.ID], want)
+	}
+	if want := []string{"app"}; !reflect.DeepEqual(types[apps.ID], want) {
+		t.Errorf("App-Approvers approves %v, want %v", types[apps.ID], want)
+	}
+	if len(tn.MAAExclusions) != 1 || tn.MAAExclusions[0].App.Key != "autopatch" || tn.MAAExclusions[0].Policy.Type != "deviceWipe" {
+		t.Errorf("exclusions = %+v, want Autopatch on the wipe policy", tn.MAAExclusions)
 	}
 }

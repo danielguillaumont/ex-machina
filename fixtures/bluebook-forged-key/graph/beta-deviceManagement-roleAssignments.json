@@ -1,0 +1,44 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Wipe - Scope",
+            "id": "7ea51c33-d35d-5689-b73a-2ea8beb898e9",
+            "members": [
+              "33a67167-4d14-5ba6-93d3-866b58cce68f"
+            ],
+            "resourceScopes": [
+              "acaddcc1-0afe-5d06-b7e6-c25e64467732"
+            ],
+            "roleScopeTagIds": [],
+            "scopeMembers": [],
+            "scopeType": "resourceScope"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "MAA approvers - read",
+            "id": "cb4c1f98-5e48-5acc-b222-c40d7a09bf67",
+            "members": [
+              "cc8feeb4-636b-5932-bded-924b59760b99",
+              "633fa82f-35f7-5e79-8926-9cf2c0f21678"
+            ],
+            "resourceScopes": [],
+            "roleScopeTagIds": [],
+            "scopeMembers": [],
+            "scopeType": "allDevices"
+          }
+        ]
+      }
+    }
+  }
+]

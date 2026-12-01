@@ -1,0 +1,59 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/cc8feeb4-636b-5932-bded-924b59760b99/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "119b99b8-50af-58f9-a25d-fbbc38e95967"
+          },
+          {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "ecb29819-1ca2-5125-99d3-b816631aad77"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/633fa82f-35f7-5e79-8926-9cf2c0f21678/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/33a67167-4d14-5ba6-93d3-866b58cce68f/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/acaddcc1-0afe-5d06-b7e6-c25e64467732/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  }
+]

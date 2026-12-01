@@ -1,0 +1,58 @@
+# Answer key for bluebook-forged-key. Worked out by hand from tenant.yaml.
+#
+# Fleet: 100 devices, 10 personal (FK-0091..0100). Threshold 10% of 100 = 10.
+#
+# MAA policies: wipe and scripts (approvers MAA-Approvers), apps (approvers
+# App-Approvers). Retire, delete and RBAC changes are not covered.
+# BlueBook Autopatch is excluded from the wipe policy, so its app-only wipe
+# path is not protected (docs/methodology.md section 2).
+#
+# nathan  Global Administrator, standing: wipe, retire, delete on every
+#         device. Wipe is covered by MAA; retire and delete are not.
+# hal     Ops-Wipe -> BlueBook Remote Wipe over Wipe-Scope = FK-0001..0040:
+#         wipe (covered) and retire (not covered), 40 devices, 0 personal.
+# Autopatch  PrivilegedOperations.All = wipe and retire on all 100 devices.
+#         Excluded from the wipe policy, so neither is covered for it.
+# No escalation finding: the only groups that hold a capability (Ops-Wipe)
+#         are role-assignable, so gina, hal, uma and Group Sync cannot join
+#         them, and nobody else holds a hop power.
+#
+# Four Eyes (EXM-F-*) entries are added with their checks in M5.
+
+fixture: bluebook-forged-key
+threshold: 10
+fleet:
+  devices: 100
+  personal: 10
+
+must_find:
+  # EXM-R-001: destructive reach >= 10% of the fleet with no MAA policy.
+  - { id: EXM-R-001, principal: nathan@forged.bluebook.test, capability: retire, devices: 100, personal: 10 }
+  - { id: EXM-R-001, principal: nathan@forged.bluebook.test, capability: delete, devices: 100, personal: 10 }
+  - { id: EXM-R-001, principal: hal@forged.bluebook.test, capability: retire, devices: 40, personal: 0 }
+  # The exclusion removes the wipe policy for Autopatch's app-only calls.
+  - { id: EXM-R-001, principal: BlueBook Autopatch, capability: wipe, devices: 100, personal: 10 }
+  - { id: EXM-R-001, principal: BlueBook Autopatch, capability: retire, devices: 100, personal: 10 }
+
+  # EXM-R-002: app-only identity holds a destructive capability.
+  - { id: EXM-R-002, principal: BlueBook Autopatch, capability: wipe, devices: 100, personal: 10 }
+  - { id: EXM-R-002, principal: BlueBook Autopatch, capability: retire, devices: 100, personal: 10 }
+
+  # EXM-R-004: personal devices in destructive reach.
+  - { id: EXM-R-004, principal: nathan@forged.bluebook.test, devices: 100, personal: 10 }
+  - { id: EXM-R-004, principal: BlueBook Autopatch, devices: 100, personal: 10 }
+
+  # EXM-R-005: standing Global Administrator.
+  - { id: EXM-R-005, principal: nathan@forged.bluebook.test, role: Global Administrator }
+
+must_not_find:
+  # Wipe is covered by MAA for users (exclusions apply only to app-only calls).
+  - { id: EXM-R-001, principal: nathan@forged.bluebook.test, capability: wipe }
+  - { id: EXM-R-001, principal: hal@forged.bluebook.test, capability: wipe }
+  # Ops-Wipe is role-assignable: Groups and User Administrators cannot join it.
+  - { id: EXM-R-003, principal: gina@forged.bluebook.test, capability: wipe }
+  - { id: EXM-R-003, principal: uma@forged.bluebook.test, capability: wipe }
+  # All devices, but the approver role grants no capability.
+  - { id: EXM-R-006, principal: MAA approvers - read }
+  # The scanner holds read permissions only.
+  - { id: EXM-R-008, principal: exmachina-reader }
