@@ -50,7 +50,7 @@ and roles appear in paths but cannot sign in, so they never head a finding.
 | `HasEntraRole` | principal → `EntraRole` | `/roleManagement/directory/roleAssignments` |
 | `EligibleForEntraRole` | principal → `EntraRole` | `/roleManagement/directory/roleEligibilityScheduleInstances` |
 | `HasIntuneRole` | admin group → `IntuneRole` | `/deviceManagement/roleAssignments` (beta); the edge carries the assignment's scope groups, scope type and scope tags |
-| `HasAppPermission` | service principal → resource service principal | `/servicePrincipals/{id}/appRoleAssignments`; the permission name is resolved at runtime from the resource's `appRoles` |
+| `HasAppPermission` | service principal → Microsoft Graph service principal | `/servicePrincipals/{graph}/appRoleAssignedTo` (one read for every app; ADR-005); the permission name is resolved at runtime from the Graph service principal's `appRoles` |
 
 Intune role assignments list admin **security groups** only, never users
 (`members` is documented as "role member security group Entra IDs").
@@ -58,3 +58,67 @@ Source: <https://learn.microsoft.com/graph/api/resources/intune-rbac-deviceandap
 
 Derived edges (`CanBecome`, `CanGrant`, `CanAddMember`, the `Can*`
 capabilities, `ProtectedBy`, `CanApprove`) are described in later sections.
+
+## 2. Grants
+
+A **grant** is one capability or one power, held through one origin. The
+mappings come from the catalogs in `catalogs/`, each entry with a source.
+
+| Origin | Who holds it | Devices reached |
+|---|---|---|
+| Entra role (`catalogs/entra_roles.yaml`) | the assigned principal, or every member of a role-assignable group | every device. "Intune RBAC doesn't apply to Microsoft Entra roles. So, the Intune Service Admins role has full admin access to Intune no matter what scope tags they have." (Intune RBAC docs, quoted in `docs/research/permissions.md` §4) |
+| Intune role assignment (`catalogs/intune_actions.yaml`) | every user in the assignment's admin groups, including nested members | the assignment's devices (section 3) |
+| Microsoft Graph app permission (`catalogs/graph_app_permissions.yaml`) | the service principal | every device (modelled, V-012) |
+
+Rules:
+
+- Only tenant-wide Entra role assignments (`directoryScopeId` `/`) are
+  counted. A role scoped to an administrative unit is listed as a warning.
+- A PIM-eligible Entra role is a grant, marked as needing activation. An
+  assignment that is active only through a PIM activation (`assignmentType`
+  `Activated`) is not standing.
+- Intune role assignments apply to admin users. A service principal in an
+  admin group gets no Intune grant from it.
+- A principal's **direct holdings** are its own grants plus those of every
+  group it is a transitive member of.
+
+## 3. Device counting
+
+For an Intune role assignment:
+
+```
+scope =  devices that are members of a scope group (transitively)
+       ∪ devices whose primary user is a member of a scope group      [resourceScope]
+      or every device                                                  [allDevices, allDevicesAndLicensedUsers]
+      or every device with a primary user                              [allLicensedUsers]
+
+reach = scope                                     if the assignment has no scope tags
+        scope ∩ devices with ≥ 1 of its tags      otherwise
+```
+
+- An untagged device carries the Default scope tag. "The default scope tag is
+  automatically added to all untagged objects that support scope tags." Its
+  ID is taken to be `"0"` (V-009).
+- "Admins that have no scope tags essentially have all scope tags", so an
+  assignment without tags has no tag filter.
+- Tag matching is *any*: `roleScopeTagIds` "will limit the visibility of any
+  Intune resources to those that match any of the scope tags in this
+  collection".
+- Group members are Entra device objects. They are joined to managed devices
+  through `managedDevice.azureADDeviceId` = `device.deviceId` (V-010). Entra
+  devices that are not managed by Intune are not counted, and a warning says
+  how many there were.
+- An unknown future `scopeType` is counted as every device, with a warning.
+
+The intersection of groups and tags for remote actions (V-011), the
+primary-user rule (V-014) and `allLicensedUsers` (V-015) are **modelled**.
+Microsoft's documentation says scope groups decide what an admin "can manage"
+and tags what they "can see", but does not state the rule for remote actions
+in those words. Session 2 lab tests will confirm or correct it.
+
+Every count is split into company and personal devices
+(`managedDeviceOwnerType`).
+
+Sources: [scope tags](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags),
+[RBAC overview](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview),
+quoted in `docs/research/permissions.md` §4.
