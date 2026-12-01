@@ -81,3 +81,6 @@ findings:
   - id: EXM-F-016
     title: 'A destructive principal and its forgery path both exist: the combined finding "this identity can wipe N devices and can also supply its own approval"'
     severity: critical
+  - id: EXM-F-017
+    title: "Approver takeover: a principal can reset an approver's credentials"
+    severity: critical

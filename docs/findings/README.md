@@ -42,6 +42,7 @@ permission model, not from a lab test. The rules are in
 | [EXM-F-014](EXM-F-014.md) | high | Approvers without phishing-resistant MFA registered (when `auth_methods` is available) |
 | [EXM-F-015](EXM-F-015.md) | medium | Approver group has fewer than 2 enabled human members (operational and safety risk) |
 | [EXM-F-016](EXM-F-016.md) | critical | A destructive principal and its forgery path both exist: the combined finding "this identity can wipe N devices and can also supply its own approval" |
+| [EXM-F-017](EXM-F-017.md) | critical | Approver takeover: a principal can reset an approver's credentials |
 
 ## Status values
 

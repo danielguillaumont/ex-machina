@@ -9,6 +9,13 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- EXM-F-017 "Approver takeover" (critical, modelled): a principal that can
+  reset an enabled approver's password or authentication methods, by
+  Entra role or Graph app permission. Rules are in the new catalog
+  `catalogs/credential_reset.yaml`, from Learn's "Who can reset passwords"
+  table. It uses the weakest readings where behaviour is undocumented
+  (V-024, V-025, V-026). `bluebook-forged-key` gains pia (Helpdesk
+  Administrator), and ben becomes an Authentication Administrator.
 - `--format html`: one self-contained page (template, CSS and data
   inside, no scripts or external loads) with the forged-key callout,
   doomsday table, per-principal path cards, Four Eyes coverage matrix,

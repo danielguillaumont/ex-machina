@@ -45,8 +45,10 @@ type Result struct {
 	Exclusions []Exclusion
 	// Groups are the approver groups, sorted by name. Groups, Forgers and
 	// EligibleRoles are empty when the tenant has no access policy.
-	Groups        []*ApproverGroup
-	Forgers       []Forger
+	Groups  []*ApproverGroup
+	Forgers []Forger
+	// Takeovers can reset approvers' credentials (EXM-F-017).
+	Takeovers     []Takeover
 	EligibleRoles []*EligibleRole
 	// AuthMethodsCollected is true when registration details were read.
 	AuthMethodsCollected bool
@@ -113,6 +115,7 @@ func Analyze(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog) *Res
 		return a.AppID < b.AppID
 	})
 	r.forgery(snap, res)
+	r.takeovers(snap, cat)
 	return r
 }
 

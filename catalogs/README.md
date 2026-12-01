@@ -12,6 +12,8 @@ BlueBook answer keys depend on.
 | `maa_policy_types.yaml` | MAA `policyType` → what it protects |
 | `scoring.yaml` | Reach score weights (BUILD_PLAN §1.9) |
 | `findings.yaml` | Finding IDs, titles and severities |
+| `auth_methods.yaml` | Phishing-resistant authentication methods (EXM-F-014) |
+| `credential_reset.yaml` | Who can reset whose password or authentication methods (EXM-F-017) |
 
 **Capabilities** are actions on devices: `wipe`, `retire`, `delete`,
 `run_platform_script`, `run_remediation`, `run_shell_script`, `deploy_app`,

@@ -61,9 +61,14 @@ What Microsoft documents (Intune MAA page, read 2026-12-01; quotes in
    instead, once per principal and role.
 8. **EXM-F-012 needs `create_user` and a way to add members to G, both
    active.** That is the "bring your own second key" path. Taking over an
-   existing approver (for example by resetting their password) is a
-   different path. It is not in the §1.10 list, so Session 1 does not
-   report it. It is a candidate check for a later session.
+   existing approver, for example by resetting their password, is a
+   different path. It was added as **EXM-F-017** at the repo owner's request
+   (2026-12-01). Its rules are in `catalogs/credential_reset.yaml`.
+   - Only active roles protect a target (V-024).
+   - A password reset alone counts as a takeover (V-025).
+   - App permissions and roles scoped to an administrative unit reach every
+     approver (V-026).
+   - Eligible actors are reported, with "after activating the role in PIM".
 9. **EXM-F-016 combines Reach and forgery.** It is raised for a principal
    that directly holds wipe, retire or delete over at least the threshold
    share of the fleet, where MAA covers that path and the principal can

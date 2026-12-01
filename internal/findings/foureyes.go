@@ -30,6 +30,7 @@ const (
 	FourEyesWeakMFA         = "EXM-F-014"
 	FourEyesFewApprovers    = "EXM-F-015"
 	FourEyesForgedKey       = "EXM-F-016"
+	FourEyesTakeover        = "EXM-F-017"
 )
 
 // minApprovers is the EXM-F-015 minimum: an approver cannot approve their
@@ -64,6 +65,7 @@ func FourEyes(snap *store.Snapshot, res *reach.Result, fe *foureyes.Result, cat 
 	d.ownSecondKey(fe)
 	d.eligible(fe)
 	d.forgedKey(fe)
+	d.takeover(fe)
 	sort.Slice(d.out, func(i, j int) bool { return less(d.out[i], d.out[j]) })
 	return d.out
 }
@@ -389,5 +391,42 @@ func (d *deriver) forgedKey(fe *foureyes.Result) {
 		f.Detail = fmt.Sprintf("%s can %s %d of %d devices (%d personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: %s. This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021).",
 			p.Name, strings.Join(verbs, " or "), n, fleet, personal, strings.Join(how, "; "))
 		d.add(FourEyesForgedKey, f)
+	}
+}
+
+// EXM-F-017: a principal can reset an approver's credentials, sign in as
+// that approver and approve requests (catalogs/credential_reset.yaml).
+func (d *deriver) takeover(fe *foureyes.Result) {
+	for _, x := range fe.Takeovers {
+		f := d.principalFinding(x.PrincipalID)
+		f.Target = x.Group.Name
+		var names []string
+		for _, id := range x.Approvers {
+			names = append(names, d.name(id))
+		}
+		sort.Strings(names)
+		enabled := 0
+		for _, a := range x.Group.Approvers {
+			if a.Enabled {
+				enabled++
+			}
+		}
+		what := "the password"
+		if x.Methods {
+			what = "the password or authentication methods"
+		}
+		how := "as " + strings.Join(x.Vias, " and ")
+		if x.Eligible {
+			how += ", after activating the role in PIM"
+		}
+		f.Detail = fmt.Sprintf("%s can reset %s of %d of %d enabled approvers in %s (%s), %s. Signed in as one of them, it can approve requests for: %s.",
+			f.Principal, what, len(x.Approvers), enabled, x.Group.Name, strings.Join(names, ", "), how, policyNames(x.Group.Policies))
+		if !x.Methods {
+			f.Detail += " A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025)."
+		}
+		if x.Scoped {
+			f.Detail += " The role is scoped to an administrative unit, whose members are not collected, so the approvers are assumed to be in it (V-026)."
+		}
+		d.add(FourEyesTakeover, f)
 	}
 }

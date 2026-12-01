@@ -25,6 +25,18 @@
             "id": "fe930be7-5e62-47db-91af-98c3a49a38b1",
             "isBuiltIn": true,
             "templateId": "fe930be7-5e62-47db-91af-98c3a49a38b1"
+          },
+          {
+            "displayName": "Helpdesk Administrator",
+            "id": "729827e3-9c14-49f7-bb1b-9608f156bbb8",
+            "isBuiltIn": true,
+            "templateId": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
+          },
+          {
+            "displayName": "Authentication Administrator",
+            "id": "c4e39bd9-1100-46d3-8c65-fb160da0071f",
+            "isBuiltIn": true,
+            "templateId": "c4e39bd9-1100-46d3-8c65-fb160da0071f"
           }
         ]
       }

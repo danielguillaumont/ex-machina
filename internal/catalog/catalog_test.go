@@ -125,11 +125,19 @@ func TestFixtureEntraRolesAreCatalogued(t *testing.T) {
 			if !r.BuiltIn {
 				continue
 			}
-			cr, ok := c.EntraRoles[r.TemplateID]
-			if !ok {
-				t.Errorf("%s: %s (%s) is not in entra_roles.yaml", dir, r.Name, r.TemplateID)
-			} else if cr.Name != r.Name {
-				t.Errorf("%s: template %s is %q in the fixture, %q in the catalog", dir, r.TemplateID, r.Name, cr.Name)
+			// A role is listed for Reach (entra_roles.yaml) or for
+			// credential reset only (credential_reset.yaml, EXM-F-017).
+			name := ""
+			if cr, ok := c.EntraRoles[r.TemplateID]; ok {
+				name = cr.Name
+			} else if rr, ok := c.CredentialReset.Roles[r.TemplateID]; ok {
+				name = rr.Name
+			}
+			switch {
+			case name == "":
+				t.Errorf("%s: %s (%s) is in neither entra_roles.yaml nor credential_reset.yaml", dir, r.Name, r.TemplateID)
+			case name != r.Name:
+				t.Errorf("%s: template %s is %q in the fixture, %q in the catalog", dir, r.TemplateID, r.Name, name)
 			}
 		}
 	}
@@ -200,5 +208,55 @@ func TestLoadRejects(t *testing.T) {
 				t.Fatal("accepted")
 			}
 		})
+	}
+}
+
+// TestCredentialReset pins Learn's "Who can reset passwords" table as the
+// catalog encodes it (EXM-F-017).
+func TestCredentialReset(t *testing.T) {
+	cr := mustDefault(t).CredentialReset
+	role := func(template string) ResetRule {
+		r, ok := cr.Roles[template]
+		if !ok {
+			t.Fatalf("no reset rule for %s", template)
+		}
+		return r
+	}
+	helpdesk := role("729827e3-9c14-49f7-bb1b-9608f156bbb8")
+	userAdmin := role("fe930be7-5e62-47db-91af-98c3a49a38b1")
+	authAdmin := role("c4e39bd9-1100-46d3-8c65-fb160da0071f")
+	paa := role("7be44c8a-adaf-4e2a-84d6-ab2649e08a13")
+	ga := role("62e90394-69f5-4237-9190-012177145e10")
+	cases := []struct {
+		name    string
+		rule    ResetRule
+		classes []string
+		want    bool
+	}{
+		{"helpdesk resets a user with no admin role", helpdesk, []string{TargetNoAdminRole}, true},
+		{"helpdesk resets a helpdesk admin", helpdesk, []string{"Helpdesk Administrator"}, true},
+		{"helpdesk cannot reset a user admin", helpdesk, []string{"User Administrator"}, false},
+		{"user admin resets a groups admin", userAdmin, []string{"Groups Administrator"}, true},
+		{"user admin cannot reset an auth admin", userAdmin, []string{"Authentication Administrator"}, false},
+		{"auth admin cannot reset a helpdesk admin", authAdmin, []string{"Helpdesk Administrator"}, false},
+		{"several roles need every one allowed", helpdesk, []string{"Helpdesk Administrator", "User Administrator"}, false},
+		{"role-assignable group members: not user admin", userAdmin, []string{TargetRoleAssignableGroup}, false},
+		{"role-assignable group members: privileged auth admin", paa, []string{TargetRoleAssignableGroup}, true},
+		{"other roles: global admin", ga, []string{TargetOtherRoles}, true},
+		{"other roles: not helpdesk", helpdesk, []string{TargetOtherRoles}, false},
+		{"no classes allows nothing", helpdesk, nil, false},
+	}
+	for _, tt := range cases {
+		if got := tt.rule.Allows(tt.classes); got != tt.want {
+			t.Errorf("%s: Allows = %v", tt.name, got)
+		}
+	}
+	if !slices.Contains(authAdmin.Resets, ResetMethods) || slices.Contains(userAdmin.Resets, ResetMethods) || slices.Contains(helpdesk.Resets, ResetMethods) {
+		t.Error("only Authentication, Privileged Authentication and Global Administrators reset methods")
+	}
+	for _, p := range []string{"User-PasswordProfile.ReadWrite.All", "UserAuthenticationMethod.ReadWrite.All"} {
+		if r, ok := cr.AppPermissions[p]; !ok || !r.Allows([]string{TargetRoleAssignableGroup}) || r.Verified != "" {
+			t.Errorf("%s: %+v (weakest reading: every user, unverified, V-026)", p, r)
+		}
 	}
 }
