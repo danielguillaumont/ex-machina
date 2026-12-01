@@ -1,0 +1,44 @@
+# Phishing-resistant authentication methods, by their Microsoft Graph
+# userRegistrationDetails.methodsRegistered value (EXM-F-014, ADR-008).
+#
+# Microsoft Learn names the phishing-resistant methods: the built-in
+# "Phishing-resistant MFA strength" allows "Windows Hello for Business or
+# platform credential", "FIDO2 security key" and "Microsoft Entra
+# certificate-based authentication (multifactor)" (authentication strengths
+# page, updated 2026-06-26). The methodsRegistered property gives only
+# examples ("such as mobilePhone, email, passKeyDeviceBound"), so the value
+# names below come from the closest documented enum (usageAuthMethod) and
+# are not verified (V-019). Certificate-based authentication has no known
+# methodsRegistered value, so an approver who uses only CBA is reported.
+
+version: 1
+phishing_resistant:
+  - method: windowsHelloForBusiness
+    source: https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths
+    verified: null
+    note: '"Windows Hello for Business or platform credential"'
+
+  - method: macOsSecureEnclaveKey
+    source: https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths
+    verified: null
+    note: Platform credential for macOS (Secure Enclave key). Value name from usageAuthMethod.
+
+  - method: fido2SecurityKey
+    source: https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strengths
+    verified: null
+    note: '"FIDO2 security key"'
+
+  - method: passKeyDeviceBound
+    source: https://learn.microsoft.com/graph/api/resources/userregistrationdetails?view=graph-rest-1.0
+    verified: null
+    note: A methodsRegistered example on the resource page. A device-bound passkey is a FIDO2 credential.
+
+  - method: passKeyDeviceBoundAuthenticator
+    source: https://learn.microsoft.com/graph/api/resources/usageauthmethod?view=graph-rest-beta
+    verified: null
+    note: Device-bound passkey in Microsoft Authenticator. Value name from usageAuthMethod.
+
+  - method: passKeyDeviceBoundWindowsHello
+    source: https://learn.microsoft.com/graph/api/resources/usageauthmethod?view=graph-rest-beta
+    verified: null
+    note: Device-bound passkey in Windows Hello. Value name from usageAuthMethod.

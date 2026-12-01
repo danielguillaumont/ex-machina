@@ -137,6 +137,16 @@ type Catalog struct {
 	MAAPolicyTypes map[string]MAAPolicyType
 	Weights        Weights
 	Findings       map[string]FindingDef
+	// PhishingResistant maps methodsRegistered values to their entries
+	// (auth_methods.yaml, EXM-F-014).
+	PhishingResistant map[string]AuthMethod
+}
+
+// AuthMethod is a phishing-resistant authentication method, by its Graph
+// userRegistrationDetails.methodsRegistered value.
+type AuthMethod struct {
+	Method     string `yaml:"method"`
+	Provenance `yaml:",inline"`
 }
 
 // Default loads the catalogs embedded in the binary.
@@ -145,7 +155,7 @@ func Default() (*Catalog, error) { return Load(catalogs.FS) }
 // Load reads and validates every catalog file in fsys.
 func Load(fsys fs.FS) (*Catalog, error) {
 	c := &Catalog{AppPermissions: map[string]AppPermission{}, EntraRoles: map[string]EntraRole{},
-		MAAPolicyTypes: map[string]MAAPolicyType{}, Findings: map[string]FindingDef{}}
+		MAAPolicyTypes: map[string]MAAPolicyType{}, Findings: map[string]FindingDef{}, PhishingResistant: map[string]AuthMethod{}}
 	steps := []struct {
 		file string
 		load func([]byte) error
@@ -156,6 +166,7 @@ func Load(fsys fs.FS) (*Catalog, error) {
 		{"maa_policy_types.yaml", c.loadMAA},
 		{"scoring.yaml", c.loadScoring},
 		{"findings.yaml", c.loadFindings},
+		{"auth_methods.yaml", c.loadAuthMethods},
 	}
 	for _, s := range steps {
 		raw, err := fs.ReadFile(fsys, s.file)
@@ -360,6 +371,35 @@ func (c *Catalog) loadMAA(raw []byte) error {
 	return nil
 }
 
+func (c *Catalog) loadAuthMethods(raw []byte) error {
+	var f struct {
+		Version           int          `yaml:"version"`
+		PhishingResistant []AuthMethod `yaml:"phishing_resistant"`
+	}
+	if err := decode(raw, &f); err != nil {
+		return err
+	}
+	if err := requireProvenance(raw, "phishing_resistant"); err != nil {
+		return err
+	}
+	for _, m := range f.PhishingResistant {
+		if m.Method == "" {
+			return fmt.Errorf("phishing_resistant: entry with no method")
+		}
+		if _, dup := c.PhishingResistant[m.Method]; dup {
+			return fmt.Errorf("%s listed twice", m.Method)
+		}
+		c.PhishingResistant[m.Method] = m
+	}
+	return nil
+}
+
+// IsPhishingResistant reports whether any of the registered methods is
+// phishing-resistant.
+func (c *Catalog) IsPhishingResistant(methods []string) bool {
+	return slices.ContainsFunc(methods, func(m string) bool { _, ok := c.PhishingResistant[m]; return ok })
+}
+
 func (c *Catalog) loadScoring(raw []byte) error {
 	var f struct {
 		Version int     `yaml:"version"`
@@ -478,6 +518,11 @@ func (c *Catalog) Unverified() []string {
 	for _, p := range c.MAAPolicyTypes {
 		if p.Verified == "" {
 			out = append(out, "MAA policy type "+p.PolicyType)
+		}
+	}
+	for _, m := range c.PhishingResistant {
+		if m.Verified == "" {
+			out = append(out, "auth method "+m.Method)
 		}
 	}
 	sort.Strings(out)

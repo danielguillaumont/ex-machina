@@ -11,6 +11,7 @@ import (
 
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
 	"github.com/danielguillaumont/ex-machina/internal/model"
+	"github.com/danielguillaumont/ex-machina/internal/reach"
 	"github.com/danielguillaumont/ex-machina/internal/store"
 )
 
@@ -42,13 +43,21 @@ type Result struct {
 	Policies []*Policy
 	// Exclusions are in policy order, then by app ID.
 	Exclusions []Exclusion
-	Warnings   []string
+	// Groups are the approver groups, sorted by name. Groups, Forgers and
+	// EligibleRoles are empty when the tenant has no access policy.
+	Groups        []*ApproverGroup
+	Forgers       []Forger
+	EligibleRoles []*EligibleRole
+	// AuthMethodsCollected is true when registration details were read.
+	AuthMethodsCollected bool
+	Warnings             []string
 
 	covered map[model.Capability][]*Policy
 }
 
-// Analyze builds the Four Eyes model of snap.
-func Analyze(snap *store.Snapshot, cat *catalog.Catalog) *Result {
+// Analyze builds the Four Eyes model of snap. res is the Reach result for
+// the same snapshot; it supplies each principal's holdings.
+func Analyze(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog) *Result {
 	r := &Result{covered: map[model.Capability][]*Policy{}}
 	byID := map[string]*Policy{}
 	for _, sp := range snap.MAAPolicies {
@@ -103,6 +112,7 @@ func Analyze(snap *store.Snapshot, cat *catalog.Catalog) *Result {
 		}
 		return a.AppID < b.AppID
 	})
+	r.forgery(snap, res)
 	return r
 }
 

@@ -37,7 +37,7 @@ type Fleet struct {
 // in SnapshotHash, ToolVersion and AnalyzedAt.
 func Analyze(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *Analysis {
 	res := reach.Analyze(snap, cat, reach.Options{})
-	fe := foureyes.Analyze(snap, cat)
+	fe := foureyes.Analyze(snap, res, cat)
 	fs := append(Reach(snap, res, cat, opts), FourEyes(snap, res, fe, cat, opts)...)
 	sort.Slice(fs, func(i, j int) bool { return less(fs[i], fs[j]) })
 	if fs == nil {
