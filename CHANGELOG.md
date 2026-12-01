@@ -9,6 +9,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- M3 collectors (`internal/collect`): users, groups (transitive members,
+  owners, direct members of MAA approver groups), service principals and
+  apps with owners, Microsoft Graph app permissions, delegated grants, Entra
+  roles with PIM, Intune RBAC, scope tags, managed and Entra devices, MAA
+  policies, and authentication methods. Required collectors fail as
+  `failed` (partial run); optional ones as `skipped` (ADR-005).
 - M2 BlueBook generator: renders a fixture spec as paged Graph replay JSON
   and loads it directly into a snapshot (the oracle for M3 collectors).
 - `exmachina fixtures generate [name|--all]`.
