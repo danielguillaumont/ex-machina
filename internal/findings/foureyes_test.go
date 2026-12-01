@@ -38,7 +38,7 @@ func TestCoverageFindings(t *testing.T) {
 	for _, f := range fs {
 		got = append(got, f.ID+"/"+f.Capability)
 	}
-	want := "EXM-F-001/retire EXM-F-001/delete EXM-F-002/run_script EXM-F-003/deploy_app EXM-F-004/change_rbac"
+	want := "EXM-F-001/delete EXM-F-001/retire EXM-F-002/ EXM-F-003/deploy_app EXM-F-004/change_rbac"
 	if strings.Join(got, " ") != want {
 		t.Errorf("got %v, want %s", got, want)
 	}
@@ -79,7 +79,7 @@ func TestExclusionFindings(t *testing.T) {
 	if two == nil || two.Devices != nil || !strings.Contains(two.Detail, "holds no app permission") {
 		t.Errorf("Bot Two: %+v", two)
 	}
-	unknown := find(fs, FourEyesExclusion, "a9", "run_script")
+	unknown := find(fs, FourEyesExclusion, "a9", "run_platform_script")
 	if unknown == nil || unknown.Target != "Scripts" || !strings.Contains(unknown.Detail, "No service principal") {
 		t.Errorf("uncollected app: %+v", unknown)
 	}
@@ -164,5 +164,48 @@ func TestApproverChecks(t *testing.T) {
 	s.AuthMethods[0].MethodsRegistered = []string{"sms", "passKeyDeviceBound"}
 	if f := find(fourEyes(t, s), FourEyesWeakMFA, "a1@t.test", ""); f != nil {
 		t.Errorf("EXM-F-014 with a passkey: %+v", f)
+	}
+}
+
+func TestScriptChannels(t *testing.T) {
+	cat := mustCatalog(t)
+	// Bot One holds every script channel (DeviceManagementScripts.ReadWrite.All).
+	snap := &store.Snapshot{
+		ManagedDevices:     devices(2),
+		ServicePrincipals:  []store.ServicePrincipal{{ID: "sp1", AppID: "a1", DisplayName: "Bot One"}},
+		AppRoleAssignments: []store.AppRoleAssignment{{ID: "x", PrincipalID: "sp1", ResourceID: "graph", PermissionName: "DeviceManagementScripts.ReadWrite.All"}},
+	}
+	fs := fourEyes(t, snap)
+	if f := find(fs, FourEyesNoScripts, "", ""); f == nil || !strings.Contains(f.Detail, "1 principal can deploy Windows platform scripts, Remediations or macOS shell scripts") {
+		t.Errorf("EXM-F-002 without a script policy: %+v", f)
+	}
+	if find(fs, FourEyesScriptGap, "", "") != nil {
+		t.Error("EXM-F-007 without a script policy")
+	}
+
+	snap.MAAPolicies = []store.MAAPolicy{{ID: "p", DisplayName: "Scripts", PolicyType: "script"}}
+	fs = fourEyes(t, snap)
+	if find(fs, FourEyesNoScripts, "", "") != nil {
+		t.Error("EXM-F-002 with a script policy")
+	}
+	gap := find(fs, FourEyesScriptGap, "", "")
+	for _, want := range []string{"(Scripts) cover Windows platform scripts, as Microsoft documents",
+		"Remediations (coverage unverified, see V-022)", "macOS shell scripts (not listed: Microsoft says", "1 principal can use these channels"} {
+		if gap == nil || !strings.Contains(gap.Detail, want) {
+			t.Errorf("EXM-F-007 has no %q: %+v", want, gap)
+		}
+	}
+	if gap != nil && gap.Severity != "high" {
+		t.Errorf("EXM-F-007 severity %s", gap.Severity)
+	}
+
+	// If Microsoft confirms every channel (Session 2), the gap closes.
+	st := cat.MAAPolicyTypes["script"]
+	st.Protects, st.Unproven = model.ScriptChannels, nil
+	cat.MAAPolicyTypes["script"] = st
+	res := reach.Analyze(snap, cat, reach.Options{})
+	fs = FourEyes(snap, res, foureyes.Analyze(snap, res, cat), cat, Options{Threshold: 10})
+	if f := find(fs, FourEyesScriptGap, "", ""); f != nil {
+		t.Errorf("EXM-F-007 with every channel covered: %s", f.Detail)
 	}
 }

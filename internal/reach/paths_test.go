@@ -160,3 +160,24 @@ func TestExclusionBypassesProtectionForAppOnlyPaths(t *testing.T) {
 		t.Errorf("user's wipe protectedBy = %v, want [p-wipe]", got)
 	}
 }
+
+// TestScriptProtectionCreditIsPerChannel: a script access policy protects
+// Windows platform scripts only. Remediations and macOS shell scripts get no
+// protection credit until coverage is proven (ADR-009).
+func TestScriptProtectionCreditIsPerChannel(t *testing.T) {
+	b := newTB(4).user("u").entra("u", tmplGA, false)
+	b.s.MAAPolicies = []store.MAAPolicy{{ID: "p-script", PolicyType: "script"}}
+	u := Analyze(b.s, mustCatalog(t), Options{}).Principal("u")
+	if got := u.Paths[model.CapRunPlatformScript][0].ProtectedBy; !reflect.DeepEqual(got, []string{"p-script"}) {
+		t.Errorf("platform script protectedBy = %v", got)
+	}
+	for _, c := range []model.Capability{model.CapRunRemediation, model.CapRunShellScript} {
+		p := u.Paths[c][0]
+		if len(p.ProtectedBy) != 0 {
+			t.Errorf("%s protectedBy = %v, want none", c, p.ProtectedBy)
+		}
+		if p.Score <= u.Paths[model.CapRunPlatformScript][0].Score {
+			t.Errorf("%s score %v should exceed the protected channel's %v", c, p.Score, u.Paths[model.CapRunPlatformScript][0].Score)
+		}
+	}
+}

@@ -19,7 +19,9 @@
 #
 # Four Eyes (ADR-008):
 # Coverage  wipe, scripts and apps have a policy; retire, delete and RBAC
-#           changes do not. Access policy changes are protected
+#           changes do not. The script policy covers Windows platform
+#           scripts only: Remediations are unverified and macOS shell
+#           scripts are not listed (EXM-F-007, ADR-009). Access policy changes are protected
 #           automatically because policies exist.
 # Exclusion Autopatch is excluded from "Wipe needs approval" and holds
 #           wipe over all 100 devices (10 personal).
@@ -69,6 +71,9 @@ must_find:
   - { id: EXM-F-001, capability: delete }
   - { id: EXM-F-004, capability: change_rbac }
 
+  # EXM-F-007: script channels the script policy is not proven to cover.
+  - { id: EXM-F-007 }
+
   # EXM-F-006: the excluded app and what it bypasses.
   - { id: EXM-F-006, principal: BlueBook Autopatch, capability: wipe, target: Wipe needs approval, devices: 100, personal: 10 }
 
@@ -114,7 +119,7 @@ must_not_find:
   - { id: EXM-R-008, principal: exmachina-reader }
   # Covered by policies.
   - { id: EXM-F-001, capability: wipe }
-  - { id: EXM-F-002, capability: run_script }
+  - { id: EXM-F-002 }
   - { id: EXM-F-003, capability: deploy_app }
   - { id: EXM-F-005 }
   # ana owns MAA-Approvers but is an approver herself.

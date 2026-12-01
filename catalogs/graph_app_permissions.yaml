@@ -15,10 +15,14 @@
 version: 1
 permissions:
   - permission: DeviceManagementManagedDevices.PrivilegedOperations.All
-    capabilities: [wipe, retire]
+    capabilities: [wipe, retire, run_remediation]
     source: https://learn.microsoft.com/graph/api/intune-devices-manageddevice-wipe
     verified: 2026-12-01
-    note: The wipe and retire pages list it as the only application permission.
+    note: >-
+      The wipe and retire pages list it as the only application permission.
+      The beta initiateOnDemandProactiveRemediation page lists it too, so it
+      runs an existing Remediation on demand
+      (https://learn.microsoft.com/graph/api/intune-devices-manageddevice-initiateondemandproactiveremediation?view=graph-rest-beta).
 
   - permission: DeviceManagementManagedDevices.ReadWrite.All
     capabilities: [delete]
@@ -27,19 +31,26 @@ permissions:
     note: Documented permission for DELETE managedDevice. Its description excludes "high impact operations such as remote wipe".
 
   - permission: DeviceManagementScripts.ReadWrite.All
-    capabilities: [run_script]
+    capabilities: [run_platform_script, run_remediation, run_shell_script]
     source: https://learn.microsoft.com/graph/api/intune-shared-devicemanagementscript-create?view=graph-rest-beta
     verified: 2026-12-01
-    note: Create and assign device management, shell and health scripts (beta pages).
+    note: >-
+      Create and assign device management (Windows platform), health
+      (Remediations) and shell (macOS) scripts: it is the only permission on
+      the beta deviceHealthScript and deviceShellScript create and assign
+      pages. Its description also names compliance and custom attribute
+      scripts, which are not modelled (V-022).
 
   - permission: DeviceManagementConfiguration.ReadWrite.All
-    capabilities: [run_script, deploy_app]
+    capabilities: [run_platform_script, deploy_app]
     source: https://learn.microsoft.com/graph/api/intune-apps-mobileapp-assign
     verified: null
     note: >-
       DOC-CONFLICT. The v1.0 app create and assign pages and the beta
       deviceManagementScript pages list it; the beta app pages list only
       DeviceManagementApps.ReadWrite.All. Modelled as worst case (V-013).
+      For scripts, only the beta deviceManagementScript (Windows platform
+      script) pages list it, so it grants run_platform_script only.
 
   - permission: DeviceManagementApps.ReadWrite.All
     capabilities: [deploy_app]

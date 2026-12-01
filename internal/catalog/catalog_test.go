@@ -39,8 +39,9 @@ func TestDefaultLoads(t *testing.T) {
 func TestKeyFacts(t *testing.T) {
 	c := mustDefault(t)
 	priv := c.AppPermissions["DeviceManagementManagedDevices.PrivilegedOperations.All"]
-	if !reflect.DeepEqual(priv.Capabilities, []model.Capability{model.CapWipe, model.CapRetire}) {
-		t.Errorf("PrivilegedOperations.All = %v, want wipe and retire only", priv.Capabilities)
+	// On-demand Remediation needs it too (ADR-009).
+	if !reflect.DeepEqual(priv.Capabilities, []model.Capability{model.CapWipe, model.CapRetire, model.CapRunRemediation}) {
+		t.Errorf("PrivilegedOperations.All = %v, want wipe, retire and run_remediation", priv.Capabilities)
 	}
 	rw := c.AppPermissions["DeviceManagementManagedDevices.ReadWrite.All"]
 	if !reflect.DeepEqual(rw.Capabilities, []model.Capability{model.CapDelete}) {
@@ -74,6 +75,27 @@ func TestKeyFacts(t *testing.T) {
 	}
 	if got := c.Protection(model.CapWipe); !reflect.DeepEqual(got, []string{"deviceWipe"}) {
 		t.Errorf("Protection(wipe) = %v", got)
+	}
+	// Script channels (ADR-009): the script policy covers Windows platform
+	// scripts only; the other channels are unproven and get no credit.
+	if got := c.Protection(model.CapRunPlatformScript); !reflect.DeepEqual(got, []string{"script"}) {
+		t.Errorf("Protection(run_platform_script) = %v", got)
+	}
+	for _, ch := range []model.Capability{model.CapRunRemediation, model.CapRunShellScript} {
+		if got := c.Protection(ch); len(got) != 0 {
+			t.Errorf("Protection(%s) = %v, want none", ch, got)
+		}
+	}
+	var unproven []model.Capability
+	for _, u := range c.MAAPolicyTypes["script"].Unproven {
+		unproven = append(unproven, u.Capability)
+	}
+	if !reflect.DeepEqual(unproven, []model.Capability{model.CapRunRemediation, model.CapRunShellScript}) {
+		t.Errorf("script policy unproven = %v", unproven)
+	}
+	caps, _ = c.IntuneGrants([]string{"Microsoft.Intune_DeviceConfigurations_Create", "Microsoft.Intune_DeviceConfigurations_Assign"})
+	if !reflect.DeepEqual(caps, model.ScriptChannels) {
+		t.Errorf("Device configurations Create + Assign = %v, want every script channel", caps)
 	}
 }
 

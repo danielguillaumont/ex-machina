@@ -102,10 +102,17 @@ type MAAPolicyType struct {
 	PolicyType     string             `yaml:"policy_type"`
 	Protects       []model.Capability `yaml:"protects"`
 	ProtectsPowers []Power            `yaml:"protects_powers"`
-	// Partial is true when the policy covers only some paths to the
-	// capability (for example, Windows scripts only).
-	Partial    bool `yaml:"partial"`
+	// Unproven lists capabilities in the same family that the policy type
+	// is not proven to cover (EXM-F-007). They get no protection credit.
+	Unproven   []Unproven `yaml:"unproven"`
 	Provenance `yaml:",inline"`
+}
+
+// Unproven is a capability an MAA policy type is not proven to cover, and
+// why, in finding-detail wording.
+type Unproven struct {
+	Capability model.Capability `yaml:"capability"`
+	Reason     string           `yaml:"reason"`
 }
 
 // Weights are the Reach scoring weights.
@@ -362,6 +369,11 @@ func (c *Catalog) loadMAA(raw []byte) error {
 	for _, p := range f.PolicyTypes {
 		if err := checkCaps(p.PolicyType, p.Protects, p.ProtectsPowers); err != nil {
 			return err
+		}
+		for _, u := range p.Unproven {
+			if !u.Capability.Valid() || u.Reason == "" || slices.Contains(p.Protects, u.Capability) {
+				return fmt.Errorf("%s: bad unproven entry %+v (needs a known capability it does not protect, and a reason)", p.PolicyType, u)
+			}
 		}
 		if _, dup := c.MAAPolicyTypes[p.PolicyType]; dup {
 			return fmt.Errorf("%s listed twice", p.PolicyType)

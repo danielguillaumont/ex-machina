@@ -32,6 +32,7 @@ the source, and move the item to **Resolved** with the date.
 | V-019 | Which `userRegistrationDetails.methodsRegistered` values are phishing-resistant methods | EXM-F-014 | Learn lists the methods by name (authentication strengths page) but `methodsRegistered` gives only examples ("such as mobilePhone, email, passKeyDeviceBound"). ADR-008 |
 | V-020 | A role-assignable group can be an MAA approver group | EXM-F-011 fix advice; `fixtures/bluebook-forged-key` (App-Approvers) | MAA requires "a security group" and says nothing about role-assignable groups. Lab test |
 | V-021 | When two MAA access policies cover the same action, one approval from either policy's approver group is enough | EXM-F-016 (weakest reading, ADR-008 decisions 9 and 14) | Not documented. Lab test: two `deviceWipe` policies with different approver groups |
+| V-022 | Does the MAA Scripts access policy cover Remediations (`deviceHealthScripts`, including Run Remediation on demand) and macOS shell scripts (`deviceShellScripts`)? Are compliance discovery and custom attribute scripts a way to run arbitrary code? | EXM-F-007; script protection credit (ADR-009); `catalogs/maa_policy_types.yaml` `unproven` | Learn: "Applies to deploying scripts to devices that run Windows." Lab test: with a Scripts policy, create and assign a Remediation and a shell script and see whether approval is requested. A proven channel moves to `protects` and EXM-F-007 stops naming it |
 
 ## Resolved
 

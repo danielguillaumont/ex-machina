@@ -21,9 +21,9 @@ type Policy struct {
 	// Protects and ProtectsPowers come from catalogs/maa_policy_types.yaml.
 	Protects       []model.Capability
 	ProtectsPowers []catalog.Power
-	// Partial is true when the policy covers only some paths to its
-	// capability (Windows scripts only).
-	Partial          bool
+	// Unproven lists capabilities the policy type is not proven to cover
+	// (EXM-F-007).
+	Unproven         []catalog.Unproven
 	ApproverGroupIDs []string
 }
 
@@ -66,7 +66,7 @@ func Analyze(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog) *Res
 			p.Name = p.ID
 		}
 		if t, ok := cat.MAAPolicyTypes[sp.PolicyType]; ok {
-			p.Protects, p.ProtectsPowers, p.Partial = t.Protects, t.ProtectsPowers, t.Partial
+			p.Protects, p.ProtectsPowers, p.Unproven = t.Protects, t.ProtectsPowers, t.Unproven
 		} else {
 			r.Warnings = append(r.Warnings, fmt.Sprintf("MAA policy %s has type %q, which is not in catalogs/maa_policy_types.yaml; it is treated as covering nothing", p.Name, sp.PolicyType))
 		}
