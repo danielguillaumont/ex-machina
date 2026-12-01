@@ -12,21 +12,6 @@ import (
 // implementation; the command tree and flags are fixed here so that the CLI
 // surface in BUILD_PLAN.md §1.12 is visible from M0.
 
-func newReportCmd(_ *globalOptions) *cobra.Command {
-	var format, out string
-	cmd := &cobra.Command{
-		Use:   "report <snapshot.exm.db>",
-		Short: "Render findings as terminal, json, md, html or sarif",
-		Args:  cobra.ExactArgs(1),
-		RunE: func(_ *cobra.Command, _ []string) error {
-			return errNotImplemented("M6")
-		},
-	}
-	cmd.Flags().StringVar(&format, "format", "terminal", "output format: terminal|json|md|html|sarif")
-	cmd.Flags().StringVar(&out, "out", "", "output path (default: stdout)")
-	return cmd
-}
-
 func newExportCmd(_ *globalOptions) *cobra.Command {
 	export := &cobra.Command{
 		Use:   "export",
@@ -53,17 +38,6 @@ func newDiffCmd(_ *globalOptions) *cobra.Command {
 		Args:  cobra.ExactArgs(2),
 		RunE: func(_ *cobra.Command, _ []string) error {
 			return errNotImplemented("M7")
-		},
-	}
-}
-
-func newStrykerTestCmd(_ *globalOptions) *cobra.Command {
-	return &cobra.Command{
-		Use:   "stryker-test",
-		Short: "Collect, analyze and print the doomsday list in one read-only shot",
-		Args:  cobra.NoArgs,
-		RunE: func(_ *cobra.Command, _ []string) error {
-			return errNotImplemented("M6")
 		},
 	}
 }

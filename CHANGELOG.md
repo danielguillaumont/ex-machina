@@ -9,6 +9,13 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `exmachina report <snapshot>` (terminal format; `--out`). It reuses the
+  stored analysis when this build wrote it, and analyzes again otherwise.
+- `exmachina stryker-test`: collect (live or `--replay`), analyze and print
+  the terminal report in one read-only command. The snapshot is kept.
+- `--fail-on none|critical|high|medium|low` on `report` and
+  `stryker-test`: exit 1 on findings at or above it. A partial collection
+  exits 3, even when findings would exit 1.
 - `internal/report` with the terminal report: forged-key summary
   (EXM-F-016 first), doomsday list (top 10 principals by score, with top
   path, MAA brake and second-key ability), Four Eyes coverage matrix,

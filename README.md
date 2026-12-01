@@ -43,12 +43,16 @@ exmachina fixtures verify --all            # check the BlueBook answer keys
 Try it without a tenant, against the synthetic BlueBook fixture:
 
 ```bash
-go run ./cmd/exmachina collect --replay fixtures/bluebook-small --out bluebook.exm.db
-go run ./cmd/exmachina analyze bluebook.exm.db
+go run ./cmd/exmachina stryker-test --replay fixtures/bluebook-forged-key
 ```
 
-`analyze` prints a summary of findings per ID and stores them in the
-snapshot. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
+This collects a snapshot from replayed Graph responses, analyzes it and
+prints the doomsday list: who can destroy how many devices, by which path,
+and who can forge the MAA second key. The snapshot is kept, so you can
+report it again with `exmachina report <snapshot>.exm.db`.
+
+Exit codes: 0 no findings at or above `--fail-on` (default `none`), 1
+findings at or above it, 2 usage or auth error, 3 partial collection. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
 
 The permissions to grant are listed in [`docs/permissions.md`](docs/permissions.md).
 
