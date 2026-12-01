@@ -9,6 +9,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Reach paths and scoring (`reach.Analyze`): per principal and capability,
+  paths with steps, PIM activation, human sign-in, standing and MAA
+  protection, scored with the BUILD_PLAN weights. Methodology sections 4
+  and 5.
 - Reach device counting and grants (`internal/reach`): device bitsets over
   the fleet, scope groups ∩ scope tags per Intune role assignment, primary-user
   and all-devices scopes, untagged devices as Default; grants from Entra
