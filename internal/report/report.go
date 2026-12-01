@@ -25,8 +25,8 @@ func FindingDocURL(id string) string {
 	return "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/" + id + ".md"
 }
 
-// Formats lists the report formats. HTML joins it in M6 part 6.
-var Formats = []string{"terminal", "json", "md", "sarif"}
+// Formats lists the report formats.
+var Formats = []string{"terminal", "json", "md", "html", "sarif"}
 
 // Snapshot describes the snapshot a report was made from.
 type Snapshot struct {
@@ -139,6 +139,8 @@ func Render(w io.Writer, r *Report, format string, color bool) error {
 		return JSON(w, r)
 	case "md":
 		return Markdown(w, r)
+	case "html":
+		return HTML(w, r)
 	case "sarif":
 		return SARIF(w, r)
 	}

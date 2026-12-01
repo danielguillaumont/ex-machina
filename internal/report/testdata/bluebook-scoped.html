@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ex Machina report: bluebook-scoped.exm.db</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1a1a1a; --muted: #555555; --line: #d0d0d0; --panel: #f5f5f5;
+  --crit: #a3001b; --high: #b34000; --med: #7a5c00; --low: #1f5f8b; --ok: #1d6b33; --link: #0b57a4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212; --fg: #ececec; --muted: #b0b0b0; --line: #3a3a3a; --panel: #1e1e1e;
+    --crit: #ff8a95; --high: #ffab70; --med: #f2cc60; --low: #8cc8ff; --ok: #7ee2a0; --link: #8cc8ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; background: var(--bg); padding: 6px 10px; z-index: 1; }
+header { border-bottom: 1px solid var(--line); padding: 24px 0 12px; }
+h1 { margin: 0; font-size: 28px; }
+.tagline { margin: 2px 0 12px; color: var(--muted); }
+h2 { margin: 36px 0 8px; font-size: 21px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 16px; margin: 0; display: inline; }
+nav ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+code, .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; }
+.tiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.tiles li { border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; min-width: 110px; background: var(--panel); }
+.tiles .n { display: block; font-size: 24px; font-weight: 700; }
+.sev { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; }
+.sev-critical { color: var(--crit); } .sev-high { color: var(--high); } .sev-medium { color: var(--med); } .sev-low { color: var(--low); }
+.bad { color: var(--crit); font-weight: 600; } .warn { color: var(--med); font-weight: 600; } .good { color: var(--ok); font-weight: 600; }
+.callout { border: 2px solid var(--crit); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.callout.partial { border-color: var(--med); }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+caption { text-align: left; color: var(--muted); padding: 4px 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--panel); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; }
+details { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; padding: 8px 12px; }
+details[open] { background: var(--panel); }
+summary { cursor: pointer; }
+ol.steps { margin: 6px 0; padding-left: 22px; }
+ul.findings { padding-left: 20px; }
+ul.findings li { margin: 6px 0; }
+.muted { color: var(--muted); }
+footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<a class="skip" href="#doomsday">Skip to the doomsday list</a>
+<main>
+<header>
+  <h1>Ex Machina report</h1>
+  <p class="tagline">When your defense turns on you.</p>
+  <dl class="facts">
+    <dt>Snapshot</dt><dd class="mono">bluebook-scoped.exm.db</dd>
+    <dt>Content hash</dt><dd class="mono">c0b1e972627fa840a4ca431721c3ca3599db49af14dedeac79eb5f2bfc8ca176</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd>
+    <dt>Fleet</dt><dd>120 devices, 20 personal</dd>
+    <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
+    <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
+  </dl>
+  <ul class="tiles" aria-label="Findings by severity">
+    <li><span class="n">29</span> findings</li>
+    <li><span class="n sev-critical">11</span> critical</li>
+    <li><span class="n sev-high">13</span> high</li>
+    <li><span class="n sev-medium">5</span> medium</li>
+    <li><span class="n sev-low">0</span> low</li>
+    <li><span class="n">8</span> principals can reach devices</li>
+  </ul>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#doomsday">Doomsday list</a></li>
+      <li><a href="#paths">Path cards</a></li>
+      <li><a href="#coverage">Four Eyes coverage</a></li>
+      <li><a href="#personal">Personal devices</a></li>
+      <li><a href="#findings">All findings</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="doomsday" aria-labelledby="doomsday-h">
+  <h2 id="doomsday-h">Doomsday list</h2>
+  <div class="table-wrap">
+  <table>
+    <caption>Every principal that can reach a managed device, by its highest path score (0 to 100). Brake is the top path's Multi Admin Approval protection. 2nd key: <em>forge</em> can create an approver (EXM-F-012), <em>add</em> can add approvers (EXM-F-010).</caption>
+    <thead><tr><th scope="col" class="num">#</th><th scope="col" class="num">Score</th><th scope="col">Principal</th><th scope="col" class="num">Devices</th><th scope="col" class="num">Personal</th><th scope="col">Brake</th><th scope="col">2nd key</th><th scope="col">Capabilities</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="num">1</td>
+      <td class="num">100.0</td>
+      <th scope="row"><a href="#p-f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e">exmachina-reader</a> <span class="muted">ServicePrincipal</span></th>
+      <td class="num">120 <span class="muted">(100%)</span></td>
+      <td class="num">20</td>
+      <td><span class="bad">none</span></td>
+      <td>-</td>
+      <td class="mono">wipe, retire, run_remediation</td>
+    </tr>
+    <tr>
+      <td class="num">2</td>
+      <td class="num">87.5</td>
+      <th scope="row"><a href="#p-42391804-a888-5f37-a18f-1541cd1ae9fe">gary@scoped.bluebook.test</a> <span class="muted">User</span></th>
+      <td class="num">120 <span class="muted">(100%)</span></td>
+      <td class="num">20</td>
+      <td><span class="bad">none</span></td>
+      <td>-</td>
+      <td class="mono">delete</td>
+    </tr>
+    <tr>
+      <td class="num">3</td>
+      <td class="num">78.4</td>
+      <th scope="row"><a href="#p-026fb6eb-b7fc-5f21-9f30-420708fb5ad8">olivia@scoped.bluebook.test</a> <span class="muted">User</span></th>
+      <td class="num">45 <span class="muted">(38%)</span></td>
+      <td class="num">5</td>
+      <td><span class="bad">none</span></td>
+      <td>-</td>
+      <td class="mono">wipe, retire</td>
+    </tr>
+    <tr>
+      <td class="num">4</td>
+      <td class="num">62.3</td>
+      <th scope="row"><a href="#p-bf16078c-b3dc-5c18-90ac-7a9618e67c26">nora@scoped.bluebook.test</a> <span class="muted">User</span></th>
+      <td class="num">40 <span class="muted">(33%)</span></td>
+      <td class="num">0</td>
+      <td><span class="bad">none</span></td>
+      <td>-</td>
+      <td class="mono">wipe, retire</td>
+    </tr>
+    <tr>
+      <td class="num">5</td>
+      <td class="num">59.7</td>
+      <th scope="row"><a href="#p-0f3d8c7a-8cc0-5953-ac9c-b537af116e3b">sven@scoped.bluebook.test</a> <span class="muted">User</span></th>
+      <td class="num">30 <span class="muted">(25%)</span></td>
+      <td class="num">0</td>
+      <td><span class="bad">none</span></td>
+      <td>-</td>
+      <td class="mono">wipe, retire</td>
+    </tr>
+    <tr>
+      <td class="num">6</td>
+      <td class="num">59.3</td>
+      <th scope="row"><a href="#p-d94b1a7c-47f8-552e-b52b-3d695ca853b0">fred@scoped.bluebook.test</a> <span class="muted">User</span></th>
+      <td class="num">5 <span class="muted">(4%)</span></td>
+      <td class="num">5</td>
+      <td><span class="bad">none</span></td>
+      <td>-</td>
+      <td class="mono">wipe, retire</td>
+    </tr>
+    <tr>
+      <td class="num">7</td>
+      <td class="num">59.3</td>
+      <th scope="row"><a href="#p-5e1a76f8-8c2e-5be1-9924-8e15dd0051eb">lars@scoped.bluebook.test</a> <span class="muted">User</span></th>
+      <td class="num">5 <span class="muted">(4%)</span></td>
+      <td class="num">5</td>
+      <td><span class="bad">none</span></td>
+      <td>-</td>
+      <td class="mono">wipe, retire</td>
+    </tr>
+    <tr>
+      <td class="num">8</td>
+      <td class="num">51.6</td>
+      <th scope="row"><a href="#p-1533e1f6-3b0b-59ba-9da5-2619eed493f8">nina@scoped.bluebook.test</a> <span class="muted">User</span></th>
+      <td class="num">12 <span class="muted">(10%)</span></td>
+      <td class="num">0</td>
+      <td><span class="bad">none</span></td>
+      <td>-</td>
+      <td class="mono">wipe, retire</td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="paths" aria-labelledby="paths-h">
+  <h2 id="paths-h">Path cards</h2>
+  <p class="muted">One card per principal: its top path step by step, and every finding about it.</p>
+  <details id="p-f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e">
+    <summary><h3>exmachina-reader</h3> <span class="muted">score 100.0, 120 devices, 5 findings</span></summary>
+    <p>Top path: <strong>wipe</strong> on 120 devices (20 personal), no MAA policy, app-only.</p>
+    <ol class="steps">
+      <li><span class="mono">exmachina-reader</span> <strong>HasAppPermission</strong> (DeviceManagementManagedDevices.PrivilegedOperations.All) <span class="mono">Microsoft Graph</span></li>
+    </ol>
+    <ul class="findings">
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> exmachina-reader can retire 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> exmachina-reader can wipe 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> exmachina-reader is an app-only identity. Anyone holding its credentials can retire 120 devices (20 personal) without signing in.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> exmachina-reader is an app-only identity. Anyone holding its credentials can wipe 120 devices (20 personal) without signing in.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> exmachina-reader can wipe, retire or delete 20 personal devices (of 120 devices in reach). Personal devices hold employees&#39; own data.</li>
+    </ul>
+  </details>
+  <details id="p-42391804-a888-5f37-a18f-1541cd1ae9fe">
+    <summary><h3>gary@scoped.bluebook.test</h3> <span class="muted">score 87.5, 120 devices, 2 findings</span></summary>
+    <p>Top path: <strong>delete</strong> on 120 devices (20 personal), no MAA policy.</p>
+    <ol class="steps">
+      <li><span class="mono">gary@scoped.bluebook.test</span> <strong>MemberOf</strong> <span class="mono">Ops-Global</span></li>
+      <li><span class="mono">Ops-Global</span> <strong>HasIntuneRole</strong> <span class="mono">BlueBook Device Delete</span></li>
+    </ol>
+    <ul class="findings">
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> gary@scoped.bluebook.test can delete 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> gary@scoped.bluebook.test can wipe, retire or delete 20 personal devices (of 120 devices in reach). Personal devices hold employees&#39; own data.</li>
+    </ul>
+  </details>
+  <details id="p-026fb6eb-b7fc-5f21-9f30-420708fb5ad8">
+    <summary><h3>olivia@scoped.bluebook.test</h3> <span class="muted">score 78.4, 45 devices, 3 findings</span></summary>
+    <p>Top path: <strong>wipe</strong> on 45 devices (5 personal), no MAA policy.</p>
+    <ol class="steps">
+      <li><span class="mono">olivia@scoped.bluebook.test</span> <strong>MemberOf</strong> <span class="mono">Ops-North</span></li>
+      <li><span class="mono">Ops-North</span> <strong>HasIntuneRole</strong> <span class="mono">BlueBook Remote Wipe</span></li>
+    </ol>
+    <ul class="findings">
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> olivia@scoped.bluebook.test can retire 45 of 120 devices (37.5%), 5 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> olivia@scoped.bluebook.test can wipe 45 of 120 devices (37.5%), 5 of them personal, and no Multi Admin Approval policy covers wipe.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> olivia@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 45 devices in reach). Personal devices hold employees&#39; own data.</li>
+    </ul>
+  </details>
+  <details id="p-bf16078c-b3dc-5c18-90ac-7a9618e67c26">
+    <summary><h3>nora@scoped.bluebook.test</h3> <span class="muted">score 62.3, 40 devices, 2 findings</span></summary>
+    <p>Top path: <strong>wipe</strong> on 40 devices (0 personal), no MAA policy.</p>
+    <ol class="steps">
+      <li><span class="mono">nora@scoped.bluebook.test</span> <strong>MemberOf</strong> <span class="mono">Ops-South-AllDevices</span></li>
+      <li><span class="mono">Ops-South-AllDevices</span> <strong>HasIntuneRole</strong> <span class="mono">BlueBook Remote Wipe</span></li>
+    </ol>
+    <ul class="findings">
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> nora@scoped.bluebook.test can retire 40 of 120 devices (33.3%), 0 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> nora@scoped.bluebook.test can wipe 40 of 120 devices (33.3%), 0 of them personal, and no Multi Admin Approval policy covers wipe.</li>
+    </ul>
+  </details>
+  <details id="p-0f3d8c7a-8cc0-5953-ac9c-b537af116e3b">
+    <summary><h3>sven@scoped.bluebook.test</h3> <span class="muted">score 59.7, 30 devices, 2 findings</span></summary>
+    <p>Top path: <strong>wipe</strong> on 30 devices (0 personal), no MAA policy.</p>
+    <ol class="steps">
+      <li><span class="mono">sven@scoped.bluebook.test</span> <strong>MemberOf</strong> <span class="mono">Ops-South</span></li>
+      <li><span class="mono">Ops-South</span> <strong>HasIntuneRole</strong> <span class="mono">BlueBook Remote Wipe</span></li>
+    </ol>
+    <ul class="findings">
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> sven@scoped.bluebook.test can retire 30 of 120 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> sven@scoped.bluebook.test can wipe 30 of 120 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers wipe.</li>
+    </ul>
+  </details>
+  <details id="p-d94b1a7c-47f8-552e-b52b-3d695ca853b0">
+    <summary><h3>fred@scoped.bluebook.test</h3> <span class="muted">score 59.3, 5 devices, 1 finding</span></summary>
+    <p>Top path: <strong>wipe</strong> on 5 devices (5 personal), no MAA policy.</p>
+    <ol class="steps">
+      <li><span class="mono">fred@scoped.bluebook.test</span> <strong>MemberOf</strong> <span class="mono">Ops-Field</span></li>
+      <li><span class="mono">Ops-Field</span> <strong>HasIntuneRole</strong> <span class="mono">BlueBook Remote Wipe</span></li>
+    </ol>
+    <ul class="findings">
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> fred@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 5 devices in reach). Personal devices hold employees&#39; own data.</li>
+    </ul>
+  </details>
+  <details id="p-5e1a76f8-8c2e-5be1-9924-8e15dd0051eb">
+    <summary><h3>lars@scoped.bluebook.test</h3> <span class="muted">score 59.3, 5 devices, 1 finding</span></summary>
+    <p>Top path: <strong>wipe</strong> on 5 devices (5 personal), no MAA policy.</p>
+    <ol class="steps">
+      <li><span class="mono">lars@scoped.bluebook.test</span> <strong>MemberOf</strong> <span class="mono">Ops-Licensed</span></li>
+      <li><span class="mono">Ops-Licensed</span> <strong>HasIntuneRole</strong> <span class="mono">BlueBook Remote Wipe</span></li>
+    </ol>
+    <ul class="findings">
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> lars@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 5 devices in reach). Personal devices hold employees&#39; own data.</li>
+    </ul>
+  </details>
+  <details id="p-1533e1f6-3b0b-59ba-9da5-2619eed493f8">
+    <summary><h3>nina@scoped.bluebook.test</h3> <span class="muted">score 51.6, 12 devices, 2 findings</span></summary>
+    <p>Top path: <strong>wipe</strong> on 12 devices (0 personal), no MAA policy.</p>
+    <ol class="steps">
+      <li><span class="mono">nina@scoped.bluebook.test</span> <strong>MemberOf</strong> <span class="mono">Ops-Nested</span></li>
+      <li><span class="mono">Ops-Nested</span> <strong>HasIntuneRole</strong> <span class="mono">BlueBook Remote Wipe</span></li>
+    </ol>
+    <ul class="findings">
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> nina@scoped.bluebook.test can retire 12 of 120 devices (10.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> nina@scoped.bluebook.test can wipe 12 of 120 devices (10.0%), 0 of them personal, and no Multi Admin Approval policy covers wipe.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="coverage" aria-labelledby="coverage-h">
+  <h2 id="coverage-h">Four Eyes coverage</h2>
+  <div class="table-wrap">
+  <table>
+    <caption>Multi Admin Approval access policies per capability. <em>Unproven</em> means Microsoft does not document coverage, so it gets no protection credit (EXM-F-007).</caption>
+    <thead><tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col" class="num">Holders</th><th scope="col">Policies</th><th scope="col">Not documented</th><th scope="col">Excluded apps</th></tr></thead>
+    <tbody>
+    <tr>
+      <th scope="row">wipe</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">7</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">retire</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">7</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">delete</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">1</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">Windows platform scripts</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">Remediations</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">1</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">macOS shell scripts</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">apps</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">Intune RBAC</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="personal" aria-labelledby="personal-h">
+  <h2 id="personal-h">Personal-device exposure</h2>
+  <p>The fleet has 20 personal devices of 120. Personal devices hold employees' own data.</p>
+  <ul class="findings">
+    <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> exmachina-reader can wipe, retire or delete 20 personal devices (of 120 devices in reach). Personal devices hold employees&#39; own data.</li>
+    <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> fred@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 5 devices in reach). Personal devices hold employees&#39; own data.</li>
+    <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> gary@scoped.bluebook.test can wipe, retire or delete 20 personal devices (of 120 devices in reach). Personal devices hold employees&#39; own data.</li>
+    <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> lars@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 5 devices in reach). Personal devices hold employees&#39; own data.</li>
+    <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> olivia@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 45 devices in reach). Personal devices hold employees&#39; own data.</li>
+  </ul>
+</section>
+
+<section id="findings" aria-labelledby="findings-h">
+  <h2 id="findings-h">All findings</h2>
+  <details>
+    <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-001: Principal can wipe / retire / delete &gt;= threshold % of fleet with no MAA protection</h3> <span class="muted">(11)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">What EXM-R-001 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>exmachina-reader can retire 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">exmachina-reader → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>exmachina-reader can wipe 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.<br><span class="muted">Path:</span> <span class="mono">exmachina-reader → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>gary@scoped.bluebook.test can delete 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.<br><span class="muted">Path:</span> <span class="mono">gary@scoped.bluebook.test → MemberOf → Ops-Global → HasIntuneRole → BlueBook Device Delete</span></li>
+      <li>nina@scoped.bluebook.test can retire 12 of 120 devices (10.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">nina@scoped.bluebook.test → MemberOf → Ops-Nested → HasIntuneRole → BlueBook Remote Wipe</span></li>
+      <li>nina@scoped.bluebook.test can wipe 12 of 120 devices (10.0%), 0 of them personal, and no Multi Admin Approval policy covers wipe.<br><span class="muted">Path:</span> <span class="mono">nina@scoped.bluebook.test → MemberOf → Ops-Nested → HasIntuneRole → BlueBook Remote Wipe</span></li>
+      <li>nora@scoped.bluebook.test can retire 40 of 120 devices (33.3%), 0 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">nora@scoped.bluebook.test → MemberOf → Ops-South-AllDevices → HasIntuneRole → BlueBook Remote Wipe</span></li>
+      <li>nora@scoped.bluebook.test can wipe 40 of 120 devices (33.3%), 0 of them personal, and no Multi Admin Approval policy covers wipe.<br><span class="muted">Path:</span> <span class="mono">nora@scoped.bluebook.test → MemberOf → Ops-South-AllDevices → HasIntuneRole → BlueBook Remote Wipe</span></li>
+      <li>olivia@scoped.bluebook.test can retire 45 of 120 devices (37.5%), 5 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">olivia@scoped.bluebook.test → MemberOf → Ops-North → HasIntuneRole → BlueBook Remote Wipe</span></li>
+      <li>olivia@scoped.bluebook.test can wipe 45 of 120 devices (37.5%), 5 of them personal, and no Multi Admin Approval policy covers wipe.<br><span class="muted">Path:</span> <span class="mono">olivia@scoped.bluebook.test → MemberOf → Ops-North → HasIntuneRole → BlueBook Remote Wipe</span></li>
+      <li>sven@scoped.bluebook.test can retire 30 of 120 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">sven@scoped.bluebook.test → MemberOf → Ops-South → HasIntuneRole → BlueBook Remote Wipe</span></li>
+      <li>sven@scoped.bluebook.test can wipe 30 of 120 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers wipe.<br><span class="muted">Path:</span> <span class="mono">sven@scoped.bluebook.test → MemberOf → Ops-South → HasIntuneRole → BlueBook Remote Wipe</span></li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-F-001: No MAA policy covers device wipe / retire / delete</h3> <span class="muted">(3)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator&#39;s approval.</li>
+      <li>No Multi Admin Approval access policy covers retire. 7 principals can retire devices without a second administrator&#39;s approval.</li>
+      <li>No Multi Admin Approval access policy covers wipe. 7 principals can wipe devices without a second administrator&#39;s approval.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-F-002: No MAA policy covers scripts</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md">What EXM-F-002 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>No Multi Admin Approval access policy covers scripts. 1 principal can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator&#39;s approval.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-F-003: No MAA policy covers apps</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md">What EXM-F-003 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>No Multi Admin Approval access policy covers deploy_app. 0 principals can deploy apps without a second administrator&#39;s approval.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-F-004: No MAA policy covers Intune RBAC role changes</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md">What EXM-F-004 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>No Multi Admin Approval access policy covers change_rbac. 0 principals can change Intune roles and role assignments without a second administrator&#39;s approval.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)</h3> <span class="muted">(2)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">What EXM-R-002 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>exmachina-reader is an app-only identity. Anyone holding its credentials can retire 120 devices (20 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">exmachina-reader → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>exmachina-reader is an app-only identity. Anyone holding its credentials can wipe 120 devices (20 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">exmachina-reader → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-004: Personal devices fall inside a destructive blast radius</h3> <span class="muted">(5)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">What EXM-R-004 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>exmachina-reader can wipe, retire or delete 20 personal devices (of 120 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">exmachina-reader → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>fred@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 5 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">fred@scoped.bluebook.test → MemberOf → Ops-Field → HasIntuneRole → BlueBook Remote Wipe</span></li>
+      <li>gary@scoped.bluebook.test can wipe, retire or delete 20 personal devices (of 120 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">gary@scoped.bluebook.test → MemberOf → Ops-Global → HasIntuneRole → BlueBook Device Delete</span></li>
+      <li>lars@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 5 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">lars@scoped.bluebook.test → MemberOf → Ops-Licensed → HasIntuneRole → BlueBook Remote Wipe</span></li>
+      <li>olivia@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 45 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">olivia@scoped.bluebook.test → MemberOf → Ops-North → HasIntuneRole → BlueBook Remote Wipe</span></li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-005: No MAA policy protects MAA policy changes themselves</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md">What EXM-F-005 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-006: Intune role assignment scoped to all devices or all users</h3> <span class="muted">(3)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-006.md">What EXM-R-006 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>The Intune role assignment Delete - All devices gives BlueBook Device Delete (delete) with scope allDevices, which reaches 120 devices (20 personal). Scope it to device groups instead.</li>
+      <li>The Intune role assignment Wipe - All devices South tag gives BlueBook Remote Wipe (wipe, retire) with scope allDevices, which reaches 40 devices (0 personal). Scope it to device groups instead.</li>
+      <li>The Intune role assignment Wipe - All licensed users gives BlueBook Remote Wipe (wipe, retire) with scope allLicensedUsers, which reaches 5 devices (5 personal). Scope it to device groups instead.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-008: Ex Machina&#39;s own token holds write permissions</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-008.md">What EXM-R-008 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>The identity that collected this snapshot holds write permissions: DeviceManagementManagedDevices.PrivilegedOperations.All. Ex Machina only reads; use an identity with the read permissions in docs/permissions.md.</li>
+    </ul>
+  </details>
+</section>
+
+<footer>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">c0b1e972627fa840a4ca431721c3ca3599db49af14dedeac79eb5f2bfc8ca176</span>.</p>
+  <p><strong>Read-only. No changes were made to your tenant.</strong></p>
+</footer>
+</main>
+</body>
+</html>

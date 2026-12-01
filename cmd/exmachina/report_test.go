@@ -123,7 +123,7 @@ func TestReportOutAndFormat(t *testing.T) {
 func TestStrykerTestReplay(t *testing.T) {
 	dir := t.TempDir()
 	snap := filepath.Join(dir, "st.exm.db")
-	code, stdout, stderr := runCLI(t, "stryker-test", "--replay", forgedFixture, "--out", snap)
+	code, stdout, stderr := runCLI(t, "stryker-test", "--replay", forgedFixture, "--out", snap, "--report-dir", dir)
 	if code != exitOK {
 		t.Fatalf("stryker-test: exit %d: %s", code, stderr)
 	}
@@ -136,15 +136,19 @@ func TestStrykerTestReplay(t *testing.T) {
 	if _, err := os.Stat(snap); err != nil {
 		t.Errorf("snapshot not kept: %v", err)
 	}
+	// HTML is written by default (BUILD_PLAN: terminal + html in one shot).
+	if raw, err := os.ReadFile(filepath.Join(dir, "exmachina-report.html")); err != nil || !strings.Contains(string(raw), readOnlyFooter) {
+		t.Errorf("default HTML report: %v", err)
+	}
 	// The snapshot is analyzed, so report reads it back.
 	if code, out, _ := runCLI(t, "report", snap); code != exitOK || !strings.Contains(out, "EXM-F-016") {
 		t.Errorf("report of the stryker-test snapshot: exit %d", code)
 	}
 	// Never overwritten.
-	if code, _, _ := runCLI(t, "stryker-test", "--replay", forgedFixture, "--out", snap); code != exitUsage {
+	if code, _, _ := runCLI(t, "stryker-test", "--replay", forgedFixture, "--out", snap, "--report-dir", dir); code != exitUsage {
 		t.Errorf("second run over the same snapshot: exit %d, want %d", code, exitUsage)
 	}
-	code, _, stderr = runCLI(t, "stryker-test", "--replay", forgedFixture, "--out", filepath.Join(dir, "b.exm.db"), "--fail-on", "critical")
+	code, _, stderr = runCLI(t, "stryker-test", "--replay", forgedFixture, "--out", filepath.Join(dir, "b.exm.db"), "--report-dir", dir, "--fail-on", "critical")
 	if code != exitFindings || !strings.Contains(stderr, "at or above critical") {
 		t.Errorf("--fail-on critical: exit %d, %s", code, stderr)
 	}
@@ -154,7 +158,7 @@ func TestStrykerTestReplay(t *testing.T) {
 		{"--fail-on", "urgent"},
 		{"--out", filepath.Join(dir, "x.db")},
 	} {
-		args = append([]string{"stryker-test", "--replay", forgedFixture}, args...)
+		args = append([]string{"stryker-test", "--replay", forgedFixture, "--report-dir", dir}, args...)
 		if code, _, _ := runCLI(t, args...); code != exitUsage {
 			t.Errorf("%v: exit %d, want %d", args, code, exitUsage)
 		}
@@ -162,13 +166,13 @@ func TestStrykerTestReplay(t *testing.T) {
 }
 
 func TestStrykerTestPartial(t *testing.T) {
-	dir := copyFixture(t)
+	dir, out := copyFixture(t), t.TempDir()
 	denied := `[{"request":{"method":"GET","url":"/beta/deviceManagement/roleScopeTags"},` +
 		`"response":{"status":403,"body":{"error":{"code":"Forbidden","message":"denied"}}}}]`
 	if err := os.WriteFile(filepath.Join(dir, "graph", "beta-deviceManagement-roleScopeTags.json"), []byte(denied), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	code, stdout, stderr := runCLI(t, "stryker-test", "--replay", dir, "--out", filepath.Join(t.TempDir(), "p.exm.db"), "--fail-on", "low")
+	code, stdout, stderr := runCLI(t, "stryker-test", "--replay", dir, "--out", filepath.Join(out, "p.exm.db"), "--report-dir", out, "--fail-on", "low")
 	if code != exitPartial {
 		t.Fatalf("exit %d, want %d (partial wins over --fail-on): %s", code, exitPartial, stderr)
 	}
