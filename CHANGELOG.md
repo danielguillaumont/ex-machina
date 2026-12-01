@@ -9,6 +9,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Reach device counting and grants (`internal/reach`): device bitsets over
+  the fleet, scope groups ∩ scope tags per Intune role assignment, primary-user
+  and all-devices scopes, untagged devices as Default; grants from Entra
+  roles, Intune roles and app permissions via the catalogs, with PIM
+  eligibility and direct holdings through transitive membership.
+  Methodology sections 2 and 3.
 - `bluebook-scoped` fixture (120 devices, 20 personal) and hand-worked answer
   key: overlapping and empty scope tag/group intersections, all-devices
   assignments, nested scope groups, primary-user scope, `allLicensedUsers`,

@@ -21,6 +21,10 @@ linters:
   settings:
     misspell:
       locale: US
+      # "modelled" is the Four Eyes status value from BUILD_PLAN.md
+      # (modelled | proven | disproven); keep one spelling everywhere.
+      ignore-rules:
+        - modelled
     nolintlint:
       require-explanation: true
       require-specific: true
