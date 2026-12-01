@@ -40,6 +40,14 @@ exmachina stryker-test                     # collect + analyze + report in one s
 exmachina fixtures verify --all            # check the BlueBook answer keys
 ```
 
+Try collection without a tenant, against the synthetic BlueBook fixture:
+
+```bash
+go run ./cmd/exmachina collect --replay fixtures/bluebook-small --out bluebook.exm.db
+```
+
+The permissions to grant are listed in [`docs/permissions.md`](docs/permissions.md).
+
 ## Development
 
 Requirements:

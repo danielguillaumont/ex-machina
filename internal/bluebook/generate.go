@@ -10,6 +10,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/danielguillaumont/ex-machina/internal/auth"
 	"github.com/danielguillaumont/ex-machina/internal/graphhttp"
 )
 
@@ -20,14 +21,6 @@ const (
 	GraphDir       = "graph"
 	TokenAuditFile = "token-audit.json" //nolint:gosec // a file name, not a credential
 )
-
-// TokenAudit is the decoded identity of the token a fixture was "collected"
-// with. Replay collection reads it in place of a live token.
-type TokenAudit struct {
-	Principal   string   `json:"principal"`
-	AppOnly     bool     `json:"appOnly"`
-	Permissions []string `json:"permissions"`
-}
 
 // Load reads and resolves the fixture in dir.
 func Load(dir string) (*Tenant, error) {
@@ -60,7 +53,11 @@ func (t *Tenant) Render() (map[string][]byte, error) {
 	}
 	perms := append([]string(nil), t.Spec.Token.Permissions...)
 	sort.Strings(perms)
-	tok, err := json.MarshalIndent(TokenAudit{Principal: t.Spec.Token.Principal, AppOnly: t.Spec.Token.AppOnly, Permissions: perms}, "", "  ")
+	// The token audit has the same shape as a live self-audit, so replay
+	// collection treats it exactly like a decoded token.
+	audit := auth.Audit{Principal: t.Spec.Token.Principal, TenantID: t.TenantID, AppOnly: t.Spec.Token.AppOnly,
+		GraphToken: true, Permissions: perms, WritePermissions: auth.WritePermissionsOf(perms)}
+	tok, err := json.MarshalIndent(audit, "", "  ")
 	if err != nil {
 		return nil, fmt.Errorf("bluebook: encode token audit: %w", err)
 	}

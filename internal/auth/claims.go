@@ -95,15 +95,7 @@ func (c *Claims) Permissions() []string {
 }
 
 // WritePermissions returns every permission that is not provably read-only.
-func (c *Claims) WritePermissions() []string {
-	var out []string
-	for _, p := range c.Permissions() {
-		if !IsReadOnlyPermission(p) {
-			out = append(out, p)
-		}
-	}
-	return out
-}
+func (c *Claims) WritePermissions() []string { return WritePermissionsOf(c.Permissions()) }
 
 // GraphAudiences are the audience values of a Microsoft Graph token: the
 // resource URI, and the Microsoft Graph application ID (a documented

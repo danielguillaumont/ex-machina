@@ -4,6 +4,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"reflect"
 	"slices"
 	"testing"
 )
@@ -116,5 +117,16 @@ func TestIsReadOnlyPermission(t *testing.T) {
 		if IsReadOnlyPermission(p) {
 			t.Errorf("%q should be treated as write", p)
 		}
+	}
+}
+
+func TestWritePermissionsOf(t *testing.T) {
+	got := WritePermissionsOf([]string{"Directory.Read.All", "DeviceManagementManagedDevices.PrivilegedOperations.All", "User.ReadBasic.All", "Group.ReadWrite.All"})
+	want := []string{"DeviceManagementManagedDevices.PrivilegedOperations.All", "Group.ReadWrite.All"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %v, want %v", got, want)
+	}
+	if WritePermissionsOf(nil) != nil {
+		t.Fatal("nil input should give nil")
 	}
 }
