@@ -35,6 +35,9 @@ func TestFindingDocs(t *testing.T) {
 		if !strings.Contains(page, "| Severity | "+def.Severity+" |") {
 			t.Errorf("%s.md severity differs from the catalog (%s)", id, def.Severity)
 		}
+		if strings.HasPrefix(id, "EXM-F-") && !strings.Contains(page, "| Status | modelled |") {
+			t.Errorf("%s.md must have status modelled (CLAUDE.md rule 7)", id)
+		}
 		if strings.Contains(strings.ToLower(page), "proven") {
 			t.Errorf("%s.md says proven; Session 1 findings are derived or modelled (CLAUDE.md rule 7)", id)
 		}

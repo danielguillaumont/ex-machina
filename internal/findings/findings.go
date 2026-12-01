@@ -29,8 +29,9 @@ const (
 	ReachTokenWrite    = "EXM-R-008" //nolint:gosec // a finding ID, not a credential
 )
 
-// Finding is one reported risk. Principal, Capability and Role identify it;
-// the other fields explain it.
+// Finding is one reported risk. Principal, Capability, Role and Target
+// identify it; the other fields explain it. Tenant-wide findings (MAA
+// coverage) have no principal.
 type Finding struct {
 	ID           string `json:"id"`
 	Title        string `json:"title"`
@@ -38,16 +39,18 @@ type Finding struct {
 	Experimental bool   `json:"experimental,omitempty"`
 	// Principal is a UPN or display name. For EXM-R-006 it is the Intune
 	// role assignment; for EXM-R-008, the collecting identity.
-	Principal     string  `json:"principal"`
-	PrincipalID   string  `json:"principalId,omitempty"`
-	PrincipalKind string  `json:"principalKind,omitempty"`
-	Capability    string  `json:"capability,omitempty"`
-	Role          string  `json:"role,omitempty"`
-	Devices       *int    `json:"devices,omitempty"`
-	Personal      *int    `json:"personal,omitempty"`
-	Score         float64 `json:"score,omitempty"`
-	Detail        string  `json:"detail"`
-	Paths         []Path  `json:"paths,omitempty"`
+	Principal     string `json:"principal"`
+	PrincipalID   string `json:"principalId,omitempty"`
+	PrincipalKind string `json:"principalKind,omitempty"`
+	Capability    string `json:"capability,omitempty"`
+	Role          string `json:"role,omitempty"`
+	// Target is the group or MAA policy a Four Eyes finding is about.
+	Target   string  `json:"target,omitempty"`
+	Devices  *int    `json:"devices,omitempty"`
+	Personal *int    `json:"personal,omitempty"`
+	Score    float64 `json:"score,omitempty"`
+	Detail   string  `json:"detail"`
+	Paths    []Path  `json:"paths,omitempty"`
 }
 
 // Path is a reach.Path with node names resolved, for reports.
@@ -106,7 +109,10 @@ func less(a, b Finding) bool {
 	if a.Capability != b.Capability {
 		return a.Capability < b.Capability
 	}
-	return a.Role < b.Role
+	if a.Role != b.Role {
+		return a.Role < b.Role
+	}
+	return a.Target < b.Target
 }
 
 type deriver struct {

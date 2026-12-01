@@ -25,14 +25,16 @@ type AnswerKey struct {
 	MustNotFind []Expectation `yaml:"must_not_find"`
 }
 
-// Expectation identifies one finding. ID and Principal are required; the
-// other identity fields (Capability, Role, Assignment) are set when the
-// finding type uses them. Devices and Personal, when set, must match exactly.
+// Expectation identifies one finding. ID is required; the identity fields
+// (Principal, Capability, Role, Target) are set when the finding type uses
+// them. A tenant-wide finding such as EXM-F-005 has none. Devices and
+// Personal, when set, must match exactly.
 type Expectation struct {
 	ID         string `yaml:"id"`
 	Principal  string `yaml:"principal"`
 	Capability string `yaml:"capability,omitempty"`
 	Role       string `yaml:"role,omitempty"`
+	Target     string `yaml:"target,omitempty"`
 	Devices    *int   `yaml:"devices,omitempty"`
 	Personal   *int   `yaml:"personal,omitempty"`
 	Note       string `yaml:"note,omitempty"`
@@ -40,7 +42,7 @@ type Expectation struct {
 
 // Key returns the identity of the expected finding.
 func (e Expectation) Key() string {
-	return e.ID + "|" + e.Principal + "|" + e.Capability + "|" + e.Role
+	return e.ID + "|" + e.Principal + "|" + e.Capability + "|" + e.Role + "|" + e.Target
 }
 
 var findingIDRe = regexp.MustCompile(`^EXM-[RF]-\d{3}$`)
@@ -63,7 +65,7 @@ func LoadAnswerKey(path string) (*AnswerKey, error) {
 	seen := map[string]bool{}
 	for _, list := range [][]Expectation{k.MustFind, k.MustNotFind} {
 		for _, e := range list {
-			if !findingIDRe.MatchString(e.ID) || e.Principal == "" {
+			if !findingIDRe.MatchString(e.ID) {
 				return nil, fmt.Errorf("bluebook: %s: bad expectation %+v", path, e)
 			}
 			if seen[e.Key()] {

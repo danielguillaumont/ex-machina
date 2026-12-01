@@ -17,7 +17,12 @@
 #         are role-assignable, so gina, hal, uma and Group Sync cannot join
 #         them, and nobody else holds a hop power.
 #
-# Four Eyes (EXM-F-*) entries are added with their checks in M5.
+# Four Eyes (ADR-008):
+# Coverage  wipe, scripts and apps have a policy; retire, delete and RBAC
+#           changes do not. Access policy changes are protected
+#           automatically because policies exist.
+# Exclusion Autopatch is excluded from "Wipe needs approval" and holds
+#           wipe over all 100 devices (10 personal).
 
 fixture: bluebook-forged-key
 threshold: 10
@@ -45,6 +50,14 @@ must_find:
   # EXM-R-005: standing Global Administrator.
   - { id: EXM-R-005, principal: nathan@forged.bluebook.test, role: Global Administrator }
 
+  # EXM-F-001, -004: actions with no access policy.
+  - { id: EXM-F-001, capability: retire }
+  - { id: EXM-F-001, capability: delete }
+  - { id: EXM-F-004, capability: change_rbac }
+
+  # EXM-F-006: the excluded app and what it bypasses.
+  - { id: EXM-F-006, principal: BlueBook Autopatch, capability: wipe, target: Wipe needs approval, devices: 100, personal: 10 }
+
 must_not_find:
   # Wipe is covered by MAA for users (exclusions apply only to app-only calls).
   - { id: EXM-R-001, principal: nathan@forged.bluebook.test, capability: wipe }
@@ -56,3 +69,8 @@ must_not_find:
   - { id: EXM-R-006, principal: MAA approvers - read }
   # The scanner holds read permissions only.
   - { id: EXM-R-008, principal: exmachina-reader }
+  # Covered by policies.
+  - { id: EXM-F-001, capability: wipe }
+  - { id: EXM-F-002, capability: run_script }
+  - { id: EXM-F-003, capability: deploy_app }
+  - { id: EXM-F-005 }

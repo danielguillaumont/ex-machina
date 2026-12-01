@@ -2,8 +2,10 @@ package findings
 
 import (
 	"slices"
+	"sort"
 
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
+	"github.com/danielguillaumont/ex-machina/internal/foureyes"
 	"github.com/danielguillaumont/ex-machina/internal/reach"
 	"github.com/danielguillaumont/ex-machina/internal/store"
 )
@@ -35,7 +37,9 @@ type Fleet struct {
 // in SnapshotHash, ToolVersion and AnalyzedAt.
 func Analyze(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *Analysis {
 	res := reach.Analyze(snap, cat, reach.Options{})
-	fs := Reach(snap, res, cat, opts)
+	fe := foureyes.Analyze(snap, cat)
+	fs := append(Reach(snap, res, cat, opts), FourEyes(snap, res, fe, cat, opts)...)
+	sort.Slice(fs, func(i, j int) bool { return less(fs[i], fs[j]) })
 	if fs == nil {
 		fs = []Finding{}
 	}
@@ -44,7 +48,7 @@ func Analyze(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *Analysis
 		Threshold: opts.Threshold,
 		Fleet:     Fleet{Devices: res.Fleet.Size(), Personal: res.Fleet.PersonalSize()},
 		Findings:  fs,
-		Warnings:  res.Warnings,
+		Warnings:  append(slices.Clone(res.Warnings), fe.Warnings...),
 	}
 }
 

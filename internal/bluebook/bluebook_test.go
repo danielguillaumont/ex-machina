@@ -262,6 +262,14 @@ func TestAnswerKeysNameRealPrincipals(t *testing.T) {
 			for _, a := range tn.IntuneAsgn {
 				known[a.Name] = true
 			}
+			// Four Eyes targets are groups or MAA policies, by name.
+			targets := map[string]bool{}
+			for _, g := range tn.Groups {
+				targets[g.Name] = true
+			}
+			for _, p := range tn.MAAPolicies {
+				targets[p.Name] = true
+			}
 			roles := map[string]bool{}
 			for _, r := range tn.EntraRoles {
 				roles[r.Name] = true
@@ -279,8 +287,15 @@ func TestAnswerKeysNameRealPrincipals(t *testing.T) {
 				t.Errorf("answer key fleet %d/%d, spec has %d/%d", key.Fleet.Devices, key.Fleet.Personal, len(tn.Devices), personal)
 			}
 			for _, e := range append(append([]Expectation{}, key.MustFind...), key.MustNotFind...) {
-				if !known[e.Principal] {
+				// Tenant-wide findings (MAA coverage) have no principal.
+				if e.Principal != "" && !known[e.Principal] {
 					t.Errorf("%s names unknown principal %q", e.ID, e.Principal)
+				}
+				if e.Principal == "" && e.ID[:5] != "EXM-F" {
+					t.Errorf("%s has no principal; only Four Eyes coverage findings are tenant-wide", e.ID)
+				}
+				if e.Target != "" && !targets[e.Target] {
+					t.Errorf("%s names unknown target %q", e.ID, e.Target)
 				}
 				if e.Role != "" && !roles[e.Role] {
 					t.Errorf("%s names unknown role %q", e.ID, e.Role)

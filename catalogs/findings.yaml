@@ -36,3 +36,23 @@ findings:
   - id: EXM-R-008
     title: Ex Machina's own token holds write permissions
     severity: medium
+
+  # Four Eyes (BUILD_PLAN.md §1.10). Modelled in Session 1 (ADR-008).
+  - id: EXM-F-001
+    title: No MAA policy covers device wipe / retire / delete
+    severity: high
+  - id: EXM-F-002
+    title: No MAA policy covers scripts
+    severity: high
+  - id: EXM-F-003
+    title: No MAA policy covers apps
+    severity: high
+  - id: EXM-F-004
+    title: No MAA policy covers Intune RBAC role changes
+    severity: medium
+  - id: EXM-F-005
+    title: No MAA policy protects MAA policy changes themselves
+    severity: medium
+  - id: EXM-F-006
+    title: MAA policy has exclusions (list each excluded object and what it bypasses)
+    severity: high

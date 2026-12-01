@@ -87,7 +87,7 @@ func verifyFixture(ctx context.Context, opts *globalOptions, dir string) (proble
 func expectations(fs []findings.Finding) []bluebook.Expectation {
 	out := make([]bluebook.Expectation, 0, len(fs))
 	for _, f := range fs {
-		out = append(out, bluebook.Expectation{ID: f.ID, Principal: f.Principal, Capability: f.Capability, Role: f.Role,
+		out = append(out, bluebook.Expectation{ID: f.ID, Principal: f.Principal, Capability: f.Capability, Role: f.Role, Target: f.Target,
 			Devices: f.Devices, Personal: f.Personal})
 	}
 	return out
