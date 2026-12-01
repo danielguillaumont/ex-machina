@@ -1,0 +1,1783 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "exmachina",
+          "version": "v0.0.0-test",
+          "informationUri": "https://github.com/danielguillaumont/ex-machina",
+          "rules": [
+            {
+              "id": "EXM-F-001",
+              "shortDescription": {
+                "text": "No MAA policy covers device wipe / retire / delete"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers device wipe / retire / delete"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md",
+              "help": {
+                "text": "EXM-F-001: No MAA policy covers device wipe / retire / delete. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md",
+                "markdown": "**EXM-F-001**: No MAA policy covers device wipe / retire / delete\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-002",
+              "shortDescription": {
+                "text": "No MAA policy covers scripts"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers scripts"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md",
+              "help": {
+                "text": "EXM-F-002: No MAA policy covers scripts. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md",
+                "markdown": "**EXM-F-002**: No MAA policy covers scripts\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-003",
+              "shortDescription": {
+                "text": "No MAA policy covers apps"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers apps"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md",
+              "help": {
+                "text": "EXM-F-003: No MAA policy covers apps. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md",
+                "markdown": "**EXM-F-003**: No MAA policy covers apps\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-004",
+              "shortDescription": {
+                "text": "No MAA policy covers Intune RBAC role changes"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers Intune RBAC role changes"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md",
+              "help": {
+                "text": "EXM-F-004: No MAA policy covers Intune RBAC role changes. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md",
+                "markdown": "**EXM-F-004**: No MAA policy covers Intune RBAC role changes\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-005",
+              "shortDescription": {
+                "text": "No MAA policy protects MAA policy changes themselves"
+              },
+              "fullDescription": {
+                "text": "No MAA policy protects MAA policy changes themselves"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md",
+              "help": {
+                "text": "EXM-F-005: No MAA policy protects MAA policy changes themselves. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md",
+                "markdown": "**EXM-F-005**: No MAA policy protects MAA policy changes themselves\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-001",
+              "shortDescription": {
+                "text": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection"
+              },
+              "fullDescription": {
+                "text": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md",
+              "help": {
+                "text": "EXM-R-001: Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md",
+                "markdown": "**EXM-R-001**: Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-002",
+              "shortDescription": {
+                "text": "App-only identity holds a destructive capability (no human sign-in needed)"
+              },
+              "fullDescription": {
+                "text": "App-only identity holds a destructive capability (no human sign-in needed)"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md",
+              "help": {
+                "text": "EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed). What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md",
+                "markdown": "**EXM-R-002**: App-only identity holds a destructive capability (no human sign-in needed)\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-003",
+              "shortDescription": {
+                "text": "Self-grant escalation: can give itself a destructive capability"
+              },
+              "fullDescription": {
+                "text": "Self-grant escalation: can give itself a destructive capability"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-003.md",
+              "help": {
+                "text": "EXM-R-003: Self-grant escalation: can give itself a destructive capability. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-003.md",
+                "markdown": "**EXM-R-003**: Self-grant escalation: can give itself a destructive capability\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-003.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-004",
+              "shortDescription": {
+                "text": "Personal devices fall inside a destructive blast radius"
+              },
+              "fullDescription": {
+                "text": "Personal devices fall inside a destructive blast radius"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md",
+              "help": {
+                "text": "EXM-R-004: Personal devices fall inside a destructive blast radius. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md",
+                "markdown": "**EXM-R-004**: Personal devices fall inside a destructive blast radius\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-005",
+              "shortDescription": {
+                "text": "Standing (non-PIM) Global Admin / Intune Admin assignments"
+              },
+              "fullDescription": {
+                "text": "Standing (non-PIM) Global Admin / Intune Admin assignments"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md",
+              "help": {
+                "text": "EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md",
+                "markdown": "**EXM-R-005**: Standing (non-PIM) Global Admin / Intune Admin assignments\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "547d1b6809e2f4a7816b115d15602274"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 300,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 20,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "07264b0f09adc4146cc030283480c567"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 300,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 20,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "ava@bluebook.test can delete 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ava@bluebook.test",
+                  "fullyQualifiedName": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "261d0e5cea0880648a7f195e63cc6ff3"
+          },
+          "properties": {
+            "capability": "delete",
+            "devices": 300,
+            "path": "ava@bluebook.test -EligibleForEntraRole-> Intune Administrator",
+            "personal": 20,
+            "principal": "ava@bluebook.test",
+            "principalKind": "User",
+            "score": 80,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "ava@bluebook.test can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ava@bluebook.test",
+                  "fullyQualifiedName": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f9fba0c3822690371b9a89f8ac0c27c1"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 300,
+            "path": "ava@bluebook.test -EligibleForEntraRole-> Intune Administrator",
+            "personal": 20,
+            "principal": "ava@bluebook.test",
+            "principalKind": "User",
+            "score": 80,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "ava@bluebook.test can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ava@bluebook.test",
+                  "fullyQualifiedName": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6315b7f6024962cdee20804704b9701f"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 300,
+            "path": "ava@bluebook.test -EligibleForEntraRole-> Intune Administrator",
+            "personal": 20,
+            "principal": "ava@bluebook.test",
+            "principalKind": "User",
+            "score": 80,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "jay@bluebook.test can retire 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "jay@bluebook.test",
+                  "fullyQualifiedName": "4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ebf518702703a1fb08ec5f057c4dc18c"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 95,
+            "path": "jay@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "jay@bluebook.test",
+            "principalKind": "User",
+            "score": 78.5,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "jay@bluebook.test can wipe 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "jay@bluebook.test",
+                  "fullyQualifiedName": "4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f5226a7b2d7144035eb926b97a3fe13d"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 95,
+            "path": "jay@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "jay@bluebook.test",
+            "principalKind": "User",
+            "score": 78.5,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "kyoko@bluebook.test can delete 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kyoko@bluebook.test",
+                  "fullyQualifiedName": "3718805e-9064-5e78-8b08-0a6634c74ecb",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9cdd87894c0b0ce1b277fb252f8d1b28"
+          },
+          "properties": {
+            "capability": "delete",
+            "devices": 300,
+            "path": "kyoko@bluebook.test -HasEntraRole-> Intune Administrator",
+            "personal": 20,
+            "principal": "kyoko@bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "kyoko@bluebook.test can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kyoko@bluebook.test",
+                  "fullyQualifiedName": "3718805e-9064-5e78-8b08-0a6634c74ecb",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5848c3e7108e722b73a00bb422d7c93c"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 300,
+            "path": "kyoko@bluebook.test -HasEntraRole-> Intune Administrator",
+            "personal": 20,
+            "principal": "kyoko@bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "kyoko@bluebook.test can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kyoko@bluebook.test",
+                  "fullyQualifiedName": "3718805e-9064-5e78-8b08-0a6634c74ecb",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "54a449df161dc7608d70047eab7528d2"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 300,
+            "path": "kyoko@bluebook.test -HasEntraRole-> Intune Administrator",
+            "personal": 20,
+            "principal": "kyoko@bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "lena@bluebook.test can retire 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "lena@bluebook.test",
+                  "fullyQualifiedName": "1e8246fe-7dcc-5eb3-8e0c-772e4ee52781",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3c1cf7599ea0438cbed5096056e71e73"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 95,
+            "path": "lena@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "lena@bluebook.test",
+            "principalKind": "User",
+            "score": 78.5,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "lena@bluebook.test can wipe 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "lena@bluebook.test",
+                  "fullyQualifiedName": "1e8246fe-7dcc-5eb3-8e0c-772e4ee52781",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1008525e3fad81d44c154a57c491183d"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 95,
+            "path": "lena@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "lena@bluebook.test",
+            "principalKind": "User",
+            "score": 78.5,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "nathan@bluebook.test can delete 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@bluebook.test",
+                  "fullyQualifiedName": "8241dae2-982b-56d7-bf91-177bff3ac947",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "49e0cc1da1bc438f59eb5f0c61b1508d"
+          },
+          "properties": {
+            "capability": "delete",
+            "devices": 300,
+            "path": "nathan@bluebook.test -HasEntraRole-> Global Administrator",
+            "personal": 20,
+            "principal": "nathan@bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "nathan@bluebook.test can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@bluebook.test",
+                  "fullyQualifiedName": "8241dae2-982b-56d7-bf91-177bff3ac947",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f8fca8af17d4cac53d015c72db4c7a95"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 300,
+            "path": "nathan@bluebook.test -HasEntraRole-> Global Administrator",
+            "personal": 20,
+            "principal": "nathan@bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "nathan@bluebook.test can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@bluebook.test",
+                  "fullyQualifiedName": "8241dae2-982b-56d7-bf91-177bff3ac947",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0b68166e00f78fbf7cc05ff62984efb2"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 300,
+            "path": "nathan@bluebook.test -HasEntraRole-> Global Administrator",
+            "personal": 20,
+            "principal": "nathan@bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers delete. 3 principals can delete devices without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1fe2f2dbf4da6ad427f8c18c4f19683f"
+          },
+          "properties": {
+            "capability": "delete",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers retire. 6 principals can retire devices without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8104c0a1ece0f694c38a90fe07ac5870"
+          },
+          "properties": {
+            "capability": "retire",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers wipe. 6 principals can wipe devices without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b2c9ec5cc7277039dc1d461681f5e9c5"
+          },
+          "properties": {
+            "capability": "wipe",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-002",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers scripts. 4 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "53a91f82aeafadc0740e8bcc495b9a0e"
+          },
+          "properties": {
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-003",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers deploy_app. 3 principals can deploy apps without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "68e29c4cd4a5a370c82ce112e846bdad"
+          },
+          "properties": {
+            "capability": "deploy_app",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-004",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers change_rbac. 3 principals can change Intune roles and role assignments without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9335ed19ec32e4eb5af8889127531a17"
+          },
+          "properties": {
+            "capability": "change_rbac",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-002",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 300 devices (20 personal) without signing in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bc99544a954a37181672d7cfffdf25f4"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 300,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 20,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-002",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch is an app-only identity. Anyone holding its credentials can wipe 300 devices (20 personal) without signing in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "487de9a4cb582cf8e0aed74d9810abbd"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 300,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 20,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-003",
+          "level": "error",
+          "message": {
+            "text": "caleb@bluebook.test can give itself the power to retire 300 devices (20 personal), in 1 step at the shortest. It can retire 0 devices today."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "caleb@bluebook.test",
+                  "fullyQualifiedName": "609fe33c-82d1-5049-a02a-8404d4ffb79d",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fc0b6f393b521088779fbd4e381c56c2"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 300,
+            "path": "caleb@bluebook.test -OwnerOf-> BlueBook Autopatch, then caleb@bluebook.test -CanBecome (owner adds a credential)-> BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 20,
+            "principal": "caleb@bluebook.test",
+            "principalKind": "User",
+            "score": 86.7,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-003",
+          "level": "error",
+          "message": {
+            "text": "caleb@bluebook.test can give itself the power to wipe 300 devices (20 personal), in 1 step at the shortest. It can wipe 0 devices today."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "caleb@bluebook.test",
+                  "fullyQualifiedName": "609fe33c-82d1-5049-a02a-8404d4ffb79d",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7662b8bf682fbb492fe23409c449b5fd"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 300,
+            "path": "caleb@bluebook.test -OwnerOf-> BlueBook Autopatch, then caleb@bluebook.test -CanBecome (owner adds a credential)-> BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 20,
+            "principal": "caleb@bluebook.test",
+            "principalKind": "User",
+            "score": 86.7,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-003",
+          "level": "error",
+          "message": {
+            "text": "sam@bluebook.test can give itself the power to retire 95 devices (5 personal), in 1 step at the shortest. It can retire 0 devices today."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sam@bluebook.test",
+                  "fullyQualifiedName": "bc198316-0611-58c3-afa0-90db7a383e73",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2405ca7ed4cd53034fdc067ce0c54c66"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 95,
+            "path": "sam@bluebook.test -CanAddMember (add_group_member (Groups Administrator))-> Helpdesk-L2, then sam@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "sam@bluebook.test",
+            "principalKind": "User",
+            "score": 77.7,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-003",
+          "level": "error",
+          "message": {
+            "text": "sam@bluebook.test can give itself the power to wipe 95 devices (5 personal), in 1 step at the shortest. It can wipe 0 devices today."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sam@bluebook.test",
+                  "fullyQualifiedName": "bc198316-0611-58c3-afa0-90db7a383e73",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dc0dafe3a6de9fbd8efb41217c6612a9"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 95,
+            "path": "sam@bluebook.test -CanAddMember (add_group_member (Groups Administrator))-> Helpdesk-L2, then sam@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "sam@bluebook.test",
+            "principalKind": "User",
+            "score": 77.7,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1fe6d51f410cea96a17748ab68a60288"
+          },
+          "properties": {
+            "devices": 300,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 20,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "ava@bluebook.test can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ava@bluebook.test",
+                  "fullyQualifiedName": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "eee25920fb6c04ed1e88cf0f08040f58"
+          },
+          "properties": {
+            "devices": 300,
+            "path": "ava@bluebook.test -EligibleForEntraRole-> Intune Administrator",
+            "personal": 20,
+            "principal": "ava@bluebook.test",
+            "principalKind": "User",
+            "score": 80,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "caleb@bluebook.test can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "caleb@bluebook.test",
+                  "fullyQualifiedName": "609fe33c-82d1-5049-a02a-8404d4ffb79d",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b32700f958c05e828b8b01e1be3f845f"
+          },
+          "properties": {
+            "devices": 300,
+            "path": "caleb@bluebook.test -OwnerOf-> BlueBook Autopatch, then caleb@bluebook.test -CanBecome (owner adds a credential)-> BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 20,
+            "principal": "caleb@bluebook.test",
+            "principalKind": "User",
+            "score": 86.7,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "jay@bluebook.test can wipe, retire or delete 5 personal devices (of 95 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "jay@bluebook.test",
+                  "fullyQualifiedName": "4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "791c45dccd6d223ad229736ad6a597b3"
+          },
+          "properties": {
+            "devices": 95,
+            "path": "jay@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "jay@bluebook.test",
+            "principalKind": "User",
+            "score": 78.5,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "kyoko@bluebook.test can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kyoko@bluebook.test",
+                  "fullyQualifiedName": "3718805e-9064-5e78-8b08-0a6634c74ecb",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e1c1ad9197551b2194067df60c3d7898"
+          },
+          "properties": {
+            "devices": 300,
+            "path": "kyoko@bluebook.test -HasEntraRole-> Intune Administrator",
+            "personal": 20,
+            "principal": "kyoko@bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "lena@bluebook.test can wipe, retire or delete 5 personal devices (of 95 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "lena@bluebook.test",
+                  "fullyQualifiedName": "1e8246fe-7dcc-5eb3-8e0c-772e4ee52781",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ca7941aad7aa1ab98708efaa4e45d918"
+          },
+          "properties": {
+            "devices": 95,
+            "path": "lena@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "lena@bluebook.test",
+            "principalKind": "User",
+            "score": 78.5,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "nathan@bluebook.test can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@bluebook.test",
+                  "fullyQualifiedName": "8241dae2-982b-56d7-bf91-177bff3ac947",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d568d6e1638753a2f99d4c0a8ed60f56"
+          },
+          "properties": {
+            "devices": 300,
+            "path": "nathan@bluebook.test -HasEntraRole-> Global Administrator",
+            "personal": 20,
+            "principal": "nathan@bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "sam@bluebook.test can wipe, retire or delete 5 personal devices (of 95 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sam@bluebook.test",
+                  "fullyQualifiedName": "bc198316-0611-58c3-afa0-90db7a383e73",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3c0793d7e56b72e49674b431ac176142"
+          },
+          "properties": {
+            "devices": 95,
+            "path": "sam@bluebook.test -CanAddMember (add_group_member (Groups Administrator))-> Helpdesk-L2, then sam@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "sam@bluebook.test",
+            "principalKind": "User",
+            "score": 77.7,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-005",
+          "level": "error",
+          "message": {
+            "text": "kyoko@bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kyoko@bluebook.test",
+                  "fullyQualifiedName": "3718805e-9064-5e78-8b08-0a6634c74ecb",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "99e3adf2ab5335579c1a7aa1fef89636"
+          },
+          "properties": {
+            "principal": "kyoko@bluebook.test",
+            "principalKind": "User",
+            "role": "Intune Administrator",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-005",
+          "level": "error",
+          "message": {
+            "text": "nathan@bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@bluebook.test",
+                  "fullyQualifiedName": "8241dae2-982b-56d7-bf91-177bff3ac947",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "16cc8385aefb9ea3409d7f85d166544d"
+          },
+          "properties": {
+            "principal": "nathan@bluebook.test",
+            "principalKind": "User",
+            "role": "Global Administrator",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-005",
+          "level": "warning",
+          "message": {
+            "text": "The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "605f7c8b161ddc37098d5fb245a692ea"
+          },
+          "properties": {
+            "principalKind": "Tenant",
+            "severity": "medium"
+          }
+        }
+      ],
+      "properties": {
+        "fleet": {
+          "devices": 300,
+          "personal": 20
+        },
+        "notice": "Read-only. No changes were made to your tenant.",
+        "snapshot": "bluebook-small.exm.db",
+        "snapshotHash": "8bcca5545d7778b510336bd81a697080b9fad505d97e0c8673809cb4b678257e",
+        "threshold": 10
+      }
+    }
+  ]
+}

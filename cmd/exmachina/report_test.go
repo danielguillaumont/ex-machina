@@ -206,7 +206,7 @@ func TestReportJSON(t *testing.T) {
 func TestStrykerTestWritesReportFiles(t *testing.T) {
 	dir := t.TempDir()
 	code, stdout, stderr := runCLI(t, "stryker-test", "--replay", forgedFixture, "--out", filepath.Join(dir, "s.exm.db"),
-		"--report-dir", dir, "--format", "json")
+		"--report-dir", dir, "--format", "json,md,sarif")
 	if code != exitOK {
 		t.Fatalf("exit %d: %s", code, stderr)
 	}
@@ -217,5 +217,11 @@ func TestStrykerTestWritesReportFiles(t *testing.T) {
 	}
 	if !json.Valid(raw) || !strings.Contains(stdout, "Wrote "+out) {
 		t.Errorf("report file not written or not announced:\n%s", stdout)
+	}
+	for _, name := range []string{"exmachina-report.md", "exmachina-report.sarif"} {
+		p := filepath.Join(dir, name)
+		if _, err := os.Stat(p); err != nil || !strings.Contains(stdout, "Wrote "+p) {
+			t.Errorf("%s not written or not announced: %v", name, err)
+		}
 	}
 }

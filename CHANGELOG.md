@@ -9,6 +9,14 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `--format md`: the full report as Markdown (forged-key findings, whole
+  doomsday list, coverage matrix, every finding grouped by ID with its top
+  path and a link to its docs page).
+- `--format sarif`: SARIF 2.1.0 for GitHub code scanning. It has one rule
+  per finding ID, with `security-severity` inside GitHub's band for each
+  severity, stable fingerprints, and failed collectors as notifications
+  (ADR-012). It validates against the official OASIS schema. How GitHub
+  shows results that are not in a file is to be checked in M9 (V-023).
 - `--format json` for `report` and `stryker-test`. It validates against
   the strict, versioned schema `schemas/report.v1.json` (draft 2020-12).
   Tests validate every fixture's golden JSON with

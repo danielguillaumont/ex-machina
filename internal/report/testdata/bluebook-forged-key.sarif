@@ -1,0 +1,1554 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "exmachina",
+          "version": "v0.0.0-test",
+          "informationUri": "https://github.com/danielguillaumont/ex-machina",
+          "rules": [
+            {
+              "id": "EXM-F-001",
+              "shortDescription": {
+                "text": "No MAA policy covers device wipe / retire / delete"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers device wipe / retire / delete"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md",
+              "help": {
+                "text": "EXM-F-001: No MAA policy covers device wipe / retire / delete. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md",
+                "markdown": "**EXM-F-001**: No MAA policy covers device wipe / retire / delete\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-004",
+              "shortDescription": {
+                "text": "No MAA policy covers Intune RBAC role changes"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers Intune RBAC role changes"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md",
+              "help": {
+                "text": "EXM-F-004: No MAA policy covers Intune RBAC role changes. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md",
+                "markdown": "**EXM-F-004**: No MAA policy covers Intune RBAC role changes\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-006",
+              "shortDescription": {
+                "text": "MAA policy has exclusions (list each excluded object and what it bypasses)"
+              },
+              "fullDescription": {
+                "text": "MAA policy has exclusions (list each excluded object and what it bypasses)"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-006.md",
+              "help": {
+                "text": "EXM-F-006: MAA policy has exclusions (list each excluded object and what it bypasses). What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-006.md",
+                "markdown": "**EXM-F-006**: MAA policy has exclusions (list each excluded object and what it bypasses)\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-006.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-007",
+              "shortDescription": {
+                "text": "Script approval gap: some script channels are not proven to be covered"
+              },
+              "fullDescription": {
+                "text": "Script approval gap: some script channels are not proven to be covered"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-007.md",
+              "help": {
+                "text": "EXM-F-007: Script approval gap: some script channels are not proven to be covered. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-007.md",
+                "markdown": "**EXM-F-007**: Script approval gap: some script channels are not proven to be covered\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-007.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-010",
+              "shortDescription": {
+                "text": "A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`"
+              },
+              "fullDescription": {
+                "text": "A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md",
+              "help": {
+                "text": "EXM-F-010: A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md",
+                "markdown": "**EXM-F-010**: A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-011",
+              "shortDescription": {
+                "text": "Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership"
+              },
+              "fullDescription": {
+                "text": "Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-011.md",
+              "help": {
+                "text": "EXM-F-011: Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-011.md",
+                "markdown": "**EXM-F-011**: Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-011.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-012",
+              "shortDescription": {
+                "text": "A principal can create a new account and make it an approver (for example Global Admin or User Administrator plus a membership path). This is the \"attacker brings their own second key\" path"
+              },
+              "fullDescription": {
+                "text": "A principal can create a new account and make it an approver (for example Global Admin or User Administrator plus a membership path). This is the \"attacker brings their own second key\" path"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-012.md",
+              "help": {
+                "text": "EXM-F-012: A principal can create a new account and make it an approver (for example Global Admin or User Administrator plus a membership path). This is the \"attacker brings their own second key\" path. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-012.md",
+                "markdown": "**EXM-F-012**: A principal can create a new account and make it an approver (for example Global Admin or User Administrator plus a membership path). This is the \"attacker brings their own second key\" path\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-012.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-013",
+              "shortDescription": {
+                "text": "A principal is PIM-eligible for a role that grants approver membership or MAA policy management"
+              },
+              "fullDescription": {
+                "text": "A principal is PIM-eligible for a role that grants approver membership or MAA policy management"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-013.md",
+              "help": {
+                "text": "EXM-F-013: A principal is PIM-eligible for a role that grants approver membership or MAA policy management. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-013.md",
+                "markdown": "**EXM-F-013**: A principal is PIM-eligible for a role that grants approver membership or MAA policy management\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-013.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-014",
+              "shortDescription": {
+                "text": "Approvers without phishing-resistant MFA registered (when `auth_methods` is available)"
+              },
+              "fullDescription": {
+                "text": "Approvers without phishing-resistant MFA registered (when `auth_methods` is available)"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-014.md",
+              "help": {
+                "text": "EXM-F-014: Approvers without phishing-resistant MFA registered (when `auth_methods` is available). What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-014.md",
+                "markdown": "**EXM-F-014**: Approvers without phishing-resistant MFA registered (when `auth_methods` is available)\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-014.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-015",
+              "shortDescription": {
+                "text": "Approver group has fewer than 2 enabled human members (operational and safety risk)"
+              },
+              "fullDescription": {
+                "text": "Approver group has fewer than 2 enabled human members (operational and safety risk)"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-015.md",
+              "help": {
+                "text": "EXM-F-015: Approver group has fewer than 2 enabled human members (operational and safety risk). What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-015.md",
+                "markdown": "**EXM-F-015**: Approver group has fewer than 2 enabled human members (operational and safety risk)\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-015.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-016",
+              "shortDescription": {
+                "text": "A destructive principal and its forgery path both exist: the combined finding \"this identity can wipe N devices and can also supply its own approval\""
+              },
+              "fullDescription": {
+                "text": "A destructive principal and its forgery path both exist: the combined finding \"this identity can wipe N devices and can also supply its own approval\""
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-016.md",
+              "help": {
+                "text": "EXM-F-016: A destructive principal and its forgery path both exist: the combined finding \"this identity can wipe N devices and can also supply its own approval\". What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-016.md",
+                "markdown": "**EXM-F-016**: A destructive principal and its forgery path both exist: the combined finding \"this identity can wipe N devices and can also supply its own approval\"\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-016.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-001",
+              "shortDescription": {
+                "text": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection"
+              },
+              "fullDescription": {
+                "text": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md",
+              "help": {
+                "text": "EXM-R-001: Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md",
+                "markdown": "**EXM-R-001**: Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-002",
+              "shortDescription": {
+                "text": "App-only identity holds a destructive capability (no human sign-in needed)"
+              },
+              "fullDescription": {
+                "text": "App-only identity holds a destructive capability (no human sign-in needed)"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md",
+              "help": {
+                "text": "EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed). What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md",
+                "markdown": "**EXM-R-002**: App-only identity holds a destructive capability (no human sign-in needed)\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-004",
+              "shortDescription": {
+                "text": "Personal devices fall inside a destructive blast radius"
+              },
+              "fullDescription": {
+                "text": "Personal devices fall inside a destructive blast radius"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md",
+              "help": {
+                "text": "EXM-R-004: Personal devices fall inside a destructive blast radius. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md",
+                "markdown": "**EXM-R-004**: Personal devices fall inside a destructive blast radius\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-005",
+              "shortDescription": {
+                "text": "Standing (non-PIM) Global Admin / Intune Admin assignments"
+              },
+              "fullDescription": {
+                "text": "Standing (non-PIM) Global Admin / Intune Admin assignments"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md",
+              "help": {
+                "text": "EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md",
+                "markdown": "**EXM-R-005**: Standing (non-PIM) Global Admin / Intune Admin assignments\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "EXM-F-016",
+          "level": "error",
+          "message": {
+            "text": "hal@forged.bluebook.test can wipe 40 of 100 devices (0 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "hal@forged.bluebook.test",
+                  "fullyQualifiedName": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ab2957d4f1cfcb5d41bdd184c62f91ca"
+          },
+          "properties": {
+            "devices": 40,
+            "path": "hal@forged.bluebook.test -MemberOf-> Ops-Wipe -HasIntuneRole-> BlueBook Remote Wipe",
+            "personal": 0,
+            "principal": "hal@forged.bluebook.test",
+            "principalKind": "User",
+            "score": 48.7,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-F-016",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test can wipe 100 of 100 devices (10 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "89d86a5667a913520faf44ad84ca49dd"
+          },
+          "properties": {
+            "devices": 100,
+            "path": "nathan@forged.bluebook.test -HasEntraRole-> Global Administrator",
+            "personal": 10,
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "score": 75,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-F-012",
+          "level": "error",
+          "message": {
+            "text": "hal@forged.bluebook.test can create a user (create_user through User Administrator) and add it to the approver group MAA-Approvers (add_group_member through User Administrator). That account can approve hal@forged.bluebook.test's own requests for: Scripts need approval, Wipe needs approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "hal@forged.bluebook.test",
+                  "fullyQualifiedName": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "15c008fd63ac15f2ff625a792d210d8a"
+          },
+          "properties": {
+            "principal": "hal@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "critical",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-012",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test can create a user (create_user through Global Administrator) and add it to the approver group App-Approvers (add_role_assignable_group_member through Global Administrator). That account can approve nathan@forged.bluebook.test's own requests for: Apps need approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7a09bb35014fd08a3fec3db216ad0044"
+          },
+          "properties": {
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "critical",
+            "target": "App-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-012",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test can create a user (create_user through Global Administrator) and add it to the approver group MAA-Approvers (add_group_member through Global Administrator). That account can approve nathan@forged.bluebook.test's own requests for: Scripts need approval, Wipe needs approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6d3859cae268b13d22360c05a16cbc05"
+          },
+          "properties": {
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "critical",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cd0abefa05ed6d9e8a083cae06ac2a80"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 100,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch can wipe 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "480a0e9722a9a3cc5ce681c8edf7c99e"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 100,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "hal@forged.bluebook.test can retire 40 of 100 devices (40.0%), 0 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "hal@forged.bluebook.test",
+                  "fullyQualifiedName": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0f6a9305c8eddae4f107e0596c6111a5"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 40,
+            "path": "hal@forged.bluebook.test -MemberOf-> Ops-Wipe -HasIntuneRole-> BlueBook Remote Wipe",
+            "personal": 0,
+            "principal": "hal@forged.bluebook.test",
+            "principalKind": "User",
+            "score": 63.7,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test can delete 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7b2071cd3d13d2a104f466795043beca"
+          },
+          "properties": {
+            "capability": "delete",
+            "devices": 100,
+            "path": "nathan@forged.bluebook.test -HasEntraRole-> Global Administrator",
+            "personal": 10,
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "954b745e069f28c75220a7f89e1eb77a"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 100,
+            "path": "nathan@forged.bluebook.test -HasEntraRole-> Global Administrator",
+            "personal": 10,
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1fe2f2dbf4da6ad427f8c18c4f19683f"
+          },
+          "properties": {
+            "capability": "delete",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8104c0a1ece0f694c38a90fe07ac5870"
+          },
+          "properties": {
+            "capability": "retire",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-004",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers change_rbac. 1 principal can change Intune roles and role assignments without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9335ed19ec32e4eb5af8889127531a17"
+          },
+          "properties": {
+            "capability": "change_rbac",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-006",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch is excluded from the access policy Wipe needs approval, so its app-only calls bypass approval for wipe. It can wipe 100 devices (10 personal) app-only with no approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5c0a6086b4fc0a4a8e0e70f1c19890f7"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 100,
+            "personal": 10,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "severity": "high",
+            "target": "Wipe needs approval"
+          }
+        },
+        {
+          "ruleId": "EXM-F-007",
+          "level": "error",
+          "message": {
+            "text": "Script access policies (Scripts need approval) cover Windows platform scripts, as Microsoft documents. Not proven covered: Remediations (coverage unverified, see V-022); macOS shell scripts (not listed: Microsoft says the policy applies to devices that run Windows, see V-022). 2 principals can use these channels without a documented approval step."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d05d09b76701113950f3012a0702d2bc"
+          },
+          "properties": {
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-010",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Group Sync is not an approver but can add members to the approver group MAA-Approvers (add_group_member through GroupMember.ReadWrite.All). The group approves: Scripts need approval, Wipe needs approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Group Sync",
+                  "fullyQualifiedName": "e2ff5c50-0ff8-564a-a5c5-17b42da4c752",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b85431bfa4d59bd8709bd46410c62744"
+          },
+          "properties": {
+            "principal": "BlueBook Group Sync",
+            "principalKind": "ServicePrincipal",
+            "severity": "high",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-010",
+          "level": "error",
+          "message": {
+            "text": "gina@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through Groups Administrator). The group approves: Scripts need approval, Wipe needs approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "gina@forged.bluebook.test",
+                  "fullyQualifiedName": "87c6b46b-7e07-544d-ad29-ada1b47e962f",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "84d0244428dd0cb73504c47c8ad76362"
+          },
+          "properties": {
+            "principal": "gina@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "high",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-010",
+          "level": "error",
+          "message": {
+            "text": "hal@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through User Administrator). The group approves: Scripts need approval, Wipe needs approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "hal@forged.bluebook.test",
+                  "fullyQualifiedName": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "efb2d481112284d207477cf449052b66"
+          },
+          "properties": {
+            "principal": "hal@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "high",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-010",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test is not an approver but can add members to the approver group App-Approvers (add_role_assignable_group_member through Global Administrator). The group approves: Apps need approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7088c31f49f02e9f0497e1ad6830fa93"
+          },
+          "properties": {
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "high",
+            "target": "App-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-010",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through Global Administrator). The group approves: Scripts need approval, Wipe needs approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "96a14161c7aed276949a407b5a99ffb1"
+          },
+          "properties": {
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "high",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-010",
+          "level": "error",
+          "message": {
+            "text": "oscar@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (group owner). The group approves: Scripts need approval, Wipe needs approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "oscar@forged.bluebook.test",
+                  "fullyQualifiedName": "119b99b8-50af-58f9-a25d-fbbc38e95967",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0240d9ec1abbb127a9c99a9d7d9ea662"
+          },
+          "properties": {
+            "principal": "oscar@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "high",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-014",
+          "level": "error",
+          "message": {
+            "text": "ben@forged.bluebook.test approves for MAA-Approvers but has no phishing-resistant method registered (registered: microsoftAuthenticatorPush, softwareOneTimePasscode). A phished approver is a forged second key."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ben@forged.bluebook.test",
+                  "fullyQualifiedName": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3d5c931e31582aa60d3092c7e43e02a2"
+          },
+          "properties": {
+            "principal": "ben@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "high",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-R-002",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 100 devices (10 personal) without signing in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3a4afcc5d5002831e648b3778f1306de"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 100,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-002",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch is an app-only identity. Anyone holding its credentials can wipe 100 devices (10 personal) without signing in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b2519ded8f91b0f7a98db0c36ff53f9f"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 100,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "eb78185be098b4d4e7f949f13587054c"
+          },
+          "properties": {
+            "devices": 100,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5ca12ea9ed48efe0e9d1f2236c4e608b"
+          },
+          "properties": {
+            "devices": 100,
+            "path": "nathan@forged.bluebook.test -HasEntraRole-> Global Administrator",
+            "personal": 10,
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-005",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "29e0d1bc0a88b8cc20defc6db30328e3"
+          },
+          "properties": {
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "role": "Global Administrator",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-011",
+          "level": "warning",
+          "message": {
+            "text": "The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 6 principals can add members today."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ee22a4ddde9bffa10237106d01a4ea05"
+          },
+          "properties": {
+            "principalKind": "Group",
+            "severity": "medium",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-013",
+          "level": "warning",
+          "message": {
+            "text": "uma@forged.bluebook.test is PIM-eligible for User Administrator. After activation it can add members to the approver group MAA-Approvers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "uma@forged.bluebook.test",
+                  "fullyQualifiedName": "eed462ef-a089-5356-84ec-3e5680c170b7",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "08736730566125a00429e8da002e8ec8"
+          },
+          "properties": {
+            "principal": "uma@forged.bluebook.test",
+            "principalKind": "User",
+            "role": "User Administrator",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "EXM-F-015",
+          "level": "warning",
+          "message": {
+            "text": "The approver group App-Approvers has 1 enabled human approver among its direct members. An approver can't approve their own request, so requests for Apps need approval can stall, and whoever adds the next member decides who approves."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "890a250d284ec10cbc60e7f6d8c7f779"
+          },
+          "properties": {
+            "principalKind": "Group",
+            "severity": "medium",
+            "target": "App-Approvers"
+          }
+        }
+      ],
+      "properties": {
+        "fleet": {
+          "devices": 100,
+          "personal": 10
+        },
+        "notice": "Read-only. No changes were made to your tenant.",
+        "snapshot": "bluebook-forged-key.exm.db",
+        "snapshotHash": "9e7212ba50a9a1e4e56d27471567ef7fccda9be28d2ed2aa8e9fcb04bb81da8e",
+        "threshold": 10
+      }
+    }
+  ]
+}
