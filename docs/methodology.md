@@ -239,3 +239,40 @@ Administrator. That role holds `create_user` and `add_group_member`, and
 MAA-Approvers is not role-assignable. hal can create an account, add it to
 MAA-Approvers and approve his own wipe of 40 devices: EXM-F-012 and
 EXM-F-016.
+
+## 7. Reports
+
+Every report format renders the same analysis (ADR-010).
+
+**Doomsday list.** One row for each principal that can reach at least one
+device with any capability, by any path.
+
+| Column | Meaning |
+|---|---|
+| Score | The principal's highest path score over every capability (section 5) |
+| Devices, personal | The union of devices it can reach with any capability |
+| Brake | The top path's MAA protection: `none`, `maa`, or `forgeable` when the principal can forge approval for a covering policy (EXM-F-016 rule) |
+| 2nd key | `forge`: it can create an approver (EXM-F-012). `add`: it can add members to an approver group it is not in (EXM-F-010) |
+
+Rows sort by score, then devices, then name. The terminal shows the top
+10.
+
+**Coverage matrix.** One row per capability, with the number of
+principals that hold it directly over at least one device.
+
+| Status | Meaning |
+|---|---|
+| `covered` | An access policy covers it, as Microsoft documents |
+| `unproven` | A policy might cover it, but this is not documented. No protection credit (EXM-F-007, ADR-009) |
+| `none` | No access policy covers it |
+
+**Order.** EXM-F-016 comes first, then findings by severity, then by ID.
+
+**Exit codes.**
+
+| Code | Meaning |
+|---|---|
+| 0 | No finding at or above `--fail-on` (default `none`) |
+| 1 | Findings at or above `--fail-on` |
+| 2 | Usage error |
+| 3 | Partial collection. This wins over 1, because the report is missing data |

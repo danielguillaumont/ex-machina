@@ -9,6 +9,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- The analysis now stores a doomsday list (every principal that can reach
+  a device, by best path score, with its MAA brake and second-key
+  ability), a Four Eyes coverage matrix and the failed or skipped
+  collectors, for the reports (ADR-010).
 - EXM-F-007 "Script approval gap": names the script channels a script
   access policy is not proven to cover.
 - `docs/findings-wording.md`: every finding's title, severity and example

@@ -156,17 +156,22 @@ func (d *deriver) paths(p *reach.Principal, c model.Capability, keep func(reach.
 		if !keep(rp) {
 			continue
 		}
-		path := Path{Capability: string(c), Devices: rp.DeviceCount, Personal: rp.Personal, Hops: rp.Hops,
-			RequiresPIMActivation: rp.RequiresPIMActivation, RequiresHumanSignIn: rp.RequiresHumanSignIn,
-			Standing: rp.Standing, ProtectedBy: append([]string{}, rp.ProtectedBy...), Score: rp.Score}
-		for _, s := range rp.Steps {
-			path.Steps = append(path.Steps, Step{Kind: string(s.Kind), From: s.From, FromName: d.name(s.From),
-				To: s.To, ToName: d.name(s.To), Via: s.Via})
-		}
-		out = append(out, path)
+		out = append(out, d.path(rp))
 		best = max(best, rp.Score)
 	}
 	return out, best
+}
+
+// path converts a reach.Path, resolving node names.
+func (d *deriver) path(rp reach.Path) Path {
+	path := Path{Capability: string(rp.Capability), Devices: rp.DeviceCount, Personal: rp.Personal, Hops: rp.Hops,
+		RequiresPIMActivation: rp.RequiresPIMActivation, RequiresHumanSignIn: rp.RequiresHumanSignIn,
+		Standing: rp.Standing, ProtectedBy: append([]string{}, rp.ProtectedBy...), Score: rp.Score}
+	for _, s := range rp.Steps {
+		path.Steps = append(path.Steps, Step{Kind: string(s.Kind), From: s.From, FromName: d.name(s.From),
+			To: s.To, ToName: d.name(s.To), Via: s.Via})
+	}
+	return path
 }
 
 func direct(rp reach.Path) bool    { return !rp.Escalation }
