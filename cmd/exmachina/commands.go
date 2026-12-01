@@ -12,20 +12,6 @@ import (
 // implementation; the command tree and flags are fixed here so that the CLI
 // surface in BUILD_PLAN.md §1.12 is visible from M0.
 
-func newCollectCmd(_ *globalOptions) *cobra.Command {
-	var out string
-	cmd := &cobra.Command{
-		Use:   "collect",
-		Short: "Collect a read-only snapshot of Entra and Intune into a .exm.db file",
-		Args:  cobra.NoArgs,
-		RunE: func(_ *cobra.Command, _ []string) error {
-			return errNotImplemented("M3")
-		},
-	}
-	cmd.Flags().StringVar(&out, "out", "tenant.exm.db", "snapshot path (must end in .exm.db)")
-	return cmd
-}
-
 func newAnalyzeCmd(_ *globalOptions) *cobra.Command {
 	return &cobra.Command{
 		Use:   "analyze <snapshot.exm.db>",

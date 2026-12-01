@@ -2,6 +2,7 @@ package endpoints
 
 import (
 	"net/http"
+	"os"
 	"strings"
 	"testing"
 
@@ -43,6 +44,21 @@ func TestEveryEndpointIsReadOnlyAndSourced(t *testing.T) {
 		}
 		if err := graphhttp.CheckRequest(req); err != nil {
 			t.Errorf("%s refused: %v", url, err)
+		}
+	}
+}
+
+// TestPermissionsDocListsEveryEndpoint keeps docs/permissions.md in step with
+// the calls the collectors actually make.
+func TestPermissionsDocListsEveryEndpoint(t *testing.T) {
+	raw, err := os.ReadFile("../../docs/permissions.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := string(raw)
+	for _, e := range All() {
+		if !strings.Contains(doc, "`"+e.Path+"`") {
+			t.Errorf("docs/permissions.md does not list %s", e.Path)
 		}
 	}
 }

@@ -1,0 +1,89 @@
+# Permissions
+
+Ex Machina only reads. Its HTTP client refuses every request except `GET` and
+read-only `$batch` (ADR-002). Even so, grant the collecting identity only read
+permissions. `exmachina auth check` shows what a token holds, and `collect`
+warns (EXM-R-008) if any of them can write.
+
+Permission facts below come from the Microsoft Graph API reference pages,
+checked 2026-12-01. Detail and sources: `docs/research/graph-endpoints.md`.
+
+## Recommended set
+
+Application permissions on Microsoft Graph, with admin consent:
+
+| Permission | Required | Why |
+|---|---|---|
+| `Directory.Read.All` | yes | Users, groups, members, owners, Entra devices, delegated grants. `oauth2PermissionGrants` lists it as least privileged, so it also covers the rest. |
+| `Application.Read.All` | yes | Service principals, app registrations, their owners, and Microsoft Graph app permission grants (`appRoleAssignedTo`). |
+| `RoleManagement.Read.Directory` | yes | Entra role definitions, role assignments and PIM schedule instances. |
+| `DeviceManagementRBAC.Read.All` | yes | Intune role definitions, role assignments, scope tags and Multi Admin Approval policies. |
+| `DeviceManagementManagedDevices.Read.All` | yes | Intune managed devices (owner type, scope tags, Entra device ID). |
+| `AuditLog.Read.All` | optional | Authentication methods report (MFA registration of MAA approvers). Needs Entra ID P1 or P2. |
+| `AgentIdentity.Read.All` | optional | Lists Entra Agent ID identities. Without it, agents are still recognized by their `@odata.type`. |
+
+Not needed in Session 1: `DeviceManagementConfiguration.Read.All`. No
+collector reads configuration profiles, scripts or apps yet. It will be listed
+here when one does.
+
+Optional collectors that get `403` are recorded as `skipped` and the run still
+succeeds. A required collector that fails makes the run partial (exit code 3),
+and the report names it.
+
+PIM data needs Entra ID P2. Without it, `entra_pim` is skipped and eligible
+role assignments are not visible. The report says so.
+
+## Per collector
+
+`v1.0` and `beta` are the Graph API versions. Intune RBAC scope fields, scope
+tags, device scope tags and MAA exist only in `beta`.
+
+| Collector | Endpoint | Version | Least-privileged permission (from the API page) |
+|---|---|---|---|
+| `users` | `/users` | v1.0 | `User.Read.All` |
+| `maa` | `/deviceManagement/operationApprovalPolicies` | beta | `DeviceManagementRBAC.Read.All` |
+| `groups` | `/groups` | v1.0 | `Group.Read.All` (the page lists a ReadWrite permission first; see research §2a) |
+| `groups` | `/groups/{id}/transitiveMembers` | v1.0 | `GroupMember.ReadBasic.All` |
+| `groups` | `/groups/{id}/members` (MAA approver groups only) | v1.0 | `GroupMember.Read.All` |
+| `groups` | `/groups/{id}/owners` | v1.0 | `GroupMember.Read.All` |
+| `agent_identities` | `/servicePrincipals/microsoft.graph.agentIdentity` | v1.0 | `AgentIdentity.Read.All` |
+| `apps` | `/servicePrincipals` | v1.0 | `Application.Read.All` |
+| `apps` | `/servicePrincipals/{id}/owners` | v1.0 | `Application.Read.All` |
+| `apps` | `/applications` | v1.0 | `Application.Read.All` |
+| `apps` | `/applications/{id}/owners` | v1.0 | `Application.Read.All` |
+| `apps` | `/servicePrincipals(appId='00000003-0000-0000-c000-000000000000')` | v1.0 | `Application.Read.All` |
+| `apps` | `/servicePrincipals/{id}/appRoleAssignedTo` | v1.0 | `Application.Read.All` |
+| `oauth_grants` | `/oauth2PermissionGrants` | v1.0 | `Directory.Read.All` |
+| `entra_pim` | `/roleManagement/directory/roleAssignmentScheduleInstances` | v1.0 | `RoleAssignmentSchedule.Read.Directory` (or `RoleManagement.Read.Directory`) |
+| `entra_pim` | `/roleManagement/directory/roleEligibilityScheduleInstances` | v1.0 | `RoleEligibilitySchedule.Read.Directory` (or `RoleManagement.Read.Directory`) |
+| `entra_roles` | `/roleManagement/directory/roleDefinitions` | v1.0 | `RoleManagement.Read.Directory` |
+| `entra_roles` | `/roleManagement/directory/roleAssignments` | v1.0 | `RoleManagement.Read.Directory` |
+| `intune_rbac` | `/deviceManagement/roleDefinitions` | beta | `DeviceManagementRBAC.Read.All` |
+| `intune_rbac` | `/deviceManagement/roleDefinitions/{id}/roleAssignments` | beta | `DeviceManagementRBAC.Read.All` |
+| `intune_rbac` | `/deviceManagement/roleAssignments` | beta | `DeviceManagementRBAC.Read.All` |
+| `scope_tags` | `/deviceManagement/roleScopeTags` | beta | `DeviceManagementRBAC.Read.All` |
+| `devices` | `/deviceManagement/managedDevices` | beta | `DeviceManagementManagedDevices.Read.All` |
+| `entra_devices` | `/devices` | v1.0 | `Device.Read.All` |
+| `auth_methods` | `/reports/authenticationMethods/userRegistrationDetails` | v1.0 | `AuditLog.Read.All` |
+
+Why one call to `appRoleAssignedTo` instead of `appRoleAssignments` per service
+principal: it lists every app permission granted on Microsoft Graph in one
+paged read, so the cost does not grow with the number of apps.
+
+## What is never collected
+
+- Secret or certificate values. Only the number of credentials on each app.
+- Device data beyond what scoping needs: name, OS, owner type, scope tags,
+  enrollment type, Entra device ID and primary user ID.
+- Sign-in logs, audit logs or mailbox data.
+
+## Setting up an identity
+
+1. Create an app registration in the tenant you administer.
+2. Add the required application permissions above and grant admin consent.
+3. Upload a certificate. Ex Machina does not support client secrets.
+4. Check it: `exmachina auth check --auth cert --tenant <tenant-id> --client-id <app-id> --cert <cert.pfx>`.
+
+Alternatively, use `--auth devicecode` or `--auth azcli` with a user who
+holds a read-only role, such as Global Reader. Delegated tokens see only what
+that user can see.

@@ -9,6 +9,14 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `exmachina collect [--out file.exm.db] [--replay dir]`: collects into a new
+  snapshot, records the collecting token's audit, seals the content hash,
+  warns on write permissions (EXM-R-008), and exits 3 when collection is
+  partial. `--replay` reads a fixture directory with no network.
+- `docs/permissions.md`: the five required and two optional read
+  permissions, and the least-privileged permission for every endpoint, with a
+  test that keeps it in step with the endpoint list.
+- Fixture `token-audit.json` now has the same shape as a live token audit.
 - M3 collectors (`internal/collect`): users, groups (transitive members,
   owners, direct members of MAA approver groups), service principals and
   apps with owners, Microsoft Graph app permissions, delegated grants, Entra

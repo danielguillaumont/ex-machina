@@ -39,3 +39,15 @@ func IsReadOnlyPermission(name string) bool {
 	}
 	return readOnlyOperations[parts[1]]
 }
+
+// WritePermissionsOf returns the permissions in perms that are not provably
+// read-only, in their original order.
+func WritePermissionsOf(perms []string) []string {
+	var out []string
+	for _, p := range perms {
+		if !IsReadOnlyPermission(p) {
+			out = append(out, p)
+		}
+	}
+	return out
+}
