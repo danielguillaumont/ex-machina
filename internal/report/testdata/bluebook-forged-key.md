@@ -1,0 +1,167 @@
+# Ex Machina report
+
+> When your defense turns on you.
+
+| | |
+|---|---|
+| Snapshot | `bluebook-forged-key.exm.db` |
+| Content hash | `9e7212ba50a9a1e4e56d27471567ef7fccda9be28d2ed2aa8e9fcb04bb81da8e` |
+| Collected | 2026-12-01T00:00:00Z |
+| Fleet | 100 devices, 10 personal |
+| EXM-R-001 threshold | 10% of the fleet |
+| Tool | exmachina v0.0.0-test |
+| Findings | 30 (critical 10, high 17, medium 3, low 0) |
+
+## The second key can be forged
+
+- **hal@forged.bluebook.test** ([EXM-F-016](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-016.md)): hal@forged.bluebook.test can wipe 40 of 100 devices (0 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021).
+- **nathan@forged.bluebook.test** ([EXM-F-016](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-016.md)): nathan@forged.bluebook.test can wipe 100 of 100 devices (10 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021).
+
+## Doomsday list
+
+Every principal that can reach a managed device, by its highest path score. Brake is the top path's MAA protection; 2nd key says whether it can forge (`forge`) or add (`add`) an approver.
+
+| # | Score | Principal | Devices | Personal | Brake | 2nd key | Capabilities | Top path |
+|---:|---:|---|---:|---:|---|---|---|---|
+| 1 | 100.0 | BlueBook Autopatch | 100 | 10 | none | - | wipe, retire, run_remediation | wipe: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph |
+| 2 | 90.0 | nathan@forged.bluebook.test | 100 | 10 | none | forge | wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac | retire: nathan@forged.bluebook.test → HasEntraRole → Global Administrator |
+| 3 | 63.7 | hal@forged.bluebook.test | 40 | 0 | none | forge | wipe, retire | retire: hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe |
+
+## Four Eyes coverage
+
+Multi Admin Approval access policies per capability. `unproven` gets no protection credit (EXM-F-007).
+
+| Capability | Status | Holders | Policies | Not documented | Excluded apps |
+|---|---|---:|---|---|---|
+| wipe | covered | 3 | Wipe needs approval | - | BlueBook Autopatch |
+| retire | none | 3 | - | - | - |
+| delete | none | 1 | - | - | - |
+| Windows platform scripts | covered | 1 | Scripts need approval | - | - |
+| Remediations | unproven | 2 | - | Scripts need approval | - |
+| macOS shell scripts | unproven | 1 | - | Scripts need approval | - |
+| apps | covered | 1 | Apps need approval | - | - |
+| Intune RBAC | none | 1 | - | - | - |
+
+## Findings
+
+### EXM-F-016: A destructive principal and its forgery path both exist: the combined finding "this identity can wipe N devices and can also supply its own approval"
+
+Severity **critical**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-016.md).
+
+- hal@forged.bluebook.test can wipe 40 of 100 devices (0 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021).
+  - Path: hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe
+- nathan@forged.bluebook.test can wipe 100 of 100 devices (10 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021).
+  - Path: nathan@forged.bluebook.test → HasEntraRole → Global Administrator
+
+### EXM-F-012: A principal can create a new account and make it an approver (for example Global Admin or User Administrator plus a membership path). This is the "attacker brings their own second key" path
+
+Severity **critical**, 3 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-012.md).
+
+- hal@forged.bluebook.test can create a user (create_user through User Administrator) and add it to the approver group MAA-Approvers (add_group_member through User Administrator). That account can approve hal@forged.bluebook.test's own requests for: Scripts need approval, Wipe needs approval.
+- nathan@forged.bluebook.test can create a user (create_user through Global Administrator) and add it to the approver group App-Approvers (add_role_assignable_group_member through Global Administrator). That account can approve nathan@forged.bluebook.test's own requests for: Apps need approval.
+- nathan@forged.bluebook.test can create a user (create_user through Global Administrator) and add it to the approver group MAA-Approvers (add_group_member through Global Administrator). That account can approve nathan@forged.bluebook.test's own requests for: Scripts need approval, Wipe needs approval.
+
+### EXM-R-001: Principal can wipe / retire / delete \>= threshold % of fleet with no MAA protection
+
+Severity **critical**, 5 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md).
+
+- BlueBook Autopatch can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
+  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+- BlueBook Autopatch can wipe 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers wipe.
+  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+- hal@forged.bluebook.test can retire 40 of 100 devices (40.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.
+  - Path: hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe
+- nathan@forged.bluebook.test can delete 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete.
+  - Path: nathan@forged.bluebook.test → HasEntraRole → Global Administrator
+- nathan@forged.bluebook.test can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
+  - Path: nathan@forged.bluebook.test → HasEntraRole → Global Administrator
+
+### EXM-F-001: No MAA policy covers device wipe / retire / delete
+
+Severity **high**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md).
+
+- No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval.
+- No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval.
+
+### EXM-F-004: No MAA policy covers Intune RBAC role changes
+
+Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md).
+
+- No Multi Admin Approval access policy covers change_rbac. 1 principal can change Intune roles and role assignments without a second administrator's approval.
+
+### EXM-F-006: MAA policy has exclusions (list each excluded object and what it bypasses)
+
+Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-006.md).
+
+- BlueBook Autopatch is excluded from the access policy Wipe needs approval, so its app-only calls bypass approval for wipe. It can wipe 100 devices (10 personal) app-only with no approval.
+
+### EXM-F-007: Script approval gap: some script channels are not proven to be covered
+
+Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-007.md).
+
+- Script access policies (Scripts need approval) cover Windows platform scripts, as Microsoft documents. Not proven covered: Remediations (coverage unverified, see V-022); macOS shell scripts (not listed: Microsoft says the policy applies to devices that run Windows, see V-022). 2 principals can use these channels without a documented approval step.
+
+### EXM-F-010: A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`
+
+Severity **high**, 6 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md).
+
+- BlueBook Group Sync is not an approver but can add members to the approver group MAA-Approvers (add_group_member through GroupMember.ReadWrite.All). The group approves: Scripts need approval, Wipe needs approval.
+- gina@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through Groups Administrator). The group approves: Scripts need approval, Wipe needs approval.
+- hal@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through User Administrator). The group approves: Scripts need approval, Wipe needs approval.
+- nathan@forged.bluebook.test is not an approver but can add members to the approver group App-Approvers (add_role_assignable_group_member through Global Administrator). The group approves: Apps need approval.
+- nathan@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through Global Administrator). The group approves: Scripts need approval, Wipe needs approval.
+- oscar@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (group owner). The group approves: Scripts need approval, Wipe needs approval.
+
+### EXM-F-014: Approvers without phishing-resistant MFA registered (when `auth_methods` is available)
+
+Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-014.md).
+
+- ben@forged.bluebook.test approves for MAA-Approvers but has no phishing-resistant method registered (registered: microsoftAuthenticatorPush, softwareOneTimePasscode). A phished approver is a forged second key.
+
+### EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)
+
+Severity **high**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md).
+
+- BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 100 devices (10 personal) without signing in.
+  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+- BlueBook Autopatch is an app-only identity. Anyone holding its credentials can wipe 100 devices (10 personal) without signing in.
+  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+
+### EXM-R-004: Personal devices fall inside a destructive blast radius
+
+Severity **high**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md).
+
+- BlueBook Autopatch can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees' own data.
+  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+  - 1 more path in the JSON report.
+- nathan@forged.bluebook.test can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees' own data.
+  - Path: nathan@forged.bluebook.test → HasEntraRole → Global Administrator
+  - 5 more paths in the JSON report.
+
+### EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments
+
+Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md).
+
+- nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.
+
+### EXM-F-011: Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership
+
+Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-011.md).
+
+- The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 6 principals can add members today.
+
+### EXM-F-013: A principal is PIM-eligible for a role that grants approver membership or MAA policy management
+
+Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-013.md).
+
+- uma@forged.bluebook.test is PIM-eligible for User Administrator. After activation it can add members to the approver group MAA-Approvers.
+
+### EXM-F-015: Approver group has fewer than 2 enabled human members (operational and safety risk)
+
+Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-015.md).
+
+- The approver group App-Approvers has 1 enabled human approver among its direct members. An approver can't approve their own request, so requests for Apps need approval can stall, and whoever adds the next member decides who approves.
+
+---
+
+[Methodology](https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md). Read-only. No changes were made to your tenant.
