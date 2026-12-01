@@ -75,6 +75,16 @@ func loadReport(ctx context.Context, opts *globalOptions, path string, threshold
 		return nil, withCode(exitUsage, err)
 	}
 	defer func() { _ = st.Close() }()
+	a, err := currentAnalysis(ctx, opts, st, thresholdSet)
+	if err != nil {
+		return nil, err
+	}
+	return reportFor(ctx, st, a)
+}
+
+// currentAnalysis returns the stored analysis when this build wrote it with
+// the same threshold, and analyzes the snapshot otherwise.
+func currentAnalysis(ctx context.Context, opts *globalOptions, st *store.Store, thresholdSet bool) (*findings.Analysis, error) {
 	a, err := storedAnalysis(ctx, st)
 	if err != nil {
 		return nil, err
@@ -87,7 +97,7 @@ func loadReport(ctx context.Context, opts *globalOptions, path string, threshold
 			_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", w)
 		}
 	}
-	return reportFor(ctx, st, a)
+	return a, nil
 }
 
 // storedAnalysis returns the analysis stored in st if this build wrote it

@@ -57,6 +57,11 @@ writes any format again. JSON follows the versioned schema
 [`schemas/report.v1.json`](schemas/report.v1.json), and SARIF 2.1.0 is for
 GitHub code scanning.
 
+`exmachina export opengraph <snapshot>` writes BloodHound OpenGraph JSON.
+It needs BloodHound CE v8.0.0+ on PostgreSQL. See
+[`docs/bloodhound.md`](docs/bloodhound.md) for upload steps and Cypher
+queries.
+
 Exit codes: 0 no findings at or above `--fail-on` (default `none`), 1
 findings at or above it, 2 usage or auth error, 3 partial collection. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
 
