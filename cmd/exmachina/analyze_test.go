@@ -31,7 +31,7 @@ func TestAnalyzeStoresFindingsAndKeepsHash(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("analyze: exit %d: %s", code, stderr)
 	}
-	for _, want := range []string{"fleet:    300 devices, 20 personal", "findings: 31 (critical 15, high 16, medium 0, low 0)",
+	for _, want := range []string{"fleet:    300 devices, 20 personal", "findings: 38 (critical 15, high 21, medium 2, low 0)",
 		"EXM-R-001   15  Principal can wipe", readOnlyFooter} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout has no %q:\n%s", want, stdout)
@@ -52,7 +52,7 @@ func TestAnalyzeStoresFindingsAndKeepsHash(t *testing.T) {
 	if err := json.Unmarshal(raw, &a); err != nil {
 		t.Fatal(err)
 	}
-	if a.Version != findings.AnalysisVersion || a.SnapshotHash != hash || len(a.Findings) != 31 || a.Threshold != 10 || a.AnalyzedAt == "" {
+	if a.Version != findings.AnalysisVersion || a.SnapshotHash != hash || len(a.Findings) != 38 || a.Threshold != 10 || a.AnalyzedAt == "" {
 		t.Errorf("stored analysis: version %d, hash %s, %d findings, threshold %v, at %q", a.Version, a.SnapshotHash, len(a.Findings), a.Threshold, a.AnalyzedAt)
 	}
 	if after, err := st.Hash(ctx); err != nil || after != hash {
@@ -109,7 +109,7 @@ func TestVerifyAll(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("exit %d:\n%s\n%s", code, stdout, stderr)
 	}
-	for _, want := range []string{"PASS bluebook-small (31 findings)", "PASS bluebook-scoped (22 findings)", "PASS bluebook-forged-key (10 findings)"} {
+	for _, want := range []string{"PASS bluebook-small (38 findings)", "PASS bluebook-scoped (29 findings)", "PASS bluebook-forged-key (14 findings)"} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout has no %q:\n%s", want, stdout)
 		}
@@ -135,8 +135,8 @@ func TestVerifyFailsOnWrongAnswerKey(t *testing.T) {
 	if code != exitFindings {
 		t.Errorf("exit %d, want %d", code, exitFindings)
 	}
-	for _, want := range []string{"FAIL", "EXM-R-001|jay@bluebook.test|wipe|: devices = 95, want 94",
-		"not in the answer key: EXM-R-005|kyoko@bluebook.test||Intune Administrator"} {
+	for _, want := range []string{"FAIL", "EXM-R-001|jay@bluebook.test|wipe||: devices = 95, want 94",
+		"not in the answer key: EXM-R-005|kyoko@bluebook.test||Intune Administrator|"} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout has no %q:\n%s", want, stdout)
 		}

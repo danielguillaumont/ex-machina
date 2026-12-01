@@ -20,7 +20,18 @@ Reach findings are in [ADR-006](../adr/006-reach-findings.md) and
 
 ## Four Eyes (can the MAA second key be forged)
 
-The EXM-F findings arrive with the Four Eyes milestone (M5).
+Every Four Eyes finding is **modelled**: it follows from the documented
+permission model, not from a lab test. The rules are in
+[ADR-008](../adr/008-four-eyes-model.md).
+
+| ID | Severity | Finding |
+|---|---|---|
+| [EXM-F-001](EXM-F-001.md) | high | No MAA policy covers device wipe / retire / delete |
+| [EXM-F-002](EXM-F-002.md) | high | No MAA policy covers scripts |
+| [EXM-F-003](EXM-F-003.md) | high | No MAA policy covers apps |
+| [EXM-F-004](EXM-F-004.md) | medium | No MAA policy covers Intune RBAC role changes |
+| [EXM-F-005](EXM-F-005.md) | medium | No MAA policy protects MAA policy changes themselves |
+| [EXM-F-006](EXM-F-006.md) | high | MAA policy has exclusions (list each excluded object and what it bypasses) |
 
 ## Status values
 

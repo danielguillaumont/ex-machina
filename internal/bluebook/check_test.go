@@ -31,12 +31,12 @@ func TestCheck(t *testing.T) {
 		{ID: "EXM-R-002", Principal: "d", Capability: "wipe"},
 	}
 	want := []string{
-		"EXM-R-001|a|wipe|: devices = 11, want 10",
-		"EXM-R-004|b||: personal not reported, want 3",
-		"missing: EXM-R-005|a||Global Administrator",
-		"must not find: EXM-R-001|c|wipe|",
-		"not in the answer key: EXM-R-002|d|wipe|",
-		"reported twice: EXM-R-002|d|wipe|",
+		"EXM-R-001|a|wipe||: devices = 11, want 10",
+		"EXM-R-004|b|||: personal not reported, want 3",
+		"missing: EXM-R-005|a||Global Administrator|",
+		"must not find: EXM-R-001|c|wipe||",
+		"not in the answer key: EXM-R-002|d|wipe||",
+		"reported twice: EXM-R-002|d|wipe||",
 	}
 	if p := key.Check(got); !reflect.DeepEqual(p, want) {
 		t.Errorf("problems:\n got  %q\n want %q", p, want)

@@ -9,6 +9,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Four Eyes coverage findings EXM-F-001..006 (`internal/foureyes`): actions
+  with no MAA access policy, no policy at all, and apps excluded from a
+  policy with what they bypass. All are `status: modelled`. Findings carry
+  a `target` (group or policy), and answer keys match on it.
 - `bluebook-forged-key` fixture: MAA on wipe, scripts and apps, with
   forgeable approver groups, an excluded app and a PIM-eligible User
   Administrator. Its answer key covers Reach; Four Eyes entries follow with

@@ -57,13 +57,13 @@ func asExpectations(fs []Finding) []bluebook.Expectation {
 	var out []bluebook.Expectation
 	for _, f := range fs {
 		out = append(out, bluebook.Expectation{ID: f.ID, Principal: f.Principal, Capability: f.Capability, Role: f.Role,
-			Devices: f.Devices, Personal: f.Personal})
+			Target: f.Target, Devices: f.Devices, Personal: f.Personal})
 	}
 	return out
 }
 
-// TestAnswerKeys is the M4 gate at package level: every fixture's Reach
-// findings match its answer key exactly. `exmachina fixtures verify` runs
+// TestAnswerKeys is the answer-key gate at package level: every fixture's
+// Reach and Four Eyes findings match its answer key exactly. `exmachina fixtures verify` runs
 // the same check through replay and the store.
 func TestAnswerKeys(t *testing.T) {
 	dirs, err := bluebook.Dirs(fixturesRoot)
@@ -76,7 +76,7 @@ func TestAnswerKeys(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			got := derive(t, fixtureSnapshot(t, dir), key.Threshold)
+			got := Analyze(fixtureSnapshot(t, dir), mustCatalog(t), Options{Threshold: key.Threshold}).Findings
 			for _, p := range key.Check(asExpectations(got)) {
 				t.Error(p)
 			}

@@ -61,6 +61,15 @@ must_find:
   # The token used to collect this snapshot can write.
   - { id: EXM-R-008, principal: exmachina-reader }
 
+  # EXM-F-001..005: the tenant has no MAA access policy, so nothing is covered.
+  - { id: EXM-F-001, capability: wipe }
+  - { id: EXM-F-001, capability: retire }
+  - { id: EXM-F-001, capability: delete }
+  - { id: EXM-F-002, capability: run_script }
+  - { id: EXM-F-003, capability: deploy_app }
+  - { id: EXM-F-004, capability: change_rbac }
+  - { id: EXM-F-005 }
+
 must_not_find:
   - { id: EXM-R-001, principal: eve@scoped.bluebook.test, capability: wipe, note: empty intersection }
   - { id: EXM-R-004, principal: eve@scoped.bluebook.test, note: empty intersection }

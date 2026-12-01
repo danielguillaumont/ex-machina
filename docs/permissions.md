@@ -86,8 +86,9 @@ exclusions:
     note: patch automation                          # optional
 ```
 
-Copy the entries from each access policy's **Exclusions** tab in the Intune
-admin center. `collect` matches each entry to a collected policy. An unknown
+Copy the entries from the **Exclusions** step of each access policy in the
+Intune admin center (**Tenant administration** > **Multi Admin Approval** >
+**Access policies**). `collect` matches each entry to a collected policy. An unknown
 policy name, or a name shared by two policies, stops the collection, so an
 exclusion is never silently dropped. The exclusions are stored in the
 snapshot and counted in its hash.
