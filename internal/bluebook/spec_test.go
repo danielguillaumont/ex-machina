@@ -1,0 +1,158 @@
+package bluebook
+
+import (
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+)
+
+func TestExpand(t *testing.T) {
+	names, vals, err := Expand("BB-{0008..0011}")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"BB-0008", "BB-0009", "BB-0010", "BB-0011"}
+	if !reflect.DeepEqual(names, want) || vals[0] != "0008" {
+		t.Fatalf("got %v %v", names, vals)
+	}
+	names, _, _ = Expand("plain")
+	if !reflect.DeepEqual(names, []string{"plain"}) {
+		t.Fatalf("got %v", names)
+	}
+	for _, bad := range []string{"x{3..1}", "x{1..2}{3..4}"} {
+		if _, _, err := Expand(bad); err == nil {
+			t.Errorf("Expand(%q) accepted", bad)
+		}
+	}
+}
+
+func TestGUIDIsStableAndShaped(t *testing.T) {
+	a, b := guid("f", "user", "x"), guid("f", "user", "x")
+	if a != b {
+		t.Fatal("guid not deterministic")
+	}
+	if a == guid("f", "user", "y") || a == guid("g", "user", "x") {
+		t.Fatal("guid collides across keys or fixtures")
+	}
+	if len(a) != 36 || a[14] != '5' || !strings.ContainsAny(a[19:20], "89ab") {
+		t.Fatalf("guid %q is not version-5 shaped", a)
+	}
+}
+
+func TestAnswerKeyRejectsDuplicatesAndBadIDs(t *testing.T) {
+	dir := t.TempDir()
+	cases := map[string]string{
+		"dup": "fixture: x\nmust_find:\n  - {id: EXM-R-001, principal: a}\nmust_not_find:\n  - {id: EXM-R-001, principal: a}\n",
+		"id":  "fixture: x\nmust_find:\n  - {id: R-1, principal: a}\n",
+		"key": "fixture: x\nmust_find:\n  - {id: EXM-R-001, principal: a, devcies: 3}\n",
+	}
+	for name, body := range cases {
+		p := filepath.Join(dir, name+".yaml")
+		if err := os.WriteFile(p, []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := LoadAnswerKey(p); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+}
+
+func TestResolveRejectsBadSpecs(t *testing.T) {
+	base := "name: t\ndomain: t.test\napps:\n  - {key: graph, name: G, app_id: " + graphAppID + ", app_roles: [A.Read.All]}\n"
+	cases := map[string]string{
+		"unknown field":    base + "userz: []\n",
+		"duplicate key":    base + "users:\n  - {key: a}\n  - {key: a}\n",
+		"unknown member":   base + "groups:\n  - {key: g, members: [nobody]}\n",
+		"nesting cycle":    base + "groups:\n  - {key: g1, members: [g2]}\n  - {key: g2, members: [g1]}\n",
+		"unknown device":   base + "groups:\n  - {key: g, devices: [BB-1]}\n",
+		"unpublished perm": base + "  - {key: x, permissions: [Nope.ReadWrite.All]}\n",
+		"non-assignable":   base + "users:\n  - {key: u}\ngroups:\n  - {key: g}\nentra_roles:\n  - {key: r, name: R, template_id: 00000000-0000-0000-0000-000000000001}\nentra_assignments:\n  - {principal: g, role: r}\n",
+		"unknown tag":      base + "devices:\n  - {names: D-1, tags: [nope]}\n",
+		"owners no reg":    base + "users:\n  - {key: u}\n  - {key: x}\n",
+	}
+	cases["owners no reg"] = base + "  - {key: x, app_owners: [graph]}\n"
+	for name, body := range cases {
+		t.Run(name, func(t *testing.T) {
+			spec, err := ParseSpec([]byte(body))
+			if err == nil {
+				_, err = Resolve(spec)
+			}
+			if err == nil {
+				t.Fatal("accepted")
+			}
+		})
+	}
+}
+
+func TestResolveNestingAndDeviceTags(t *testing.T) {
+	spec, err := ParseSpec([]byte(`
+name: t
+domain: t.test
+apps:
+  - {key: graph, name: Microsoft Graph, app_id: ` + graphAppID + `, app_roles: [X.Read.All]}
+users:
+  - {key: "u{1..3}", name: "User {}"}
+groups:
+  - {key: inner, members: [u1, u2]}
+  - {key: outer, members: [inner, u2, u3], devices: ["D-{1..3}"]}
+scope_tags:
+  - {key: default, id: "0", name: Default}
+  - {key: eu, name: EU}
+devices:
+  - {names: "D-{1..4}", tags: [default]}
+device_tags:
+  - {names: [D-2], tags: [eu]}
+`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	tn, err := Resolve(spec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	outer := tn.groupByKey("outer")
+	var keys []string
+	for _, r := range outer.transitive {
+		keys = append(keys, r.Key)
+	}
+	// inner, u1, u2 (via inner), u3: u2 appears once.
+	if want := []string{"inner", "u1", "u2", "u3"}; !reflect.DeepEqual(keys, want) {
+		t.Errorf("outer transitive = %v, want %v", keys, want)
+	}
+	if len(outer.transitiveDevices) != 3 {
+		t.Errorf("outer devices = %d, want 3", len(outer.transitiveDevices))
+	}
+	if got := tn.devices["D-2"].TagIDs; !reflect.DeepEqual(got, []string{tn.tags["eu"].ID}) {
+		t.Errorf("D-2 tags = %v, want EU only", got)
+	}
+	if got := tn.devices["D-1"].TagIDs; !reflect.DeepEqual(got, []string{"0"}) {
+		t.Errorf("D-1 tags = %v, want Default", got)
+	}
+	if upn, ok := tn.Principal("u1"); !ok || upn != "u1@t.test" {
+		t.Errorf("Principal(u1) = %q, %v", upn, ok)
+	}
+	if tn.Users[0].Name != "User 1" {
+		t.Errorf("name template: %q", tn.Users[0].Name)
+	}
+}
+
+func TestLoadAnswerKey(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "k.yaml")
+	body := `fixture: x
+fleet: {devices: 10, personal: 2}
+must_find:
+  - {id: EXM-R-001, principal: a, capability: wipe, devices: 5}
+`
+	if err := os.WriteFile(p, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	k, err := LoadAnswerKey(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if k.Threshold != 10 || len(k.MustFind) != 1 || *k.MustFind[0].Devices != 5 || k.MustFind[0].Personal != nil {
+		t.Fatalf("got %+v", k)
+	}
+}

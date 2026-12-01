@@ -9,6 +9,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- BlueBook fixture spec format and resolver (`internal/bluebook`): ranges,
+  keys instead of GUIDs, deterministic synthetic IDs, transitive group
+  membership, device scope tags, strict validation; answer-key format with
+  exhaustive `must_find` (ADR-004).
 - `internal/endpoints`: every Graph call Ex Machina makes, with API version
   and Microsoft Learn source. Collectors and the BlueBook generator share it.
 - Verify-list items V-003 to V-006 for endpoint behavior the docs leave open.

@@ -1,0 +1,243 @@
+// Package bluebook builds the synthetic BlueBook test tenants.
+//
+// Each fixture is a compact, hand-written spec (fixtures/<name>/tenant.yaml).
+// The generator turns it into Graph-shaped replay JSON (fixtures/<name>/graph)
+// that collectors read through graphhttp's replay transport, and can also load
+// it straight into a snapshot. The two paths are independent: collectors parse
+// Graph JSON, the direct loader never sees JSON. Tests check they agree.
+//
+// BlueBook is Nathan Bateman's company in the film Ex Machina. All names, IDs
+// and domains are fictional.
+package bluebook
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+	"regexp"
+	"strconv"
+	"strings"
+
+	"go.yaml.in/yaml/v3"
+)
+
+// Spec describes one synthetic tenant.
+type Spec struct {
+	Name     string `yaml:"name"`
+	Domain   string `yaml:"domain"`
+	PageSize int    `yaml:"page_size"` // items per generated page; exercises paging
+
+	Token TokenSpec `yaml:"token"`
+	// PIM reports whether PIM endpoints answer. When false they return 403.
+	PIM bool `yaml:"pim"`
+	// AuthMethods lists registration details. When nil the report endpoint
+	// returns 403 (as for a tenant without AuditLog.Read.All).
+	AuthMethods []AuthMethodSpec `yaml:"auth_methods"`
+
+	Users             []UserSpec             `yaml:"users"`
+	Groups            []GroupSpec            `yaml:"groups"`
+	Apps              []AppSpec              `yaml:"apps"`
+	EntraRoles        []EntraRoleSpec        `yaml:"entra_roles"`
+	EntraAssignments  []EntraAssignmentSpec  `yaml:"entra_assignments"`
+	IntuneRoles       []IntuneRoleSpec       `yaml:"intune_roles"`
+	IntuneAssignments []IntuneAssignmentSpec `yaml:"intune_assignments"`
+	ScopeTags         []ScopeTagSpec         `yaml:"scope_tags"`
+	Devices           []DeviceSpec           `yaml:"devices"`
+	DeviceTags        []DeviceTagSpec        `yaml:"device_tags"`
+	MAAPolicies       []MAAPolicySpec        `yaml:"maa_policies"`
+}
+
+// TokenSpec is the token Ex Machina "collected" with.
+type TokenSpec struct {
+	Principal   string   `yaml:"principal"`
+	AppOnly     bool     `yaml:"app_only"`
+	Permissions []string `yaml:"permissions"`
+}
+
+// UserSpec is one user or a range of users ("staff{001..040}").
+type UserSpec struct {
+	Key       string `yaml:"key"`
+	Name      string `yaml:"name"` // "{}" is replaced by the range value
+	Disabled  bool   `yaml:"disabled"`
+	Guest     bool   `yaml:"guest"`
+	Synced    bool   `yaml:"synced"`
+	AgentUser bool   `yaml:"agent_user"`
+}
+
+// GroupSpec is a group. Members are user, group or app keys; Devices are
+// device names. Both accept ranges.
+type GroupSpec struct {
+	Key            string   `yaml:"key"`
+	Name           string   `yaml:"name"`
+	Members        []string `yaml:"members"`
+	Devices        []string `yaml:"devices"`
+	Owners         []string `yaml:"owners"`
+	RoleAssignable bool     `yaml:"role_assignable"`
+	MembershipRule string   `yaml:"membership_rule"`
+	MailEnabled    bool     `yaml:"mail_enabled"`
+	Unified        bool     `yaml:"unified"`
+	NotSecurity    bool     `yaml:"not_security"`
+}
+
+// AppSpec is a service principal, optionally with an app registration.
+type AppSpec struct {
+	Key          string   `yaml:"key"`
+	Name         string   `yaml:"name"`
+	AppID        string   `yaml:"app_id"` // explicit appId (Microsoft Graph); derived otherwise
+	Type         string   `yaml:"type"`   // Application (default) | ManagedIdentity | ServiceIdentity
+	ODataType    string   `yaml:"odata_type"`
+	Registration bool     `yaml:"registration"` // also create an application object
+	AppOwners    []string `yaml:"app_owners"`
+	SPOwners     []string `yaml:"sp_owners"`
+	Permissions  []string `yaml:"permissions"` // Microsoft Graph app permissions granted
+	AppRoles     []string `yaml:"app_roles"`   // app roles this SP publishes (Microsoft Graph)
+	Keys         int      `yaml:"key_credentials"`
+	Secrets      int      `yaml:"password_credentials"`
+	Disabled     bool     `yaml:"disabled"`
+}
+
+// EntraRoleSpec is a directory role definition.
+type EntraRoleSpec struct {
+	Key        string `yaml:"key"`
+	Name       string `yaml:"name"`
+	TemplateID string `yaml:"template_id"` // documented built-in template ID
+	Custom     bool   `yaml:"custom"`
+}
+
+// EntraAssignmentSpec assigns a directory role.
+type EntraAssignmentSpec struct {
+	Principal string `yaml:"principal"`
+	Role      string `yaml:"role"`
+	Eligible  bool   `yaml:"eligible"`
+	Activated bool   `yaml:"activated"` // active via PIM activation
+	Scope     string `yaml:"scope"`     // directoryScopeId; default "/"
+}
+
+// IntuneRoleSpec is an Intune role definition.
+type IntuneRoleSpec struct {
+	Key     string   `yaml:"key"`
+	Name    string   `yaml:"name"`
+	BuiltIn bool     `yaml:"builtin"`
+	Actions []string `yaml:"actions"`
+}
+
+// IntuneAssignmentSpec is an Intune role assignment.
+type IntuneAssignmentSpec struct {
+	Key         string   `yaml:"key"`
+	Name        string   `yaml:"name"`
+	Role        string   `yaml:"role"`
+	Members     []string `yaml:"members"`      // admin group keys
+	ScopeGroups []string `yaml:"scope_groups"` // group keys
+	ScopeType   string   `yaml:"scope_type"`   // default resourceScope
+	ScopeTags   []string `yaml:"scope_tags"`   // scope tag keys
+}
+
+// ScopeTagSpec is an Intune scope tag.
+type ScopeTagSpec struct {
+	Key     string `yaml:"key"`
+	ID      string `yaml:"id"` // explicit ID; derived otherwise
+	Name    string `yaml:"name"`
+	BuiltIn bool   `yaml:"builtin"`
+}
+
+// DeviceSpec creates managed devices.
+type DeviceSpec struct {
+	Names      string   `yaml:"names"` // e.g. "BB-{0001..0280}"
+	Owner      string   `yaml:"owner"` // company | personal
+	OS         string   `yaml:"os"`
+	Tags       []string `yaml:"tags"` // scope tag keys
+	User       string   `yaml:"user"` // primary user key (supports "{}")
+	Enrollment string   `yaml:"enrollment"`
+}
+
+// DeviceTagSpec replaces the scope tags of existing devices.
+type DeviceTagSpec struct {
+	Names []string `yaml:"names"`
+	Tags  []string `yaml:"tags"`
+}
+
+// MAAPolicySpec is an MAA access policy.
+type MAAPolicySpec struct {
+	Key       string   `yaml:"key"`
+	Name      string   `yaml:"name"`
+	Type      string   `yaml:"type"`     // operationApprovalPolicyType value
+	Platform  string   `yaml:"platform"` // default notApplicable
+	Approvers []string `yaml:"approvers"`
+}
+
+// AuthMethodSpec is a user's registered methods.
+type AuthMethodSpec struct {
+	Users   []string `yaml:"users"`
+	Methods []string `yaml:"methods"`
+}
+
+// LoadSpec reads and validates a tenant.yaml. Unknown keys are errors, so a
+// typo in a fixture fails loudly.
+func LoadSpec(path string) (*Spec, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("bluebook: read spec: %w", err)
+	}
+	return ParseSpec(raw)
+}
+
+// ParseSpec parses and validates spec YAML.
+func ParseSpec(raw []byte) (*Spec, error) {
+	dec := yaml.NewDecoder(bytes.NewReader(raw))
+	dec.KnownFields(true)
+	var s Spec
+	if err := dec.Decode(&s); err != nil {
+		return nil, fmt.Errorf("bluebook: parse spec: %w", err)
+	}
+	if s.Name == "" || s.Domain == "" {
+		return nil, fmt.Errorf("bluebook: spec needs name and domain")
+	}
+	if s.PageSize <= 0 {
+		s.PageSize = 100
+	}
+	return &s, nil
+}
+
+var rangeRe = regexp.MustCompile(`\{(\d+)\.\.(\d+)\}`)
+
+// Expand expands one "{a..b}" range in pattern, keeping zero padding:
+// "BB-{0001..0003}" gives BB-0001, BB-0002, BB-0003. It also returns the
+// range values so templates like "Staff {}" can reuse them. A pattern without
+// a range expands to itself with an empty value.
+func Expand(pattern string) (names, values []string, err error) {
+	m := rangeRe.FindStringSubmatchIndex(pattern)
+	if m == nil {
+		return []string{pattern}, []string{""}, nil
+	}
+	loS, hiS := pattern[m[2]:m[3]], pattern[m[4]:m[5]]
+	lo, err1 := strconv.Atoi(loS)
+	hi, err2 := strconv.Atoi(hiS)
+	if err1 != nil || err2 != nil || hi < lo {
+		return nil, nil, fmt.Errorf("bluebook: bad range in %q", pattern)
+	}
+	if rangeRe.MatchString(pattern[m[1]:]) {
+		return nil, nil, fmt.Errorf("bluebook: only one range allowed in %q", pattern)
+	}
+	width := len(loS)
+	for i := lo; i <= hi; i++ {
+		v := fmt.Sprintf("%0*d", width, i)
+		names = append(names, pattern[:m[0]]+v+pattern[m[1]:])
+		values = append(values, v)
+	}
+	return names, values, nil
+}
+
+// expandAll expands every pattern in list.
+func expandAll(list []string) ([]string, error) {
+	var out []string
+	for _, p := range list {
+		names, _, err := Expand(p)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, names...)
+	}
+	return out, nil
+}
+
+func fill(template, value string) string { return strings.ReplaceAll(template, "{}", value) }
