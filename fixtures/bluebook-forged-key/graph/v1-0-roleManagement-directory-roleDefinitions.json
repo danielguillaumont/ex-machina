@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/roleManagement/directory/roleDefinitions?$select=id,displayName,templateId,isBuiltIn"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "displayName": "Global Administrator",
+            "id": "62e90394-69f5-4237-9190-012177145e10",
+            "isBuiltIn": true,
+            "templateId": "62e90394-69f5-4237-9190-012177145e10"
+          },
+          {
+            "displayName": "Groups Administrator",
+            "id": "fdd7a751-b60b-444a-984c-02652fe8fa1c",
+            "isBuiltIn": true,
+            "templateId": "fdd7a751-b60b-444a-984c-02652fe8fa1c"
+          },
+          {
+            "displayName": "User Administrator",
+            "id": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+            "isBuiltIn": true,
+            "templateId": "fe930be7-5e62-47db-91af-98c3a49a38b1"
+          }
+        ]
+      }
+    }
+  }
+]

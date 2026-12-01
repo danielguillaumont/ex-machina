@@ -1,0 +1,51 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups?$select=id,displayName,isAssignableToRole,securityEnabled,mailEnabled,groupTypes,membershipRule\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "displayName": "MAA-Approvers",
+            "groupTypes": [],
+            "id": "cc8feeb4-636b-5932-bded-924b59760b99",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "App-Approvers",
+            "groupTypes": [],
+            "id": "633fa82f-35f7-5e79-8926-9cf2c0f21678",
+            "isAssignableToRole": true,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Ops-Wipe",
+            "groupTypes": [],
+            "id": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+            "isAssignableToRole": true,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Wipe-Scope",
+            "groupTypes": [],
+            "id": "acaddcc1-0afe-5d06-b7e6-c25e64467732",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          }
+        ]
+      }
+    }
+  }
+]

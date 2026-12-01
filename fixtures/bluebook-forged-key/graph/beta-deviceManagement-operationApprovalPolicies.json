@@ -1,0 +1,63 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/operationApprovalPolicies"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalPolicy",
+            "approverGroupIds": [
+              "cc8feeb4-636b-5932-bded-924b59760b99"
+            ],
+            "description": "",
+            "displayName": "Wipe needs approval",
+            "id": "0a2619a8-0901-59ec-8de7-e2c04d20c8b3",
+            "lastModifiedDateTime": "2026-01-01T00:00:00Z",
+            "policyPlatform": "notApplicable",
+            "policySet": {
+              "policyPlatform": "notApplicable",
+              "policyType": "deviceWipe"
+            },
+            "policyType": "deviceWipe"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalPolicy",
+            "approverGroupIds": [
+              "cc8feeb4-636b-5932-bded-924b59760b99"
+            ],
+            "description": "",
+            "displayName": "Scripts need approval",
+            "id": "1ee8042d-8425-58e6-95cd-e8e2f1f5c7d3",
+            "lastModifiedDateTime": "2026-01-01T00:00:00Z",
+            "policyPlatform": "windows10AndLater",
+            "policySet": {
+              "policyPlatform": "windows10AndLater",
+              "policyType": "script"
+            },
+            "policyType": "script"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalPolicy",
+            "approverGroupIds": [
+              "633fa82f-35f7-5e79-8926-9cf2c0f21678"
+            ],
+            "description": "",
+            "displayName": "Apps need approval",
+            "id": "836d9429-bc9e-5033-89d9-b74127dfc8ee",
+            "lastModifiedDateTime": "2026-01-01T00:00:00Z",
+            "policyPlatform": "notApplicable",
+            "policySet": {
+              "policyPlatform": "notApplicable",
+              "policyType": "app"
+            },
+            "policyType": "app"
+          }
+        ]
+      }
+    }
+  }
+]

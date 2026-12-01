@@ -1,0 +1,42 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/roleManagement/directory/roleAssignmentScheduleInstances?$select=id,principalId,roleDefinitionId,directoryScopeId,assignmentType,endDateTime,roleAssignmentOriginId"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "assignmentType": "Assigned",
+            "directoryScopeId": "/",
+            "endDateTime": null,
+            "id": "842c1e3f-0caa-56d2-b2ed-3097e607a0c1",
+            "principalId": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+            "roleAssignmentOriginId": "842c1e3f-0caa-56d2-b2ed-3097e607a0c1",
+            "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+          },
+          {
+            "assignmentType": "Assigned",
+            "directoryScopeId": "/",
+            "endDateTime": null,
+            "id": "dbba2be6-4d15-5b8a-b301-7acd39014f02",
+            "principalId": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+            "roleAssignmentOriginId": "dbba2be6-4d15-5b8a-b301-7acd39014f02",
+            "roleDefinitionId": "fe930be7-5e62-47db-91af-98c3a49a38b1"
+          },
+          {
+            "assignmentType": "Assigned",
+            "directoryScopeId": "/",
+            "endDateTime": null,
+            "id": "2a604cb3-d94e-5622-bc09-08d119aa3c58",
+            "principalId": "87c6b46b-7e07-544d-ad29-ada1b47e962f",
+            "roleAssignmentOriginId": "2a604cb3-d94e-5622-bc09-08d119aa3c58",
+            "roleDefinitionId": "fdd7a751-b60b-444a-984c-02652fe8fa1c"
+          }
+        ]
+      }
+    }
+  }
+]

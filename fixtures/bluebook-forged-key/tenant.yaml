@@ -1,0 +1,164 @@
+# bluebook-forged-key: Multi Admin Approval is on, and its second key can be
+# forged. 100 devices, 10 personal. Threshold 10% = 10 devices.
+#
+# Planted (BUILD_PLAN.md §1.14):
+#   - MAA access policies on wipe, scripts and apps. Retire, delete and RBAC
+#     changes have no policy.
+#   - The wipe and script approver group MAA-Approvers is not role-assignable
+#     and has an owner outside it (oscar).
+#   - A Groups Administrator (gina) and a PIM-eligible User Administrator (uma).
+#   - An exclusion on one app: BlueBook Autopatch is excluded from the wipe
+#     policy, so its app-only wipes need no approval.
+#   - hal can wipe 40 devices under MAA, and as a standing User Administrator
+#     he can create an account and add it to MAA-Approvers: he can supply
+#     his own second key.
+#   - The app approver group App-Approvers is role-assignable but has only
+#     one enabled member (dora is disabled).
+#   - ben, an approver, has no phishing-resistant method registered.
+#   - The Intune role that lets approvers see devices is assigned over all
+#     devices, but it grants no capability, so it is not a broad-scope finding.
+#
+# Device layout:
+#   FK-0001..0090  company, Windows; FK-0001..0040 are in Wipe-Scope
+#   FK-0091..0100  personal, iOS
+#
+# All names, IDs and domains are fictional.
+
+name: bluebook-forged-key
+domain: forged.bluebook.test
+page_size: 50
+pim: true
+
+token:
+  principal: exmachina-reader
+  app_only: true
+  permissions:
+    - Directory.Read.All
+    - Application.Read.All
+    - RoleManagement.Read.Directory
+    - DeviceManagementRBAC.Read.All
+    - DeviceManagementManagedDevices.Read.All
+    - AuditLog.Read.All
+
+auth_methods:
+  - { users: [ana], methods: [fido2SecurityKey, microsoftAuthenticatorPush] }
+  - { users: [ben], methods: [microsoftAuthenticatorPush, softwareOneTimePasscode] }
+  - { users: [carl], methods: [windowsHelloForBusiness] }
+  - { users: [dora], methods: [mobilePhone] }
+  - { users: [nathan, hal, uma, gina, oscar], methods: [microsoftAuthenticatorPush] }
+
+users:
+  - { key: nathan, name: Nathan Bateman }
+  - { key: hal, name: Hal Helpdesk }
+  - { key: uma, name: Uma User-Admin }
+  - { key: gina, name: Gina Groups-Admin }
+  - { key: oscar, name: Oscar Owner }
+  - { key: ana, name: Ana Approver }
+  - { key: ben, name: Ben Approver }
+  - { key: carl, name: Carl App-Approver }
+  - { key: dora, name: Dora Departed, disabled: true }
+
+groups:
+  # Approver groups.
+  - key: maa-approvers
+    name: MAA-Approvers
+    members: [ana, ben]
+    owners: [oscar, ana]
+  - key: app-approvers
+    name: App-Approvers
+    members: [carl, dora]
+    role_assignable: true
+  # Intune admin group. Role-assignable, so only owners and privileged
+  # roles can change its membership.
+  - key: ops-wipe
+    name: Ops-Wipe
+    members: [hal]
+    role_assignable: true
+  # Scope group.
+  - key: wipe-scope
+    name: Wipe-Scope
+    devices: ["FK-{0001..0040}"]
+
+apps:
+  - key: graph
+    name: Microsoft Graph
+    app_id: 00000003-0000-0000-c000-000000000000
+    app_roles:
+      - Directory.Read.All
+      - Application.Read.All
+      - RoleManagement.Read.Directory
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+      - AuditLog.Read.All
+      - DeviceManagementManagedDevices.PrivilegedOperations.All
+      - GroupMember.ReadWrite.All
+  - key: autopatch
+    name: BlueBook Autopatch
+    registration: true
+    permissions: [DeviceManagementManagedDevices.PrivilegedOperations.All]
+    key_credentials: 1
+  - key: sync-bot
+    name: BlueBook Group Sync
+    registration: true
+    permissions: [GroupMember.ReadWrite.All]
+    key_credentials: 1
+  - key: exmachina-reader
+    name: exmachina-reader
+    registration: true
+    permissions:
+      - Directory.Read.All
+      - Application.Read.All
+      - RoleManagement.Read.Directory
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+      - AuditLog.Read.All
+    key_credentials: 1
+
+# Built-in role template IDs from
+# https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference
+entra_roles:
+  - { key: global-admin, name: Global Administrator, template_id: 62e90394-69f5-4237-9190-012177145e10 }
+  - { key: groups-admin, name: Groups Administrator, template_id: fdd7a751-b60b-444a-984c-02652fe8fa1c }
+  - { key: user-admin, name: User Administrator, template_id: fe930be7-5e62-47db-91af-98c3a49a38b1 }
+
+entra_assignments:
+  - { principal: nathan, role: global-admin }
+  - { principal: hal, role: user-admin }
+  - { principal: uma, role: user-admin, eligible: true }
+  - { principal: gina, role: groups-admin }
+
+# Intune resource action strings are community-sourced (V-008).
+intune_roles:
+  - key: remote-wipe
+    name: BlueBook Remote Wipe
+    actions:
+      - Microsoft.Intune_RemoteTasks_Wipe
+      - Microsoft.Intune_RemoteTasks_Retire
+      - Microsoft.Intune_ManagedDevices_Read
+      - Microsoft.Intune_Organization_Read
+  - key: approver-read
+    name: BlueBook MAA Approver
+    actions:
+      - Microsoft.Intune_ManagedDevices_Read
+      - Microsoft.Intune_Organization_Read
+
+intune_assignments:
+  - { key: wipe, name: Wipe - Scope, role: remote-wipe, members: [ops-wipe], scope_groups: [wipe-scope] }
+  - { key: approvers, name: MAA approvers - read, role: approver-read, members: [maa-approvers, app-approvers], scope_type: allDevices }
+
+scope_tags:
+  - { key: default, id: "0", name: Default, builtin: true }
+
+devices:
+  - { names: "FK-{0001..0090}", owner: company, os: Windows, tags: [default] }
+  - { names: "FK-{0091..0100}", owner: personal, os: iOS, tags: [default], enrollment: userEnrollment }
+
+# operationApprovalPolicyType values (Graph beta).
+maa_policies:
+  - { key: wipe, name: Wipe needs approval, type: deviceWipe, approvers: [maa-approvers] }
+  - { key: scripts, name: Scripts need approval, type: script, platform: windows10AndLater, approvers: [maa-approvers] }
+  - { key: apps, name: Apps need approval, type: app, approvers: [app-approvers] }
+
+# Exclusions are not in Graph; they render to maa-exclusions.yaml (V-017).
+maa_exclusions:
+  - { policy: wipe, app: autopatch }

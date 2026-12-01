@@ -109,7 +109,7 @@ func TestVerifyAll(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("exit %d:\n%s\n%s", code, stdout, stderr)
 	}
-	for _, want := range []string{"PASS bluebook-small (31 findings)", "PASS bluebook-scoped (22 findings)"} {
+	for _, want := range []string{"PASS bluebook-small (31 findings)", "PASS bluebook-scoped (22 findings)", "PASS bluebook-forged-key (10 findings)"} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout has no %q:\n%s", want, stdout)
 		}

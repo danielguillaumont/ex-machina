@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"os"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -117,6 +118,16 @@ func TestCollectMatchesGenerator(t *testing.T) {
 			got, _, res := collectInto(t, fixtureEntries(t, name), Options{FlushEvery: 37})
 			if res.Partial() {
 				t.Fatalf("partial collection: %v %+v", res.Failed(), res.Runs)
+			}
+			// MAA exclusions come from a file, as on the command line.
+			if raw, err := os.ReadFile(filepath.Join(dir, ExclusionsFile)); err == nil {
+				e, err := ParseExclusions(raw)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if got.MAAExclusions, err = e.Resolve(got.MAAPolicies, "file:"+ExclusionsFile); err != nil {
+					t.Fatal(err)
+				}
 			}
 			if bluebook.DataHash(got) != bluebook.DataHash(want) {
 				t.Fatalf("collected snapshot differs from generator: %v", diffTables(got, want))

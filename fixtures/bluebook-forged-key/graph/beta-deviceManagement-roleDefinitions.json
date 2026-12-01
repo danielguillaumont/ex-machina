@@ -1,0 +1,65 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleDefinition",
+            "description": "",
+            "displayName": "BlueBook Remote Wipe",
+            "id": "7a4af47a-8538-54b2-8dee-62942ebafedc",
+            "isBuiltIn": false,
+            "isBuiltInRoleDefinition": false,
+            "rolePermissions": [
+              {
+                "resourceActions": [
+                  {
+                    "allowedResourceActions": [
+                      "Microsoft.Intune_RemoteTasks_Wipe",
+                      "Microsoft.Intune_RemoteTasks_Retire",
+                      "Microsoft.Intune_ManagedDevices_Read",
+                      "Microsoft.Intune_Organization_Read"
+                    ],
+                    "notAllowedResourceActions": []
+                  }
+                ]
+              }
+            ],
+            "roleScopeTagIds": [
+              "0"
+            ]
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleDefinition",
+            "description": "",
+            "displayName": "BlueBook MAA Approver",
+            "id": "a3ba02d2-df60-5005-840c-f5dfecafd078",
+            "isBuiltIn": false,
+            "isBuiltInRoleDefinition": false,
+            "rolePermissions": [
+              {
+                "resourceActions": [
+                  {
+                    "allowedResourceActions": [
+                      "Microsoft.Intune_ManagedDevices_Read",
+                      "Microsoft.Intune_Organization_Read"
+                    ],
+                    "notAllowedResourceActions": []
+                  }
+                ]
+              }
+            ],
+            "roleScopeTagIds": [
+              "0"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

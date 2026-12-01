@@ -3,6 +3,7 @@ package reach
 import (
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -102,8 +103,18 @@ func TestDirectReachMatchesAnswerKeys(t *testing.T) {
 					t.Errorf("%s %s: %d devices is below the threshold %d", e.Principal, e.Capability, d, threshold)
 				}
 			}
+			// A must-not-find EXM-R-001 can also hold because MAA covers the
+			// capability (ADR-006); the findings tests check that case.
+			covered := map[string]bool{}
+			for _, c := range model.Capabilities {
+				for _, p := range f.snap.MAAPolicies {
+					if slices.Contains(cat.Protection(c), p.PolicyType) {
+						covered[string(c)] = true
+					}
+				}
+			}
 			for _, e := range f.key.MustNotFind {
-				if e.ID != "EXM-R-001" || e.Capability == "" {
+				if e.ID != "EXM-R-001" || e.Capability == "" || covered[e.Capability] {
 					continue
 				}
 				if d, _ := reach(e.Principal, e.Capability); d >= threshold {
