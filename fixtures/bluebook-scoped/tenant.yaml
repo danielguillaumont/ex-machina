@@ -1,0 +1,146 @@
+# bluebook-scoped: scope groups and scope tags that make counts non-trivial.
+# 120 devices, 20 personal. Threshold 10% = 12 devices.
+#
+# Planted (BUILD_PLAN.md §1.14):
+#   - overlapping tag/group intersection (olivia, sven; SC-0031..0040 carry both tags)
+#   - empty intersection (eve)
+#   - all-devices assignments, with and without a tag filter (gary, nora)
+#   - nested scope group, exactly at the threshold (nina: 12 devices)
+#   - scope group of users: their primary devices are in scope (fred) [modelled]
+#   - allLicensedUsers scope (lars) [modelled]
+#   - untagged devices count as Default (SC-0071..0075)
+#   - no PIM (Entra ID P2 absent): PIM endpoints answer 403
+#
+# Device layout:
+#   SC-0001..0100  company, Windows
+#   SC-0101..0120  personal, iOS; SC-0111..0115 have primary users field1..field5
+#   Tags:  north        SC-0001..0030, SC-0101..0105
+#          north+south  SC-0031..0040
+#          south        SC-0041..0070
+#          (none)       SC-0071..0075
+#          Default      everything else
+#
+# All names, IDs and domains are fictional.
+
+name: bluebook-scoped
+domain: scoped.bluebook.test
+page_size: 50
+pim: false
+
+token:
+  principal: exmachina-reader
+  app_only: true
+  permissions:
+    - Directory.Read.All
+    - Application.Read.All
+    - RoleManagement.Read.Directory
+    - DeviceManagementRBAC.Read.All
+    - DeviceManagementManagedDevices.Read.All
+
+users:
+  - { key: olivia, name: Olivia North }
+  - { key: sven, name: Sven South }
+  - { key: eve, name: Eve Empty }
+  - { key: gary, name: Gary Global }
+  - { key: nora, name: Nora Tagged }
+  - { key: nina, name: Nina Nested }
+  - { key: fred, name: Fred Field }
+  - { key: lars, name: Lars Licensed }
+  - { key: "field{1..5}", name: "Field Worker {}" }
+
+groups:
+  # Admin groups (members of Intune role assignments).
+  - { key: ops-north, name: Ops-North, members: [olivia] }
+  - { key: ops-south, name: Ops-South, members: [sven] }
+  - { key: ops-empty, name: Ops-Empty, members: [eve] }
+  - { key: ops-global, name: Ops-Global, members: [gary] }
+  - { key: ops-notag, name: Ops-South-AllDevices, members: [nora] }
+  - { key: ops-nested, name: Ops-Nested, members: [nina] }
+  - { key: ops-field, name: Ops-Field, members: [fred] }
+  - { key: ops-licensed, name: Ops-Licensed, members: [lars] }
+  # Scope groups.
+  - key: north-devices
+    name: North-Devices
+    devices: ["SC-{0001..0050}", "SC-{0101..0110}"]
+  - key: south-devices
+    name: South-Devices
+    devices: ["SC-{0041..0080}"]
+  - key: inner-devices
+    name: Inner-Devices
+    devices: ["SC-{0089..0100}"]
+  - key: outer-devices
+    name: Outer-Devices
+    members: [inner-devices]
+  - key: field-users
+    name: Field-Users
+    members: ["field{1..5}"]
+
+apps:
+  - key: graph
+    name: Microsoft Graph
+    app_id: 00000003-0000-0000-c000-000000000000
+    app_roles:
+      - Directory.Read.All
+      - Application.Read.All
+      - RoleManagement.Read.Directory
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+  - key: exmachina-reader
+    name: exmachina-reader
+    registration: true
+    permissions:
+      - Directory.Read.All
+      - Application.Read.All
+      - RoleManagement.Read.Directory
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+    key_credentials: 1
+
+# Intune resource action strings are community-sourced (V-008).
+intune_roles:
+  - key: remote-wipe
+    name: BlueBook Remote Wipe
+    actions:
+      - Microsoft.Intune_RemoteTasks_Wipe
+      - Microsoft.Intune_RemoteTasks_Retire
+      - Microsoft.Intune_ManagedDevices_Read
+      - Microsoft.Intune_Organization_Read
+  - key: device-delete
+    name: BlueBook Device Delete
+    actions:
+      - Microsoft.Intune_ManagedDevices_Delete
+      - Microsoft.Intune_ManagedDevices_Read
+      - Microsoft.Intune_Organization_Read
+
+intune_assignments:
+  - { key: north, name: Wipe - North, role: remote-wipe, members: [ops-north], scope_groups: [north-devices], scope_tags: [north] }
+  - { key: south, name: Wipe - South, role: remote-wipe, members: [ops-south], scope_groups: [south-devices], scope_tags: [south] }
+  - { key: empty, name: Wipe - South devices North tag, role: remote-wipe, members: [ops-empty], scope_groups: [south-devices], scope_tags: [north] }
+  - { key: global, name: Delete - All devices, role: device-delete, members: [ops-global], scope_type: allDevices }
+  - { key: notag, name: Wipe - All devices South tag, role: remote-wipe, members: [ops-notag], scope_type: allDevices, scope_tags: [south] }
+  - { key: nested, name: Wipe - Nested, role: remote-wipe, members: [ops-nested], scope_groups: [outer-devices] }
+  - { key: field, name: Wipe - Field users, role: remote-wipe, members: [ops-field], scope_groups: [field-users] }
+  - { key: licensed, name: Wipe - All licensed users, role: remote-wipe, members: [ops-licensed], scope_type: allLicensedUsers }
+
+scope_tags:
+  - { key: default, id: "0", name: Default, builtin: true }
+  - { key: north, name: North }
+  - { key: south, name: South }
+
+devices:
+  - { names: "SC-{0001..0100}", owner: company, os: Windows, tags: [default] }
+  - { names: "SC-{0101..0110}", owner: personal, os: iOS, tags: [default], enrollment: userEnrollment }
+  - { names: SC-0111, owner: personal, os: iOS, tags: [default], enrollment: userEnrollment, user: field1 }
+  - { names: SC-0112, owner: personal, os: iOS, tags: [default], enrollment: userEnrollment, user: field2 }
+  - { names: SC-0113, owner: personal, os: iOS, tags: [default], enrollment: userEnrollment, user: field3 }
+  - { names: SC-0114, owner: personal, os: iOS, tags: [default], enrollment: userEnrollment, user: field4 }
+  - { names: SC-0115, owner: personal, os: iOS, tags: [default], enrollment: userEnrollment, user: field5 }
+  - { names: "SC-{0116..0120}", owner: personal, os: iOS, tags: [default], enrollment: userEnrollment }
+
+device_tags:
+  - { names: ["SC-{0001..0030}", "SC-{0101..0105}"], tags: [north] }
+  - { names: ["SC-{0031..0040}"], tags: [north, south] }
+  - { names: ["SC-{0041..0070}"], tags: [south] }
+  - { names: ["SC-{0071..0075}"], tags: [] }
+
+maa_policies: []

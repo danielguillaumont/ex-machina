@@ -1,0 +1,36 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleScopeTags"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.roleScopeTag",
+            "description": "",
+            "displayName": "Default",
+            "id": "0",
+            "isBuiltIn": true
+          },
+          {
+            "@odata.type": "#microsoft.graph.roleScopeTag",
+            "description": "",
+            "displayName": "North",
+            "id": "763db240-5ad1-51b0-92e8-8f7491e8e953",
+            "isBuiltIn": false
+          },
+          {
+            "@odata.type": "#microsoft.graph.roleScopeTag",
+            "description": "",
+            "displayName": "South",
+            "id": "9bbc43de-b5a2-50dd-8259-fb5ddab3dde1",
+            "isBuiltIn": false
+          }
+        ]
+      }
+    }
+  }
+]

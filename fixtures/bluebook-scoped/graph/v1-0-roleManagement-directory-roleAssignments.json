@@ -1,0 +1,14 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/roleManagement/directory/roleAssignments?$select=id,principalId,roleDefinitionId,directoryScopeId"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  }
+]

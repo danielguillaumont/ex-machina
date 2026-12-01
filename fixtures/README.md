@@ -27,6 +27,7 @@ Never edit `graph/` by hand. A test fails if it drifts from the spec. See
 | Name | Size | What it plants |
 |---|---|---|
 | `bluebook-small` | 50 users, 300 devices (20 personal) | Standing GA and Intune Admin, PIM-eligible Intune Admin, help-desk role scoped by group and tag (95 devices), app owner escalation, Groups Administrator escalation, read-only decoys, no MAA |
+| `bluebook-scoped` | 13 users, 120 devices (20 personal) | Overlapping and empty tag/group intersections, all-devices assignments with and without a tag filter, nested scope group at exactly the threshold, user scope groups (primary devices), `allLicensedUsers`, untagged devices, no PIM |
 
 ## Spec format
 

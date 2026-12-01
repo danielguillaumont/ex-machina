@@ -1,0 +1,66 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleDefinition",
+            "description": "",
+            "displayName": "BlueBook Remote Wipe",
+            "id": "19fc9895-56a6-5860-be3a-8d0a280b903f",
+            "isBuiltIn": false,
+            "isBuiltInRoleDefinition": false,
+            "rolePermissions": [
+              {
+                "resourceActions": [
+                  {
+                    "allowedResourceActions": [
+                      "Microsoft.Intune_RemoteTasks_Wipe",
+                      "Microsoft.Intune_RemoteTasks_Retire",
+                      "Microsoft.Intune_ManagedDevices_Read",
+                      "Microsoft.Intune_Organization_Read"
+                    ],
+                    "notAllowedResourceActions": []
+                  }
+                ]
+              }
+            ],
+            "roleScopeTagIds": [
+              "0"
+            ]
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleDefinition",
+            "description": "",
+            "displayName": "BlueBook Device Delete",
+            "id": "7b3db2bb-cc09-5a67-8e82-3b1cfa2bd3d0",
+            "isBuiltIn": false,
+            "isBuiltInRoleDefinition": false,
+            "rolePermissions": [
+              {
+                "resourceActions": [
+                  {
+                    "allowedResourceActions": [
+                      "Microsoft.Intune_ManagedDevices_Delete",
+                      "Microsoft.Intune_ManagedDevices_Read",
+                      "Microsoft.Intune_Organization_Read"
+                    ],
+                    "notAllowedResourceActions": []
+                  }
+                ]
+              }
+            ],
+            "roleScopeTagIds": [
+              "0"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

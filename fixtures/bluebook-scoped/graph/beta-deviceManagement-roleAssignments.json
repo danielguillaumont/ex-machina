@@ -1,0 +1,137 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Wipe - North",
+            "id": "545dc04b-37c7-5711-8749-5c22cacb6009",
+            "members": [
+              "40bcdf0e-a712-58da-847a-b67a96a66543"
+            ],
+            "resourceScopes": [
+              "f335db31-b10c-5e62-a3c0-8488689e1510"
+            ],
+            "roleScopeTagIds": [
+              "763db240-5ad1-51b0-92e8-8f7491e8e953"
+            ],
+            "scopeMembers": [],
+            "scopeType": "resourceScope"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Wipe - South",
+            "id": "0b6e6afd-5191-5546-94f1-4db8a2ed102f",
+            "members": [
+              "a70420ed-fb96-574c-ab9d-13af52747a71"
+            ],
+            "resourceScopes": [
+              "ec70926c-43ae-5d55-b8bb-8f12df250b06"
+            ],
+            "roleScopeTagIds": [
+              "9bbc43de-b5a2-50dd-8259-fb5ddab3dde1"
+            ],
+            "scopeMembers": [],
+            "scopeType": "resourceScope"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Wipe - South devices North tag",
+            "id": "c62f868c-ba84-542a-91e8-577c72ac7383",
+            "members": [
+              "48c06d1e-6f69-5dee-a9f1-68d5f6f124a8"
+            ],
+            "resourceScopes": [
+              "ec70926c-43ae-5d55-b8bb-8f12df250b06"
+            ],
+            "roleScopeTagIds": [
+              "763db240-5ad1-51b0-92e8-8f7491e8e953"
+            ],
+            "scopeMembers": [],
+            "scopeType": "resourceScope"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Delete - All devices",
+            "id": "a5cedfd0-fdb0-504b-bd1e-f21bc88bce23",
+            "members": [
+              "083469c1-68a4-5db4-b57b-3505e47809dd"
+            ],
+            "resourceScopes": [],
+            "roleScopeTagIds": [],
+            "scopeMembers": [],
+            "scopeType": "allDevices"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Wipe - All devices South tag",
+            "id": "fa1f0c1d-7f01-5d45-ba2d-05743f41541c",
+            "members": [
+              "29feb5f6-2949-5026-bef6-dac3e6d3af61"
+            ],
+            "resourceScopes": [],
+            "roleScopeTagIds": [
+              "9bbc43de-b5a2-50dd-8259-fb5ddab3dde1"
+            ],
+            "scopeMembers": [],
+            "scopeType": "allDevices"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Wipe - Nested",
+            "id": "6eff8ed4-98e2-51eb-9fc7-ec23c5a9efa3",
+            "members": [
+              "f92dfb3b-8af0-53b3-84b4-e211ce2a7897"
+            ],
+            "resourceScopes": [
+              "c8e4adb4-d1ec-5c00-8552-a271604900f7"
+            ],
+            "roleScopeTagIds": [],
+            "scopeMembers": [],
+            "scopeType": "resourceScope"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Wipe - Field users",
+            "id": "8076f038-96c1-5c88-8a4f-83db74673245",
+            "members": [
+              "4f9cb621-f9b4-5b23-86dc-ff71218b9b1d"
+            ],
+            "resourceScopes": [
+              "f961256b-6b11-5f78-a2c9-22c248602aba"
+            ],
+            "roleScopeTagIds": [],
+            "scopeMembers": [],
+            "scopeType": "resourceScope"
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "description": "",
+            "displayName": "Wipe - All licensed users",
+            "id": "b8bbe9cf-9369-5f71-8a46-7b6930eae77a",
+            "members": [
+              "f369130a-539f-58a7-8a50-dd6454f8a322"
+            ],
+            "resourceScopes": [],
+            "roleScopeTagIds": [],
+            "scopeMembers": [],
+            "scopeType": "allLicensedUsers"
+          }
+        ]
+      }
+    }
+  }
+]

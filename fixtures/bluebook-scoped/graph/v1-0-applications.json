@@ -1,0 +1,31 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications?$select=id,appId,displayName,keyCredentials,passwordCredentials\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "appId": "c71829da-4e22-5130-a6ce-a48de318e659",
+            "displayName": "exmachina-reader",
+            "id": "bd09ffdc-ba91-5563-bd56-d464cbee2088",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": []
+          }
+        ]
+      }
+    }
+  }
+]

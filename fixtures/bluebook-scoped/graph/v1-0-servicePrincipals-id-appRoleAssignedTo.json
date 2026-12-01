@@ -1,0 +1,65 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/140f2640-5abf-53aa-a245-d184fa541d29/appRoleAssignedTo?$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "appRoleId": "db842a73-180b-59ee-b2d2-3c2bc4f46047",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "9a6f856f-d9cd-5963-bfdb-b27783eaaf05",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "140f2640-5abf-53aa-a245-d184fa541d29"
+          },
+          {
+            "appRoleId": "15905732-4569-5e5b-83f8-0c4c72226d7b",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "44e96bfc-b56a-59f2-bc8f-11903a6532a7",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "140f2640-5abf-53aa-a245-d184fa541d29"
+          },
+          {
+            "appRoleId": "c19de28e-b1c1-5d1c-be12-db404d914179",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "566b8052-682a-511e-87bb-463a2ddd4ea6",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "140f2640-5abf-53aa-a245-d184fa541d29"
+          },
+          {
+            "appRoleId": "d7e801c7-35ca-5a4d-9638-b361bdc7f82b",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "10a695b1-8c4a-5431-964c-ff782dae6416",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "140f2640-5abf-53aa-a245-d184fa541d29"
+          },
+          {
+            "appRoleId": "7b902927-8a6d-5ca2-9681-913f90874871",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "4806904b-0f70-5363-8f87-363f5b5e7091",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "140f2640-5abf-53aa-a245-d184fa541d29"
+          }
+        ]
+      }
+    }
+  }
+]
