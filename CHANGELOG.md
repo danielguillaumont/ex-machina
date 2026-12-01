@@ -9,6 +9,17 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- M2 snapshot store (`internal/store`): SQLite `.exm.db` files created `0600`
+  and never overwritten; schema derived from typed record structs; canonical
+  content hash independent of row order and collection time (ADR-003).
+- M2 graph model (`internal/model`): node and edge kinds from BUILD_PLAN
+  §1.7, multi-kind nodes, typed edge properties, and `Build` for base edges
+  (membership, ownership, Entra and Intune role assignments, app permissions)
+  with warnings for dangling references.
+- Agent identities are recognized from documented Entra Agent ID markers or a
+  user-supplied declaration, and labeled with their source.
+- Research notes with sources in `docs/research/`, and the first sections of
+  `docs/methodology.md`.
 - M1 read-only Graph client (`internal/graphhttp`): allowlist that refuses
   everything except `GET` and all-`GET` `POST /$batch`, enforced before any
   network I/O; paging over `@odata.nextLink`; retry honoring `Retry-After`

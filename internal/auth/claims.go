@@ -108,8 +108,8 @@ func (c *Claims) WritePermissions() []string {
 // GraphAudiences are the audience values of a Microsoft Graph token: the
 // resource URI, and the Microsoft Graph application ID (a documented
 // well-known first-party app ID, not a permission ID).
-// TODO(verify): confirm the Microsoft Graph appId 00000003-0000-0000-c000-000000000000
-// against the Graph docs on the Microsoft Graph service principal.
+// Source: https://learn.microsoft.com/graph/permissions-reference (resolves
+// permission IDs via servicePrincipals(appId='00000003-0000-0000-c000-000000000000')).
 var GraphAudiences = []string{
 	"https://graph.microsoft.com",
 	"https://graph.microsoft.com/",
