@@ -58,6 +58,9 @@ func verifyFixture(ctx context.Context, opts *globalOptions, dir string) (proble
 	if err != nil {
 		return nil, 0, err
 	}
+	if err := src.loadExclusions("", dir); err != nil {
+		return nil, 0, err
+	}
 	st, err := store.Create(ctx, filepath.Join(tmp, "fixture"+store.Extension))
 	if err != nil {
 		return nil, 0, err

@@ -39,6 +39,8 @@ type Tenant struct {
 	ScopeTags   []*ScopeTag
 	Devices     []*Device
 	MAAPolicies []*MAAPolicy
+	// MAAExclusions pairs a policy with an excluded app, in spec order.
+	MAAExclusions []MAAExclusion
 
 	refs    map[string]ref // key -> object
 	devices map[string]*Device
@@ -122,6 +124,12 @@ type Device struct {
 	Name, ManagedID, EntraObjectID, DeviceID string
 	Owner, OS, Enrollment, UserID            string
 	TagIDs                                   []string
+}
+
+// MAAExclusion is a resolved MAA exclusion.
+type MAAExclusion struct {
+	Policy *MAAPolicy
+	App    *App
 }
 
 // MAAPolicy is a resolved MAA policy.
@@ -535,6 +543,13 @@ func (t *Tenant) maa() error {
 		}
 		t.policy[ps.Key] = p
 		t.MAAPolicies = append(t.MAAPolicies, p)
+	}
+	for _, x := range t.Spec.MAAExclusions {
+		p, a := t.policy[x.Policy], t.appByKey(x.App)
+		if p == nil || a == nil {
+			return fmt.Errorf("bluebook: MAA exclusion %+v names an unknown policy or app", x)
+		}
+		t.MAAExclusions = append(t.MAAExclusions, MAAExclusion{Policy: p, App: a})
 	}
 	return nil
 }
