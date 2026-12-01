@@ -9,6 +9,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Four Eyes forgery findings EXM-F-010..016: outside principals that can
+  add approvers, approver groups that are not role-assignable, principals
+  that can create their own approver, PIM-eligible roles that add approvers
+  or manage MAA, approvers without phishing-resistant methods, approver
+  groups with fewer than 2 enabled humans, and the combined finding for a
+  destructive principal that can forge its own approval.
 - Four Eyes forgery model (`internal/foureyes`): approver groups, their
   direct approvers, who can add members (owners and active member-power
   holders, by the Reach rule `reach.MemberPowers`), PIM-eligible holders,

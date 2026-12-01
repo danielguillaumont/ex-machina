@@ -201,3 +201,39 @@ MAA):
 | caleb owns the Autopatch registration (3 steps) | 0.45 + 0.15 + 0.15 + 0.10 + 0 + 0.05 / 3 | 86.7 |
 | ava, PIM-eligible Intune Administrator | 0.45 + 0.15 + 0.15 + 0 + 0 + 0.05 | 80.0 |
 | jay, help desk over 95 devices (2 steps) | 0.45 × log10(96) / log10(301) + 0.15 + 0.15 + 0.10 + 0 + 0.05 / 2 | 78.5 |
+
+## 6. Four Eyes
+
+Four Eyes asks two questions about Intune Multi Admin Approval (MAA):
+which actions an access policy covers, and whether its second key can be
+forged. Every Four Eyes finding is `status: modelled`. The full rules and
+their reasons are in [ADR-008](adr/008-four-eyes-model.md).
+
+**Coverage.** Each access policy's `policyType` maps to the actions it
+covers (`catalogs/maa_policy_types.yaml`). An action with no policy raises
+EXM-F-001 to EXM-F-004. EXM-F-005 is raised only when the tenant has no
+policy. Apps excluded from a policy (listed in the exclusions file, because
+Graph does not expose them) raise EXM-F-006. They also lose that policy's
+protection on their own app-only paths (section 2).
+
+**Approver groups.** Approvers are the direct, enabled user members of each
+policy's approver group. Learn: "Users must be direct members of the
+assigned groups."
+
+**Who can add an approver.** The Reach rule from section 4: a user owner
+of the group, or an active holder of the member power that fits the group
+(`reach.MemberPowers`). PIM-eligible holders are listed separately
+(EXM-F-013).
+
+**Forging the key.** A principal that holds `create_user` actively and can
+add members to an approver group can bring its own second key (EXM-F-012).
+EXM-F-016 is an EXM-R-001 that MAA silenced, raised when the principal can
+forge an approver group of every policy that covers its direct path.
+
+Worked example (`fixtures/bluebook-forged-key`): hal is in Ops-Wipe, whose
+Intune role wipes the 40 devices in Wipe-Scope. "Wipe needs approval" covers
+wipe, so there is no EXM-R-001 for hal's wipe. hal is also a standing User
+Administrator. That role holds `create_user` and `add_group_member`, and
+MAA-Approvers is not role-assignable. hal can create an account, add it to
+MAA-Approvers and approve his own wipe of 40 devices: EXM-F-012 and
+EXM-F-016.

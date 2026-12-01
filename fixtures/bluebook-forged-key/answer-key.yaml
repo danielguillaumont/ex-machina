@@ -23,6 +23,20 @@
 #           automatically because policies exist.
 # Exclusion Autopatch is excluded from "Wipe needs approval" and holds
 #           wipe over all 100 devices (10 personal).
+# Approver groups
+#   MAA-Approvers (wipe, scripts): security, not role-assignable.
+#     Approvers ana (FIDO2), ben (push and OTP only).
+#     Can add members now: owners oscar and ana; nathan (Global Admin),
+#     hal (User Admin), gina (Groups Admin), Group Sync
+#     (GroupMember.ReadWrite.All). ana is an approver, so not "outside".
+#     uma holds User Administrator only as PIM-eligible.
+#   App-Approvers (apps): role-assignable. Approvers carl (WHfB) and dora
+#     (disabled). Only nathan holds add_role_assignable_group_member.
+# Forgers (create_user and can add members, both active): nathan for both
+#   groups, hal for MAA-Approvers. Group Sync cannot create users.
+# EXM-F-016: MAA covers wipe for nathan (100) and hal (40), and both can
+#   forge MAA-Approvers. Autopatch's wipe is not covered (excluded), so it
+#   is an EXM-R-001 instead.
 
 fixture: bluebook-forged-key
 threshold: 10
@@ -58,6 +72,35 @@ must_find:
   # EXM-F-006: the excluded app and what it bypasses.
   - { id: EXM-F-006, principal: BlueBook Autopatch, capability: wipe, target: Wipe needs approval, devices: 100, personal: 10 }
 
+  # EXM-F-010: outside principals that can add approvers.
+  - { id: EXM-F-010, principal: oscar@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-010, principal: nathan@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-010, principal: hal@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-010, principal: gina@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-010, principal: BlueBook Group Sync, target: MAA-Approvers }
+  - { id: EXM-F-010, principal: nathan@forged.bluebook.test, target: App-Approvers }
+
+  # EXM-F-011: approver group that is not role-assignable.
+  - { id: EXM-F-011, target: MAA-Approvers }
+
+  # EXM-F-012: can create an account and make it an approver.
+  - { id: EXM-F-012, principal: nathan@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-012, principal: nathan@forged.bluebook.test, target: App-Approvers }
+  - { id: EXM-F-012, principal: hal@forged.bluebook.test, target: MAA-Approvers }
+
+  # EXM-F-013: PIM-eligible for a role that adds approvers.
+  - { id: EXM-F-013, principal: uma@forged.bluebook.test, role: User Administrator }
+
+  # EXM-F-014: approver without a phishing-resistant method.
+  - { id: EXM-F-014, principal: ben@forged.bluebook.test, target: MAA-Approvers }
+
+  # EXM-F-015: fewer than 2 enabled human approvers.
+  - { id: EXM-F-015, target: App-Approvers }
+
+  # EXM-F-016: destructive and can supply its own approval.
+  - { id: EXM-F-016, principal: nathan@forged.bluebook.test, devices: 100, personal: 10 }
+  - { id: EXM-F-016, principal: hal@forged.bluebook.test, devices: 40, personal: 0 }
+
 must_not_find:
   # Wipe is covered by MAA for users (exclusions apply only to app-only calls).
   - { id: EXM-R-001, principal: nathan@forged.bluebook.test, capability: wipe }
@@ -74,3 +117,20 @@ must_not_find:
   - { id: EXM-F-002, capability: run_script }
   - { id: EXM-F-003, capability: deploy_app }
   - { id: EXM-F-005 }
+  # ana owns MAA-Approvers but is an approver herself.
+  - { id: EXM-F-010, principal: ana@forged.bluebook.test, target: MAA-Approvers }
+  # App-Approvers is role-assignable: Groups and User Administrators cannot change it.
+  - { id: EXM-F-010, principal: gina@forged.bluebook.test, target: App-Approvers }
+  - { id: EXM-F-010, principal: hal@forged.bluebook.test, target: App-Approvers }
+  - { id: EXM-F-011, target: App-Approvers }
+  # Eligible, not active; and Group Sync cannot create users.
+  - { id: EXM-F-010, principal: uma@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-012, principal: uma@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-012, principal: BlueBook Group Sync, target: MAA-Approvers }
+  # Phishing-resistant (ana FIDO2, carl WHfB), or disabled (dora).
+  - { id: EXM-F-014, principal: ana@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-014, principal: carl@forged.bluebook.test, target: App-Approvers }
+  - { id: EXM-F-014, principal: dora@forged.bluebook.test, target: App-Approvers }
+  - { id: EXM-F-015, target: MAA-Approvers }
+  # Autopatch's wipe is excluded from MAA, so there is no key to forge.
+  - { id: EXM-F-016, principal: BlueBook Autopatch }

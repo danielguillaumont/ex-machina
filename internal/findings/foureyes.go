@@ -2,6 +2,8 @@ package findings
 
 import (
 	"fmt"
+	"sort"
+	"strings"
 
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
 	"github.com/danielguillaumont/ex-machina/internal/foureyes"
@@ -19,7 +21,18 @@ const (
 	FourEyesNoRBAC          = "EXM-F-004"
 	FourEyesNoPolicyChanges = "EXM-F-005"
 	FourEyesExclusion       = "EXM-F-006"
+	FourEyesOutsideAdder    = "EXM-F-010"
+	FourEyesNotRoleAssign   = "EXM-F-011"
+	FourEyesOwnSecondKey    = "EXM-F-012"
+	FourEyesEligible        = "EXM-F-013"
+	FourEyesWeakMFA         = "EXM-F-014"
+	FourEyesFewApprovers    = "EXM-F-015"
+	FourEyesForgedKey       = "EXM-F-016"
 )
+
+// minApprovers is the EXM-F-015 minimum: an approver cannot approve their
+// own request, so one approver cannot cover for themselves.
+const minApprovers = 2
 
 // coverageChecks maps each coverage finding to the capabilities it checks.
 // EXM-F-001 is raised once per uncovered capability (ADR-008 decision 1).
@@ -39,6 +52,15 @@ func FourEyes(snap *store.Snapshot, res *reach.Result, fe *foureyes.Result, cat 
 	d := &deriver{snap: snap, res: res, cat: cat, opts: opts, names: names(snap)}
 	d.coverage(fe)
 	d.exclusions(fe)
+	for _, g := range fe.Groups {
+		d.outsideAdders(g)
+		d.notRoleAssignable(g)
+		d.weakMFA(g, fe)
+		d.fewApprovers(g)
+	}
+	d.ownSecondKey(fe)
+	d.eligible(fe)
+	d.forgedKey(fe)
 	return d.out
 }
 
@@ -52,7 +74,7 @@ func (d *deriver) coverage(fe *foureyes.Result) {
 			holders := d.holders(c)
 			f := Finding{Capability: string(c), PrincipalKind: "Tenant"}
 			f.Detail = fmt.Sprintf("No Multi Admin Approval access policy covers %s. %d %s can %s without a second administrator's approval.",
-				c, holders, plural(holders, "principal", "principals"), c)
+				c, holders, plural(holders, "principal", "principals"), action(c))
 			d.add(check.id, f)
 		}
 	}
@@ -109,9 +131,196 @@ func (d *deriver) exclusions(fe *foureyes.Result) {
 	}
 }
 
+// action phrases a capability for finding details.
+func action(c model.Capability) string {
+	switch c {
+	case model.CapRunScript:
+		return "deploy scripts"
+	case model.CapDeployApp:
+		return "deploy apps"
+	case model.CapChangeRBAC:
+		return "change Intune roles and role assignments"
+	default:
+		return string(c) + " devices"
+	}
+}
+
 func plural(n int, one, many string) string {
 	if n == 1 {
 		return one
 	}
 	return many
+}
+
+// principalFinding starts a finding about the principal with the given ID.
+func (d *deriver) principalFinding(id string) Finding {
+	if p := d.res.Principal(id); p != nil {
+		return d.forPrincipal(p)
+	}
+	return Finding{Principal: d.name(id), PrincipalID: id}
+}
+
+// policyNames lists the policies an approver group approves, for details.
+func policyNames(ps []*foureyes.Policy) string {
+	var out []string
+	for _, p := range ps {
+		out = append(out, p.Name)
+	}
+	return strings.Join(out, ", ")
+}
+
+// EXM-F-010: a principal that is not an approver can add members to an
+// approver group.
+func (d *deriver) outsideAdders(g *foureyes.ApproverGroup) {
+	for _, a := range g.Adders {
+		if a.Member {
+			continue
+		}
+		f := d.principalFinding(a.PrincipalID)
+		f.Target = g.Name
+		f.Detail = fmt.Sprintf("%s is not an approver but can add members to the approver group %s (%s). The group approves: %s.",
+			f.Principal, g.Name, a.Via(), policyNames(g.Policies))
+		d.add(FourEyesOutsideAdder, f)
+	}
+}
+
+// EXM-F-011: an approver group that is not role-assignable.
+func (d *deriver) notRoleAssignable(g *foureyes.ApproverGroup) {
+	if !g.Found || g.RoleAssignable {
+		return
+	}
+	f := Finding{PrincipalKind: "Group", Target: g.Name}
+	f.Detail = fmt.Sprintf("The approver group %s is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. %d %s can add members today.",
+		g.Name, len(g.Adders), plural(len(g.Adders), "principal", "principals"))
+	d.add(FourEyesNotRoleAssign, f)
+}
+
+// EXM-F-014: an enabled approver with registration details and no
+// phishing-resistant method.
+func (d *deriver) weakMFA(g *foureyes.ApproverGroup, fe *foureyes.Result) {
+	if !fe.AuthMethodsCollected {
+		return
+	}
+	for _, a := range g.Approvers {
+		if !a.Enabled || !a.Known || d.cat.IsPhishingResistant(a.Methods) {
+			continue
+		}
+		f := d.principalFinding(a.ID)
+		f.Target = g.Name
+		methods := "none"
+		if len(a.Methods) > 0 {
+			methods = strings.Join(a.Methods, ", ")
+		}
+		f.Detail = fmt.Sprintf("%s approves for %s but has no phishing-resistant method registered (registered: %s). A phished approver is a forged second key.",
+			f.Principal, g.Name, methods)
+		d.add(FourEyesWeakMFA, f)
+	}
+}
+
+// EXM-F-015: fewer than two enabled human approvers.
+func (d *deriver) fewApprovers(g *foureyes.ApproverGroup) {
+	n := 0
+	for _, a := range g.Approvers {
+		if a.Enabled && a.Human {
+			n++
+		}
+	}
+	if n >= minApprovers {
+		return
+	}
+	f := Finding{PrincipalKind: "Group", Target: g.Name}
+	f.Detail = fmt.Sprintf("The approver group %s has %d enabled human %s among its direct members. An approver can't approve their own request, so requests for %s can stall, and whoever adds the next member decides who approves.",
+		g.Name, n, plural(n, "approver", "approvers"), policyNames(g.Policies))
+	d.add(FourEyesFewApprovers, f)
+}
+
+// EXM-F-012: can create a user and add it to an approver group.
+func (d *deriver) ownSecondKey(fe *foureyes.Result) {
+	for _, x := range fe.Forgers {
+		f := d.principalFinding(x.PrincipalID)
+		f.Target = x.Group.Name
+		f.Detail = fmt.Sprintf("%s can create a user (create_user through %s) and add it to the approver group %s (%s). That account can approve %s's own requests for: %s.",
+			f.Principal, x.Create.Name, x.Group.Name, x.Add.Via(), f.Principal, policyNames(x.Group.Policies))
+		d.add(FourEyesOwnSecondKey, f)
+	}
+}
+
+// EXM-F-013: PIM-eligible for a role that adds approvers or manages MAA.
+func (d *deriver) eligible(fe *foureyes.Result) {
+	for _, e := range fe.EligibleRoles {
+		f := d.principalFinding(e.PrincipalID)
+		f.Role = e.Role
+		var what []string
+		if len(e.Groups) > 0 {
+			var names []string
+			for _, g := range e.Groups {
+				names = append(names, g.Name)
+			}
+			what = append(what, "add members to the approver "+plural(len(names), "group ", "groups ")+strings.Join(names, ", "))
+		}
+		if e.ManageMAA {
+			what = append(what, "change MAA access policies")
+		}
+		f.Detail = fmt.Sprintf("%s is PIM-eligible for %s. After activation it can %s.", f.Principal, e.Role, strings.Join(what, " and "))
+		d.add(FourEyesEligible, f)
+	}
+}
+
+// EXM-F-016: the EXM-R-001 that MAA silenced, when the principal can
+// supply its own approval for every policy that covers the action
+// (ADR-008 decision 9).
+func (d *deriver) forgedKey(fe *foureyes.Result) {
+	fleet := d.res.Fleet.Size()
+	if fleet == 0 || len(fe.Forgers) == 0 {
+		return
+	}
+	for _, p := range d.res.Principals {
+		var all reach.Set
+		var paths []Path
+		var how, verbs []string
+		score := 0.0
+		for _, c := range destructive() {
+			r := p.Direct[c]
+			if r == nil || !d.protected(p, c) {
+				continue
+			}
+			ids := map[string]bool{}
+			for _, rp := range p.Paths[c] {
+				if direct(rp) {
+					for _, id := range rp.ProtectedBy {
+						ids[id] = true
+					}
+				}
+			}
+			forged := len(ids) > 0
+			var via []string
+			for id := range ids {
+				pol := fe.Policy(id)
+				x, ok := fe.CanForge(p.ID, pol)
+				if pol == nil || !ok {
+					forged = false
+					break
+				}
+				via = append(via, fmt.Sprintf("%s (approvers %s)", pol.Name, x.Group.Name))
+			}
+			if !forged {
+				continue
+			}
+			sort.Strings(via)
+			all = all.Union(r.Devices)
+			ps, s := d.paths(p, c, direct)
+			paths, score = append(paths, ps...), max(score, s)
+			how = append(how, fmt.Sprintf("%s under %s", c, strings.Join(via, ", ")))
+			verbs = append(verbs, string(c))
+		}
+		n, personal := d.res.Fleet.Count(all)
+		if n == 0 || float64(n)*100 < d.opts.Threshold*float64(fleet) {
+			continue
+		}
+		f := d.forPrincipal(p)
+		f.Devices, f.Personal, f.Paths, f.Score = intp(n), intp(personal), paths, score
+		f.Detail = fmt.Sprintf("%s can %s %d of %d devices (%d personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: %s.",
+			p.Name, strings.Join(verbs, " or "), n, fleet, personal, strings.Join(how, "; "))
+		d.add(FourEyesForgedKey, f)
+	}
 }
