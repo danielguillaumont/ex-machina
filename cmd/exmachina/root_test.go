@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"errors"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -103,12 +104,12 @@ func TestCodeFor(t *testing.T) {
 	}
 }
 
-func TestStubCommandsExplainMilestone(t *testing.T) {
-	code, _, errOut := runCLI(t, "diff", "a.exm.db", "b.exm.db")
-	if code != exitUsage {
-		t.Errorf("exit code = %d, want %d", code, exitUsage)
-	}
-	if !strings.Contains(errOut, "not implemented yet") {
-		t.Errorf("stderr = %q, want a not-implemented message", errOut)
+// TestEveryCommandIsImplemented: no command of BUILD_PLAN §1.12 is a stub
+// any more; a missing snapshot is a usage error that names the file.
+func TestEveryCommandIsImplemented(t *testing.T) {
+	missing := filepath.Join(t.TempDir(), "missing.exm.db")
+	code, _, errOut := runCLI(t, "diff", missing, missing)
+	if code != exitUsage || strings.Contains(errOut, "not implemented") || !strings.Contains(errOut, "missing.exm.db") {
+		t.Errorf("exit %d, stderr %q", code, errOut)
 	}
 }

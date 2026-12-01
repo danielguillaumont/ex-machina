@@ -296,3 +296,36 @@ principals that hold it directly over at least one device.
 | 1 | Findings at or above `--fail-on` |
 | 2 | Usage error |
 | 3 | Partial collection. This wins over 1, because the report is missing data |
+
+## 8. Diff
+
+`exmachina diff old.exm.db new.exm.db` compares two snapshots of one tenant
+(ADR-014).
+
+- Findings are matched by the SARIF fingerprint: ID, principal, capability,
+  role and target.
+  - A finding is **new** or **resolved** when it is in only one snapshot.
+  - It is **changed** when its severity or device counts moved.
+  - Detail wording is ignored.
+- Principals on the doomsday list are matched by object ID. They are
+  **added**, **removed**, or **changed** when their devices, personal
+  devices, brake or second key moved.
+- Coverage lists capabilities whose Four Eyes status moved.
+- Both snapshots are analyzed with the same EXM-R-001 threshold.
+  Two different tenants are refused.
+- `--fail-on <severity>` exits 1 when a **new** finding is at or above it.
+  A partial collection on either side exits 3.
+
+In the worked example (`internal/report/diff_test.go`), a week later:
+- four new devices take nathan from 100 to 104 devices;
+- new hire zed joins Ops-Wipe;
+- pia's Helpdesk role moves to zed;
+- a retire approval policy is added.
+
+The diff shows the following:
+- zed is added with 40 devices.
+- pia's EXM-F-017 is resolved and zed's is new.
+- Retire coverage moves from none to covered, and four retire findings are
+  resolved.
+- hal still reaches 40 devices, but his brake moves from none to forgeable,
+  because he can forge the new policy's approver group.
