@@ -12,25 +12,6 @@ import (
 // implementation; the command tree and flags are fixed here so that the CLI
 // surface in BUILD_PLAN.md §1.12 is visible from M0.
 
-func newExportCmd(_ *globalOptions) *cobra.Command {
-	export := &cobra.Command{
-		Use:   "export",
-		Short: "Export the analyzed graph to other tools",
-	}
-	var out string
-	og := &cobra.Command{
-		Use:   "opengraph <snapshot.exm.db>",
-		Short: "Export a BloodHound OpenGraph JSON file",
-		Args:  cobra.ExactArgs(1),
-		RunE: func(_ *cobra.Command, _ []string) error {
-			return errNotImplemented("M7")
-		},
-	}
-	og.Flags().StringVar(&out, "out", "exmachina.opengraph.json", "output path")
-	export.AddCommand(og)
-	return export
-}
-
 func newDiffCmd(_ *globalOptions) *cobra.Command {
 	return &cobra.Command{
 		Use:   "diff <old.exm.db> <new.exm.db>",

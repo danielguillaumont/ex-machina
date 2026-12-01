@@ -9,6 +9,11 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `exmachina export opengraph <snapshot>` writes `exmachina.opengraph.json` (the `ExMachina` source) and `exmachina.opengraph.az-links.json` (links to AzureHound nodes).
+  - Flags: `--out`, `--az-links`, `--no-az-links`. The command refuses to write over a snapshot.
+  - It runs `opengraph.Check` on both payloads before writing.
+  - docs/bloodhound.md covers upload order, kinds, properties and Cypher queries.
+  - V-027 asks for a live BloodHound check. M7 OpenGraph, part 3 of 3.
 - `opengraph.Export` builds the BloodHound OpenGraph payloads (ADR-013). It writes an isolated `ExMachina` graph with `EXM_` kinds and `EXM.` IDs, plus a links payload of `EXM_SameAs` edges from AzureHound nodes.
   - Capability edges run from the assignment holder to `EXM_DeviceSet` nodes. They carry `devices`, `personal`, `maaprotected` and `maapolicies`.
   - It also emits escalation edges, with per-principal `EXM_NewUser` and `EXM_SelfGrant` placeholders, and the Four Eyes edges `EXM_CanApprove`, `EXM_CanAddMember` and `EXM_CanResetCredentials`.
