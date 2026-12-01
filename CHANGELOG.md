@@ -9,6 +9,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Finding pages `docs/findings/EXM-R-001.md` to `EXM-R-008.md` and an index:
+  what each finding is, why it matters, how it is derived, how to fix it,
+  references and status. A test keeps titles and severities in step with
+  `catalogs/findings.yaml`.
 - Reach findings EXM-R-001 to -006 and -008 (`internal/findings`) with
   details, scores and named paths, and `AnswerKey.Check` for exact
   answer-key comparison. ADR-006 records the finding rules. EXM-R-005 roles
