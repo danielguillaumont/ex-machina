@@ -126,6 +126,8 @@ type analyzer struct {
 	// at caches what each position holds; it does not depend on the
 	// principal the search started from.
 	at map[position]*held
+
+	escalation
 }
 
 type held struct {
@@ -147,6 +149,7 @@ func newAnalyzer(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *anal
 		}
 		sort.Strings(a.protection[c])
 	}
+	a.indexEscalation(snap)
 	return a
 }
 
@@ -163,9 +166,10 @@ type state struct {
 	actor      string // node acting at this position
 	parent     *state
 	hop        []Step // the steps from parent to here
-	pim        bool   // an earlier step needs PIM activation
-	activated  bool   // an earlier step relies on a PIM-activated assignment
-	human      bool   // a human signs in somewhere on the path
+	depth      int
+	pim        bool // an earlier step needs PIM activation
+	activated  bool // an earlier step relies on a PIM-activated assignment
+	human      bool // a human signs in somewhere on the path
 	escalation bool
 }
 
@@ -187,7 +191,12 @@ func (a *analyzer) holdings(at position) *held {
 	if h, ok := a.at[at]; ok {
 		return h
 	}
-	h := &held{grants: a.grants.Holdings(at.id, at.user)}
+	h := &held{}
+	if at.kind == 'v' {
+		h.grants = a.virtual[at.id]
+	} else {
+		h.grants = a.grants.Holdings(at.id, at.user)
+	}
 	h.byCap = ByCapability(h.grants)
 	h.powers = powerOrigins(h.grants)
 	a.at[at] = h
@@ -200,7 +209,18 @@ func (a *analyzer) principal(id, name string, kind model.NodeKind, user bool) *P
 	start := &state{at: position{'p', id, user}, actor: id, human: user}
 	h := a.holdings(start.at)
 	p.Holdings, p.Direct = h.grants, h.byCap
-	a.collect(p, start, h)
+
+	seen := map[position]bool{start.at: true}
+	queue := []*state{start}
+	for len(queue) > 0 {
+		s := queue[0]
+		queue = queue[1:]
+		hold := a.holdings(s.at)
+		a.collect(p, s, hold)
+		if s.depth < a.opts.MaxDepth {
+			queue = append(queue, a.next(s, hold, seen)...)
+		}
+	}
 	return p
 }
 
