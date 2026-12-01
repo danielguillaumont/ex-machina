@@ -143,6 +143,21 @@ func (g *Grants) Warnings() []string {
 	return append(append([]string(nil), g.fleet.Warnings()...), g.warnings...)
 }
 
+// Holders returns every principal or group that holds a grant directly,
+// sorted.
+func (g *Grants) Holders() []string {
+	out := make([]string, 0, len(g.byHolder))
+	for h := range g.byHolder {
+		out = append(out, h)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// Held returns the grants an assignment names holder for, without the
+// grants of its groups.
+func (g *Grants) Held(holder string) []Grant { return g.byHolder[holder] }
+
 // MemberOf returns the groups id is a transitive member of.
 func (g *Grants) MemberOf(id string) []string { return g.memberOf[id] }
 

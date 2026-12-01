@@ -82,6 +82,18 @@ type Result struct {
 	Fleet      *Fleet
 	Principals []*Principal // sorted by ID
 	Warnings   []string
+	// Grants are the grants each holder holds directly (exports use them).
+	Grants *Grants
+
+	protection map[model.Capability][]string
+	excluded   map[string]map[string]bool
+}
+
+// ProtectedBy returns the IDs of the MAA policies that cover capability c
+// when used through origin o. Exclusions remove a policy only for app-only
+// calls (docs/methodology.md section 4).
+func (r *Result) ProtectedBy(c model.Capability, o Origin) []string {
+	return protectedBy(r.protection, r.excluded, c, o)
 }
 
 // Principal returns the result for id, or nil.
@@ -97,7 +109,7 @@ func (r *Result) Principal(id string) *Principal {
 // and scores (docs/methodology.md sections 2 to 5).
 func Analyze(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *Result {
 	a := newAnalyzer(snap, cat, opts.withDefaults())
-	res := &Result{Fleet: a.fleet}
+	res := &Result{Fleet: a.fleet, Grants: a.grants, protection: a.protection, excluded: a.excluded}
 	for _, u := range snap.Users {
 		res.Principals = append(res.Principals, a.principal(u.ID, u.UserPrincipalName, model.KindUser, true))
 	}
@@ -279,13 +291,17 @@ func (a *analyzer) collect(p *Principal, s *state, hold *held) {
 // service principal excluded from it: "Excluding an application bypasses
 // MAA protection for the affected resource type", for app-only calls.
 func (a *analyzer) protectedBy(c model.Capability, o Origin) []string {
-	all := a.protection[c]
+	return protectedBy(a.protection, a.excluded, c, o)
+}
+
+func protectedBy(protection map[model.Capability][]string, excluded map[string]map[string]bool, c model.Capability, o Origin) []string {
+	all := protection[c]
 	if o.Kind != OriginAppPermission {
 		return all
 	}
 	var out []string
 	for _, id := range all {
-		if !a.excluded[id][o.Holder] {
+		if !excluded[id][o.Holder] {
 			out = append(out, id)
 		}
 	}
