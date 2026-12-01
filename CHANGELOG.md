@@ -9,6 +9,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `--format json` for `report` and `stryker-test`. It validates against
+  the strict, versioned schema `schemas/report.v1.json` (draft 2020-12).
+  Tests validate every fixture's golden JSON with
+  `santhosh-tekuri/jsonschema/v6`, a test-only dependency (ADR-011).
 - `exmachina report <snapshot>` (terminal format; `--out`). It reuses the
   stored analysis when this build wrote it, and analyzes again otherwise.
 - `exmachina stryker-test`: collect (live or `--replay`), analyze and print

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -175,5 +176,46 @@ func TestStrykerTestPartial(t *testing.T) {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout has no %q:\n%s", want, stdout)
 		}
+	}
+}
+
+func TestReportJSON(t *testing.T) {
+	path, _ := collected(t)
+	code, stdout, stderr := runCLI(t, "report", path, "--format", "json")
+	if code != exitOK {
+		t.Fatalf("exit %d: %s", code, stderr)
+	}
+	var r struct {
+		Version  int `json:"version"`
+		Snapshot struct {
+			Name string `json:"name"`
+		} `json:"snapshot"`
+		Findings []struct {
+			ID string `json:"id"`
+		} `json:"findings"`
+		Notice string `json:"notice"`
+	}
+	if err := json.Unmarshal([]byte(stdout), &r); err != nil {
+		t.Fatalf("stdout is not JSON: %v\n%s", err, stdout)
+	}
+	if r.Version != 1 || r.Snapshot.Name != "small.exm.db" || len(r.Findings) != 38 || r.Notice != readOnlyFooter {
+		t.Errorf("report = %+v", r)
+	}
+}
+
+func TestStrykerTestWritesReportFiles(t *testing.T) {
+	dir := t.TempDir()
+	code, stdout, stderr := runCLI(t, "stryker-test", "--replay", forgedFixture, "--out", filepath.Join(dir, "s.exm.db"),
+		"--report-dir", dir, "--format", "json")
+	if code != exitOK {
+		t.Fatalf("exit %d: %s", code, stderr)
+	}
+	out := filepath.Join(dir, "exmachina-report.json")
+	raw, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !json.Valid(raw) || !strings.Contains(stdout, "Wrote "+out) {
+		t.Errorf("report file not written or not announced:\n%s", stdout)
 	}
 }

@@ -1,0 +1,1360 @@
+{
+  "$schema": "https://github.com/danielguillaumont/ex-machina/schemas/report.v1.json",
+  "version": 1,
+  "tool": {
+    "name": "exmachina",
+    "version": "v0.0.0-test",
+    "informationUri": "https://github.com/danielguillaumont/ex-machina",
+    "methodology": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md"
+  },
+  "snapshot": {
+    "name": "bluebook-scoped.exm.db",
+    "hash": "c0b1e972627fa840a4ca431721c3ca3599db49af14dedeac79eb5f2bfc8ca176",
+    "collectedAt": "2026-12-01T00:00:00Z",
+    "source": "replay:fixtures/bluebook-scoped",
+    "tenantId": "f04bdbee-61c5-533d-855e-d5143790920d"
+  },
+  "analyzedAt": "2026-12-01T00:00:00Z",
+  "threshold": 10,
+  "fleet": {
+    "devices": 120,
+    "personal": 20
+  },
+  "summary": {
+    "findings": 29,
+    "bySeverity": {
+      "critical": 11,
+      "high": 13,
+      "low": 0,
+      "medium": 5
+    },
+    "partial": false
+  },
+  "findings": [
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "exmachina-reader",
+      "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+      "principalKind": "ServicePrincipal",
+      "capability": "retire",
+      "devices": 120,
+      "personal": 20,
+      "score": 100,
+      "detail": "exmachina-reader can retire 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+              "fromName": "exmachina-reader",
+              "to": "140f2640-5abf-53aa-a245-d184fa541d29",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 120,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "exmachina-reader",
+      "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+      "principalKind": "ServicePrincipal",
+      "capability": "wipe",
+      "devices": 120,
+      "personal": 20,
+      "score": 100,
+      "detail": "exmachina-reader can wipe 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+              "fromName": "exmachina-reader",
+              "to": "140f2640-5abf-53aa-a245-d184fa541d29",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 120,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "gary@scoped.bluebook.test",
+      "principalId": "42391804-a888-5f37-a18f-1541cd1ae9fe",
+      "principalKind": "User",
+      "capability": "delete",
+      "devices": 120,
+      "personal": 20,
+      "score": 87.5,
+      "detail": "gary@scoped.bluebook.test can delete 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.",
+      "paths": [
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "42391804-a888-5f37-a18f-1541cd1ae9fe",
+              "fromName": "gary@scoped.bluebook.test",
+              "to": "083469c1-68a4-5db4-b57b-3505e47809dd",
+              "toName": "Ops-Global"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "083469c1-68a4-5db4-b57b-3505e47809dd",
+              "fromName": "Ops-Global",
+              "to": "intunerole.7b3db2bb-cc09-5a67-8e82-3b1cfa2bd3d0",
+              "toName": "BlueBook Device Delete",
+              "via": "BlueBook Device Delete"
+            }
+          ],
+          "devices": 120,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 87.5
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "nina@scoped.bluebook.test",
+      "principalId": "1533e1f6-3b0b-59ba-9da5-2619eed493f8",
+      "principalKind": "User",
+      "capability": "retire",
+      "devices": 12,
+      "personal": 0,
+      "score": 51.6,
+      "detail": "nina@scoped.bluebook.test can retire 12 of 120 devices (10.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "1533e1f6-3b0b-59ba-9da5-2619eed493f8",
+              "fromName": "nina@scoped.bluebook.test",
+              "to": "f92dfb3b-8af0-53b3-84b4-e211ce2a7897",
+              "toName": "Ops-Nested"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "f92dfb3b-8af0-53b3-84b4-e211ce2a7897",
+              "fromName": "Ops-Nested",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 12,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 51.6
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "nina@scoped.bluebook.test",
+      "principalId": "1533e1f6-3b0b-59ba-9da5-2619eed493f8",
+      "principalKind": "User",
+      "capability": "wipe",
+      "devices": 12,
+      "personal": 0,
+      "score": 51.6,
+      "detail": "nina@scoped.bluebook.test can wipe 12 of 120 devices (10.0%), 0 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "1533e1f6-3b0b-59ba-9da5-2619eed493f8",
+              "fromName": "nina@scoped.bluebook.test",
+              "to": "f92dfb3b-8af0-53b3-84b4-e211ce2a7897",
+              "toName": "Ops-Nested"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "f92dfb3b-8af0-53b3-84b4-e211ce2a7897",
+              "fromName": "Ops-Nested",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 12,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 51.6
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "nora@scoped.bluebook.test",
+      "principalId": "bf16078c-b3dc-5c18-90ac-7a9618e67c26",
+      "principalKind": "User",
+      "capability": "retire",
+      "devices": 40,
+      "personal": 0,
+      "score": 62.3,
+      "detail": "nora@scoped.bluebook.test can retire 40 of 120 devices (33.3%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "bf16078c-b3dc-5c18-90ac-7a9618e67c26",
+              "fromName": "nora@scoped.bluebook.test",
+              "to": "29feb5f6-2949-5026-bef6-dac3e6d3af61",
+              "toName": "Ops-South-AllDevices"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "29feb5f6-2949-5026-bef6-dac3e6d3af61",
+              "fromName": "Ops-South-AllDevices",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 40,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 62.3
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "nora@scoped.bluebook.test",
+      "principalId": "bf16078c-b3dc-5c18-90ac-7a9618e67c26",
+      "principalKind": "User",
+      "capability": "wipe",
+      "devices": 40,
+      "personal": 0,
+      "score": 62.3,
+      "detail": "nora@scoped.bluebook.test can wipe 40 of 120 devices (33.3%), 0 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "bf16078c-b3dc-5c18-90ac-7a9618e67c26",
+              "fromName": "nora@scoped.bluebook.test",
+              "to": "29feb5f6-2949-5026-bef6-dac3e6d3af61",
+              "toName": "Ops-South-AllDevices"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "29feb5f6-2949-5026-bef6-dac3e6d3af61",
+              "fromName": "Ops-South-AllDevices",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 40,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 62.3
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "olivia@scoped.bluebook.test",
+      "principalId": "026fb6eb-b7fc-5f21-9f30-420708fb5ad8",
+      "principalKind": "User",
+      "capability": "retire",
+      "devices": 45,
+      "personal": 5,
+      "score": 78.4,
+      "detail": "olivia@scoped.bluebook.test can retire 45 of 120 devices (37.5%), 5 of them personal, and no Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "026fb6eb-b7fc-5f21-9f30-420708fb5ad8",
+              "fromName": "olivia@scoped.bluebook.test",
+              "to": "40bcdf0e-a712-58da-847a-b67a96a66543",
+              "toName": "Ops-North"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "40bcdf0e-a712-58da-847a-b67a96a66543",
+              "fromName": "Ops-North",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 45,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 78.4
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "olivia@scoped.bluebook.test",
+      "principalId": "026fb6eb-b7fc-5f21-9f30-420708fb5ad8",
+      "principalKind": "User",
+      "capability": "wipe",
+      "devices": 45,
+      "personal": 5,
+      "score": 78.4,
+      "detail": "olivia@scoped.bluebook.test can wipe 45 of 120 devices (37.5%), 5 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "026fb6eb-b7fc-5f21-9f30-420708fb5ad8",
+              "fromName": "olivia@scoped.bluebook.test",
+              "to": "40bcdf0e-a712-58da-847a-b67a96a66543",
+              "toName": "Ops-North"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "40bcdf0e-a712-58da-847a-b67a96a66543",
+              "fromName": "Ops-North",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 45,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 78.4
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "sven@scoped.bluebook.test",
+      "principalId": "0f3d8c7a-8cc0-5953-ac9c-b537af116e3b",
+      "principalKind": "User",
+      "capability": "retire",
+      "devices": 30,
+      "personal": 0,
+      "score": 59.7,
+      "detail": "sven@scoped.bluebook.test can retire 30 of 120 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "0f3d8c7a-8cc0-5953-ac9c-b537af116e3b",
+              "fromName": "sven@scoped.bluebook.test",
+              "to": "a70420ed-fb96-574c-ab9d-13af52747a71",
+              "toName": "Ops-South"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "a70420ed-fb96-574c-ab9d-13af52747a71",
+              "fromName": "Ops-South",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 30,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 59.7
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "sven@scoped.bluebook.test",
+      "principalId": "0f3d8c7a-8cc0-5953-ac9c-b537af116e3b",
+      "principalKind": "User",
+      "capability": "wipe",
+      "devices": 30,
+      "personal": 0,
+      "score": 59.7,
+      "detail": "sven@scoped.bluebook.test can wipe 30 of 120 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "0f3d8c7a-8cc0-5953-ac9c-b537af116e3b",
+              "fromName": "sven@scoped.bluebook.test",
+              "to": "a70420ed-fb96-574c-ab9d-13af52747a71",
+              "toName": "Ops-South"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "a70420ed-fb96-574c-ab9d-13af52747a71",
+              "fromName": "Ops-South",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 30,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 59.7
+        }
+      ]
+    },
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "delete",
+      "detail": "No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "retire",
+      "detail": "No Multi Admin Approval access policy covers retire. 7 principals can retire devices without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "wipe",
+      "detail": "No Multi Admin Approval access policy covers wipe. 7 principals can wipe devices without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-002",
+      "title": "No MAA policy covers scripts",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "detail": "No Multi Admin Approval access policy covers scripts. 1 principal can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-003",
+      "title": "No MAA policy covers apps",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "deploy_app",
+      "detail": "No Multi Admin Approval access policy covers deploy_app. 0 principals can deploy apps without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-004",
+      "title": "No MAA policy covers Intune RBAC role changes",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "change_rbac",
+      "detail": "No Multi Admin Approval access policy covers change_rbac. 0 principals can change Intune roles and role assignments without a second administrator's approval."
+    },
+    {
+      "id": "EXM-R-002",
+      "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+      "severity": "high",
+      "principal": "exmachina-reader",
+      "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+      "principalKind": "ServicePrincipal",
+      "capability": "retire",
+      "devices": 120,
+      "personal": 20,
+      "score": 100,
+      "detail": "exmachina-reader is an app-only identity. Anyone holding its credentials can retire 120 devices (20 personal) without signing in.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+              "fromName": "exmachina-reader",
+              "to": "140f2640-5abf-53aa-a245-d184fa541d29",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 120,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-002",
+      "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+      "severity": "high",
+      "principal": "exmachina-reader",
+      "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+      "principalKind": "ServicePrincipal",
+      "capability": "wipe",
+      "devices": 120,
+      "personal": 20,
+      "score": 100,
+      "detail": "exmachina-reader is an app-only identity. Anyone holding its credentials can wipe 120 devices (20 personal) without signing in.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+              "fromName": "exmachina-reader",
+              "to": "140f2640-5abf-53aa-a245-d184fa541d29",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 120,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-004",
+      "title": "Personal devices fall inside a destructive blast radius",
+      "severity": "high",
+      "principal": "exmachina-reader",
+      "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+      "principalKind": "ServicePrincipal",
+      "devices": 120,
+      "personal": 20,
+      "score": 100,
+      "detail": "exmachina-reader can wipe, retire or delete 20 personal devices (of 120 devices in reach). Personal devices hold employees' own data.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+              "fromName": "exmachina-reader",
+              "to": "140f2640-5abf-53aa-a245-d184fa541d29",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 120,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+              "fromName": "exmachina-reader",
+              "to": "140f2640-5abf-53aa-a245-d184fa541d29",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 120,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-004",
+      "title": "Personal devices fall inside a destructive blast radius",
+      "severity": "high",
+      "principal": "fred@scoped.bluebook.test",
+      "principalId": "d94b1a7c-47f8-552e-b52b-3d695ca853b0",
+      "principalKind": "User",
+      "devices": 5,
+      "personal": 5,
+      "score": 59.3,
+      "detail": "fred@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 5 devices in reach). Personal devices hold employees' own data.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "d94b1a7c-47f8-552e-b52b-3d695ca853b0",
+              "fromName": "fred@scoped.bluebook.test",
+              "to": "4f9cb621-f9b4-5b23-86dc-ff71218b9b1d",
+              "toName": "Ops-Field"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "4f9cb621-f9b4-5b23-86dc-ff71218b9b1d",
+              "fromName": "Ops-Field",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 5,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 59.3
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "d94b1a7c-47f8-552e-b52b-3d695ca853b0",
+              "fromName": "fred@scoped.bluebook.test",
+              "to": "4f9cb621-f9b4-5b23-86dc-ff71218b9b1d",
+              "toName": "Ops-Field"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "4f9cb621-f9b4-5b23-86dc-ff71218b9b1d",
+              "fromName": "Ops-Field",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 5,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 59.3
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-004",
+      "title": "Personal devices fall inside a destructive blast radius",
+      "severity": "high",
+      "principal": "gary@scoped.bluebook.test",
+      "principalId": "42391804-a888-5f37-a18f-1541cd1ae9fe",
+      "principalKind": "User",
+      "devices": 120,
+      "personal": 20,
+      "score": 87.5,
+      "detail": "gary@scoped.bluebook.test can wipe, retire or delete 20 personal devices (of 120 devices in reach). Personal devices hold employees' own data.",
+      "paths": [
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "42391804-a888-5f37-a18f-1541cd1ae9fe",
+              "fromName": "gary@scoped.bluebook.test",
+              "to": "083469c1-68a4-5db4-b57b-3505e47809dd",
+              "toName": "Ops-Global"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "083469c1-68a4-5db4-b57b-3505e47809dd",
+              "fromName": "Ops-Global",
+              "to": "intunerole.7b3db2bb-cc09-5a67-8e82-3b1cfa2bd3d0",
+              "toName": "BlueBook Device Delete",
+              "via": "BlueBook Device Delete"
+            }
+          ],
+          "devices": 120,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 87.5
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-004",
+      "title": "Personal devices fall inside a destructive blast radius",
+      "severity": "high",
+      "principal": "lars@scoped.bluebook.test",
+      "principalId": "5e1a76f8-8c2e-5be1-9924-8e15dd0051eb",
+      "principalKind": "User",
+      "devices": 5,
+      "personal": 5,
+      "score": 59.3,
+      "detail": "lars@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 5 devices in reach). Personal devices hold employees' own data.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "5e1a76f8-8c2e-5be1-9924-8e15dd0051eb",
+              "fromName": "lars@scoped.bluebook.test",
+              "to": "f369130a-539f-58a7-8a50-dd6454f8a322",
+              "toName": "Ops-Licensed"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "f369130a-539f-58a7-8a50-dd6454f8a322",
+              "fromName": "Ops-Licensed",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 5,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 59.3
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "5e1a76f8-8c2e-5be1-9924-8e15dd0051eb",
+              "fromName": "lars@scoped.bluebook.test",
+              "to": "f369130a-539f-58a7-8a50-dd6454f8a322",
+              "toName": "Ops-Licensed"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "f369130a-539f-58a7-8a50-dd6454f8a322",
+              "fromName": "Ops-Licensed",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 5,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 59.3
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-004",
+      "title": "Personal devices fall inside a destructive blast radius",
+      "severity": "high",
+      "principal": "olivia@scoped.bluebook.test",
+      "principalId": "026fb6eb-b7fc-5f21-9f30-420708fb5ad8",
+      "principalKind": "User",
+      "devices": 45,
+      "personal": 5,
+      "score": 78.4,
+      "detail": "olivia@scoped.bluebook.test can wipe, retire or delete 5 personal devices (of 45 devices in reach). Personal devices hold employees' own data.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "026fb6eb-b7fc-5f21-9f30-420708fb5ad8",
+              "fromName": "olivia@scoped.bluebook.test",
+              "to": "40bcdf0e-a712-58da-847a-b67a96a66543",
+              "toName": "Ops-North"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "40bcdf0e-a712-58da-847a-b67a96a66543",
+              "fromName": "Ops-North",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 45,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 78.4
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "026fb6eb-b7fc-5f21-9f30-420708fb5ad8",
+              "fromName": "olivia@scoped.bluebook.test",
+              "to": "40bcdf0e-a712-58da-847a-b67a96a66543",
+              "toName": "Ops-North"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "40bcdf0e-a712-58da-847a-b67a96a66543",
+              "fromName": "Ops-North",
+              "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+              "toName": "BlueBook Remote Wipe",
+              "via": "BlueBook Remote Wipe"
+            }
+          ],
+          "devices": 45,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 78.4
+        }
+      ]
+    },
+    {
+      "id": "EXM-F-005",
+      "title": "No MAA policy protects MAA policy changes themselves",
+      "severity": "medium",
+      "principal": "",
+      "principalKind": "Tenant",
+      "detail": "The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists."
+    },
+    {
+      "id": "EXM-R-006",
+      "title": "Intune role assignment scoped to all devices or all users",
+      "severity": "medium",
+      "principal": "Delete - All devices",
+      "principalId": "a5cedfd0-fdb0-504b-bd1e-f21bc88bce23",
+      "principalKind": "IntuneRoleAssignment",
+      "devices": 120,
+      "personal": 20,
+      "detail": "The Intune role assignment Delete - All devices gives BlueBook Device Delete (delete) with scope allDevices, which reaches 120 devices (20 personal). Scope it to device groups instead."
+    },
+    {
+      "id": "EXM-R-006",
+      "title": "Intune role assignment scoped to all devices or all users",
+      "severity": "medium",
+      "principal": "Wipe - All devices South tag",
+      "principalId": "fa1f0c1d-7f01-5d45-ba2d-05743f41541c",
+      "principalKind": "IntuneRoleAssignment",
+      "devices": 40,
+      "personal": 0,
+      "detail": "The Intune role assignment Wipe - All devices South tag gives BlueBook Remote Wipe (wipe, retire) with scope allDevices, which reaches 40 devices (0 personal). Scope it to device groups instead."
+    },
+    {
+      "id": "EXM-R-006",
+      "title": "Intune role assignment scoped to all devices or all users",
+      "severity": "medium",
+      "principal": "Wipe - All licensed users",
+      "principalId": "b8bbe9cf-9369-5f71-8a46-7b6930eae77a",
+      "principalKind": "IntuneRoleAssignment",
+      "devices": 5,
+      "personal": 5,
+      "detail": "The Intune role assignment Wipe - All licensed users gives BlueBook Remote Wipe (wipe, retire) with scope allLicensedUsers, which reaches 5 devices (5 personal). Scope it to device groups instead."
+    },
+    {
+      "id": "EXM-R-008",
+      "title": "Ex Machina's own token holds write permissions",
+      "severity": "medium",
+      "principal": "exmachina-reader",
+      "principalKind": "CollectingIdentity",
+      "detail": "The identity that collected this snapshot holds write permissions: DeviceManagementManagedDevices.PrivilegedOperations.All. Ex Machina only reads; use an identity with the read permissions in docs/permissions.md."
+    }
+  ],
+  "doomsday": [
+    {
+      "principal": "exmachina-reader",
+      "principalId": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+      "principalKind": "ServicePrincipal",
+      "score": 100,
+      "devices": 120,
+      "personal": 20,
+      "capabilities": [
+        "wipe",
+        "retire",
+        "run_remediation"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "HasAppPermission",
+            "from": "f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e",
+            "fromName": "exmachina-reader",
+            "to": "140f2640-5abf-53aa-a245-d184fa541d29",
+            "toName": "Microsoft Graph",
+            "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+          }
+        ],
+        "devices": 120,
+        "personal": 20,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": false,
+        "standing": true,
+        "protectedBy": [],
+        "score": 100
+      }
+    },
+    {
+      "principal": "gary@scoped.bluebook.test",
+      "principalId": "42391804-a888-5f37-a18f-1541cd1ae9fe",
+      "principalKind": "User",
+      "score": 87.5,
+      "devices": 120,
+      "personal": 20,
+      "capabilities": [
+        "delete"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "delete",
+        "steps": [
+          {
+            "kind": "MemberOf",
+            "from": "42391804-a888-5f37-a18f-1541cd1ae9fe",
+            "fromName": "gary@scoped.bluebook.test",
+            "to": "083469c1-68a4-5db4-b57b-3505e47809dd",
+            "toName": "Ops-Global"
+          },
+          {
+            "kind": "HasIntuneRole",
+            "from": "083469c1-68a4-5db4-b57b-3505e47809dd",
+            "fromName": "Ops-Global",
+            "to": "intunerole.7b3db2bb-cc09-5a67-8e82-3b1cfa2bd3d0",
+            "toName": "BlueBook Device Delete",
+            "via": "BlueBook Device Delete"
+          }
+        ],
+        "devices": 120,
+        "personal": 20,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 87.5
+      }
+    },
+    {
+      "principal": "olivia@scoped.bluebook.test",
+      "principalId": "026fb6eb-b7fc-5f21-9f30-420708fb5ad8",
+      "principalKind": "User",
+      "score": 78.4,
+      "devices": 45,
+      "personal": 5,
+      "capabilities": [
+        "wipe",
+        "retire"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "MemberOf",
+            "from": "026fb6eb-b7fc-5f21-9f30-420708fb5ad8",
+            "fromName": "olivia@scoped.bluebook.test",
+            "to": "40bcdf0e-a712-58da-847a-b67a96a66543",
+            "toName": "Ops-North"
+          },
+          {
+            "kind": "HasIntuneRole",
+            "from": "40bcdf0e-a712-58da-847a-b67a96a66543",
+            "fromName": "Ops-North",
+            "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+            "toName": "BlueBook Remote Wipe",
+            "via": "BlueBook Remote Wipe"
+          }
+        ],
+        "devices": 45,
+        "personal": 5,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 78.4
+      }
+    },
+    {
+      "principal": "nora@scoped.bluebook.test",
+      "principalId": "bf16078c-b3dc-5c18-90ac-7a9618e67c26",
+      "principalKind": "User",
+      "score": 62.3,
+      "devices": 40,
+      "personal": 0,
+      "capabilities": [
+        "wipe",
+        "retire"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "MemberOf",
+            "from": "bf16078c-b3dc-5c18-90ac-7a9618e67c26",
+            "fromName": "nora@scoped.bluebook.test",
+            "to": "29feb5f6-2949-5026-bef6-dac3e6d3af61",
+            "toName": "Ops-South-AllDevices"
+          },
+          {
+            "kind": "HasIntuneRole",
+            "from": "29feb5f6-2949-5026-bef6-dac3e6d3af61",
+            "fromName": "Ops-South-AllDevices",
+            "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+            "toName": "BlueBook Remote Wipe",
+            "via": "BlueBook Remote Wipe"
+          }
+        ],
+        "devices": 40,
+        "personal": 0,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 62.3
+      }
+    },
+    {
+      "principal": "sven@scoped.bluebook.test",
+      "principalId": "0f3d8c7a-8cc0-5953-ac9c-b537af116e3b",
+      "principalKind": "User",
+      "score": 59.7,
+      "devices": 30,
+      "personal": 0,
+      "capabilities": [
+        "wipe",
+        "retire"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "MemberOf",
+            "from": "0f3d8c7a-8cc0-5953-ac9c-b537af116e3b",
+            "fromName": "sven@scoped.bluebook.test",
+            "to": "a70420ed-fb96-574c-ab9d-13af52747a71",
+            "toName": "Ops-South"
+          },
+          {
+            "kind": "HasIntuneRole",
+            "from": "a70420ed-fb96-574c-ab9d-13af52747a71",
+            "fromName": "Ops-South",
+            "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+            "toName": "BlueBook Remote Wipe",
+            "via": "BlueBook Remote Wipe"
+          }
+        ],
+        "devices": 30,
+        "personal": 0,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 59.7
+      }
+    },
+    {
+      "principal": "fred@scoped.bluebook.test",
+      "principalId": "d94b1a7c-47f8-552e-b52b-3d695ca853b0",
+      "principalKind": "User",
+      "score": 59.3,
+      "devices": 5,
+      "personal": 5,
+      "capabilities": [
+        "wipe",
+        "retire"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "MemberOf",
+            "from": "d94b1a7c-47f8-552e-b52b-3d695ca853b0",
+            "fromName": "fred@scoped.bluebook.test",
+            "to": "4f9cb621-f9b4-5b23-86dc-ff71218b9b1d",
+            "toName": "Ops-Field"
+          },
+          {
+            "kind": "HasIntuneRole",
+            "from": "4f9cb621-f9b4-5b23-86dc-ff71218b9b1d",
+            "fromName": "Ops-Field",
+            "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+            "toName": "BlueBook Remote Wipe",
+            "via": "BlueBook Remote Wipe"
+          }
+        ],
+        "devices": 5,
+        "personal": 5,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 59.3
+      }
+    },
+    {
+      "principal": "lars@scoped.bluebook.test",
+      "principalId": "5e1a76f8-8c2e-5be1-9924-8e15dd0051eb",
+      "principalKind": "User",
+      "score": 59.3,
+      "devices": 5,
+      "personal": 5,
+      "capabilities": [
+        "wipe",
+        "retire"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "MemberOf",
+            "from": "5e1a76f8-8c2e-5be1-9924-8e15dd0051eb",
+            "fromName": "lars@scoped.bluebook.test",
+            "to": "f369130a-539f-58a7-8a50-dd6454f8a322",
+            "toName": "Ops-Licensed"
+          },
+          {
+            "kind": "HasIntuneRole",
+            "from": "f369130a-539f-58a7-8a50-dd6454f8a322",
+            "fromName": "Ops-Licensed",
+            "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+            "toName": "BlueBook Remote Wipe",
+            "via": "BlueBook Remote Wipe"
+          }
+        ],
+        "devices": 5,
+        "personal": 5,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 59.3
+      }
+    },
+    {
+      "principal": "nina@scoped.bluebook.test",
+      "principalId": "1533e1f6-3b0b-59ba-9da5-2619eed493f8",
+      "principalKind": "User",
+      "score": 51.6,
+      "devices": 12,
+      "personal": 0,
+      "capabilities": [
+        "wipe",
+        "retire"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "MemberOf",
+            "from": "1533e1f6-3b0b-59ba-9da5-2619eed493f8",
+            "fromName": "nina@scoped.bluebook.test",
+            "to": "f92dfb3b-8af0-53b3-84b4-e211ce2a7897",
+            "toName": "Ops-Nested"
+          },
+          {
+            "kind": "HasIntuneRole",
+            "from": "f92dfb3b-8af0-53b3-84b4-e211ce2a7897",
+            "fromName": "Ops-Nested",
+            "to": "intunerole.19fc9895-56a6-5860-be3a-8d0a280b903f",
+            "toName": "BlueBook Remote Wipe",
+            "via": "BlueBook Remote Wipe"
+          }
+        ],
+        "devices": 12,
+        "personal": 0,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 51.6
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "capability": "wipe",
+      "label": "wipe",
+      "status": "none",
+      "policies": [],
+      "holders": 7
+    },
+    {
+      "capability": "retire",
+      "label": "retire",
+      "status": "none",
+      "policies": [],
+      "holders": 7
+    },
+    {
+      "capability": "delete",
+      "label": "delete",
+      "status": "none",
+      "policies": [],
+      "holders": 1
+    },
+    {
+      "capability": "run_platform_script",
+      "label": "Windows platform scripts",
+      "status": "none",
+      "policies": [],
+      "holders": 0
+    },
+    {
+      "capability": "run_remediation",
+      "label": "Remediations",
+      "status": "none",
+      "policies": [],
+      "holders": 1
+    },
+    {
+      "capability": "run_shell_script",
+      "label": "macOS shell scripts",
+      "status": "none",
+      "policies": [],
+      "holders": 0
+    },
+    {
+      "capability": "deploy_app",
+      "label": "apps",
+      "status": "none",
+      "policies": [],
+      "holders": 0
+    },
+    {
+      "capability": "change_rbac",
+      "label": "Intune RBAC",
+      "status": "none",
+      "policies": [],
+      "holders": 0
+    }
+  ],
+  "collection": [],
+  "warnings": [],
+  "notice": "Read-only. No changes were made to your tenant."
+}
