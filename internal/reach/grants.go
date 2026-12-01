@@ -20,6 +20,7 @@ const (
 type Origin struct {
 	Kind         string
 	Name         string // role or permission name
+	RoleID       string // model node ID of the role, or of the resource service principal for app permissions
 	AssignmentID string
 	Holder       string // node ID the assignment names: a principal or a group
 	// Eligible is true for a PIM-eligible Entra role: it must be activated.
@@ -100,7 +101,7 @@ func (g *Grants) entra(snap *store.Snapshot, cat *catalog.Catalog) {
 			continue
 		}
 		g.add(a.PrincipalID, role.Capabilities, role.Powers, g.fleet.All(), Origin{
-			Kind: OriginEntraRole, Name: role.Name, AssignmentID: a.ID,
+			Kind: OriginEntraRole, Name: role.Name, RoleID: model.EntraRoleID(a.RoleDefinitionID), AssignmentID: a.ID,
 			Eligible: a.Kind == store.AssignmentEligible, Activated: a.AssignmentType == "Activated",
 		})
 	}
@@ -122,7 +123,7 @@ func (g *Grants) intune(snap *store.Snapshot, cat *catalog.Catalog) {
 		}
 		devices := g.fleet.ForAssignment(a)
 		for _, member := range a.Members {
-			g.add(member, caps, powers, devices, Origin{Kind: OriginIntuneRole, Name: def.DisplayName, AssignmentID: a.ID, ScopeType: a.ScopeType})
+			g.add(member, caps, powers, devices, Origin{Kind: OriginIntuneRole, Name: def.DisplayName, RoleID: model.IntuneRoleID(def.ID), AssignmentID: a.ID, ScopeType: a.ScopeType})
 		}
 	}
 }
@@ -133,7 +134,7 @@ func (g *Grants) apps(snap *store.Snapshot, cat *catalog.Catalog) {
 		if !ok {
 			continue
 		}
-		g.add(a.PrincipalID, p.Capabilities, p.Powers, g.fleet.All(), Origin{Kind: OriginAppPermission, Name: p.Permission, AssignmentID: a.ID})
+		g.add(a.PrincipalID, p.Capabilities, p.Powers, g.fleet.All(), Origin{Kind: OriginAppPermission, Name: p.Permission, RoleID: a.ResourceID, AssignmentID: a.ID})
 	}
 }
 

@@ -14,7 +14,7 @@ import (
 
 const fixturesRoot = "../../fixtures"
 
-func mustCatalog(t *testing.T) *catalog.Catalog {
+func mustCatalog(t testing.TB) *catalog.Catalog {
 	t.Helper()
 	c, err := catalog.Default()
 	if err != nil {

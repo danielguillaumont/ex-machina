@@ -122,3 +122,51 @@ Every count is split into company and personal devices
 Sources: [scope tags](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags),
 [RBAC overview](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview),
 quoted in `docs/research/permissions.md` §4.
+
+## 4. Paths
+
+A **path** leads from a principal to a role or permission that holds a
+capability. For each (principal, capability), Reach keeps the shortest path
+and up to 3 alternatives. A direct holding is always first.
+
+Each path carries:
+
+| Field | Meaning |
+|---|---|
+| `steps` | Edges from the principal to the role or permission that holds the capability. A role held directly is 1 step, and a role held through a group is 2 |
+| `requiresPIMActivation` | Some step relies on a PIM-eligible Entra role |
+| `requiresHumanSignIn` | A user signs in somewhere on the path. False only when every actor is a service principal (app-only) |
+| `standing` | No PIM activation is needed, and no step relies on a PIM-activated (time-bound) assignment |
+| `protectedBy` | IDs of MAA policies whose type protects the capability (`catalogs/maa_policy_types.yaml`). Four Eyes (M5) checks whether they can be defeated |
+
+Device counts on a path are the union over every grant of that capability
+at the path's last position.
+
+## 5. Scoring
+
+Every path gets a score from 0 to 100. The score is deterministic and uses no
+ML. The weights live in `catalogs/scoring.yaml`.
+
+```
+score = 100 * clamp(
+          0.45 * log10(1 + devices) / log10(1 + fleet)   # blast share
+        + 0.15 * (personal > 0)                          # privacy and legal exposure
+        + 0.15 * (protectedBy is empty)                  # no brake
+        + 0.10 * standing                                # no PIM
+        + 0.10 * (not requiresHumanSignIn)               # app-only
+        + 0.05 * 1 / steps                               # closeness
+        , 0, 1)
+```
+
+The score is rounded to one decimal place. The blast share is logarithmic, so
+going from 10 to 100 devices counts as much as going from 1,000 to 10,000.
+
+Worked examples from `fixtures/bluebook-small` (300 devices, 20 personal, no
+MAA):
+
+| Path | Calculation | Score |
+|---|---|---|
+| Autopatch app holds `PrivilegedOperations.All` | 0.45 + 0.15 + 0.15 + 0.10 + 0.10 + 0.05 | 100.0 |
+| nathan, standing Global Administrator | 0.45 + 0.15 + 0.15 + 0.10 + 0 + 0.05 | 90.0 |
+| ava, PIM-eligible Intune Administrator | 0.45 + 0.15 + 0.15 + 0 + 0 + 0.05 | 80.0 |
+| jay, help desk over 95 devices (2 steps) | 0.45 × log10(96) / log10(301) + 0.15 + 0.15 + 0.10 + 0 + 0.05 / 2 | 78.5 |

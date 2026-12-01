@@ -1,0 +1,286 @@
+package reach
+
+import (
+	"slices"
+	"sort"
+
+	"github.com/danielguillaumont/ex-machina/internal/catalog"
+	"github.com/danielguillaumont/ex-machina/internal/model"
+	"github.com/danielguillaumont/ex-machina/internal/store"
+)
+
+// Options tunes the path search.
+type Options struct {
+	// MaxDepth is the most escalation hops (CanBecome, CanAddMember,
+	// CanGrant) in a path. Default 4 (BUILD_PLAN.md §1.9).
+	MaxDepth int
+	// Alternatives is how many paths are kept per (principal, capability)
+	// after the shortest. Default 3.
+	Alternatives int
+}
+
+func (o Options) withDefaults() Options {
+	if o.MaxDepth <= 0 {
+		o.MaxDepth = 4
+	}
+	if o.Alternatives < 0 {
+		o.Alternatives = 0
+	} else if o.Alternatives == 0 {
+		o.Alternatives = 3
+	}
+	return o
+}
+
+// Step is one edge of a path.
+type Step struct {
+	Kind model.EdgeKind
+	From string // node ID
+	To   string // node ID
+	Via  string // the role, permission or power that allows the step
+}
+
+// Path is one way a principal can use a capability.
+type Path struct {
+	Capability model.Capability
+	// Steps lead from the principal to the role or permission that holds
+	// the capability. The capability edge itself is not a step.
+	Steps                 []Step
+	Devices               Set
+	DeviceCount           int
+	Personal              int
+	Escalation            bool // the path uses CanBecome, CanAddMember or CanGrant
+	RequiresPIMActivation bool
+	RequiresHumanSignIn   bool
+	Standing              bool // no PIM activation, now or earlier
+	ProtectedBy           []string
+	Score                 float64
+}
+
+// Principal is the Reach result for one principal.
+type Principal struct {
+	ID   string
+	Name string // UPN for users, display name otherwise
+	Kind model.NodeKind
+	User bool // signs in as a user; false means app-only
+	// Holdings are the grants the principal holds without escalation.
+	Holdings []Grant
+	// Direct sums Holdings per capability.
+	Direct map[model.Capability]*Reach
+	// Any is the union of devices per capability over every path found,
+	// direct holdings included.
+	Any map[model.Capability]Set
+	// Paths are the shortest path and up to Options.Alternatives more per
+	// capability, in breadth-first order.
+	Paths map[model.Capability][]Path
+}
+
+// Result is the Reach analysis of one snapshot.
+type Result struct {
+	Fleet      *Fleet
+	Principals []*Principal // sorted by ID
+	Warnings   []string
+}
+
+// Principal returns the result for id, or nil.
+func (r *Result) Principal(id string) *Principal {
+	i := sort.Search(len(r.Principals), func(i int) bool { return r.Principals[i].ID >= id })
+	if i < len(r.Principals) && r.Principals[i].ID == id {
+		return r.Principals[i]
+	}
+	return nil
+}
+
+// Analyze runs Reach over snap: device counting, grants, escalation paths
+// and scores (docs/methodology.md sections 2 to 5).
+func Analyze(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *Result {
+	a := newAnalyzer(snap, cat, opts.withDefaults())
+	res := &Result{Fleet: a.fleet}
+	for _, u := range snap.Users {
+		res.Principals = append(res.Principals, a.principal(u.ID, u.UserPrincipalName, model.KindUser, true))
+	}
+	for _, sp := range snap.ServicePrincipals {
+		res.Principals = append(res.Principals, a.principal(sp.ID, sp.DisplayName, spKind(sp), false))
+	}
+	sort.Slice(res.Principals, func(i, j int) bool { return res.Principals[i].ID < res.Principals[j].ID })
+	res.Warnings = a.grants.Warnings()
+	return res
+}
+
+func spKind(sp store.ServicePrincipal) model.NodeKind {
+	switch {
+	case sp.ODataType == model.ODataAgentIdentity || sp.ServicePrincipalType == model.SPTypeServiceIdentity:
+		return model.KindAgentIdentity
+	case sp.ServicePrincipalType == model.SPTypeManagedIdentity:
+		return model.KindManagedIdentity
+	}
+	return model.KindServicePrincipal
+}
+
+type analyzer struct {
+	cat        *catalog.Catalog
+	opts       Options
+	fleet      *Fleet
+	grants     *Grants
+	protection map[model.Capability][]string // capability -> MAA policy IDs
+
+	// at caches what each position holds; it does not depend on the
+	// principal the search started from.
+	at map[position]*held
+}
+
+type held struct {
+	grants []Grant
+	byCap  map[model.Capability]*Reach
+	powers map[catalog.Power]Origin
+}
+
+func newAnalyzer(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *analyzer {
+	fleet := NewFleet(snap)
+	a := &analyzer{cat: cat, opts: opts, fleet: fleet, grants: BuildGrants(snap, fleet, cat),
+		protection: map[model.Capability][]string{}, at: map[position]*held{}}
+	for _, c := range model.Capabilities {
+		types := cat.Protection(c)
+		for _, p := range snap.MAAPolicies {
+			if slices.Contains(types, p.PolicyType) {
+				a.protection[c] = append(a.protection[c], p.ID)
+			}
+		}
+		sort.Strings(a.protection[c])
+	}
+	return a
+}
+
+// A position is where a path stands: acting as a principal, as a member of
+// a group the actor joined, or holding a role the actor assigned itself.
+type position struct {
+	kind byte // 'p' principal, 'g' joined group, 'v' self-assigned grant
+	id   string
+	user bool // the actor signs in as a user (Intune roles apply)
+}
+
+type state struct {
+	at         position
+	actor      string // node acting at this position
+	parent     *state
+	hop        []Step // the steps from parent to here
+	pim        bool   // an earlier step needs PIM activation
+	activated  bool   // an earlier step relies on a PIM-activated assignment
+	human      bool   // a human signs in somewhere on the path
+	escalation bool
+}
+
+// steps returns the path's steps from the start to s.
+func (s *state) steps() []Step {
+	n := 0
+	for x := s; x != nil; x = x.parent {
+		n += len(x.hop)
+	}
+	out := make([]Step, n)
+	for x := s; x != nil; x = x.parent {
+		n -= len(x.hop)
+		copy(out[n:], x.hop)
+	}
+	return out
+}
+
+func (a *analyzer) holdings(at position) *held {
+	if h, ok := a.at[at]; ok {
+		return h
+	}
+	h := &held{grants: a.grants.Holdings(at.id, at.user)}
+	h.byCap = ByCapability(h.grants)
+	h.powers = powerOrigins(h.grants)
+	a.at[at] = h
+	return h
+}
+
+func (a *analyzer) principal(id, name string, kind model.NodeKind, user bool) *Principal {
+	p := &Principal{ID: id, Name: name, Kind: kind, User: user,
+		Any: map[model.Capability]Set{}, Paths: map[model.Capability][]Path{}}
+	start := &state{at: position{'p', id, user}, actor: id, human: user}
+	h := a.holdings(start.at)
+	p.Holdings, p.Direct = h.grants, h.byCap
+	a.collect(p, start, h)
+	return p
+}
+
+// collect records the capabilities held at s.
+func (a *analyzer) collect(p *Principal, s *state, hold *held) {
+	for _, c := range model.Capabilities {
+		r := hold.byCap[c]
+		if r == nil {
+			continue
+		}
+		if p.Any[c].Len() < a.fleet.Size() {
+			p.Any[c] = p.Any[c].Union(r.Devices)
+		}
+		if len(p.Paths[c]) > a.opts.Alternatives {
+			continue
+		}
+		o := best(r.Origins)
+		steps := s.steps()
+		if s.at.kind != 'v' {
+			node := s.at.id
+			if o.Holder != node {
+				steps = append(steps, Step{Kind: model.EdgeMemberOf, From: node, To: o.Holder})
+			}
+			steps = append(steps, Step{Kind: holdKind(o), From: o.Holder, To: o.RoleID, Via: o.Name})
+		}
+		path := Path{Capability: c, Steps: steps, Devices: r.Devices, Escalation: s.escalation,
+			RequiresPIMActivation: s.pim || o.Eligible, RequiresHumanSignIn: s.human,
+			ProtectedBy: a.protection[c]}
+		path.Standing = !path.RequiresPIMActivation && !s.activated && !o.Activated
+		path.DeviceCount, path.Personal = a.fleet.Count(r.Devices)
+		path.Score = Score(a.cat.Weights, path, a.fleet.Size())
+		p.Paths[c] = append(p.Paths[c], path)
+	}
+}
+
+func holdKind(o Origin) model.EdgeKind {
+	switch o.Kind {
+	case OriginEntraRole:
+		if o.Eligible {
+			return model.EdgeEligibleForEntraRole
+		}
+		return model.EdgeHasEntraRole
+	case OriginIntuneRole:
+		return model.EdgeHasIntuneRole
+	}
+	return model.EdgeHasAppPermission
+}
+
+// best picks the origin a path relies on: standing first, then active
+// through PIM, then eligible.
+func best(origins []Origin) Origin {
+	rank := func(o Origin) int {
+		switch {
+		case o.Standing():
+			return 0
+		case !o.Eligible:
+			return 1
+		}
+		return 2
+	}
+	b := origins[0]
+	for _, o := range origins[1:] {
+		if rank(o) < rank(b) {
+			b = o
+		}
+	}
+	return b
+}
+
+// powerOrigins returns the best origin of every power in hold.
+func powerOrigins(hold []Grant) map[catalog.Power]Origin {
+	all := map[catalog.Power][]Origin{}
+	for _, g := range hold {
+		if g.Power != "" {
+			all[g.Power] = append(all[g.Power], g.Origin)
+		}
+	}
+	out := map[catalog.Power]Origin{}
+	for p, os := range all {
+		out[p] = best(os)
+	}
+	return out
+}
