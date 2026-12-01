@@ -247,7 +247,7 @@ func TestDepthLimitAndAlternatives(t *testing.T) {
 	if p := b.wipePath(t, "u", Options{MaxDepth: 3}); p != nil {
 		t.Errorf("depth 3 found a 4-hop path: %v", stepKinds(*p))
 	}
-	if p := b.wipePath(t, "u", Options{}); p == nil || len(p.Steps) != 9 {
+	if p := b.wipePath(t, "u", Options{}); p == nil || len(p.Steps) != 9 || p.Hops != 4 {
 		t.Errorf("depth 4 path = %v", p)
 	}
 

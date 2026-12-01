@@ -228,7 +228,9 @@ of the group, or an active holder of the member power that fits the group
 **Forging the key.** A principal that holds `create_user` actively and can
 add members to an approver group can bring its own second key (EXM-F-012).
 EXM-F-016 is an EXM-R-001 that MAA silenced, raised when the principal can
-forge an approver group of every policy that covers its direct path.
+forge an approver group of any policy that covers its direct path. When two
+policies cover one action, one approval is assumed to be enough: the
+weaker reading, because Microsoft does not document it (V-021).
 
 Worked example (`fixtures/bluebook-forged-key`): hal is in Ops-Wipe, whose
 Intune role wipes the 40 devices in Wipe-Scope. "Wipe needs approval" covers

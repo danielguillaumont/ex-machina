@@ -59,6 +59,7 @@ type Path struct {
 	Steps                 []Step   `json:"steps"`
 	Devices               int      `json:"devices"`
 	Personal              int      `json:"personal"`
+	Hops                  int      `json:"hops"`
 	RequiresPIMActivation bool     `json:"requiresPIMActivation"`
 	RequiresHumanSignIn   bool     `json:"requiresHumanSignIn"`
 	Standing              bool     `json:"standing"`
@@ -155,7 +156,7 @@ func (d *deriver) paths(p *reach.Principal, c model.Capability, keep func(reach.
 		if !keep(rp) {
 			continue
 		}
-		path := Path{Capability: string(c), Devices: rp.DeviceCount, Personal: rp.Personal,
+		path := Path{Capability: string(c), Devices: rp.DeviceCount, Personal: rp.Personal, Hops: rp.Hops,
 			RequiresPIMActivation: rp.RequiresPIMActivation, RequiresHumanSignIn: rp.RequiresHumanSignIn,
 			Standing: rp.Standing, ProtectedBy: append([]string{}, rp.ProtectedBy...), Score: rp.Score}
 		for _, s := range rp.Steps {
@@ -240,8 +241,8 @@ func (d *deriver) escalation(p *reach.Principal) {
 		f := d.forPrincipal(p)
 		f.Capability, f.Devices, f.Personal = string(c), intp(n), intp(personal)
 		f.Paths, f.Score = d.paths(p, c, escalated)
-		f.Detail = fmt.Sprintf("%s can give itself the power to %s %d devices (%d personal). It can %s %d devices today.",
-			p.Name, c, n, personal, c, heldN)
+		f.Detail = fmt.Sprintf("%s can give itself the power to %s %d devices (%d personal), in %s at the shortest. It can %s %d devices today.",
+			p.Name, c, n, personal, hops(minHops(p.Paths[c])), c, heldN)
 		d.add(ReachEscalation, f)
 	}
 }
@@ -339,6 +340,24 @@ func (d *deriver) tokenWrite() {
 			strings.Join(t.WritePermissions, ", "))
 		d.add(ReachTokenWrite, f)
 	}
+}
+
+// minHops is the fewest escalation hops on any kept escalation path.
+func minHops(ps []reach.Path) int {
+	best := 0
+	for _, p := range ps {
+		if p.Escalation && (best == 0 || p.Hops < best) {
+			best = p.Hops
+		}
+	}
+	return best
+}
+
+func hops(n int) string {
+	if n == 1 {
+		return "1 step"
+	}
+	return fmt.Sprintf("%d steps", n)
 }
 
 func percent(n, of int) string {

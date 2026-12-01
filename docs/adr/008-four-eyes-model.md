@@ -66,11 +66,13 @@ What Microsoft documents (Intune MAA page, read 2026-12-01; quotes in
    report it. It is a candidate check for a later session.
 9. **EXM-F-016 combines Reach and forgery.** It is raised for a principal
    that directly holds wipe, retire or delete over at least the threshold
-   share of the fleet, where every MAA policy that protects that path has
-   an approver group the principal can forge (EXM-F-012). If two policies
-   protect the same action, the model assumes both must approve. That is
-   not documented, so it is the conservative reading. There is one finding
-   per principal. Its device count is the union over those capabilities.
+   share of the fleet, where MAA covers that path and the principal can
+   forge an approver group (EXM-F-012) of **any** covering policy. If two
+   policies cover the same action, Microsoft does not document whether
+   both must approve. The model assumes one approval is enough, because
+   that is the weaker protection (decision 14, V-021). The finding's detail
+   says so. There is one finding per principal. Its device count is the
+   union over those capabilities.
 10. **EXM-F-014 uses a catalog of phishing-resistant methods.** Learn
     lists Windows Hello for Business or platform credential, FIDO2 security
     keys and multifactor certificate-based authentication. The Graph
@@ -88,6 +90,13 @@ What Microsoft documents (Intune MAA page, read 2026-12-01; quotes in
     different findings.
 13. **Everything is `status: modelled`.** Session 2 lab probes can upgrade
     a check to proven or disproven. Session 1 never claims proven.
+14. **When behaviour is unverified, assume the weaker protection.** Ex
+    Machina never models more protection than Microsoft documents or a lab
+    test shows. Each such assumption is named in the finding's detail or
+    docs page and tracked in `docs/verify-list.md`. Examples: decision 9
+    (one approval is enough), decision 2 (no automatic protection before
+    the first policy), decision 10 (an unknown method value is not
+    phishing-resistant).
 
 ## Consequences
 
@@ -97,5 +106,8 @@ What Microsoft documents (Intune MAA page, read 2026-12-01; quotes in
 - EXM-F-016 can understate. A principal that takes over an existing
   approver is not counted (decision 8).
 - Decisions 2, 9 and 10 rest on undocumented behaviour. They are in
-  `docs/verify-list.md` for the Session 2 lab.
+  `docs/verify-list.md` (V-018, V-021, V-019) for the Session 2 lab.
+- Decision 9 was first written as "both policies must approve". The repo
+  owner changed it on 2026-12-01 to the weaker reading, and decision 14
+  states the general rule.
 - Default severities and finding wording are for the repo owner to review.

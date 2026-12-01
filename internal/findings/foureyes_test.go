@@ -114,11 +114,11 @@ func forgeTenant() *store.Snapshot {
 	return s
 }
 
-func TestForgedKeyNeedsEveryCoveringPolicy(t *testing.T) {
+func TestForgedKeyAnyCoveringPolicyIsEnough(t *testing.T) {
 	s := forgeTenant()
 	f := find(fourEyes(t, s), FourEyesForgedKey, "w@t.test", "")
 	if f == nil || *f.Devices != 10 || !strings.Contains(f.Detail, "can wipe 10 of 10 devices") ||
-		!strings.Contains(f.Detail, "wipe under Wipe 1 (approvers G1)") || len(f.Paths) == 0 {
+		!strings.Contains(f.Detail, "wipe under Wipe 1 (approvers G1)") || !strings.Contains(f.Detail, "V-021") || len(f.Paths) == 0 {
 		t.Fatalf("EXM-F-016: %+v", f)
 	}
 	// Retire and delete are not covered: they are EXM-R-001, not part of
@@ -126,12 +126,20 @@ func TestForgedKeyNeedsEveryCoveringPolicy(t *testing.T) {
 	if strings.Contains(f.Detail, "retire") {
 		t.Errorf("uncovered actions in the detail: %s", f.Detail)
 	}
-	// A second wipe policy approved by a role-assignable group that w
-	// cannot change: both must approve, so the key cannot be forged.
+	// A second wipe policy whose role-assignable approver group w cannot
+	// change. The weakest reading (ADR-008 decision 9) is that one approval
+	// through Wipe 1 is still enough, so the finding stays.
 	s.MAAPolicies = append(s.MAAPolicies, store.MAAPolicy{ID: "P2", DisplayName: "Wipe 2", PolicyType: "deviceWipe", ApproverGroupIDs: []string{"G2"}})
+	f = find(fourEyes(t, s), FourEyesForgedKey, "w@t.test", "")
+	if f == nil || !strings.Contains(f.Detail, "Wipe 1 (approvers G1)") || strings.Contains(f.Detail, "Wipe 2") {
+		t.Errorf("EXM-F-016 with a second, unforgeable policy: %+v", f)
+	}
+	// Only the unforgeable policy covers wipe: no finding, but w can still
+	// forge G1 (EXM-F-012).
+	s.MAAPolicies[0].PolicyType = "app"
 	fs := fourEyes(t, s)
 	if f := find(fs, FourEyesForgedKey, "w@t.test", ""); f != nil {
-		t.Errorf("EXM-F-016 with an unforgeable second policy: %s", f.Detail)
+		t.Errorf("EXM-F-016 with no forgeable covering policy: %s", f.Detail)
 	}
 	if find(fs, FourEyesOwnSecondKey, "w@t.test", "") == nil {
 		t.Error("w can still forge G1 (EXM-F-012)")

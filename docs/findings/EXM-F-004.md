@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Severity | medium |
+| Severity | high |
 | Status | modelled |
 | Since | v1.0 |
 

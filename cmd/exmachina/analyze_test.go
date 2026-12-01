@@ -31,7 +31,7 @@ func TestAnalyzeStoresFindingsAndKeepsHash(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("analyze: exit %d: %s", code, stderr)
 	}
-	for _, want := range []string{"fleet:    300 devices, 20 personal", "findings: 38 (critical 15, high 21, medium 2, low 0)",
+	for _, want := range []string{"fleet:    300 devices, 20 personal", "findings: 38 (critical 15, high 22, medium 1, low 0)",
 		"EXM-R-001   15  Principal can wipe", readOnlyFooter} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout has no %q:\n%s", want, stdout)
