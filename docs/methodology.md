@@ -240,6 +240,26 @@ MAA-Approvers is not role-assignable. hal can create an account, add it to
 MAA-Approvers and approve his own wipe of 40 devices: EXM-F-012 and
 EXM-F-016.
 
+**Taking over an approver.** A principal that can reset an enabled
+approver's password or authentication methods can sign in as that approver
+(EXM-F-017). The rules come from Learn's "Who can reset passwords" table
+(`catalogs/credential_reset.yaml`).
+
+- An approver is protected by every active Entra role it holds, and by being
+  a member or owner of a role-assignable group. Only Privileged
+  Authentication and Global Administrators can reset those members.
+- An actor must be allowed for every one of these.
+- Weakest readings, because the protection is not documented:
+  - eligible roles give no protection (V-024);
+  - a password reset alone is a takeover (V-025);
+  - app permissions and roles scoped to an administrative unit reach every
+    approver (V-026).
+
+In the worked example, pia, a Helpdesk Administrator, can reset ana's
+password but not ben's, because ben is an Authentication Administrator.
+Only nathan can reset carl, who is in the role-assignable App-Approvers
+group.
+
 ## 7. Reports
 
 Every report format renders the same analysis (ADR-010).

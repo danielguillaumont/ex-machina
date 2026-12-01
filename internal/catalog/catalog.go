@@ -147,6 +147,9 @@ type Catalog struct {
 	// PhishingResistant maps methodsRegistered values to their entries
 	// (auth_methods.yaml, EXM-F-014).
 	PhishingResistant map[string]AuthMethod
+	// CredentialReset says who can reset whose credentials
+	// (credential_reset.yaml, EXM-F-017).
+	CredentialReset CredentialReset
 }
 
 // AuthMethod is a phishing-resistant authentication method, by its Graph
@@ -174,6 +177,7 @@ func Load(fsys fs.FS) (*Catalog, error) {
 		{"scoring.yaml", c.loadScoring},
 		{"findings.yaml", c.loadFindings},
 		{"auth_methods.yaml", c.loadAuthMethods},
+		{"credential_reset.yaml", c.loadCredentialReset},
 	}
 	for _, s := range steps {
 		raw, err := fs.ReadFile(fsys, s.file)
@@ -535,6 +539,16 @@ func (c *Catalog) Unverified() []string {
 	for _, m := range c.PhishingResistant {
 		if m.Verified == "" {
 			out = append(out, "auth method "+m.Method)
+		}
+	}
+	for _, r := range c.CredentialReset.Roles {
+		if r.Verified == "" {
+			out = append(out, "credential reset by role "+r.Name)
+		}
+	}
+	for _, p := range c.CredentialReset.AppPermissions {
+		if p.Verified == "" {
+			out = append(out, "credential reset by app permission "+p.Permission)
 		}
 	}
 	sort.Strings(out)

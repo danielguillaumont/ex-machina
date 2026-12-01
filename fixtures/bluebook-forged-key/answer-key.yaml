@@ -39,6 +39,13 @@
 # EXM-F-016: MAA covers wipe for nathan (100) and hal (40), and both can
 #   forge MAA-Approvers. Autopatch's wipe is not covered (excluded), so it
 #   is an EXM-R-001 instead.
+# EXM-F-017 (catalogs/credential_reset.yaml, Learn "Who can reset
+#   passwords"): enabled approvers ana (no admin role), ben (Authentication
+#   Administrator), carl (member of role-assignable App-Approvers).
+#   nathan (Global Admin) resets all of them. hal (User Admin, standing),
+#   uma (User Admin, eligible: counted after activation) and pia (Helpdesk
+#   Admin) can reset ana but not ben or carl. ben (Authentication Admin)
+#   can reset ana. gina (Groups Admin) resets nobody.
 
 fixture: bluebook-forged-key
 threshold: 10
@@ -106,7 +113,21 @@ must_find:
   - { id: EXM-F-016, principal: nathan@forged.bluebook.test, devices: 100, personal: 10 }
   - { id: EXM-F-016, principal: hal@forged.bluebook.test, devices: 40, personal: 0 }
 
+  # EXM-F-017: can reset an approver's credentials.
+  - { id: EXM-F-017, principal: nathan@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-017, principal: nathan@forged.bluebook.test, target: App-Approvers }
+  - { id: EXM-F-017, principal: hal@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-017, principal: uma@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-017, principal: pia@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-017, principal: ben@forged.bluebook.test, target: MAA-Approvers }
+
 must_not_find:
+  # carl is in a role-assignable group: only Privileged Authentication and
+  # Global Administrators can reset him. Groups Administrators reset nobody.
+  - { id: EXM-F-017, principal: hal@forged.bluebook.test, target: App-Approvers }
+  - { id: EXM-F-017, principal: pia@forged.bluebook.test, target: App-Approvers }
+  - { id: EXM-F-017, principal: gina@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-017, principal: ana@forged.bluebook.test, target: MAA-Approvers }
   # Wipe is covered by MAA for users (exclusions apply only to app-only calls).
   - { id: EXM-R-001, principal: nathan@forged.bluebook.test, capability: wipe }
   - { id: EXM-R-001, principal: hal@forged.bluebook.test, capability: wipe }

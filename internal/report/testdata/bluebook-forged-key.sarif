@@ -296,6 +296,32 @@
               }
             },
             {
+              "id": "EXM-F-017",
+              "shortDescription": {
+                "text": "Approver takeover: a principal can reset an approver's credentials"
+              },
+              "fullDescription": {
+                "text": "Approver takeover: a principal can reset an approver's credentials"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md",
+              "help": {
+                "text": "EXM-F-017: Approver takeover: a principal can reset an approver's credentials. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md",
+                "markdown": "**EXM-F-017**: Approver takeover: a principal can reset an approver's credentials\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
               "id": "EXM-R-001",
               "shortDescription": {
                 "text": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection"
@@ -595,6 +621,234 @@
           },
           "properties": {
             "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "critical",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-017",
+          "level": "error",
+          "message": {
+            "text": "ben@forged.bluebook.test can reset the password or authentication methods of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Authentication Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ben@forged.bluebook.test",
+                  "fullyQualifiedName": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0668d8c34441bb0fcebcc24aa20ce458"
+          },
+          "properties": {
+            "principal": "ben@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "critical",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-017",
+          "level": "error",
+          "message": {
+            "text": "hal@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as User Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "hal@forged.bluebook.test",
+                  "fullyQualifiedName": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b470af31e6c30bae6c0dee4db442af9e"
+          },
+          "properties": {
+            "principal": "hal@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "critical",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-017",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test can reset the password or authentication methods of 1 of 1 enabled approvers in App-Approvers (carl@forged.bluebook.test), as Global Administrator. Signed in as one of them, it can approve requests for: Apps need approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "343b2934f704a5a2d4e330a8098e5994"
+          },
+          "properties": {
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "critical",
+            "target": "App-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-017",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test can reset the password or authentication methods of 2 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test, ben@forged.bluebook.test), as Global Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "296ceda420cbaf35e8912162394f28e3"
+          },
+          "properties": {
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "critical",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-017",
+          "level": "error",
+          "message": {
+            "text": "pia@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "pia@forged.bluebook.test",
+                  "fullyQualifiedName": "ac381b48-f0dd-5eeb-9115-69a4538e251a",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2dedebcc40d91a7c2526e2b6f50fced9"
+          },
+          "properties": {
+            "principal": "pia@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "critical",
+            "target": "MAA-Approvers"
+          }
+        },
+        {
+          "ruleId": "EXM-F-017",
+          "level": "error",
+          "message": {
+            "text": "uma@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as User Administrator, after activating the role in PIM. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "uma@forged.bluebook.test",
+                  "fullyQualifiedName": "eed462ef-a089-5356-84ec-3e5680c170b7",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d48c1f0b5b49e85f8da18548df8cde86"
+          },
+          "properties": {
+            "principal": "uma@forged.bluebook.test",
             "principalKind": "User",
             "severity": "critical",
             "target": "MAA-Approvers"
@@ -1546,7 +1800,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-forged-key.exm.db",
-        "snapshotHash": "9e7212ba50a9a1e4e56d27471567ef7fccda9be28d2ed2aa8e9fcb04bb81da8e",
+        "snapshotHash": "9bca47f32e3c040ccb70a2a0c1722cd63c30966afa4e991b99e48fb69efd2471",
         "threshold": 10
       }
     }

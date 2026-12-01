@@ -401,6 +401,74 @@ Gaps to model as findings (from the doc wording):
 
 ---
 
+## 6. Credential reset: who can take over an approver (EXM-F-017)
+
+Read 2026-12-01.
+
+**Who can reset passwords.** Source: <https://learn.microsoft.com/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-reset-passwords>. The page is marked preview; ms.date 2026-06-05, updated 2026-09-03.
+
+- Scope: "The following table is for roles assigned at the scope of a tenant. For roles assigned at the scope of an administrative unit, further restrictions apply."
+- Rows are target users and columns are actors. "Yes" means the actor can reset that target's password.
+
+| Target | Password Admin | Helpdesk Admin | Auth Admin | User Admin | Privileged Auth Admin | Global Admin |
+|---|---|---|---|---|---|---|
+| Auth Admin | | | Yes | | Yes | Yes |
+| Directory Readers | Yes | Yes | Yes | Yes | Yes | Yes |
+| Global Admin | | | | | Yes | Yes* |
+| Groups Admin | | | | Yes | Yes | Yes |
+| Guest Inviter | Yes | Yes | Yes | Yes | Yes | Yes |
+| Helpdesk Admin | | Yes | | Yes | Yes | Yes |
+| Message Center Reader | | Yes | Yes | Yes | Yes | Yes |
+| Password Admin | Yes | Yes | Yes | Yes | Yes | Yes |
+| Privileged Auth Admin | | | | | Yes | Yes |
+| Privileged Role Admin | | | | | Yes | Yes |
+| Reports Reader | | Yes | Yes | Yes | Yes | Yes |
+| User (no admin role) | Yes | Yes | Yes | Yes | Yes | Yes |
+| User (no admin role, but member or owner of a role-assignable group) | | | | | Yes | Yes |
+| User with a role scoped to a restricted management administrative unit | | | | | Yes | Yes |
+| User Admin | | | | Yes | Yes | Yes |
+| User Experience Success Manager | | Yes | Yes | Yes | Yes | Yes |
+| Usage Summary Reports Reader | | Yes | Yes | Yes | Yes | Yes |
+| All other built-in and custom roles | | | | | Yes | Yes |
+
+- The asterisk on Global Admin has no footnote on the page.
+- "If a user is assigned any other role, the Password Administrator cannot reset their password."
+- "The ability to reset a password includes the ability to update the following sensitive properties required for self-service password reset": businessPhones, mobilePhone, otherMails.
+- "Compare authentication roles" table, for managing a user's authentication methods:
+  - Authentication Administrator: "Yes for some users".
+  - Privileged Authentication Administrator: "Yes for all users".
+  - User Administrator: "No".
+
+**Role descriptions and template IDs.** Source: the all-roles table in permissions-reference (ms.date 2026-11-03).
+
+| Role | Template ID | Description |
+|---|---|---|
+| Authentication Administrator | `c4e39bd9-1100-46d3-8c65-fb160da0071f` | "Can access to view, set and reset authentication method information for any non-admin user." |
+| Privileged Authentication Administrator | `7be44c8a-adaf-4e2a-84d6-ab2649e08a13` | "...for any user (admin or non-admin)." |
+| Helpdesk Administrator | `729827e3-9c14-49f7-bb1b-9608f156bbb8` | "Can reset passwords for non-administrators and Helpdesk Administrators." |
+| Password Administrator | `966707d0-3269-4727-9be2-8c3a10f19b9d` | "Can reset passwords for non-administrators and Password Administrators." |
+| User Administrator | `fe930be7-5e62-47db-91af-98c3a49a38b1` | "...including resetting passwords for limited admins." |
+| Global Administrator | `62e90394-69f5-4237-9190-012177145e10` | "Global Administrators can reset the password for any user and all other administrators." |
+
+**Role-assignable groups.** Source: groups-concept (ms.date 2026-03-16). "You must be assigned at least the Privileged Authentication Administrator role to change the credentials of members and owners of a role-assignable group."
+
+**Graph application permissions.** These descriptions come from a summary of permissions-reference (ms.date 2026-09-14), not verbatim text.
+
+- `UserAuthenticationMethod.ReadWrite.All`: "read and write authentication methods of all users in your organization". No limit for admin users was found.
+- `User-PasswordProfile.ReadWrite.All`: "reset passwords for all users".
+- The `user-update` page conflicts with itself:
+  - The `passwordProfile` row says: "In app-only scenarios, the calling app must be assigned a supported permission and at least the User Administrator Microsoft Entra role."
+  - Example 3 names only the permission.
+- The `authentication-resetpassword` page returned 404.
+
+**UNVERIFIED** (V-024, V-025, V-026):
+
+- Whether eligible (PIM) roles on the target protect it.
+- Restricted management administrative units, which are not collected.
+- Whether MFA or Conditional Access stops a password-only takeover.
+- The app permissions' real limits.
+- What administrative-unit-scoped actors can do.
+
 ## Verify-list candidates (for docs/verify-list.md)
 
 1. `DeviceManagementConfiguration.ReadWrite.All` for app create/assign: v1.0 says yes, beta says no.

@@ -79,6 +79,14 @@
             "onPremisesSyncEnabled": null,
             "userPrincipalName": "dora@forged.bluebook.test",
             "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Pia Password-Reset",
+            "id": "ac381b48-f0dd-5eeb-9115-69a4538e251a",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "pia@forged.bluebook.test",
+            "userType": "Member"
           }
         ]
       }

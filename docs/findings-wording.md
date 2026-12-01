@@ -193,3 +193,12 @@ no principal.
 - **Details:**
   - (bluebook-forged-key) hal@forged.bluebook.test can wipe 40 of 100 devices (0 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021).
   - (bluebook-forged-key) nathan@forged.bluebook.test can wipe 100 of 100 devices (10 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy's approver group is enough, which Microsoft does not document (V-021).
+
+### EXM-F-017
+
+- **Title:** Approver takeover: a principal can reset an approver's credentials
+- **Severity:** critical
+- **Details:**
+  - (bluebook-forged-key) ben@forged.bluebook.test can reset the password or authentication methods of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Authentication Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval.
+  - (bluebook-forged-key) hal@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as User Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025).
+  - (bluebook-forged-key) nathan@forged.bluebook.test can reset the password or authentication methods of 1 of 1 enabled approvers in App-Approvers (carl@forged.bluebook.test), as Global Administrator. Signed in as one of them, it can approve requests for: Apps need approval.

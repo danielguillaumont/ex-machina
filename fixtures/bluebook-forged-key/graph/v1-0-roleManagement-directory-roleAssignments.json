@@ -25,6 +25,18 @@
             "id": "2a604cb3-d94e-5622-bc09-08d119aa3c58",
             "principalId": "87c6b46b-7e07-544d-ad29-ada1b47e962f",
             "roleDefinitionId": "fdd7a751-b60b-444a-984c-02652fe8fa1c"
+          },
+          {
+            "directoryScopeId": "/",
+            "id": "403ad542-86e2-5a12-94dc-1235f4664e15",
+            "principalId": "ac381b48-f0dd-5eeb-9115-69a4538e251a",
+            "roleDefinitionId": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
+          },
+          {
+            "directoryScopeId": "/",
+            "id": "3ab28c29-a1ec-5941-ad04-80e79de804c1",
+            "principalId": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
+            "roleDefinitionId": "c4e39bd9-1100-46d3-8c65-fb160da0071f"
           }
         ]
       }

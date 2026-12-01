@@ -17,6 +17,12 @@
 #   - ben, an approver, has no phishing-resistant method registered.
 #   - The Intune role that lets approvers see devices is assigned over all
 #     devices, but it grants no capability, so it is not a broad-scope finding.
+#   - Approver takeover (EXM-F-017): pia, a standing Helpdesk Administrator,
+#     can reset ana's password. ben, an approver, is also an Authentication
+#     Administrator: that role protects his password from Helpdesk and User
+#     Administrators, and lets him reset ana's credentials. carl is in a
+#     role-assignable group, so only nathan (Global Administrator) can reset
+#     him.
 #
 # Device layout:
 #   FK-0001..0090  company, Windows; FK-0001..0040 are in Wipe-Scope
@@ -45,7 +51,7 @@ auth_methods:
   - { users: [ben], methods: [microsoftAuthenticatorPush, softwareOneTimePasscode] }
   - { users: [carl], methods: [windowsHelloForBusiness] }
   - { users: [dora], methods: [mobilePhone] }
-  - { users: [nathan, hal, uma, gina, oscar], methods: [microsoftAuthenticatorPush] }
+  - { users: [nathan, hal, uma, gina, oscar, pia], methods: [microsoftAuthenticatorPush] }
 
 users:
   - { key: nathan, name: Nathan Bateman }
@@ -57,6 +63,7 @@ users:
   - { key: ben, name: Ben Approver }
   - { key: carl, name: Carl App-Approver }
   - { key: dora, name: Dora Departed, disabled: true }
+  - { key: pia, name: Pia Password-Reset }
 
 groups:
   # Approver groups.
@@ -120,12 +127,16 @@ entra_roles:
   - { key: global-admin, name: Global Administrator, template_id: 62e90394-69f5-4237-9190-012177145e10 }
   - { key: groups-admin, name: Groups Administrator, template_id: fdd7a751-b60b-444a-984c-02652fe8fa1c }
   - { key: user-admin, name: User Administrator, template_id: fe930be7-5e62-47db-91af-98c3a49a38b1 }
+  - { key: helpdesk-admin, name: Helpdesk Administrator, template_id: 729827e3-9c14-49f7-bb1b-9608f156bbb8 }
+  - { key: auth-admin, name: Authentication Administrator, template_id: c4e39bd9-1100-46d3-8c65-fb160da0071f }
 
 entra_assignments:
   - { principal: nathan, role: global-admin }
   - { principal: hal, role: user-admin }
   - { principal: uma, role: user-admin, eligible: true }
   - { principal: gina, role: groups-admin }
+  - { principal: pia, role: helpdesk-admin }
+  - { principal: ben, role: auth-admin }
 
 # Intune resource action strings are community-sourced (V-008).
 intune_roles:
