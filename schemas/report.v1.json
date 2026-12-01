@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danielguillaumont/ex-machina/schemas/report.v1.json",
+  "title": "Ex Machina report, version 1",
+  "description": "Output of `exmachina report --format json`. Breaking changes mean a new version and a new schema file. Fields may be added in version 1 only if readers can ignore them; this schema is strict so that CI notices every change.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "version", "tool", "snapshot", "analyzedAt", "threshold", "fleet", "summary", "findings", "doomsday", "coverage", "collection", "warnings", "notice"],
+  "properties": {
+    "$schema": { "const": "https://github.com/danielguillaumont/ex-machina/schemas/report.v1.json" },
+    "version": { "const": 1 },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "informationUri", "methodology"],
+      "properties": {
+        "name": { "const": "exmachina" },
+        "version": { "type": "string" },
+        "informationUri": { "type": "string", "format": "uri" },
+        "methodology": { "type": "string", "format": "uri" }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "hash"],
+      "properties": {
+        "name": { "type": "string", "description": "Snapshot file name, without its directory." },
+        "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Content hash of the collected data (SHA-256, hex)." },
+        "collectedAt": { "type": "string", "format": "date-time" },
+        "source": { "type": "string", "description": "Where the data came from, for example graph or replay:<dir>." },
+        "tenantId": { "type": "string" }
+      }
+    },
+    "analyzedAt": { "type": "string" },
+    "threshold": { "type": "number", "minimum": 0, "maximum": 100, "description": "EXM-R-001 fleet share in percent." },
+    "fleet": { "$ref": "#/$defs/fleet" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["findings", "bySeverity", "partial"],
+      "properties": {
+        "findings": { "type": "integer", "minimum": 0 },
+        "bySeverity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["critical", "high", "medium", "low"],
+          "properties": {
+            "critical": { "type": "integer", "minimum": 0 },
+            "high": { "type": "integer", "minimum": 0 },
+            "medium": { "type": "integer", "minimum": 0 },
+            "low": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "partial": { "type": "boolean", "description": "True when a required collector failed, so data is missing." }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "In report order: EXM-F-016 first, then by severity, then by ID.",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "doomsday": {
+      "type": "array",
+      "description": "Every principal that can reach a managed device, best score first.",
+      "items": { "$ref": "#/$defs/rank" }
+    },
+    "coverage": {
+      "type": "array",
+      "description": "Four Eyes coverage matrix, one row per capability.",
+      "items": { "$ref": "#/$defs/coverageRow" }
+    },
+    "collection": {
+      "type": "array",
+      "description": "Collectors that failed or were skipped.",
+      "items": { "$ref": "#/$defs/collectorStatus" }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "notice": { "const": "Read-only. No changes were made to your tenant." }
+  },
+  "$defs": {
+    "fleet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["devices", "personal"],
+      "properties": {
+        "devices": { "type": "integer", "minimum": 0 },
+        "personal": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "severity": { "enum": ["critical", "high", "medium", "low"] },
+    "capability": {
+      "enum": ["wipe", "retire", "delete", "run_platform_script", "run_remediation", "run_shell_script", "deploy_app", "change_rbac"]
+    },
+    "score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "severity", "principal", "detail"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^EXM-[RF]-[0-9]{3}$", "description": "Stable finding ID; docs/findings/<id>.md explains it." },
+        "title": { "type": "string", "minLength": 1 },
+        "severity": { "$ref": "#/$defs/severity" },
+        "experimental": { "type": "boolean" },
+        "principal": { "type": "string", "description": "UPN or display name. Empty for tenant-wide findings." },
+        "principalId": { "type": "string" },
+        "principalKind": { "type": "string" },
+        "capability": { "$ref": "#/$defs/capability" },
+        "role": { "type": "string" },
+        "target": { "type": "string", "description": "The group or MAA policy a Four Eyes finding is about." },
+        "devices": { "type": "integer", "minimum": 0 },
+        "personal": { "type": "integer", "minimum": 0 },
+        "score": { "$ref": "#/$defs/score" },
+        "detail": { "type": "string", "minLength": 1 },
+        "paths": { "type": "array", "items": { "$ref": "#/$defs/path" } }
+      }
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability", "steps", "devices", "personal", "hops", "requiresPIMActivation", "requiresHumanSignIn", "standing", "protectedBy", "score"],
+      "properties": {
+        "capability": { "$ref": "#/$defs/capability" },
+        "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } },
+        "devices": { "type": "integer", "minimum": 0 },
+        "personal": { "type": "integer", "minimum": 0 },
+        "hops": { "type": "integer", "minimum": 0, "description": "Escalation hops before the capability is held; 0 for a direct holding." },
+        "requiresPIMActivation": { "type": "boolean" },
+        "requiresHumanSignIn": { "type": "boolean" },
+        "standing": { "type": "boolean" },
+        "protectedBy": { "type": "array", "items": { "type": "string" }, "description": "IDs of the MAA access policies that cover this path." },
+        "score": { "$ref": "#/$defs/score" }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "from", "fromName", "to", "toName"],
+      "properties": {
+        "kind": { "type": "string", "description": "Edge kind, for example MemberOf or HasIntuneRole." },
+        "from": { "type": "string" },
+        "fromName": { "type": "string" },
+        "to": { "type": "string" },
+        "toName": { "type": "string" },
+        "via": { "type": "string", "description": "The role, permission or power that allows the step." }
+      }
+    },
+    "rank": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principal", "principalId", "principalKind", "score", "devices", "personal", "capabilities", "brake", "best"],
+      "properties": {
+        "principal": { "type": "string" },
+        "principalId": { "type": "string" },
+        "principalKind": { "type": "string" },
+        "score": { "$ref": "#/$defs/score" },
+        "devices": { "type": "integer", "minimum": 0 },
+        "personal": { "type": "integer", "minimum": 0 },
+        "capabilities": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/capability" } },
+        "brake": { "enum": ["none", "maa", "forgeable"] },
+        "secondKey": { "enum": ["forge", "add"] },
+        "best": { "$ref": "#/$defs/path" }
+      }
+    },
+    "coverageRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability", "label", "status", "policies", "holders"],
+      "properties": {
+        "capability": { "$ref": "#/$defs/capability" },
+        "label": { "type": "string" },
+        "status": { "enum": ["covered", "unproven", "none"] },
+        "policies": { "type": "array", "items": { "type": "string" } },
+        "unprovenBy": { "type": "array", "items": { "type": "string" } },
+        "excluded": { "type": "array", "items": { "type": "string" } },
+        "holders": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "collectorStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status"],
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "enum": ["failed", "skipped"] },
+        "error": { "type": "string" }
+      }
+    }
+  }
+}

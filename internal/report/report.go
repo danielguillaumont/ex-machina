@@ -25,9 +25,9 @@ func FindingDocURL(id string) string {
 	return "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/" + id + ".md"
 }
 
-// Formats lists the report formats. JSON, Markdown, HTML and SARIF join it
-// as they ship (M6).
-var Formats = []string{"terminal"}
+// Formats lists the report formats. Markdown, HTML and SARIF join it as
+// they ship (M6).
+var Formats = []string{"terminal", "json"}
 
 // Snapshot describes the snapshot a report was made from.
 type Snapshot struct {
@@ -133,8 +133,11 @@ func (r *Report) AtOrAbove(severity string) int {
 // Render writes r in format to w. Color applies to the terminal format
 // only.
 func Render(w io.Writer, r *Report, format string, color bool) error {
-	if format == "terminal" {
+	switch format {
+	case "terminal":
 		return Terminal(w, r, TerminalOptions{Color: color})
+	case "json":
+		return JSON(w, r)
 	}
 	return fmt.Errorf("unknown report format %q (want %s)", format, strings.Join(Formats, ", "))
 }
