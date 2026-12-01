@@ -9,11 +9,15 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `internal/endpoints`: every Graph call Ex Machina makes, with API version
+  and Microsoft Learn source. Collectors and the BlueBook generator share it.
+- Verify-list items V-003 to V-006 for endpoint behavior the docs leave open.
+- CI check that every tracked text file is UTF-8.
 - M2 snapshot store (`internal/store`): SQLite `.exm.db` files created `0600`
   and never overwritten; schema derived from typed record structs; canonical
   content hash independent of row order and collection time (ADR-003).
 - M2 graph model (`internal/model`): node and edge kinds from BUILD_PLAN
-  ง1.7, multi-kind nodes, typed edge properties, and `Build` for base edges
+  ยง1.7, multi-kind nodes, typed edge properties, and `Build` for base edges
   (membership, ownership, Entra and Intune role assignments, app permissions)
   with warnings for dangling references.
 - Agent identities are recognized from documented Entra Agent ID markers or a
@@ -39,3 +43,7 @@ is a Session (see `BUILD_PLAN.md`).
   golangci-lint configuration and CI (build, race tests, lint, Windows tests).
 - `LICENSE` (MIT), `SECURITY.md`, threat model draft, ADR-001 (Go, SQLite
   snapshots, YAML catalogs), verify list.
+
+### Fixed
+
+- `CHANGELOG.md` is UTF-8 again (one Latin-1 byte had slipped in).
