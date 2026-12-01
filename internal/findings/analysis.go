@@ -24,7 +24,14 @@ type Analysis struct {
 	Threshold    float64   `json:"threshold"`
 	Fleet        Fleet     `json:"fleet"`
 	Findings     []Finding `json:"findings"`
-	Warnings     []string  `json:"warnings,omitempty"`
+	// Doomsday ranks every principal that can reach a device, best score
+	// first.
+	Doomsday []Rank `json:"doomsday"`
+	// Coverage is the Four Eyes coverage matrix, one row per capability.
+	Coverage []CoverageRow `json:"coverage"`
+	// Collection lists collectors that failed or were skipped.
+	Collection []CollectorStatus `json:"collection,omitempty"`
+	Warnings   []string          `json:"warnings,omitempty"`
 }
 
 // Fleet sizes the managed device fleet.
@@ -43,13 +50,15 @@ func Analyze(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *Analysis
 	if fs == nil {
 		fs = []Finding{}
 	}
-	return &Analysis{
+	a := &Analysis{
 		Version:   AnalysisVersion,
 		Threshold: opts.Threshold,
 		Fleet:     Fleet{Devices: res.Fleet.Size(), Personal: res.Fleet.PersonalSize()},
 		Findings:  fs,
 		Warnings:  append(slices.Clone(res.Warnings), fe.Warnings...),
 	}
+	overview(snap, res, fe, a)
+	return a
 }
 
 // BySeverity counts findings per severity, in catalog.Severities order.
