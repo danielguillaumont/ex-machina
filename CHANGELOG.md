@@ -9,6 +9,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `internal/opengraph`: BloodHound OpenGraph payload types and `Check`. `Check` applies BloodHound's ingest rules: 1 to 3 kinds with the source kind, no colons in IDs, no `objectid`, no null or nested properties, and ID-only edge matching. It also enforces Ex Machina's own rules: `EXM_` kinds and uppercase `EXM.` IDs. BloodHound v9.10.1's node, edge and metadata schemas are vendored for tests (Apache-2.0, with SHA-256 sums). M7 OpenGraph, part 1 of 3.
 - EXM-F-017 "Approver takeover" (critical, modelled): a principal that can
   reset an enabled approver's password or authentication methods, by
   Entra role or Graph app permission. Rules are in the new catalog
