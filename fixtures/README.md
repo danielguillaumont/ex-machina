@@ -1,0 +1,41 @@
+# BlueBook fixtures
+
+Synthetic test tenants. BlueBook is Nathan's company in *Ex Machina*. Every
+name, ID and domain here is fictional.
+
+Each fixture directory holds:
+
+| File | Written by | What it is |
+|---|---|---|
+| `tenant.yaml` | hand | The tenant spec: users, groups, apps, roles, devices, MAA |
+| `answer-key.yaml` | hand | What analysis must and must not find, with the arithmetic |
+| `graph/*.json` | generator | Graph replay entries, one file per endpoint |
+| `token-audit.json` | generator | The identity and permissions of the collecting token |
+
+Regenerate after editing a spec:
+
+```bash
+go run ./cmd/exmachina fixtures generate bluebook-small
+go run ./cmd/exmachina fixtures generate --all
+```
+
+Never edit `graph/` by hand. A test fails if it drifts from the spec. See
+[ADR-004](../docs/adr/004-bluebook-fixture-generator.md).
+
+## Fixtures
+
+| Name | Size | What it plants |
+|---|---|---|
+| `bluebook-small` | 50 users, 300 devices (20 personal) | Standing GA and Intune Admin, PIM-eligible Intune Admin, help-desk role scoped by group and tag (95 devices), app owner escalation, Groups Administrator escalation, read-only decoys, no MAA |
+
+## Spec format
+
+- `key` names an object inside the spec. Members, owners and principals refer
+  to keys.
+- One `{a..b}` range per pattern, zero padding kept: `staff{001..042}`,
+  `BB-{0001..0300}`. `{}` in a name template is replaced by the range value.
+- `device_tags` replaces the scope tags of the named devices.
+- Built-in Entra roles take their documented `template_id`.
+- App permissions must be published as `app_roles` by the Microsoft Graph app
+  in the same spec.
+- Unknown keys are errors.

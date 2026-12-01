@@ -1,0 +1,86 @@
+# Answer key for bluebook-small. Worked out by hand from tenant.yaml, not
+# produced by Ex Machina. CI fails on any miss, any extra finding, or any
+# count mismatch (BUILD_PLAN.md §1.14).
+#
+# Fleet: 300 devices, 20 personal (BB-0281..0300).
+# EXM-R-001 threshold: 10% of 300 = 30 devices.
+#
+# Help-desk reach = Devices-EU group AND EU scope tag:
+#   Devices-EU = BB-0001..0100 (100 company) + BB-0281..0290 (10 personal)
+#   EU tag     = BB-0001..0090, BB-0201..0210, BB-0281..0285
+#   both       = BB-0001..0090 (90 company) + BB-0281..0285 (5 personal) = 95, 5 personal
+#
+# Four Eyes (EXM-F-*) entries are added with the Four Eyes milestone (M5).
+
+fixture: bluebook-small
+threshold: 10
+fleet:
+  devices: 300
+  personal: 20
+
+must_find:
+  # EXM-R-001: holds wipe/retire/delete over >= 10% of the fleet, no MAA.
+  # Global Administrator and Intune Administrator reach every device.
+  - { id: EXM-R-001, principal: nathan@bluebook.test, capability: wipe, devices: 300, personal: 20 }
+  - { id: EXM-R-001, principal: nathan@bluebook.test, capability: retire, devices: 300, personal: 20 }
+  - { id: EXM-R-001, principal: nathan@bluebook.test, capability: delete, devices: 300, personal: 20 }
+  - { id: EXM-R-001, principal: kyoko@bluebook.test, capability: wipe, devices: 300, personal: 20 }
+  - { id: EXM-R-001, principal: kyoko@bluebook.test, capability: retire, devices: 300, personal: 20 }
+  - { id: EXM-R-001, principal: kyoko@bluebook.test, capability: delete, devices: 300, personal: 20 }
+  # PIM-eligible still counts: activation is one click away.
+  - { id: EXM-R-001, principal: ava@bluebook.test, capability: wipe, devices: 300, personal: 20 }
+  - { id: EXM-R-001, principal: ava@bluebook.test, capability: retire, devices: 300, personal: 20 }
+  - { id: EXM-R-001, principal: ava@bluebook.test, capability: delete, devices: 300, personal: 20 }
+  # PrivilegedOperations.All grants wipe and retire, not delete (delete needs
+  # DeviceManagementManagedDevices.ReadWrite.All). App-only reaches the whole fleet.
+  - { id: EXM-R-001, principal: BlueBook Autopatch, capability: wipe, devices: 300, personal: 20 }
+  - { id: EXM-R-001, principal: BlueBook Autopatch, capability: retire, devices: 300, personal: 20 }
+  # Help-desk members, through the Helpdesk-L2 group.
+  - { id: EXM-R-001, principal: jay@bluebook.test, capability: wipe, devices: 95, personal: 5 }
+  - { id: EXM-R-001, principal: jay@bluebook.test, capability: retire, devices: 95, personal: 5 }
+  - { id: EXM-R-001, principal: lena@bluebook.test, capability: wipe, devices: 95, personal: 5 }
+  - { id: EXM-R-001, principal: lena@bluebook.test, capability: retire, devices: 95, personal: 5 }
+
+  # EXM-R-002: app-only identity holds a destructive capability.
+  - { id: EXM-R-002, principal: BlueBook Autopatch, capability: wipe, devices: 300, personal: 20 }
+  - { id: EXM-R-002, principal: BlueBook Autopatch, capability: retire, devices: 300, personal: 20 }
+
+  # EXM-R-003: can give itself a capability it does not hold.
+  # caleb owns the Autopatch app registration: add a credential, become the app.
+  - { id: EXM-R-003, principal: caleb@bluebook.test, capability: wipe, devices: 300, personal: 20 }
+  - { id: EXM-R-003, principal: caleb@bluebook.test, capability: retire, devices: 300, personal: 20 }
+  # sam (Groups Administrator) can add members to Helpdesk-L2, which is not role-assignable.
+  - { id: EXM-R-003, principal: sam@bluebook.test, capability: wipe, devices: 95, personal: 5 }
+  - { id: EXM-R-003, principal: sam@bluebook.test, capability: retire, devices: 95, personal: 5 }
+
+  # EXM-R-004: personal devices inside a destructive blast radius (any path).
+  - { id: EXM-R-004, principal: nathan@bluebook.test, personal: 20 }
+  - { id: EXM-R-004, principal: kyoko@bluebook.test, personal: 20 }
+  - { id: EXM-R-004, principal: ava@bluebook.test, personal: 20 }
+  - { id: EXM-R-004, principal: BlueBook Autopatch, personal: 20 }
+  - { id: EXM-R-004, principal: caleb@bluebook.test, personal: 20 }
+  - { id: EXM-R-004, principal: jay@bluebook.test, personal: 5 }
+  - { id: EXM-R-004, principal: lena@bluebook.test, personal: 5 }
+  - { id: EXM-R-004, principal: sam@bluebook.test, personal: 5 }
+
+  # EXM-R-005: standing (non-PIM) Global Administrator / Intune Administrator.
+  - { id: EXM-R-005, principal: nathan@bluebook.test, role: Global Administrator }
+  - { id: EXM-R-005, principal: kyoko@bluebook.test, role: Intune Administrator }
+
+must_not_find:
+  # Read Only Operator grants no destructive capability, even over all devices.
+  - { id: EXM-R-001, principal: audrey@bluebook.test, capability: wipe }
+  - { id: EXM-R-006, principal: Auditors - all devices, note: "all-devices scope, but the role is read-only" }
+  # caleb and sam do not hold the capability; they can grant it (EXM-R-003).
+  - { id: EXM-R-001, principal: caleb@bluebook.test, capability: wipe }
+  - { id: EXM-R-001, principal: sam@bluebook.test, capability: wipe }
+  # Jay already holds wipe; joining the group again is not an escalation.
+  - { id: EXM-R-003, principal: jay@bluebook.test, capability: wipe }
+  # PrivilegedOperations.All does not grant delete.
+  - { id: EXM-R-001, principal: BlueBook Autopatch, capability: delete }
+  # A read-only reporting app is not destructive.
+  - { id: EXM-R-002, principal: BlueBook Reports, capability: wipe }
+  # Eligible, not standing.
+  - { id: EXM-R-005, principal: ava@bluebook.test, role: Intune Administrator }
+  # Ex Machina's own token is read-only.
+  - { id: EXM-R-008, principal: exmachina-reader }

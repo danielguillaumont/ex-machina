@@ -1,0 +1,38 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions/fbac3fa4-09db-52cb-8545-6884e9650187/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Helpdesk L2 - EU",
+            "id": "7bb9ea2a-1a32-5d60-8a38-ea58e40d0693"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions/25c855fd-c3ad-58f7-a2e6-d6629ddc9962/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Auditors - all devices",
+            "id": "d836066b-01f0-5e5a-ac82-53886b2945a6"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -17,6 +17,10 @@ the source, and move the item to **Resolved** with the date.
 | V-004 | Whether `GET /roleManagement/directory/roleAssignments` works without `$filter` | `internal/endpoints/endpoints.go` (`EntraRoleAssignments`) | <https://learn.microsoft.com/graph/api/rbacapplication-list-roleassignments> and one live call |
 | V-005 | Whether the per-definition Intune assignment list already returns `scopeType`, `resourceScopes` and `roleScopeTagIds` | `internal/endpoints/endpoints.go` (`IntuneRoleAssignments`) | One live beta call to `/deviceManagement/roleDefinitions/{id}/roleAssignments` |
 | V-006 | `$select` support and maximum page size on beta `/deviceManagement/managedDevices` | `internal/endpoints/endpoints.go` (`ManagedDevices`) | <https://learn.microsoft.com/graph/api/intune-devices-manageddevice-list?view=graph-rest-beta> and a live call |
+| V-007 | Exact `@odata.type` strings for devices and service principals in member and owner lists (`#microsoft.graph.device`, `#microsoft.graph.servicePrincipal`) | `internal/bluebook/graphjson.go` | Doc examples show only user and group. Confirm in a recorded response. `docs/research/graph-endpoints.md` §2b |
+| V-008 | Intune `allowedResourceActions` strings such as `Microsoft.Intune_RemoteTasks_Wipe` | `fixtures/*/tenant.yaml`; catalogs from M4 | Community sources only. Export a built-in role definition from a real tenant. `docs/research/permissions.md` |
+| V-009 | The built-in Default scope tag has ID `"0"` | `fixtures/*/tenant.yaml` | Microsoft MAA Graph sample and community exports. Confirm with `GET /beta/deviceManagement/roleScopeTags` |
+| V-010 | `managedDevice.azureADDeviceId` equals `device.deviceId` (not `device.id`) | `internal/bluebook` (device generation); device-group scoping from M4 | `docs/research/graph-endpoints.md`; confirm on one enrolled device |
 
 ## Resolved
 

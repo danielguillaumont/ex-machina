@@ -9,6 +9,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- M2 BlueBook generator: renders a fixture spec as paged Graph replay JSON
+  and loads it directly into a snapshot (the oracle for M3 collectors).
+- `exmachina fixtures generate [name|--all]`.
+- `bluebook-small` fixture (50 users, 300 devices, 20 personal) with a
+  hand-worked answer key for EXM-R-001 to EXM-R-005 and its arithmetic.
+- Verify-list items V-007 to V-010 for Graph facts the fixtures assume.
 - BlueBook fixture spec format and resolver (`internal/bluebook`): ranges,
   keys instead of GUIDs, deterministic synthetic IDs, transitive group
   membership, device scope tags, strict validation; answer-key format with

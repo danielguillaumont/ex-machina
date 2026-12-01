@@ -1,0 +1,169 @@
+# bluebook-small: BlueBook's main tenant. 50 users, 300 devices (20 personal).
+#
+# Planted (BUILD_PLAN.md §1.14):
+#   - standing Global Administrator (nathan) and Intune Administrator (kyoko)
+#   - PIM-eligible Intune Administrator (ava)
+#   - help-desk custom Intune role with wipe and retire, scoped to the
+#     Devices-EU group AND the EU scope tag: 95 devices, 5 personal
+#   - owner (caleb) of an app holding DeviceManagementManagedDevices.PrivilegedOperations.All
+#   - Groups Administrator (sam) who can add themselves to the help-desk group
+#   - decoys: a read-only all-devices assignment, a read-only reporting app
+#   - no MAA policies
+#
+# Device layout (counts are worked out by hand in answer-key.yaml):
+#   BB-0001..0250  company, Windows
+#   BB-0251..0280  company, macOS
+#   BB-0281..0300  personal, iOS
+#   EU scope tag:  BB-0001..0090, BB-0201..0210, BB-0281..0285   (others: Default)
+#   Devices-EU:    BB-0001..0100, BB-0281..0290
+#
+# All names, IDs and domains are fictional.
+
+name: bluebook-small
+domain: bluebook.test
+page_size: 100
+pim: true
+
+token:
+  principal: exmachina-reader
+  app_only: true
+  permissions:
+    - Directory.Read.All
+    - RoleManagement.Read.Directory
+    - Application.Read.All
+    - DeviceManagementRBAC.Read.All
+    - DeviceManagementManagedDevices.Read.All
+    - DeviceManagementConfiguration.Read.All
+
+users:
+  - { key: nathan, name: Nathan Bateman }
+  - { key: kyoko, name: Kyoko }
+  - { key: ava, name: Ava }
+  - { key: caleb, name: Caleb Smith }
+  - { key: jay, name: Jay Hughes }
+  - { key: lena, name: Lena Ortiz }
+  - { key: sam, name: Sam Patel }
+  - { key: audrey, name: Audrey Lim }
+  - { key: "staff{001..042}", name: "Staff {}" }
+
+groups:
+  - key: helpdesk-l2
+    name: Helpdesk-L2
+    members: [jay, lena]
+  - key: auditors
+    name: Auditors
+    members: [audrey]
+  - key: all-staff
+    name: All-Staff
+    members: ["staff{001..042}", helpdesk-l2]
+  - key: devices-eu
+    name: Devices-EU
+    devices: ["BB-{0001..0100}", "BB-{0281..0290}"]
+
+apps:
+  - key: graph
+    name: Microsoft Graph
+    app_id: 00000003-0000-0000-c000-000000000000
+    app_roles:
+      - DeviceManagementManagedDevices.PrivilegedOperations.All
+      - DeviceManagementManagedDevices.ReadWrite.All
+      - DeviceManagementManagedDevices.Read.All
+      - DeviceManagementConfiguration.ReadWrite.All
+      - DeviceManagementConfiguration.Read.All
+      - DeviceManagementApps.ReadWrite.All
+      - DeviceManagementScripts.ReadWrite.All
+      - DeviceManagementRBAC.ReadWrite.All
+      - DeviceManagementRBAC.Read.All
+      - Directory.Read.All
+      - RoleManagement.Read.Directory
+      - Application.Read.All
+      - GroupMember.ReadWrite.All
+      - Group.ReadWrite.All
+      - RoleManagement.ReadWrite.Directory
+      - AppRoleAssignment.ReadWrite.All
+      - Application.ReadWrite.All
+      - User.ReadWrite.All
+      - User.Create
+  - key: autopatch
+    name: BlueBook Autopatch
+    registration: true
+    app_owners: [caleb]
+    permissions: [DeviceManagementManagedDevices.PrivilegedOperations.All]
+    key_credentials: 1
+  - key: reports
+    name: BlueBook Reports
+    registration: true
+    permissions: [DeviceManagementManagedDevices.Read.All]
+    key_credentials: 1
+  - key: exmachina-reader
+    name: exmachina-reader
+    registration: true
+    permissions:
+      - Directory.Read.All
+      - RoleManagement.Read.Directory
+      - Application.Read.All
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+      - DeviceManagementConfiguration.Read.All
+    key_credentials: 1
+
+# Built-in role template IDs from
+# https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference
+entra_roles:
+  - { key: global-admin, name: Global Administrator, template_id: 62e90394-69f5-4237-9190-012177145e10 }
+  - { key: intune-admin, name: Intune Administrator, template_id: 3a2c62db-5318-420d-8d74-23affee5d9d5 }
+  - { key: groups-admin, name: Groups Administrator, template_id: fdd7a751-b60b-444a-984c-02652fe8fa1c }
+
+entra_assignments:
+  - { principal: nathan, role: global-admin }
+  - { principal: kyoko, role: intune-admin }
+  - { principal: ava, role: intune-admin, eligible: true }
+  - { principal: sam, role: groups-admin }
+
+# Intune resource action strings are community-sourced (V-008).
+intune_roles:
+  - key: helpdesk-l2-role
+    name: BlueBook Helpdesk L2
+    actions:
+      - Microsoft.Intune_RemoteTasks_Wipe
+      - Microsoft.Intune_RemoteTasks_Retire
+      - Microsoft.Intune_ManagedDevices_Read
+      - Microsoft.Intune_Organization_Read
+  - key: read-only-operator
+    name: Read Only Operator
+    builtin: true
+    actions:
+      - Microsoft.Intune_ManagedDevices_Read
+      - Microsoft.Intune_DeviceConfigurations_Read
+      - Microsoft.Intune_MobileApps_Read
+      - Microsoft.Intune_Organization_Read
+
+intune_assignments:
+  - key: helpdesk-eu
+    name: Helpdesk L2 - EU
+    role: helpdesk-l2-role
+    members: [helpdesk-l2]
+    scope_groups: [devices-eu]
+    scope_tags: [eu]
+  - key: auditors-all
+    name: Auditors - all devices
+    role: read-only-operator
+    members: [auditors]
+    scope_type: allDevices
+
+# The Default tag ID "0" is from Microsoft's MAA Graph sample and community
+# exports (V-009).
+scope_tags:
+  - { key: default, id: "0", name: Default, builtin: true }
+  - { key: eu, name: EU }
+
+devices:
+  - { names: "BB-{0001..0250}", owner: company, os: Windows, tags: [default] }
+  - { names: "BB-{0251..0280}", owner: company, os: macOS, tags: [default] }
+  - { names: "BB-{0281..0300}", owner: personal, os: iOS, tags: [default], enrollment: userEnrollment }
+
+device_tags:
+  - names: ["BB-{0001..0090}", "BB-{0201..0210}", "BB-{0281..0285}"]
+    tags: [eu]
+
+maa_policies: []

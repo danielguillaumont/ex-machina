@@ -93,25 +93,6 @@ func newStrykerTestCmd(_ *globalOptions) *cobra.Command {
 	}
 }
 
-func newFixturesCmd(_ *globalOptions) *cobra.Command {
-	fx := &cobra.Command{
-		Use:   "fixtures",
-		Short: "Work with the synthetic BlueBook test tenants",
-	}
-	var all bool
-	verify := &cobra.Command{
-		Use:   "verify [name]",
-		Short: "Check analysis results against a BlueBook answer key",
-		Args:  cobra.MaximumNArgs(1),
-		RunE: func(_ *cobra.Command, _ []string) error {
-			return errNotImplemented("M4")
-		},
-	}
-	verify.Flags().BoolVar(&all, "all", false, "verify every fixture under fixtures/")
-	fx.AddCommand(verify)
-	return fx
-}
-
 func newVersionCmd(opts *globalOptions) *cobra.Command {
 	return &cobra.Command{
 		Use:   "version",

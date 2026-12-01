@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/roleManagement/directory/roleDefinitions?$select=id,displayName,templateId,isBuiltIn"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "displayName": "Global Administrator",
+            "id": "62e90394-69f5-4237-9190-012177145e10",
+            "isBuiltIn": true,
+            "templateId": "62e90394-69f5-4237-9190-012177145e10"
+          },
+          {
+            "displayName": "Intune Administrator",
+            "id": "3a2c62db-5318-420d-8d74-23affee5d9d5",
+            "isBuiltIn": true,
+            "templateId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
+          },
+          {
+            "displayName": "Groups Administrator",
+            "id": "fdd7a751-b60b-444a-984c-02652fe8fa1c",
+            "isBuiltIn": true,
+            "templateId": "fdd7a751-b60b-444a-984c-02652fe8fa1c"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleScopeTags"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.roleScopeTag",
+            "description": "",
+            "displayName": "Default",
+            "id": "0",
+            "isBuiltIn": true
+          },
+          {
+            "@odata.type": "#microsoft.graph.roleScopeTag",
+            "description": "",
+            "displayName": "EU",
+            "id": "0cc89a93-3740-5678-996e-af492f612c82",
+            "isBuiltIn": false
+          }
+        ]
+      }
+    }
+  }
+]

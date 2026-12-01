@@ -1,0 +1,43 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications/f815ee1a-1310-534d-97ce-c65138c9691c/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "609fe33c-82d1-5049-a02a-8404d4ffb79d"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications/627bd6e5-d6a2-53bc-a92e-9216bff792e2/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications/74121e97-5b54-54ec-8372-c89cb4ac4c33/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  }
+]

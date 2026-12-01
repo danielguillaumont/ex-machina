@@ -1,0 +1,88 @@
+package main
+
+import (
+	"errors"
+	"fmt"
+	"path/filepath"
+
+	"github.com/spf13/cobra"
+
+	"github.com/danielguillaumont/ex-machina/internal/bluebook"
+)
+
+// defaultFixturesRoot is where BlueBook fixtures live in the repository.
+const defaultFixturesRoot = "fixtures"
+
+func newFixturesCmd(opts *globalOptions) *cobra.Command {
+	fx := &cobra.Command{
+		Use:   "fixtures",
+		Short: "Work with the synthetic BlueBook test tenants",
+	}
+	var root string
+	fx.PersistentFlags().StringVar(&root, "root", defaultFixturesRoot, "directory holding the BlueBook fixtures")
+
+	var verifyAll bool
+	verify := &cobra.Command{
+		Use:   "verify [name]",
+		Short: "Check analysis results against a BlueBook answer key",
+		Args:  cobra.MaximumNArgs(1),
+		RunE: func(_ *cobra.Command, _ []string) error {
+			return errNotImplemented("M4")
+		},
+	}
+	verify.Flags().BoolVar(&verifyAll, "all", false, "verify every fixture under --root")
+
+	var genAll bool
+	generate := &cobra.Command{
+		Use:   "generate [name]",
+		Short: "Regenerate a fixture's Graph replay JSON from its tenant.yaml",
+		Long: `Regenerate fixtures/<name>/graph/ and token-audit.json from tenant.yaml.
+Generated files are committed; CI fails if they are out of date.`,
+		Args: cobra.MaximumNArgs(1),
+		RunE: func(_ *cobra.Command, args []string) error {
+			dirs, err := fixtureDirs(root, args, genAll)
+			if err != nil {
+				return withCode(exitUsage, err)
+			}
+			for _, dir := range dirs {
+				t, err := bluebook.Load(dir)
+				if err != nil {
+					return err
+				}
+				if err := t.Write(dir); err != nil {
+					return err
+				}
+				if _, err := fmt.Fprintf(opts.stdout, "generated %s (%d users, %d groups, %d devices)\n",
+					dir, len(t.Users), len(t.Groups), len(t.Devices)); err != nil {
+					return err
+				}
+			}
+			return nil
+		},
+	}
+	generate.Flags().BoolVar(&genAll, "all", false, "regenerate every fixture under --root")
+
+	fx.AddCommand(verify, generate)
+	return fx
+}
+
+// fixtureDirs resolves a fixture name or --all into directories.
+func fixtureDirs(root string, args []string, all bool) ([]string, error) {
+	switch {
+	case all && len(args) > 0:
+		return nil, errors.New("give a fixture name or --all, not both")
+	case all:
+		dirs, err := bluebook.Dirs(root)
+		if err != nil {
+			return nil, err
+		}
+		if len(dirs) == 0 {
+			return nil, fmt.Errorf("no fixtures under %s", root)
+		}
+		return dirs, nil
+	case len(args) == 1:
+		return []string{filepath.Join(root, args[0])}, nil
+	default:
+		return nil, errors.New("give a fixture name or --all")
+	}
+}

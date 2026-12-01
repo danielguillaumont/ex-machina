@@ -1,0 +1,67 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleDefinition",
+            "description": "",
+            "displayName": "BlueBook Helpdesk L2",
+            "id": "fbac3fa4-09db-52cb-8545-6884e9650187",
+            "isBuiltIn": false,
+            "isBuiltInRoleDefinition": false,
+            "rolePermissions": [
+              {
+                "resourceActions": [
+                  {
+                    "allowedResourceActions": [
+                      "Microsoft.Intune_RemoteTasks_Wipe",
+                      "Microsoft.Intune_RemoteTasks_Retire",
+                      "Microsoft.Intune_ManagedDevices_Read",
+                      "Microsoft.Intune_Organization_Read"
+                    ],
+                    "notAllowedResourceActions": []
+                  }
+                ]
+              }
+            ],
+            "roleScopeTagIds": [
+              "0"
+            ]
+          },
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleDefinition",
+            "description": "",
+            "displayName": "Read Only Operator",
+            "id": "25c855fd-c3ad-58f7-a2e6-d6629ddc9962",
+            "isBuiltIn": true,
+            "isBuiltInRoleDefinition": true,
+            "rolePermissions": [
+              {
+                "resourceActions": [
+                  {
+                    "allowedResourceActions": [
+                      "Microsoft.Intune_ManagedDevices_Read",
+                      "Microsoft.Intune_DeviceConfigurations_Read",
+                      "Microsoft.Intune_MobileApps_Read",
+                      "Microsoft.Intune_Organization_Read"
+                    ],
+                    "notAllowedResourceActions": []
+                  }
+                ]
+              }
+            ],
+            "roleScopeTagIds": [
+              "0"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

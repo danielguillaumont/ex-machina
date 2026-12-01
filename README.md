@@ -53,7 +53,11 @@ Requirements:
 go build ./...
 go test ./... -race     # -race needs a C toolchain; CI runs it on Linux
 golangci-lint run
+go run ./cmd/exmachina fixtures generate --all   # after editing a fixtures/*/tenant.yaml
 ```
+
+Test tenants live in [`fixtures/`](fixtures/README.md). Tests never touch the
+network; they replay generated Graph JSON.
 
 ## Security
 

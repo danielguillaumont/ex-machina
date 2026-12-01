@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/roleManagement/directory/roleAssignments?$select=id,principalId,roleDefinitionId,directoryScopeId"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "directoryScopeId": "/",
+            "id": "90198cc5-ad55-5c84-a5a3-7c789e0189df",
+            "principalId": "8241dae2-982b-56d7-bf91-177bff3ac947",
+            "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+          },
+          {
+            "directoryScopeId": "/",
+            "id": "dd489805-2133-5492-bb12-59ceda6edcf2",
+            "principalId": "3718805e-9064-5e78-8b08-0a6634c74ecb",
+            "roleDefinitionId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
+          },
+          {
+            "directoryScopeId": "/",
+            "id": "c7d3e278-5454-567e-88a8-ffd4ffdfd6d7",
+            "principalId": "bc198316-0611-58c3-afa0-90db7a383e73",
+            "roleDefinitionId": "fdd7a751-b60b-444a-984c-02652fe8fa1c"
+          }
+        ]
+      }
+    }
+  }
+]
