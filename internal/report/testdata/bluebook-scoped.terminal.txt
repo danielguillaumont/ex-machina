@@ -1,0 +1,57 @@
+Ex Machina  When your defense turns on you.
+Snapshot c0b1e972627f  bluebook-scoped.exm.db  2026-12-01T00:00:00Z
+Fleet    120 devices, 20 personal. EXM-R-001 threshold 10% of the fleet.
+
+DOOMSDAY LIST  top 8 of 8 principals, by score
+    # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN
+    1 100.0  exmachina-reader                       120       20  none      -        wipe, retire +1
+             top path: wipe 120 devices via exmachina-reader -HasAppPermission
+               (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph
+    2  87.5  gary@scoped.bluebook.test              120       20  none      -        delete
+             top path: delete 120 devices via gary@scoped.bluebook.test -MemberOf-> Ops-Global
+               -HasIntuneRole-> BlueBook Device Delete
+    3  78.4  olivia@scoped.bluebook.test             45        5  none      -        wipe, retire
+             top path: wipe 45 devices via olivia@scoped.bluebook.test -MemberOf-> Ops-North
+               -HasIntuneRole-> BlueBook Remote Wipe
+    4  62.3  nora@scoped.bluebook.test               40        0  none      -        wipe, retire
+             top path: wipe 40 devices via nora@scoped.bluebook.test -MemberOf->
+               Ops-South-AllDevices -HasIntuneRole-> BlueBook Remote Wipe
+    5  59.7  sven@scoped.bluebook.test               30        0  none      -        wipe, retire
+             top path: wipe 30 devices via sven@scoped.bluebook.test -MemberOf-> Ops-South
+               -HasIntuneRole-> BlueBook Remote Wipe
+    6  59.3  fred@scoped.bluebook.test                5        5  none      -        wipe, retire
+             top path: wipe 5 devices via fred@scoped.bluebook.test -MemberOf-> Ops-Field
+               -HasIntuneRole-> BlueBook Remote Wipe
+    7  59.3  lars@scoped.bluebook.test                5        5  none      -        wipe, retire
+             top path: wipe 5 devices via lars@scoped.bluebook.test -MemberOf-> Ops-Licensed
+               -HasIntuneRole-> BlueBook Remote Wipe
+    8  51.6  nina@scoped.bluebook.test               12        0  none      -        wipe, retire
+             top path: wipe 12 devices via nina@scoped.bluebook.test -MemberOf-> Ops-Nested
+               -HasIntuneRole-> BlueBook Remote Wipe
+  BRAKE: none = no MAA policy on the top path; forgeable = it can supply its own approval.
+  2ND KEY: forge = can create an approver (EXM-F-012); add = can add approvers (EXM-F-010).
+
+FOUR EYES COVERAGE  (Multi Admin Approval access policies)
+  wipe                       none        7 holders  no access policy
+  retire                     none        7 holders  no access policy
+  delete                     none        1 holder   no access policy
+  Windows platform scripts   none        0 holders  no access policy
+  Remediations               none        1 holder   no access policy
+  macOS shell scripts        none        0 holders  no access policy
+  apps                       none        0 holders  no access policy
+  Intune RBAC                none        0 holders  no access policy
+
+FINDINGS  29 (critical 11, high 13, medium 5, low 0)
+  CRITICAL EXM-R-001   11  Principal can wipe / retire / delete >= threshold % of fleet with no M...
+  HIGH     EXM-F-001    3  No MAA policy covers device wipe / retire / delete
+  HIGH     EXM-F-002    1  No MAA policy covers scripts
+  HIGH     EXM-F-003    1  No MAA policy covers apps
+  HIGH     EXM-F-004    1  No MAA policy covers Intune RBAC role changes
+  HIGH     EXM-R-002    2  App-only identity holds a destructive capability (no human sign-in nee...
+  HIGH     EXM-R-004    5  Personal devices fall inside a destructive blast radius
+  MEDIUM   EXM-F-005    1  No MAA policy protects MAA policy changes themselves
+  MEDIUM   EXM-R-006    3  Intune role assignment scoped to all devices or all users
+  MEDIUM   EXM-R-008    1  Ex Machina's own token holds write permissions
+
+hint line
+Read-only. No changes were made to your tenant.

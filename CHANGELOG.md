@@ -9,6 +9,11 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `internal/report` with the terminal report: forged-key summary
+  (EXM-F-016 first), doomsday list (top 10 principals by score, with top
+  path, MAA brake and second-key ability), Four Eyes coverage matrix,
+  findings by ID, collection status and the read-only footer. Golden
+  files for every BlueBook fixture.
 - The analysis now stores a doomsday list (every principal that can reach
   a device, by best path score, with its MAA brake and second-key
   ability), a Four Eyes coverage matrix and the failed or skipped
