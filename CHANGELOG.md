@@ -9,6 +9,11 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- M4 catalogs (`catalogs/*.yaml`, embedded in the binary) and their loader
+  (`internal/catalog`): Microsoft Graph app permissions, Intune role
+  permissions, nine Entra built-in roles, MAA policy types, scoring weights
+  and finding definitions. Every entry has a source and a `verified` date or
+  null; capabilities, powers and severities are checked on load.
 - `exmachina collect [--out file.exm.db] [--replay dir]`: collects into a new
   snapshot, records the collecting token's audit, seals the content hash,
   warns on write permissions (EXM-R-008), and exits 3 when collection is

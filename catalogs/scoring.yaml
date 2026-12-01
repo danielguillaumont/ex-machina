@@ -1,0 +1,21 @@
+# Reach path score, 0 to 100. Deterministic, no ML. Formula and weights from
+# BUILD_PLAN.md §1.9; explained in docs/methodology.md.
+#
+# score = 100 * clamp(
+#     blast_share    * log10(1 + devices) / log10(1 + fleet)
+#   + personal       * (personal > 0)
+#   + no_brake       * (not protected by MAA)
+#   + standing       * (no PIM activation needed)
+#   + app_only       * (no human sign-in needed)
+#   + closeness      * (1 / steps)
+#   , 0, 1)
+
+version: 1
+weights:
+  blast_share: 0.45
+  personal: 0.15
+  no_brake: 0.15
+  standing: 0.10
+  app_only: 0.10
+  closeness: 0.05
+source: BUILD_PLAN.md §1.9

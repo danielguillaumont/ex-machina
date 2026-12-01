@@ -1,0 +1,33 @@
+# Finding definitions. Titles are from BUILD_PLAN.md §1.10 and §1.11.
+# Severity drives --fail-on and SARIF levels. Score (scoring.yaml) ranks
+# findings within a severity.
+#
+# Severities: critical, high, medium, low.
+
+version: 1
+findings:
+  - id: EXM-R-001
+    title: Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection
+    severity: critical
+  - id: EXM-R-002
+    title: App-only identity holds a destructive capability (no human sign-in needed)
+    severity: high
+  - id: EXM-R-003
+    title: "Two-hop escalation: principal can grant itself a destructive capability (RBAC write, role management, app ownership)"
+    severity: high
+  - id: EXM-R-004
+    title: Personal devices fall inside a destructive blast radius
+    severity: high
+  - id: EXM-R-005
+    title: Standing (non-PIM) Global Admin / Intune Admin assignments
+    severity: high
+  - id: EXM-R-006
+    title: Intune role assignment scoped to all devices or all users
+    severity: medium
+  - id: EXM-R-007
+    title: Agent-like identity holds a destructive capability (experimental, labelled)
+    severity: medium
+    experimental: true
+  - id: EXM-R-008
+    title: Ex Machina's own token holds write permissions
+    severity: medium
