@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// TestFindingDocs checks that every catalogued finding has a page in
+// TestFindingDocs checks that every cataloged finding has a page in
 // docs/findings whose heading is "<ID>: <title>" with the catalog title,
 // with the sections CLAUDE.md requires, and a row in the index.
 func TestFindingDocs(t *testing.T) {
