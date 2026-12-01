@@ -14,7 +14,8 @@ BlueBook answer keys depend on.
 | `findings.yaml` | Finding IDs, titles and severities |
 
 **Capabilities** are actions on devices: `wipe`, `retire`, `delete`,
-`run_script`, `deploy_app`, `change_rbac`.
+`run_platform_script`, `run_remediation`, `run_shell_script`, `deploy_app`,
+`change_rbac`. Scripts are split by channel (ADR-009).
 
 **Powers** are ways to gain more access: `grant_entra_role`,
 `grant_app_permission`, `grant_intune_role`, `add_app_credential`,

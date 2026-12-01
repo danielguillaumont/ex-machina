@@ -99,8 +99,8 @@ no principal.
 - **Title:** No MAA policy covers scripts
 - **Severity:** high
 - **Details:**
-  - (bluebook-scoped) No Multi Admin Approval access policy covers run_script. 0 principals can deploy scripts without a second administrator's approval.
-  - (bluebook-small) No Multi Admin Approval access policy covers run_script. 3 principals can deploy scripts without a second administrator's approval.
+  - (bluebook-scoped) No Multi Admin Approval access policy covers scripts. 1 principal can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
+  - (bluebook-small) No Multi Admin Approval access policy covers scripts. 4 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
 
 ### EXM-F-003
 
@@ -132,6 +132,13 @@ no principal.
 - **Severity:** high
 - **Details:**
   - (bluebook-forged-key) BlueBook Autopatch is excluded from the access policy Wipe needs approval, so its app-only calls bypass approval for wipe. It can wipe 100 devices (10 personal) app-only with no approval.
+
+### EXM-F-007
+
+- **Title:** Script approval gap: some script channels are not proven to be covered
+- **Severity:** high
+- **Details:**
+  - (bluebook-forged-key) Script access policies (Scripts need approval) cover Windows platform scripts, as Microsoft documents. Not proven covered: Remediations (coverage unverified, see V-022); macOS shell scripts (not listed: Microsoft says the policy applies to devices that run Windows, see V-022). 2 principals can use these channels without a documented approval step.
 
 ### EXM-F-010
 

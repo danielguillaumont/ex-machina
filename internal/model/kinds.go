@@ -68,18 +68,53 @@ const (
 // Capability is a destructive power over devices.
 type Capability string
 
-// Capabilities, in report order.
+// Capabilities, in report order. Scripts are split by channel, because an
+// MAA script access policy does not cover every channel (ADR-009). Each
+// channel is a separate Graph resource type.
 const (
-	CapWipe       Capability = "wipe"
-	CapRetire     Capability = "retire"
-	CapDelete     Capability = "delete"
-	CapRunScript  Capability = "run_script"
-	CapDeployApp  Capability = "deploy_app"
-	CapChangeRBAC Capability = "change_rbac"
+	CapWipe   Capability = "wipe"
+	CapRetire Capability = "retire"
+	CapDelete Capability = "delete"
+	// CapRunPlatformScript deploys Windows PowerShell platform scripts
+	// (deviceManagementScripts).
+	CapRunPlatformScript Capability = "run_platform_script"
+	// CapRunRemediation deploys Remediations or runs one on demand
+	// (deviceHealthScripts).
+	CapRunRemediation Capability = "run_remediation"
+	// CapRunShellScript deploys macOS shell scripts (deviceShellScripts).
+	CapRunShellScript Capability = "run_shell_script"
+	CapDeployApp      Capability = "deploy_app"
+	CapChangeRBAC     Capability = "change_rbac"
 )
 
 // Capabilities lists every capability in report order.
-var Capabilities = []Capability{CapWipe, CapRetire, CapDelete, CapRunScript, CapDeployApp, CapChangeRBAC}
+var Capabilities = []Capability{CapWipe, CapRetire, CapDelete, CapRunPlatformScript, CapRunRemediation, CapRunShellScript,
+	CapDeployApp, CapChangeRBAC}
+
+// ScriptChannels lists the script capabilities.
+var ScriptChannels = []Capability{CapRunPlatformScript, CapRunRemediation, CapRunShellScript}
+
+// IsScript reports whether c runs code on devices through a script channel.
+func (c Capability) IsScript() bool {
+	return c == CapRunPlatformScript || c == CapRunRemediation || c == CapRunShellScript
+}
+
+// Label is the capability's name in report text.
+func (c Capability) Label() string {
+	switch c {
+	case CapRunPlatformScript:
+		return "Windows platform scripts"
+	case CapRunRemediation:
+		return "Remediations"
+	case CapRunShellScript:
+		return "macOS shell scripts"
+	case CapDeployApp:
+		return "apps"
+	case CapChangeRBAC:
+		return "Intune RBAC"
+	}
+	return string(c)
+}
 
 // DeviceDestroying reports whether the capability erases or removes devices
 // (the scope of EXM-R-001).
@@ -96,7 +131,9 @@ func (c Capability) EdgeKind() EdgeKind {
 		return EdgeCanRetire
 	case CapDelete:
 		return EdgeCanDelete
-	case CapRunScript:
+	case CapRunPlatformScript, CapRunRemediation, CapRunShellScript:
+		// One edge kind for every channel (BUILD_PLAN §1.7); the channel
+		// is an edge property.
 		return EdgeCanRunScript
 	case CapDeployApp:
 		return EdgeCanDeployApp

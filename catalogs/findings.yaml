@@ -56,6 +56,9 @@ findings:
   - id: EXM-F-006
     title: MAA policy has exclusions (list each excluded object and what it bypasses)
     severity: high
+  - id: EXM-F-007
+    title: "Script approval gap: some script channels are not proven to be covered"
+    severity: high
   - id: EXM-F-010
     title: "A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`"
     severity: high

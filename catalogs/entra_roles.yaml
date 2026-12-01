@@ -14,7 +14,7 @@ version: 1
 roles:
   - template_id: 62e90394-69f5-4237-9190-012177145e10
     name: Global Administrator
-    capabilities: [wipe, retire, delete, run_script, deploy_app, change_rbac]
+    capabilities: [wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac]
     powers:
       - grant_entra_role
       - grant_app_permission
@@ -30,7 +30,7 @@ roles:
 
   - template_id: 3a2c62db-5318-420d-8d74-23affee5d9d5
     name: Intune Administrator
-    capabilities: [wipe, retire, delete, run_script, deploy_app, change_rbac]
+    capabilities: [wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac]
     powers: [add_security_group_member, manage_maa]
     source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#intune-administrator
     verified: 2026-12-01

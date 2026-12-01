@@ -44,7 +44,7 @@ can be checked in any tenant.
 | Erase devices | `wipe` |
 | Remove devices from management and strip corporate data | `retire` |
 | Remove device records | `delete` |
-| Run code on devices | `run_script` |
+| Run code on devices | `run_platform_script` (Windows), `run_remediation`, `run_shell_script` (macOS) |
 | Push software to devices | `deploy_app` |
 | Give itself or others any of the above | `change_rbac` and the grant powers (`CanGrant`) |
 

@@ -8,8 +8,9 @@
 
 ## What it is
 
-No Multi Admin Approval (MAA) access policy of type `script` exists. The
-detail says how many principals can deploy scripts to devices today.
+The tenant has no Multi Admin Approval (MAA) access policy for scripts at
+all. The detail says how many principals can deploy Windows platform
+scripts, Remediations or macOS shell scripts today.
 
 ## Why it matters
 
@@ -19,24 +20,22 @@ protections, with no second admin involved.
 
 ## How it is derived
 
-- A collected access policy with `policyType` `script` covers `run_script`
-  (`catalogs/maa_policy_types.yaml`).
-- If no such policy exists, the finding is raised.
-- A script policy covers only some script paths. Learn says it "Applies to
-  deploying scripts to devices that run Windows". macOS shell scripts and
-  on-demand remediations are not listed. A script policy therefore clears
-  this finding, but it does not stop every script path. The catalog marks
-  the type `partial`.
+- Scripts are three capabilities, one per channel: `run_platform_script`,
+  `run_remediation` and `run_shell_script` (ADR-009).
+- The finding is raised when no access policy covers or lists any script
+  channel in `catalogs/maa_policy_types.yaml`. In practice, that means there
+  is no policy of type `script`.
+- When a script policy exists, channels it is not proven to cover are
+  reported by EXM-F-007 instead.
 
 ## How to fix it
 
 1. In the Intune admin center, go to **Tenant administration** > **Multi
    Admin Approval** > **Access policies**.
 2. Create a policy of type **Scripts**.
-3. Limit who can manage macOS shell scripts and remediations, which the
-   policy does not cover.
+3. Then deal with the channels it does not cover (EXM-F-007).
 
 ## References
 
 - Microsoft Learn, "Use Multi Admin Approval in Intune", read 2026-12-01: <https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval>
-- `docs/research/permissions.md` §5 (script coverage gaps)
+- `docs/adr/009-script-channels.md`

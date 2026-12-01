@@ -22,14 +22,21 @@ policy_types:
     verified: 2026-12-01
 
   - policy_type: script
-    protects: [run_script]
+    protects: [run_platform_script]
+    # Channels the policy is not proven to cover: no protection credit, and
+    # EXM-F-007 names them (ADR-009, V-022).
+    unproven:
+      - capability: run_remediation
+        reason: coverage unverified, see V-022
+      - capability: run_shell_script
+        reason: "not listed: Microsoft says the policy applies to devices that run Windows, see V-022"
     source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval
     verified: 2026-12-01
     note: >-
-      "Applies to deploying scripts to devices that run Windows." macOS shell
-      scripts and on-demand remediation are not listed, so a script policy
-      does not protect every run_script path.
-    partial: true
+      "Scripts: Applies to deploying scripts to devices that run Windows." The
+      page links the Windows PowerShell scripts article. The Graph enum says
+      "such as PowerShell scripts or remediation scripts", but Learn does not
+      say Remediations are covered.
 
   - policy_type: app
     protects: [deploy_app]

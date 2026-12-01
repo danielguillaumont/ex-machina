@@ -32,17 +32,36 @@ rules:
     verified: null
     note: UI permission documented; wire string from community exports (V-008).
 
-  - capability: run_script
+  - capability: run_platform_script
     all_of: [Microsoft.Intune_DeviceConfigurations_Create, Microsoft.Intune_DeviceConfigurations_Assign]
     ui: Device configurations / Create + Assign
     source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
     verified: null
     note: >-
-      The macOS shell scripts and Remediations pages say these need Device
-      configurations permissions. The Windows PowerShell scripts page states
-      no permission (V-008).
+      TODO(verify): the Windows PowerShell scripts page states no permission;
+      Device configurations is inferred from the shell script and
+      Remediations pages (V-008).
 
-  - capability: run_script
+  - capability: run_remediation
+    all_of: [Microsoft.Intune_DeviceConfigurations_Create, Microsoft.Intune_DeviceConfigurations_Assign]
+    ui: Device configurations / Create + Assign
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: >-
+      The Remediations page: "the user needs permissions appropriate to their
+      role under the Device configurations category" (V-008).
+
+  - capability: run_shell_script
+    all_of: [Microsoft.Intune_DeviceConfigurations_Create, Microsoft.Intune_DeviceConfigurations_Assign]
+    ui: Device configurations / Create + Assign
+    source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
+    verified: null
+    note: >-
+      The macOS shell scripts page: "Your assigned Intune role needs Device
+      configurations permissions to delete, assign, create, update, or read
+      shell scripts." Wire strings from community exports (V-008).
+
+  - capability: run_remediation
     all_of: [Microsoft.Intune_RemoteTasks_OnDemandProactiveRemediation]
     ui: Remote tasks / Run Remediation
     source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role

@@ -9,6 +9,8 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- EXM-F-007 "Script approval gap": names the script channels a script
+  access policy is not proven to cover.
 - `docs/findings-wording.md`: every finding's title, severity and example
   details, generated from the catalog and the fixtures. A test fails when it
   is out of date.
@@ -137,6 +139,13 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Changed
 
+- `run_script` is split by channel: `run_platform_script` (Windows),
+  `run_remediation` and `run_shell_script` (macOS), per ADR-009. The MAA
+  Scripts policy protects Windows platform scripts only. The other
+  channels get no protection credit until the lab proves coverage
+  (V-022). `PrivilegedOperations.All` also grants `run_remediation`
+  (on-demand Remediation). EXM-F-002 now fires only when there is no
+  script policy at all.
 - EXM-R-003 is renamed "Self-grant escalation: can give itself a
   destructive capability". Its detail gives the fewest hops on any path
   (paths go up to 4), and paths carry a `hops` count.

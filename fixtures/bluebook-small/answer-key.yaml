@@ -71,7 +71,7 @@ must_find:
   - { id: EXM-F-001, capability: wipe }
   - { id: EXM-F-001, capability: retire }
   - { id: EXM-F-001, capability: delete }
-  - { id: EXM-F-002, capability: run_script }
+  - { id: EXM-F-002 }
   - { id: EXM-F-003, capability: deploy_app }
   - { id: EXM-F-004, capability: change_rbac }
   - { id: EXM-F-005 }

@@ -2,6 +2,7 @@ package findings
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -21,6 +22,7 @@ const (
 	FourEyesNoRBAC          = "EXM-F-004"
 	FourEyesNoPolicyChanges = "EXM-F-005"
 	FourEyesExclusion       = "EXM-F-006"
+	FourEyesScriptGap       = "EXM-F-007"
 	FourEyesOutsideAdder    = "EXM-F-010"
 	FourEyesNotRoleAssign   = "EXM-F-011"
 	FourEyesOwnSecondKey    = "EXM-F-012"
@@ -36,12 +38,12 @@ const minApprovers = 2
 
 // coverageChecks maps each coverage finding to the capabilities it checks.
 // EXM-F-001 is raised once per uncovered capability (ADR-008 decision 1).
+// Scripts are checked by channel in scripts (ADR-009).
 var coverageChecks = []struct {
 	id   string
 	caps []model.Capability
 }{
 	{FourEyesNoDeviceActions, []model.Capability{model.CapWipe, model.CapRetire, model.CapDelete}},
-	{FourEyesNoScripts, []model.Capability{model.CapRunScript}},
 	{FourEyesNoApps, []model.Capability{model.CapDeployApp}},
 	{FourEyesNoRBAC, []model.Capability{model.CapChangeRBAC}},
 }
@@ -51,6 +53,7 @@ var coverageChecks = []struct {
 func FourEyes(snap *store.Snapshot, res *reach.Result, fe *foureyes.Result, cat *catalog.Catalog, opts Options) []Finding {
 	d := &deriver{snap: snap, res: res, cat: cat, opts: opts, names: names(snap)}
 	d.coverage(fe)
+	d.scripts(fe)
 	d.exclusions(fe)
 	for _, g := range fe.Groups {
 		d.outsideAdders(g)
@@ -61,6 +64,7 @@ func FourEyes(snap *store.Snapshot, res *reach.Result, fe *foureyes.Result, cat 
 	d.ownSecondKey(fe)
 	d.eligible(fe)
 	d.forgedKey(fe)
+	sort.Slice(d.out, func(i, j int) bool { return less(d.out[i], d.out[j]) })
 	return d.out
 }
 
@@ -85,16 +89,75 @@ func (d *deriver) coverage(fe *foureyes.Result) {
 	}
 }
 
-// holders counts the principals that directly hold c over at least one
-// device.
-func (d *deriver) holders(c model.Capability) int {
+// holders counts the principals that directly hold any of caps over at
+// least one device.
+func (d *deriver) holders(caps ...model.Capability) int {
 	n := 0
 	for _, p := range d.res.Principals {
-		if r := p.Direct[c]; r != nil && r.Devices.Len() > 0 {
-			n++
+		for _, c := range caps {
+			if r := p.Direct[c]; r != nil && r.Devices.Len() > 0 {
+				n++
+				break
+			}
 		}
 	}
 	return n
+}
+
+// EXM-F-002 and EXM-F-007: script channels (ADR-009). With no script
+// access policy at all, EXM-F-002. Otherwise EXM-F-007 names every channel
+// no policy is proven to cover. Those channels get no protection credit.
+func (d *deriver) scripts(fe *foureyes.Result) {
+	var scriptPolicies []string
+	reasons := map[model.Capability]string{}
+	for _, p := range fe.Policies {
+		isScript := slices.ContainsFunc(p.Protects, model.Capability.IsScript)
+		for _, u := range p.Unproven {
+			if u.Capability.IsScript() {
+				isScript = true
+				if reasons[u.Capability] == "" {
+					reasons[u.Capability] = u.Reason
+				}
+			}
+		}
+		if isScript {
+			scriptPolicies = append(scriptPolicies, p.Name)
+		}
+	}
+	if len(scriptPolicies) == 0 {
+		n := d.holders(model.ScriptChannels...)
+		f := Finding{PrincipalKind: "Tenant"}
+		f.Detail = fmt.Sprintf("No Multi Admin Approval access policy covers scripts. %d %s can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.",
+			n, plural(n, "principal", "principals"))
+		d.add(FourEyesNoScripts, f)
+		return
+	}
+	var covered, gaps []string
+	var open []model.Capability
+	for _, c := range model.ScriptChannels {
+		if len(fe.CoveredBy(c)) > 0 {
+			covered = append(covered, c.Label())
+			continue
+		}
+		reason := reasons[c]
+		if reason == "" {
+			reason = "no access policy covers it"
+		}
+		gaps = append(gaps, c.Label()+" ("+reason+")")
+		open = append(open, c)
+	}
+	if len(gaps) == 0 {
+		return
+	}
+	coveredText := "no script channel"
+	if len(covered) > 0 {
+		coveredText = strings.Join(covered, " and ")
+	}
+	n := d.holders(open...)
+	f := Finding{PrincipalKind: "Tenant"}
+	f.Detail = fmt.Sprintf("Script access policies (%s) cover %s, as Microsoft documents. Not proven covered: %s. %d %s can use these channels without a documented approval step.",
+		strings.Join(scriptPolicies, ", "), coveredText, strings.Join(gaps, "; "), n, plural(n, "principal", "principals"))
+	d.add(FourEyesScriptGap, f)
 }
 
 // EXM-F-006: an app excluded from a policy, once per capability the policy
@@ -134,8 +197,10 @@ func (d *deriver) exclusions(fe *foureyes.Result) {
 // action phrases a capability for finding details.
 func action(c model.Capability) string {
 	switch c {
-	case model.CapRunScript:
-		return "deploy scripts"
+	case model.CapRunPlatformScript, model.CapRunShellScript:
+		return "deploy " + c.Label()
+	case model.CapRunRemediation:
+		return "deploy or run Remediations"
 	case model.CapDeployApp:
 		return "deploy apps"
 	case model.CapChangeRBAC:

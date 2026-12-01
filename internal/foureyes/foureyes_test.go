@@ -54,8 +54,12 @@ func TestCoverageAndExclusions(t *testing.T) {
 	if len(r.CoveredBy(model.CapRetire)) != 0 {
 		t.Error("retire should not be covered")
 	}
-	if s := r.CoveredBy(model.CapRunScript); len(s) != 1 || !s[0].Partial {
-		t.Errorf("scripts should be covered by one partial policy: %v", s)
+	// The script policy covers Windows platform scripts only (ADR-009).
+	if s := r.CoveredBy(model.CapRunPlatformScript); len(s) != 1 || len(s[0].Unproven) != 2 {
+		t.Errorf("platform scripts should be covered by one policy with 2 unproven channels: %v", s)
+	}
+	if len(r.CoveredBy(model.CapRunRemediation)) != 0 {
+		t.Error("Remediations must not count as covered")
 	}
 	var ex []string
 	for _, x := range r.Exclusions {

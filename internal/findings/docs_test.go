@@ -38,7 +38,13 @@ func TestFindingDocs(t *testing.T) {
 		if strings.HasPrefix(id, "EXM-F-") && !strings.Contains(page, "| Status | modelled |") {
 			t.Errorf("%s.md must have status modelled (CLAUDE.md rule 7)", id)
 		}
-		if strings.Contains(strings.ToLower(page), "proven") {
+		// "not proven" and "unproven" describe a gap (EXM-F-007's title);
+		// any other "proven" is a claim Session 1 must not make.
+		lower := strings.ToLower(page)
+		for _, ok := range []string{"not proven", "unproven"} {
+			lower = strings.ReplaceAll(lower, ok, "")
+		}
+		if strings.Contains(lower, "proven") {
 			t.Errorf("%s.md says proven; Session 1 findings are derived or modelled (CLAUDE.md rule 7)", id)
 		}
 		if row := "| [" + id + "](" + id + ".md) | " + def.Severity + " | " + def.Title + " |"; !strings.Contains(string(index), row) {
