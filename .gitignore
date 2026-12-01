@@ -1,0 +1,43 @@
+# Snapshots contain tenant data. Never commit them.
+*.exm.db
+*.exm.db-journal
+*.exm.db-wal
+*.exm.db-shm
+
+# Credentials and tokens
+*.pfx
+*.pem
+*.key
+*.token
+.env
+.env.*
+
+# Build output
+/exmachina
+/exmachina.exe
+/dist/
+/bin/
+*.test
+*.out
+coverage.*
+
+# Generated reports from local runs
+/report.html
+/report.json
+/report.md
+/report.sarif
+/exmachina.opengraph.json
+
+# Site
+site/node_modules/
+site/dist/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
