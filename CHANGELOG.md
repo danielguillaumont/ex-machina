@@ -9,6 +9,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `exmachina analyze`: checks that the snapshot is sealed and unchanged, runs
+  Reach, and stores the findings in an `analysis` table outside the content
+  hash (ADR-007). It prints a summary per finding ID.
+- `exmachina fixtures verify [name|--all]`: replays each fixture into a
+  temporary snapshot, analyzes it and compares it exactly with the answer
+  key. CI runs it on every push: the M4 gate.
 - Finding pages `docs/findings/EXM-R-001.md` to `EXM-R-008.md` and an index:
   what each finding is, why it matters, how it is derived, how to fix it,
   references and status. A test keeps titles and severities in step with

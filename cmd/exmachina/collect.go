@@ -126,28 +126,7 @@ func runCollect(ctx context.Context, opts *globalOptions, src *source, out strin
 		return withCode(exitUsage, err)
 	}
 	defer func() { _ = st.Close() }()
-
-	meta := map[string]string{
-		store.MetaCreatedAt:   time.Now().UTC().Format(time.RFC3339),
-		store.MetaToolVersion: version.Version,
-		store.MetaTenantID:    src.audit.TenantID,
-		store.MetaSource:      src.name,
-	}
-	for k, v := range meta {
-		if err := st.SetMeta(ctx, k, v); err != nil {
-			return err
-		}
-	}
-	if err := st.Insert(ctx, store.TokenAudit{Principal: src.audit.Principal, AppOnly: src.audit.AppOnly,
-		Permissions: src.audit.Permissions, WritePermissions: src.audit.WritePermissions}); err != nil {
-		return err
-	}
-
-	res, err := collect.Run(ctx, collect.Options{Client: src.client, Sink: st, Logger: opts.logger})
-	if err != nil {
-		return fmt.Errorf("collect: %w", err)
-	}
-	hash, err := st.Seal(ctx)
+	res, hash, err := collectInto(ctx, opts, src, st)
 	if err != nil {
 		return err
 	}
@@ -158,6 +137,35 @@ func runCollect(ctx context.Context, opts *globalOptions, src *source, out strin
 		return withCode(exitPartial, fmt.Errorf("partial collection: %s failed", strings.Join(res.Failed(), ", ")))
 	}
 	return nil
+}
+
+// collectInto records the source and token audit in st, runs every
+// collector into it, and seals it.
+func collectInto(ctx context.Context, opts *globalOptions, src *source, st *store.Store) (*collect.Result, string, error) {
+	meta := map[string]string{
+		store.MetaCreatedAt:   time.Now().UTC().Format(time.RFC3339),
+		store.MetaToolVersion: version.Version,
+		store.MetaTenantID:    src.audit.TenantID,
+		store.MetaSource:      src.name,
+	}
+	for k, v := range meta {
+		if err := st.SetMeta(ctx, k, v); err != nil {
+			return nil, "", err
+		}
+	}
+	if err := st.Insert(ctx, store.TokenAudit{Principal: src.audit.Principal, AppOnly: src.audit.AppOnly,
+		Permissions: src.audit.Permissions, WritePermissions: src.audit.WritePermissions}); err != nil {
+		return nil, "", err
+	}
+	res, err := collect.Run(ctx, collect.Options{Client: src.client, Sink: st, Logger: opts.logger})
+	if err != nil {
+		return nil, "", fmt.Errorf("collect: %w", err)
+	}
+	hash, err := st.Seal(ctx)
+	if err != nil {
+		return nil, "", err
+	}
+	return res, hash, nil
 }
 
 func printRuns(w io.Writer, res *collect.Result, out, hash string) error {

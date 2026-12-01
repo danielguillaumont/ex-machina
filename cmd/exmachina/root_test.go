@@ -104,7 +104,7 @@ func TestCodeFor(t *testing.T) {
 }
 
 func TestStubCommandsExplainMilestone(t *testing.T) {
-	code, _, errOut := runCLI(t, "analyze", "x.exm.db")
+	code, _, errOut := runCLI(t, "report", "x.exm.db")
 	if code != exitUsage {
 		t.Errorf("exit code = %d, want %d", code, exitUsage)
 	}

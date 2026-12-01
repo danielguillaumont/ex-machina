@@ -32,6 +32,8 @@ jobs:
       - run: go build ./...
       - run: go vet ./...
       - run: go test ./... -race -count=1
+      - name: BlueBook answer keys
+        run: go run ./cmd/exmachina fixtures verify --all
 
   test-windows:
     name: build + test (windows)
