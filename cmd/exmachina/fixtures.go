@@ -25,9 +25,16 @@ func newFixturesCmd(opts *globalOptions) *cobra.Command {
 	verify := &cobra.Command{
 		Use:   "verify [name]",
 		Short: "Check analysis results against a BlueBook answer key",
-		Args:  cobra.MaximumNArgs(1),
-		RunE: func(_ *cobra.Command, _ []string) error {
-			return errNotImplemented("M4")
+		Long: `Verify replays each fixture into a temporary snapshot, analyzes it, and
+compares the findings with the fixture's answer-key.yaml. Any missing
+finding, extra finding or count mismatch fails with exit code 1.`,
+		Args: cobra.MaximumNArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			dirs, err := fixtureDirs(root, args, verifyAll)
+			if err != nil {
+				return withCode(exitUsage, err)
+			}
+			return runVerify(cmd.Context(), opts, dirs)
 		},
 	}
 	verify.Flags().BoolVar(&verifyAll, "all", false, "verify every fixture under --root")

@@ -40,11 +40,15 @@ exmachina stryker-test                     # collect + analyze + report in one s
 exmachina fixtures verify --all            # check the BlueBook answer keys
 ```
 
-Try collection without a tenant, against the synthetic BlueBook fixture:
+Try it without a tenant, against the synthetic BlueBook fixture:
 
 ```bash
 go run ./cmd/exmachina collect --replay fixtures/bluebook-small --out bluebook.exm.db
+go run ./cmd/exmachina analyze bluebook.exm.db
 ```
+
+`analyze` prints a summary of findings per ID and stores them in the
+snapshot. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
 
 The permissions to grant are listed in [`docs/permissions.md`](docs/permissions.md).
 
@@ -62,6 +66,7 @@ go build ./...
 go test ./... -race     # -race needs a C toolchain; CI runs it on Linux
 golangci-lint run
 go run ./cmd/exmachina fixtures generate --all   # after editing a fixtures/*/tenant.yaml
+go run ./cmd/exmachina fixtures verify --all     # answer keys; CI fails on any miss or extra finding
 ```
 
 Test tenants live in [`fixtures/`](fixtures/README.md). Tests never touch the
