@@ -290,6 +290,7 @@ is a Session (see `BUILD_PLAN.md`).
   - A principal with a standing role over a few devices and an eligible role over the whole fleet got one "standing" path over the whole fleet. Paths are now split by what the grants need (standing, PIM-activated, eligible), and each path reports only what its grants reach.
 
   An app permission granted through escalation now keeps the granting app's exclusions. `bluebook-forged-key`'s Autopatch also holds Intune Administrator to keep this covered.
+- EXM-F-017 got roles held through a group wrong whenever that group was not an MAA approver group (independent review, 2026-12-02). A snapshot stores direct members only for approver groups, so the group itself was reported as the actor and its members were never named. Approvers who held a role through such a group also lost the protection it gives them. Takeover analysis now reads transitive membership, which is the same as direct membership for role-assignable groups. `bluebook-forged-key` gains Helpdesk-Team (Helpdesk Administrator, held as a group) to keep this covered.
 - Read-only guard hardening (independent review, 2026-12-02):
   - A `$batch` is now sent as the guard's own re-encoding of what it checked, not the caller's bytes. JSON parsers differ on duplicate keys and key case (`"method":"POST","METHOD":"GET"`). No caller could build such a body, but the guard no longer depends on that.
   - A GET with a body of unknown length (sent chunked) is refused.

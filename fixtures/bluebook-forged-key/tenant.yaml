@@ -51,7 +51,7 @@ auth_methods:
   - { users: [ben], methods: [microsoftAuthenticatorPush, softwareOneTimePasscode] }
   - { users: [carl], methods: [windowsHelloForBusiness] }
   - { users: [dora], methods: [mobilePhone] }
-  - { users: [nathan, hal, uma, gina, oscar, pia], methods: [microsoftAuthenticatorPush] }
+  - { users: [nathan, hal, uma, gina, oscar, pia, hana], methods: [microsoftAuthenticatorPush] }
 
 users:
   - { key: nathan, name: Nathan Bateman }
@@ -64,6 +64,7 @@ users:
   - { key: carl, name: Carl App-Approver }
   - { key: dora, name: Dora Departed, disabled: true }
   - { key: pia, name: Pia Password-Reset }
+  - { key: hana, name: Hana Helpdesk-Team }
 
 groups:
   # Approver groups.
@@ -80,6 +81,13 @@ groups:
   - key: ops-wipe
     name: Ops-Wipe
     members: [hal]
+    role_assignable: true
+  # Holds Helpdesk Administrator as a group. Only approver groups have
+  # direct member rows in a snapshot, so this checks that a role held
+  # through any other group reaches its members, not the group.
+  - key: helpdesk-team
+    name: Helpdesk-Team
+    members: [hana]
     role_assignable: true
   # Scope group.
   - key: wipe-scope
@@ -137,6 +145,7 @@ entra_assignments:
   - { principal: uma, role: user-admin, eligible: true }
   - { principal: gina, role: groups-admin }
   - { principal: pia, role: helpdesk-admin }
+  - { principal: helpdesk-team, role: helpdesk-admin }
   - { principal: ben, role: auth-admin }
   # Autopatch is excluded from the wipe policy and also holds an Entra role
   # the policy covers. It calls with its app permission, so the exclusion

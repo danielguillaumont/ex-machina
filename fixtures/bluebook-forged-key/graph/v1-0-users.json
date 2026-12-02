@@ -87,6 +87,14 @@
             "onPremisesSyncEnabled": null,
             "userPrincipalName": "pia@forged.bluebook.test",
             "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Hana Helpdesk-Team",
+            "id": "95318dc2-5a4c-5b26-9fec-23c8b8f8be3c",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "hana@forged.bluebook.test",
+            "userType": "Member"
           }
         ]
       }

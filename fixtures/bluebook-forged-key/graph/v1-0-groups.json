@@ -36,6 +36,15 @@
             "securityEnabled": true
           },
           {
+            "displayName": "Helpdesk-Team",
+            "groupTypes": [],
+            "id": "36b8d480-3598-5b9a-96ab-2f4a953115e8",
+            "isAssignableToRole": true,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
             "displayName": "Wipe-Scope",
             "groupTypes": [],
             "id": "acaddcc1-0afe-5d06-b7e6-c25e64467732",

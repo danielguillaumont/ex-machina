@@ -1,5 +1,5 @@
 Ex Machina  When your defense turns on you.
-Snapshot 9bca47f32e3c  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
+Snapshot 1404079c6e59  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
 Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
 Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users
 
@@ -16,7 +16,7 @@ THE SECOND KEY CAN BE FORGED
     policy's approver group is enough, which Microsoft does not document (V-021).
   Other second-key weaknesses:
   CRITICAL EXM-F-012    3  A principal can create a new account and make it an approver (for exam...
-  CRITICAL EXM-F-017    6  Approver takeover: a principal can reset an approver's credentials
+  CRITICAL EXM-F-017    7  Approver takeover: a principal can reset an approver's credentials
   HIGH     EXM-F-010    6  A principal outside the approver group can add members to it: group ow...
   HIGH     EXM-F-014    1  Approvers without phishing-resistant MFA registered (when `auth_method...
   MEDIUM   EXM-F-011    1  Approver group is not role-assignable (`isAssignableToRole = false`), ...
@@ -47,10 +47,10 @@ FOUR EYES COVERAGE  (Multi Admin Approval access policies)
   apps                       covered     1 holder   Apps need approval
   Intune RBAC                none        1 holder   no access policy
 
-FINDINGS  36 (critical 16, high 17, medium 3, low 0)
+FINDINGS  37 (critical 17, high 17, medium 3, low 0)
   CRITICAL EXM-F-016    2  A destructive principal and its forgery path both exist: the combined ...
   CRITICAL EXM-F-012    3  A principal can create a new account and make it an approver (for exam...
-  CRITICAL EXM-F-017    6  Approver takeover: a principal can reset an approver's credentials
+  CRITICAL EXM-F-017    7  Approver takeover: a principal can reset an approver's credentials
   CRITICAL EXM-R-001    5  Principal can wipe / retire / delete >= threshold % of fleet with no M...
   HIGH     EXM-F-001    2  No MAA policy covers device wipe / retire / delete
   HIGH     EXM-F-004    1  No MAA policy covers Intune RBAC role changes
