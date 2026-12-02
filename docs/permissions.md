@@ -93,6 +93,28 @@ policy name, or a name shared by two policies, stops the collection, so an
 exclusion is never silently dropped. The exclusions are stored in the
 snapshot and counted in its hash.
 
+## Agents file
+
+Microsoft Entra Agent ID marks agent identities and agent users, and Ex
+Machina reads those marks (EXM-R-007). Agents built before Agent ID, such as
+the app registration of an MCP server that calls Intune, look like any other
+app. List them in a YAML file and pass it to `collect --agents <file>`:
+
+```yaml
+version: 1
+agents:
+  - app_id: 11111111-2222-3333-4444-555555555555     # service principal, by application (client) ID
+    note: Intune MCP server                          # optional
+  - object_id: 66666666-7777-8888-9999-000000000000  # user or service principal, by object ID
+  - upn: fleet-bot@contoso.com                       # user, by user principal name
+```
+
+Each entry sets exactly one of `app_id`, `object_id` or `upn`. `collect`
+matches each entry to one collected user or service principal. An entry that
+matches nobody, or more than one, stops the collection, so a declared agent
+is never silently dropped. The declarations are stored in the snapshot and
+counted in its hash. Ex Machina never guesses agents from names.
+
 ## What is never collected
 
 - Secret or certificate values. Only the number of credentials on each app.

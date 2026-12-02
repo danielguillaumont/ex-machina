@@ -229,3 +229,32 @@ func TestIsTenantWide(t *testing.T) {
 		t.Error("IsTenantWide wrong")
 	}
 }
+
+func TestAgentSources(t *testing.T) {
+	snap := &store.Snapshot{
+		Users: []store.User{{ID: "u-agent", ODataType: ODataAgentUser}, {ID: "u-human"}, {ID: "u-declared"}},
+		ServicePrincipals: []store.ServicePrincipal{
+			{ID: "sp-odata", ODataType: ODataAgentIdentity},
+			{ID: "sp-type", ServicePrincipalType: SPTypeServiceIdentity},
+			{ID: "sp-both", ServicePrincipalType: SPTypeServiceIdentity},
+			{ID: "sp-copilot", DisplayName: "Copilot MCP Agent", ServicePrincipalType: "Application"},
+		},
+		AgentDeclarations: []store.AgentDeclaration{{PrincipalID: "u-declared"}, {PrincipalID: "sp-both"}},
+	}
+	want := map[string]string{
+		"u-agent": AgentSourceDocumented, "u-declared": AgentSourceDeclared,
+		"sp-odata": AgentSourceDocumented, "sp-type": AgentSourceDocumented,
+		// A documented marker wins over a declaration.
+		"sp-both": AgentSourceDocumented,
+		// Names never make an agent.
+	}
+	got := AgentSources(snap)
+	if len(got) != len(want) {
+		t.Errorf("got %v, want %v", got, want)
+	}
+	for id, src := range want {
+		if got[id] != src {
+			t.Errorf("%s: %q, want %q", id, got[id], src)
+		}
+	}
+}

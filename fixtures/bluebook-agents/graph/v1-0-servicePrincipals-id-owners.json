@@ -1,0 +1,86 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/f79c0e1a-d7a6-5eae-9133-c9afe104c8af/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/cafb5a11-5710-5e99-9806-e9a8794321a9/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/31bd0575-8820-56cf-9473-2659b92a3d74/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/95f57784-fd61-5123-9bd7-c5d608d6ba68/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/7fd167d7-f5e7-5b69-a0e3-6588a38ef151/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/61ce30b7-d4c0-568a-9cc3-3250b9b67a33/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/0fd833eb-369d-545e-9741-50d7ef35ac36/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  }
+]

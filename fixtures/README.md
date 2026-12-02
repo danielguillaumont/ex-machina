@@ -28,6 +28,7 @@ Never edit `graph/` by hand. A test fails if it drifts from the spec. See
 |---|---|---|
 | `bluebook-small` | 50 users, 300 devices (20 personal) | Standing GA and Intune Admin, PIM-eligible Intune Admin, help-desk role scoped by group and tag (95 devices), app owner escalation, Groups Administrator escalation, read-only decoys, no MAA |
 | `bluebook-scoped` | 13 users, 120 devices (20 personal) | Overlapping and empty tag/group intersections, all-devices assignments with and without a tag filter, nested scope group at exactly the threshold, user scope groups (primary devices), `allLicensedUsers`, untagged devices, no PIM, and a scanner app that was granted a write permission (EXM-R-008) |
+| `bluebook-agents` | 3 users, 40 devices (10 personal) | An MCP-style automation app with Intune write permissions, declared in `agents.yaml` and excluded from the wipe policy; a Microsoft Entra agent identity that can delete every device; an agent user with a scoped retire role; and negative cases: a documented agent that only reads, and two apps named "Copilot" that Entra does not mark |
 | `bluebook-forged-key` | 9 users, 100 devices (10 personal) | MAA on wipe, scripts and apps; an approver group that is not role-assignable with an owner outside it; a Groups Administrator; a PIM-eligible User Administrator; a User Administrator who can wipe 40 devices and create their own approver; an app excluded from the wipe policy (`maa-exclusions.yaml`); a role-assignable approver group with one enabled member; an approver without a phishing-resistant method |
 
 ## Spec format
@@ -40,4 +41,7 @@ Never edit `graph/` by hand. A test fails if it drifts from the spec. See
 - Built-in Entra roles take their documented `template_id`.
 - App permissions must be published as `app_roles` by the Microsoft Graph app
   in the same spec.
+- `maa_exclusions` render to `maa-exclusions.yaml` and `agents` to
+  `agents.yaml`, the files a tenant owner writes. `collect --replay` reads
+  both from the fixture directory.
 - Unknown keys are errors.

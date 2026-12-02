@@ -48,6 +48,9 @@ type Spec struct {
 	// MAAExclusions are rendered to maa-exclusions.yaml, the file a tenant
 	// owner writes because Graph does not expose exclusions (V-017).
 	MAAExclusions []MAAExclusionSpec `yaml:"maa_exclusions"`
+	// Agents are rendered to agents.yaml, the file a tenant owner writes to
+	// declare agents that Entra Agent ID does not mark (EXM-R-007).
+	Agents []AgentSpec `yaml:"agents"`
 }
 
 // TokenSpec is the token Ex Machina "collected" with.
@@ -172,6 +175,14 @@ type MAAPolicySpec struct {
 type MAAExclusionSpec struct {
 	Policy string `yaml:"policy"` // MAA policy key
 	App    string `yaml:"app"`    // app key
+}
+
+// AgentSpec declares a user or app as an agent in agents.yaml. Apps are
+// written by application (client) ID and users by UPN, the way a tenant
+// owner would.
+type AgentSpec struct {
+	Principal string `yaml:"principal"` // user or app key
+	Note      string `yaml:"note"`
 }
 
 // AuthMethodSpec is a user's registered methods.

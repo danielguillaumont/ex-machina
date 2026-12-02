@@ -1,0 +1,15 @@
+{
+  "principal": "exmachina-reader",
+  "tenantId": "3694622b-d5c1-5932-8bd5-c189f8d87e65",
+  "appOnly": true,
+  "graphToken": true,
+  "permissions": [
+    "Application.Read.All",
+    "AuditLog.Read.All",
+    "DeviceManagementManagedDevices.Read.All",
+    "DeviceManagementRBAC.Read.All",
+    "Directory.Read.All",
+    "RoleManagement.Read.Directory"
+  ],
+  "writePermissions": null
+}

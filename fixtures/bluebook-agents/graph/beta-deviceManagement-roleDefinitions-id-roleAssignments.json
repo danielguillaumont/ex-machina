@@ -1,0 +1,20 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions/ef3b62e4-8f06-5fbd-bf17-e918fc1aec57/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Kiosk retire - Ops-Agents",
+            "id": "ebb1f58d-f1e9-5fba-92d2-ad4051e426ec"
+          }
+        ]
+      }
+    }
+  }
+]

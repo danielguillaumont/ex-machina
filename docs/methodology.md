@@ -29,6 +29,11 @@ The snapshot is turned into a directed graph (`internal/model`).
 | `DeviceSet` | derived by Reach | A set of devices with company and personal counts |
 | `Tenant` | the tenant ID | |
 
+Agent classification (`model.AgentSources`) uses only these signals. A
+documented marker wins over a declaration. Display names are never used.
+EXM-R-007 is raised for agents that can wipe, retire or delete devices
+directly (`docs/findings/EXM-R-007.md`).
+
 Sources for the agent identity markers:
 <https://learn.microsoft.com/graph/api/resources/agentidentity?view=graph-rest-1.0>
 and <https://learn.microsoft.com/graph/api/resources/agentuser?view=graph-rest-1.0>

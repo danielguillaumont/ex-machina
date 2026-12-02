@@ -1,0 +1,976 @@
+{
+  "$schema": "https://github.com/danielguillaumont/ex-machina/schemas/report.v1.json",
+  "version": 1,
+  "tool": {
+    "name": "exmachina",
+    "version": "v0.0.0-test",
+    "informationUri": "https://github.com/danielguillaumont/ex-machina",
+    "methodology": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md"
+  },
+  "snapshot": {
+    "name": "bluebook-agents.exm.db",
+    "hash": "3fc52476646d520c8bf42d2e6fc17abb8224e7c47de53b43e7fcb37924d88912",
+    "collectedAt": "2026-12-01T00:00:00Z",
+    "source": "replay:fixtures/bluebook-agents",
+    "tenantId": "3694622b-d5c1-5932-8bd5-c189f8d87e65"
+  },
+  "analyzedAt": "2026-12-01T00:00:00Z",
+  "threshold": 10,
+  "fleet": {
+    "devices": 40,
+    "personal": 10
+  },
+  "summary": {
+    "findings": 23,
+    "bySeverity": {
+      "critical": 5,
+      "high": 14,
+      "low": 0,
+      "medium": 4
+    },
+    "partial": false
+  },
+  "findings": [
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "BlueBook Copilot Connector",
+      "principalId": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+      "principalKind": "ServicePrincipal",
+      "capability": "retire",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook Copilot Connector can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+              "fromName": "BlueBook Copilot Connector",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "BlueBook Fleet Agent",
+      "principalId": "31bd0575-8820-56cf-9473-2659b92a3d74",
+      "principalKind": "AgentIdentity",
+      "capability": "delete",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook Fleet Agent can delete 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete.",
+      "paths": [
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "31bd0575-8820-56cf-9473-2659b92a3d74",
+              "fromName": "BlueBook Fleet Agent",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.ReadWrite.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "BlueBook MCP Automation",
+      "principalId": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+      "principalKind": "ServicePrincipal",
+      "capability": "retire",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook MCP Automation can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+              "fromName": "BlueBook MCP Automation",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "BlueBook MCP Automation",
+      "principalId": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+      "principalKind": "ServicePrincipal",
+      "capability": "wipe",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "Excluded from approval: BlueBook MCP Automation can wipe 40 devices (10 personal) with no second approver, because MAA policy \"Wipe needs approval\" lists it as an exclusion.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+              "fromName": "BlueBook MCP Automation",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "ivy@agents.bluebook.test",
+      "principalId": "faa590e2-6823-532d-ae10-f7c5e950dbce",
+      "principalKind": "User",
+      "capability": "retire",
+      "devices": 10,
+      "personal": 0,
+      "score": 56.6,
+      "detail": "ivy@agents.bluebook.test can retire 10 of 40 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "faa590e2-6823-532d-ae10-f7c5e950dbce",
+              "fromName": "ivy@agents.bluebook.test",
+              "to": "5767d1d4-7f9e-56c4-8049-47380eb59c9d",
+              "toName": "Ops-Agents"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "5767d1d4-7f9e-56c4-8049-47380eb59c9d",
+              "fromName": "Ops-Agents",
+              "to": "intunerole.ef3b62e4-8f06-5fbd-bf17-e918fc1aec57",
+              "toName": "BlueBook Kiosk Retire",
+              "via": "BlueBook Kiosk Retire"
+            }
+          ],
+          "devices": 10,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 56.6
+        }
+      ]
+    },
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "delete",
+      "detail": "No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "retire",
+      "detail": "No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-002",
+      "title": "No MAA policy covers scripts",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "detail": "No Multi Admin Approval access policy covers scripts. 2 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-003",
+      "title": "No MAA policy covers apps",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "deploy_app",
+      "detail": "No Multi Admin Approval access policy covers deploy_app. 0 principals can deploy apps without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-004",
+      "title": "No MAA policy covers Intune RBAC role changes",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "change_rbac",
+      "detail": "No Multi Admin Approval access policy covers change_rbac. 0 principals can change Intune roles and role assignments without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-006",
+      "title": "MAA policy has exclusions (list each excluded object and what it bypasses)",
+      "severity": "high",
+      "principal": "BlueBook MCP Automation",
+      "principalId": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+      "principalKind": "ServicePrincipal",
+      "capability": "wipe",
+      "target": "Wipe needs approval",
+      "devices": 40,
+      "personal": 10,
+      "detail": "BlueBook MCP Automation is excluded from the access policy Wipe needs approval, so its app-only calls bypass approval for wipe. It can wipe 40 devices (10 personal) app-only with no approval."
+    },
+    {
+      "id": "EXM-R-002",
+      "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+      "severity": "high",
+      "principal": "BlueBook Copilot Connector",
+      "principalId": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+      "principalKind": "ServicePrincipal",
+      "capability": "retire",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook Copilot Connector is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+              "fromName": "BlueBook Copilot Connector",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-002",
+      "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+      "severity": "high",
+      "principal": "BlueBook Copilot Connector",
+      "principalId": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+      "principalKind": "ServicePrincipal",
+      "capability": "wipe",
+      "devices": 40,
+      "personal": 10,
+      "score": 85,
+      "detail": "BlueBook Copilot Connector is an app-only identity. Anyone holding its credentials can wipe 40 devices (10 personal) without signing in.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+              "fromName": "BlueBook Copilot Connector",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [
+            "f55af31d-d85b-5e24-a876-7b4e20eecd5d"
+          ],
+          "score": 85
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-002",
+      "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+      "severity": "high",
+      "principal": "BlueBook Fleet Agent",
+      "principalId": "31bd0575-8820-56cf-9473-2659b92a3d74",
+      "principalKind": "AgentIdentity",
+      "capability": "delete",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook Fleet Agent is an app-only identity. Anyone holding its credentials can delete 40 devices (10 personal) without signing in.",
+      "paths": [
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "31bd0575-8820-56cf-9473-2659b92a3d74",
+              "fromName": "BlueBook Fleet Agent",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.ReadWrite.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-002",
+      "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+      "severity": "high",
+      "principal": "BlueBook MCP Automation",
+      "principalId": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+      "principalKind": "ServicePrincipal",
+      "capability": "retire",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook MCP Automation is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+              "fromName": "BlueBook MCP Automation",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-002",
+      "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+      "severity": "high",
+      "principal": "BlueBook MCP Automation",
+      "principalId": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+      "principalKind": "ServicePrincipal",
+      "capability": "wipe",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook MCP Automation is an app-only identity. Anyone holding its credentials can wipe 40 devices (10 personal) without signing in.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+              "fromName": "BlueBook MCP Automation",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-004",
+      "title": "Personal devices fall inside a destructive blast radius",
+      "severity": "high",
+      "principal": "BlueBook Copilot Connector",
+      "principalId": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+      "principalKind": "ServicePrincipal",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook Copilot Connector can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees' own data.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+              "fromName": "BlueBook Copilot Connector",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [
+            "f55af31d-d85b-5e24-a876-7b4e20eecd5d"
+          ],
+          "score": 85
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+              "fromName": "BlueBook Copilot Connector",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-004",
+      "title": "Personal devices fall inside a destructive blast radius",
+      "severity": "high",
+      "principal": "BlueBook Fleet Agent",
+      "principalId": "31bd0575-8820-56cf-9473-2659b92a3d74",
+      "principalKind": "AgentIdentity",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook Fleet Agent can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees' own data.",
+      "paths": [
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "31bd0575-8820-56cf-9473-2659b92a3d74",
+              "fromName": "BlueBook Fleet Agent",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.ReadWrite.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-004",
+      "title": "Personal devices fall inside a destructive blast radius",
+      "severity": "high",
+      "principal": "BlueBook MCP Automation",
+      "principalId": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+      "principalKind": "ServicePrincipal",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook MCP Automation can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees' own data.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+              "fromName": "BlueBook MCP Automation",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+              "fromName": "BlueBook MCP Automation",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-007",
+      "title": "Agent-like identity holds a destructive capability (experimental, labelled)",
+      "severity": "medium",
+      "experimental": true,
+      "principal": "BlueBook Fleet Agent",
+      "principalId": "31bd0575-8820-56cf-9473-2659b92a3d74",
+      "principalKind": "AgentIdentity",
+      "capability": "delete",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers delete.",
+      "paths": [
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "31bd0575-8820-56cf-9473-2659b92a3d74",
+              "fromName": "BlueBook Fleet Agent",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.ReadWrite.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-007",
+      "title": "Agent-like identity holds a destructive capability (experimental, labelled)",
+      "severity": "medium",
+      "experimental": true,
+      "principal": "BlueBook MCP Automation",
+      "principalId": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+      "principalKind": "ServicePrincipal",
+      "capability": "retire",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+              "fromName": "BlueBook MCP Automation",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-007",
+      "title": "Agent-like identity holds a destructive capability (experimental, labelled)",
+      "severity": "medium",
+      "experimental": true,
+      "principal": "BlueBook MCP Automation",
+      "principalId": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+      "principalKind": "ServicePrincipal",
+      "capability": "wipe",
+      "devices": 40,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100.0%), 10 of them personal. No second approver is needed, because MAA policy \"Wipe needs approval\" lists it as an exclusion.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+              "fromName": "BlueBook MCP Automation",
+              "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 40,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-007",
+      "title": "Agent-like identity holds a destructive capability (experimental, labelled)",
+      "severity": "medium",
+      "experimental": true,
+      "principal": "ivy@agents.bluebook.test",
+      "principalId": "faa590e2-6823-532d-ae10-f7c5e950dbce",
+      "principalKind": "User",
+      "capability": "retire",
+      "devices": 10,
+      "personal": 0,
+      "score": 56.6,
+      "detail": "ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25.0%), 0 of them personal. No Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "faa590e2-6823-532d-ae10-f7c5e950dbce",
+              "fromName": "ivy@agents.bluebook.test",
+              "to": "5767d1d4-7f9e-56c4-8049-47380eb59c9d",
+              "toName": "Ops-Agents"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "5767d1d4-7f9e-56c4-8049-47380eb59c9d",
+              "fromName": "Ops-Agents",
+              "to": "intunerole.ef3b62e4-8f06-5fbd-bf17-e918fc1aec57",
+              "toName": "BlueBook Kiosk Retire",
+              "via": "BlueBook Kiosk Retire"
+            }
+          ],
+          "devices": 10,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 56.6
+        }
+      ]
+    }
+  ],
+  "doomsday": [
+    {
+      "principal": "BlueBook Copilot Connector",
+      "principalId": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+      "principalKind": "ServicePrincipal",
+      "score": 100,
+      "devices": 40,
+      "personal": 10,
+      "capabilities": [
+        "wipe",
+        "retire",
+        "run_remediation"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "retire",
+        "steps": [
+          {
+            "kind": "HasAppPermission",
+            "from": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+            "fromName": "BlueBook Copilot Connector",
+            "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+            "toName": "Microsoft Graph",
+            "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+          }
+        ],
+        "devices": 40,
+        "personal": 10,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": false,
+        "standing": true,
+        "protectedBy": [],
+        "score": 100
+      }
+    },
+    {
+      "principal": "BlueBook Fleet Agent",
+      "principalId": "31bd0575-8820-56cf-9473-2659b92a3d74",
+      "principalKind": "AgentIdentity",
+      "score": 100,
+      "devices": 40,
+      "personal": 10,
+      "capabilities": [
+        "delete"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "delete",
+        "steps": [
+          {
+            "kind": "HasAppPermission",
+            "from": "31bd0575-8820-56cf-9473-2659b92a3d74",
+            "fromName": "BlueBook Fleet Agent",
+            "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+            "toName": "Microsoft Graph",
+            "via": "DeviceManagementManagedDevices.ReadWrite.All"
+          }
+        ],
+        "devices": 40,
+        "personal": 10,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": false,
+        "standing": true,
+        "protectedBy": [],
+        "score": 100
+      }
+    },
+    {
+      "principal": "BlueBook MCP Automation",
+      "principalId": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+      "principalKind": "ServicePrincipal",
+      "score": 100,
+      "devices": 40,
+      "personal": 10,
+      "capabilities": [
+        "wipe",
+        "retire",
+        "run_remediation"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "HasAppPermission",
+            "from": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+            "fromName": "BlueBook MCP Automation",
+            "to": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af",
+            "toName": "Microsoft Graph",
+            "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+          }
+        ],
+        "devices": 40,
+        "personal": 10,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": false,
+        "standing": true,
+        "protectedBy": [],
+        "score": 100
+      }
+    },
+    {
+      "principal": "ivy@agents.bluebook.test",
+      "principalId": "faa590e2-6823-532d-ae10-f7c5e950dbce",
+      "principalKind": "User",
+      "score": 56.6,
+      "devices": 10,
+      "personal": 0,
+      "capabilities": [
+        "retire"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "retire",
+        "steps": [
+          {
+            "kind": "MemberOf",
+            "from": "faa590e2-6823-532d-ae10-f7c5e950dbce",
+            "fromName": "ivy@agents.bluebook.test",
+            "to": "5767d1d4-7f9e-56c4-8049-47380eb59c9d",
+            "toName": "Ops-Agents"
+          },
+          {
+            "kind": "HasIntuneRole",
+            "from": "5767d1d4-7f9e-56c4-8049-47380eb59c9d",
+            "fromName": "Ops-Agents",
+            "to": "intunerole.ef3b62e4-8f06-5fbd-bf17-e918fc1aec57",
+            "toName": "BlueBook Kiosk Retire",
+            "via": "BlueBook Kiosk Retire"
+          }
+        ],
+        "devices": 10,
+        "personal": 0,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 56.6
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "capability": "wipe",
+      "label": "wipe",
+      "status": "covered",
+      "policies": [
+        "Wipe needs approval"
+      ],
+      "excluded": [
+        "BlueBook MCP Automation"
+      ],
+      "holders": 2
+    },
+    {
+      "capability": "retire",
+      "label": "retire",
+      "status": "none",
+      "policies": [],
+      "holders": 3
+    },
+    {
+      "capability": "delete",
+      "label": "delete",
+      "status": "none",
+      "policies": [],
+      "holders": 1
+    },
+    {
+      "capability": "run_platform_script",
+      "label": "Windows platform scripts",
+      "status": "none",
+      "policies": [],
+      "holders": 0
+    },
+    {
+      "capability": "run_remediation",
+      "label": "Remediations",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "run_shell_script",
+      "label": "macOS shell scripts",
+      "status": "none",
+      "policies": [],
+      "holders": 0
+    },
+    {
+      "capability": "deploy_app",
+      "label": "apps",
+      "status": "none",
+      "policies": [],
+      "holders": 0
+    },
+    {
+      "capability": "change_rbac",
+      "label": "Intune RBAC",
+      "status": "none",
+      "policies": [],
+      "holders": 0
+    }
+  ],
+  "collection": [],
+  "warnings": [],
+  "notice": "Read-only. No changes were made to your tenant."
+}

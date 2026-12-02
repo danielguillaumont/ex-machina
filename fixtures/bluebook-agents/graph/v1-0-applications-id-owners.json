@@ -1,0 +1,50 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications/9d7bf77a-0774-52e4-8902-d323fc30b3f5/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications/1b5e5b63-3675-5818-aa2c-5ce1d4713aaa/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications/f3cabd72-1220-5417-af89-67f6a5edd2d8/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications/e5b72f71-d5bc-52a1-bd91-e8247f01aa7d/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  }
+]

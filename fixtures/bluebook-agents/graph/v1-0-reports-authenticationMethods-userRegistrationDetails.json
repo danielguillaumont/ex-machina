@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/reports/authenticationMethods/userRegistrationDetails"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "fido2SecurityKey"
+            ],
+            "userPrincipalName": "ana@agents.bluebook.test",
+            "userType": "member"
+          },
+          {
+            "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "fido2SecurityKey"
+            ],
+            "userPrincipalName": "ben@agents.bluebook.test",
+            "userType": "member"
+          }
+        ]
+      }
+    }
+  }
+]

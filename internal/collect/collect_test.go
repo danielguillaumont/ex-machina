@@ -129,6 +129,16 @@ func TestCollectMatchesGenerator(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
+			// So do declared agents (EXM-R-007).
+			if raw, err := os.ReadFile(filepath.Join(dir, AgentsFile)); err == nil {
+				a, err := ParseAgents(raw)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if got.AgentDeclarations, err = a.Resolve(got, "file:"+AgentsFile); err != nil {
+					t.Fatal(err)
+				}
+			}
 			if bluebook.DataHash(got) != bluebook.DataHash(want) {
 				t.Fatalf("collected snapshot differs from generator: %v", diffTables(got, want))
 			}

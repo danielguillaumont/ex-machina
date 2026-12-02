@@ -1,0 +1,38 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/ea81a225-d169-5bf2-8373-a1d55c63bcdd/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/5767d1d4-7f9e-56c4-8049-47380eb59c9d/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/b6701c08-f80b-5d1a-bf1a-b5ee5e6c3e7c/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  }
+]

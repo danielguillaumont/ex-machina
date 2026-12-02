@@ -1,0 +1,189 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/devices?$select=id,deviceId\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "@odata.nextLink": "https://graph.microsoft.com/v1.0/devices?$skiptoken=page1",
+        "value": [
+          {
+            "deviceId": "376bc5f3-b7a4-5906-8a3b-4150504e58a2",
+            "id": "391d94a9-620a-5c69-9e34-14c7cf06ba1b"
+          },
+          {
+            "deviceId": "bd567239-52f2-5c0a-9437-3b2671632b14",
+            "id": "4dcf18f1-1fba-5cc6-b355-270959fad6d8"
+          },
+          {
+            "deviceId": "55b88a90-7380-554a-a840-693ed9ece3f3",
+            "id": "088aa8dc-eef5-5139-8707-bf0ba1bc49bf"
+          },
+          {
+            "deviceId": "2012e89e-8133-564a-88c1-d501f7cc79a1",
+            "id": "9aa70bb3-a3ad-5784-966e-979aef0bec2b"
+          },
+          {
+            "deviceId": "facc8662-0bab-5d97-918e-443002ee9fcc",
+            "id": "1aeb6d11-125c-542f-9971-c5943721cdd5"
+          },
+          {
+            "deviceId": "43373efe-7f71-5247-acd6-cd0ff42b4550",
+            "id": "8f4c28b1-1556-5e73-96e7-0be13c627e13"
+          },
+          {
+            "deviceId": "c4fbaf47-c197-52f5-8b1c-a30e7c8fff90",
+            "id": "e7a58a23-c9b6-51f0-9941-046bf5b76a63"
+          },
+          {
+            "deviceId": "fad775e0-af75-5b40-bd81-1008e01de2ca",
+            "id": "fc813e08-26b3-5f75-9981-710be49a4659"
+          },
+          {
+            "deviceId": "7d1f10ce-1f25-5915-a633-4485774c29bd",
+            "id": "24696604-8909-5eae-9d16-9f81a27ff961"
+          },
+          {
+            "deviceId": "e856c179-08ca-55a8-91bc-e115618bc1ad",
+            "id": "5e4dca16-0e57-5a26-9b07-80ff389cca9c"
+          },
+          {
+            "deviceId": "9c37ca4a-cf24-5879-bc6b-93920c5e26ac",
+            "id": "367ad27e-74ad-57bc-b057-1d4260df7c6e"
+          },
+          {
+            "deviceId": "90e1d677-151a-501b-9a79-6ee07630217e",
+            "id": "e53b6494-9a16-514e-b61e-33e8233de639"
+          },
+          {
+            "deviceId": "66371166-c4f4-5c7f-8534-4e6334374815",
+            "id": "19efae37-daf8-59ed-92ba-010c18b251ca"
+          },
+          {
+            "deviceId": "1d9ed46a-3fc2-543b-943c-0ec1a45c88e3",
+            "id": "6dfc67d8-9564-5ca2-8aa7-aa6436707613"
+          },
+          {
+            "deviceId": "994e6a36-0eab-5f9a-9acc-a33b38e801fb",
+            "id": "c470f7c9-45c7-51a3-8c60-c2a5aa3cb67b"
+          },
+          {
+            "deviceId": "ce456a1b-52f5-5e31-891b-f59a46b318e8",
+            "id": "dbd3fa98-d2bc-51f0-88a8-75a81ea07afb"
+          },
+          {
+            "deviceId": "116fdd24-420e-5a29-9870-11c3168d2aa7",
+            "id": "92e9541f-8da6-5001-a711-ab15c0e73084"
+          },
+          {
+            "deviceId": "7ec4cd4e-89ac-5908-bf72-cbf98dee9fe6",
+            "id": "b77fb01b-299c-5e3f-99bc-39f80e0c7aad"
+          },
+          {
+            "deviceId": "fe24d779-d37a-5347-aa99-25b14e9440d2",
+            "id": "259d638a-f11f-5d9b-91cc-89e4e6546674"
+          },
+          {
+            "deviceId": "00f7109d-4a81-52ea-96f3-3ffa8d66ccd8",
+            "id": "e3087284-8976-5ca9-9318-2a94d6df4150"
+          },
+          {
+            "deviceId": "638889c3-dc16-5c98-8df4-429f2d7c8c95",
+            "id": "5eb1d8c9-7a9a-56ff-bb8e-7f5a51649ca8"
+          },
+          {
+            "deviceId": "e4ac25b5-aca8-5ab0-9ba7-ee0875d6ba7c",
+            "id": "15e7a08e-72e8-5075-9e7d-737c927a92eb"
+          },
+          {
+            "deviceId": "4288199d-c1c0-54c8-9bcb-56958cf75c73",
+            "id": "11d2b4f5-fa36-59ef-9e9c-9e54ffece36c"
+          },
+          {
+            "deviceId": "e80807d8-ca4c-5642-838d-106dbeb2b380",
+            "id": "ead70df8-0268-51d7-94ab-588e7a14cf19"
+          },
+          {
+            "deviceId": "e95cb44c-c66d-5235-a7a2-fee55b200be9",
+            "id": "b484b888-6f45-581e-9586-e20d4b0b5f44"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/devices?$skiptoken=page1"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "deviceId": "cb46730a-1347-5ab3-9210-6d7b61e3f5d9",
+            "id": "c8f8620f-ff42-5faf-a335-36c7b5c6b619"
+          },
+          {
+            "deviceId": "c64826a5-383e-5cc1-be0f-931c785ce2e6",
+            "id": "2b850186-b221-5584-871d-b3a66d67e66d"
+          },
+          {
+            "deviceId": "c6120a61-c4c5-5c90-915f-a933d79c8fe1",
+            "id": "d9695d8e-6641-57bc-8595-4856d7b5af35"
+          },
+          {
+            "deviceId": "2e995adf-c9ad-5a6a-bf39-bccb89054224",
+            "id": "ccfd425e-4237-5036-9bfd-3a53bdbf3266"
+          },
+          {
+            "deviceId": "5b3be6c3-74a3-58fa-a05e-bf7c95c0290e",
+            "id": "14506e8e-dc8c-5225-a9c0-f3a70d375bdc"
+          },
+          {
+            "deviceId": "986c2f9e-614f-5588-a0d3-43ec8af28efe",
+            "id": "1992d2db-21ba-500c-8322-22a395135eef"
+          },
+          {
+            "deviceId": "ee690813-5803-5399-91e8-e0c9f4cce5c1",
+            "id": "a35a79cc-c78b-5d3c-a48e-a2672f43ea08"
+          },
+          {
+            "deviceId": "b8c4f885-f08b-50f1-baa3-bd3856205028",
+            "id": "1de158dc-31fb-5daf-be99-f0ef7d6a6621"
+          },
+          {
+            "deviceId": "138a9dcb-fd3e-57d5-bae8-e690ff3cfb9e",
+            "id": "ce134a63-a1a0-5384-b493-d7c6e51efee2"
+          },
+          {
+            "deviceId": "1c994b8b-2458-5f89-bfca-01ac3c636e2e",
+            "id": "5b3eedaf-aecc-5f83-bdc9-3e4fb0c75dd9"
+          },
+          {
+            "deviceId": "9f8d25ae-d987-59c2-8853-ec2783b40d37",
+            "id": "6b51eea4-0fdc-5832-9e0b-cad55e860009"
+          },
+          {
+            "deviceId": "3b699f1c-de79-53b3-8767-374c42eb7ca9",
+            "id": "c9f48119-b565-5637-9373-83138f5f5219"
+          },
+          {
+            "deviceId": "4b57443f-8bf3-5982-955f-37698f87d726",
+            "id": "3d5d1096-d113-5131-8ea1-7cfe2f704abb"
+          },
+          {
+            "deviceId": "61fd5167-2ad6-5a74-8357-435e578c1987",
+            "id": "7afab25b-1975-5948-b277-fb4cb3a37df1"
+          },
+          {
+            "deviceId": "ccb71795-7b04-5f56-81f9-1f45ee5ff446",
+            "id": "43618ede-b568-5bfc-9975-4e276579bd7b"
+          }
+        ]
+      }
+    }
+  }
+]

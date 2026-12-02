@@ -1,0 +1,21 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/microsoft.graph.agentIdentity?$select=id\u0026$top=100"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "id": "31bd0575-8820-56cf-9473-2659b92a3d74"
+          },
+          {
+            "id": "95f57784-fd61-5123-9bd7-c5d608d6ba68"
+          }
+        ]
+      }
+    }
+  }
+]

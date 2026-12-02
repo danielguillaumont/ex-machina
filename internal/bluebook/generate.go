@@ -26,6 +26,8 @@ const (
 	// name and format as the file a tenant owner passes to collect
 	// (collect.ExclusionsFile).
 	ExclusionsFile = "maa-exclusions.yaml"
+	// AgentsFile holds the fixture's declared agents (collect.AgentsFile).
+	AgentsFile = "agents.yaml"
 )
 
 // Load reads and resolves the fixture in dir.
@@ -75,7 +77,42 @@ func (t *Tenant) Render() (map[string][]byte, error) {
 		}
 		out[ExclusionsFile] = b
 	}
+	if len(t.Agents) > 0 {
+		b, err := t.agentsFile()
+		if err != nil {
+			return nil, err
+		}
+		out[AgentsFile] = b
+	}
 	return out, nil
+}
+
+// agentsFile renders agents.yaml the way a tenant owner would write it:
+// apps by application (client) ID, users by UPN.
+func (t *Tenant) agentsFile() ([]byte, error) {
+	type entry struct {
+		AppID string `yaml:"app_id,omitempty"`
+		UPN   string `yaml:"upn,omitempty"`
+		Note  string `yaml:"note,omitempty"`
+	}
+	doc := struct {
+		Version int     `yaml:"version"`
+		Agents  []entry `yaml:"agents"`
+	}{Version: 1}
+	for _, a := range t.Agents {
+		e := entry{Note: a.Note}
+		if a.App != nil {
+			e.AppID = a.App.AppID
+		} else {
+			e.UPN = a.User.UPN
+		}
+		doc.Agents = append(doc.Agents, e)
+	}
+	b, err := yaml.Marshal(doc)
+	if err != nil {
+		return nil, fmt.Errorf("bluebook: encode %s: %w", AgentsFile, err)
+	}
+	return append([]byte("# Generated from tenant.yaml by `exmachina fixtures generate`. Do not edit.\n"), b...), nil
 }
 
 // exclusionsFile renders maa-exclusions.yaml the way a tenant owner would
@@ -126,8 +163,10 @@ func (t *Tenant) Write(dir string) error {
 	if err := os.RemoveAll(filepath.Join(dir, GraphDir)); err != nil {
 		return fmt.Errorf("bluebook: clear graph dir: %w", err)
 	}
-	if err := os.Remove(filepath.Join(dir, ExclusionsFile)); err != nil && !os.IsNotExist(err) {
-		return fmt.Errorf("bluebook: clear %s: %w", ExclusionsFile, err)
+	for _, f := range []string{ExclusionsFile, AgentsFile} {
+		if err := os.Remove(filepath.Join(dir, f)); err != nil && !os.IsNotExist(err) {
+			return fmt.Errorf("bluebook: clear %s: %w", f, err)
+		}
 	}
 	for rel, content := range files {
 		path := filepath.Join(dir, filepath.FromSlash(rel))

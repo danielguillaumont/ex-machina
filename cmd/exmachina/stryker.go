@@ -20,8 +20,8 @@ const reportBase = "exmachina-report"
 var reportExt = map[string]string{"json": ".json", "md": ".md", "html": ".html", "sarif": ".sarif"}
 
 type strykerFlags struct {
-	replay, exclusions, out, reportDir, failOn string
-	formats                                    []string
+	replay, exclusions, agents, out, reportDir, failOn string
+	formats                                            []string
 }
 
 func newStrykerTestCmd(opts *globalOptions) *cobra.Command {
@@ -47,6 +47,7 @@ collectors failed).`,
 	}
 	cmd.Flags().StringVar(&f.replay, "replay", "", "collect from a fixture directory instead of the network")
 	cmd.Flags().StringVar(&f.exclusions, "maa-exclusions", "", "YAML file listing apps excluded from MAA access policies")
+	cmd.Flags().StringVar(&f.agents, "agents", "", "YAML file listing identities that are AI agents (EXM-R-007)")
 	cmd.Flags().StringVar(&f.out, "out", "", "snapshot path (default: exmachina-<UTC time>.exm.db; never overwritten)")
 	cmd.Flags().StringVar(&f.reportDir, "report-dir", ".", "directory for report files")
 	cmd.Flags().StringSliceVar(&f.formats, "format", []string{"html"}, "report files to write besides the terminal output (comma-separated: json,md,html,sarif)")
@@ -73,7 +74,7 @@ func runStrykerTest(ctx context.Context, opts *globalOptions, f strykerFlags) er
 	if err != nil {
 		return err
 	}
-	if err := src.loadExclusions(f.exclusions, f.replay); err != nil {
+	if err := src.loadFiles(f.exclusions, f.agents, f.replay); err != nil {
 		return withCode(exitUsage, err)
 	}
 	if src.audit.HasWrite() {

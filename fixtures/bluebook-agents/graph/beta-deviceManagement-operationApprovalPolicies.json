@@ -1,0 +1,31 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/operationApprovalPolicies"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalPolicy",
+            "approverGroupIds": [
+              "ea81a225-d169-5bf2-8373-a1d55c63bcdd"
+            ],
+            "description": "",
+            "displayName": "Wipe needs approval",
+            "id": "f55af31d-d85b-5e24-a876-7b4e20eecd5d",
+            "lastModifiedDateTime": "2026-01-01T00:00:00Z",
+            "policyPlatform": "notApplicable",
+            "policySet": {
+              "policyPlatform": "notApplicable",
+              "policyType": "deviceWipe"
+            },
+            "policyType": "deviceWipe"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -90,12 +90,38 @@ func (b *builder) edge(e *Edge) {
 	}
 }
 
+// AgentSources classifies agent identities: principal ID to
+// AgentSourceDocumented (an Entra Agent ID marker: the agentUser or
+// agentIdentity OData type, or servicePrincipalType ServiceIdentity) or
+// AgentSourceDeclared (listed in the user's agents.yaml). A documented
+// marker wins over a declaration. Names are never used here.
+func AgentSources(snap *store.Snapshot) map[string]string {
+	out := map[string]string{}
+	for _, u := range snap.Users {
+		if u.ODataType == ODataAgentUser {
+			out[u.ID] = AgentSourceDocumented
+		}
+	}
+	for _, sp := range snap.ServicePrincipals {
+		if sp.ODataType == ODataAgentIdentity || sp.ServicePrincipalType == SPTypeServiceIdentity {
+			out[sp.ID] = AgentSourceDocumented
+		}
+	}
+	for _, d := range snap.AgentDeclarations {
+		if _, ok := out[d.PrincipalID]; !ok {
+			out[d.PrincipalID] = AgentSourceDeclared
+		}
+	}
+	return out
+}
+
 func (b *builder) nodes(snap *store.Snapshot) {
+	agents := AgentSources(snap)
 	for _, u := range snap.Users {
 		n := &Node{ID: u.ID, Kinds: []NodeKind{KindUser}, Name: u.UserPrincipalName, Props: NodeProps{
 			ObjectID: u.ID, UPN: u.UserPrincipalName, Enabled: u.AccountEnabled, UserType: u.UserType,
 		}}
-		if u.ODataType == ODataAgentUser {
+		if agents[u.ID] == AgentSourceDocumented {
 			n.Kinds = append(n.Kinds, KindAgentIdentity)
 			n.Props.AgentSource = AgentSourceDocumented
 		}
@@ -110,7 +136,7 @@ func (b *builder) nodes(snap *store.Snapshot) {
 		kind := KindServicePrincipal
 		props := NodeProps{ObjectID: sp.ID, AppID: sp.AppID, Enabled: sp.AccountEnabled, SPType: sp.ServicePrincipalType}
 		switch {
-		case sp.ODataType == ODataAgentIdentity || sp.ServicePrincipalType == SPTypeServiceIdentity:
+		case agents[sp.ID] == AgentSourceDocumented:
 			kind = KindAgentIdentity
 			props.AgentSource = AgentSourceDocumented
 		case sp.ServicePrincipalType == SPTypeManagedIdentity:
