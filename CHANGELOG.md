@@ -43,6 +43,7 @@ is a Session (see `BUILD_PLAN.md`).
   - Matching is case-insensitive, as in KQL and Sigma.
   - Params files hold tenant lists, such as approver groups and canaries.
   - Fuzz targets cover the event and params parsers.
+  - Review fix (2026-12-02): a params list that is empty, null, padded or holds an invisible character is refused. An empty `canary_devices` list had silently turned off EXM-W-006 (wipe on a canary). List names may not start with `exm_`, the prefix of the columns the KQL export adds.
 - Watch harness and CLI (Session 2, offline; proposed). See `docs/watch.md`.
   - `exmachina watch test` checks that every rule fires on its replays, stays quiet on the others, and matches each replay's answer key. It fails on any `benign-` replay that raises an alert. It runs in CI.
   - `exmachina watch run` runs the rules on a file of events, with text or JSON output.

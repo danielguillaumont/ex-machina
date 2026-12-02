@@ -6,6 +6,7 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"unicode"
 )
 
 // Params holds the tenant-specific lists rules refer to, such as the MAA
@@ -22,15 +23,29 @@ func ParseParams(raw []byte) (*Params, error) {
 		return nil, fmt.Errorf("params: %w", err)
 	}
 	for name, vals := range p.Lists {
-		if !listName.MatchString(name) {
+		// exm_ is the prefix of the columns the KQL export adds, so a list
+		// with that name could shadow one of them.
+		if !listName.MatchString(name) || strings.HasPrefix(name, "exm_") {
 			return nil, fmt.Errorf("params: list name %q", name)
 		}
-		if slices.Contains(vals, "") {
-			return nil, fmt.Errorf("params: list %s has an empty value", name)
+		// An empty list silently disables an in_list rule (and makes a
+		// not_in_list rule match everything); a padded value never matches.
+		// Both are mistakes, so both are refused (review, 2026-12-02).
+		if len(vals) == 0 {
+			return nil, fmt.Errorf("params: list %s is empty", name)
+		}
+		for _, v := range vals {
+			if v == "" || strings.TrimSpace(v) != v || strings.IndexFunc(v, invisible) >= 0 {
+				return nil, fmt.Errorf("params: list %s has an empty, padded or invisible value %q", name, v)
+			}
 		}
 	}
 	return &p, nil
 }
+
+// invisible reports format and control characters, which make two values
+// that look the same compare different.
+func invisible(r rune) bool { return unicode.Is(unicode.Cf, r) || unicode.Is(unicode.Cc, r) }
 
 // Alert is one firing of a rule.
 type Alert struct {
