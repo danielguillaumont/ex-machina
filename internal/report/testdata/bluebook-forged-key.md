@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-forged-key.exm.db` |
-| Content hash | `1404079c6e593a564389441d2654ed7c866a37e285fa32b0d6ec26192429099c` |
+| Content hash | `86922ae869440f1b2e02668e05d5b40cbd70f804cb76efdbefee513c6eb7bf7f` |
 | Collected | 2026-12-01T00:00:00Z |
 | Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users |
 | Fleet | 100 devices, 10 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 37 (critical 17, high 17, medium 3, low 0) |
+| Findings | 41 (critical 18, high 20, medium 3, low 0) |
 
 ## The second key can be forged
 
@@ -24,7 +24,7 @@ Every principal that can reach a managed device, by its highest path score. Brak
 
 | # | Score | Principal | Devices | Personal | Brake | 2nd key | Capabilities | Top path |
 |---:|---:|---|---:|---:|---|---|---|---|
-| 1 | 100.0 | BlueBook Autopatch | 100 | 10 | none | - | wipe, retire, run_remediation | wipe: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph |
+| 1 | 100.0 | BlueBook Autopatch | 100 | 10 | none | add | wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac | wipe: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph |
 | 2 | 90.0 | nathan@forged.bluebook.test | 100 | 10 | none | forge | wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac | retire: nathan@forged.bluebook.test → HasEntraRole → Global Administrator |
 | 3 | 63.7 | hal@forged.bluebook.test | 40 | 0 | none | forge | wipe, retire | retire: hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe |
 
@@ -36,12 +36,12 @@ Multi Admin Approval access policies per capability. `unproven` gets no protecti
 |---|---|---:|---|---|---|
 | wipe | covered | 3 | Wipe needs approval | - | BlueBook Autopatch |
 | retire | none | 3 | - | - | - |
-| delete | none | 1 | - | - | - |
-| Windows platform scripts | covered | 1 | Scripts need approval | - | - |
+| delete | none | 2 | - | - | - |
+| Windows platform scripts | covered | 2 | Scripts need approval | - | - |
 | Remediations | unproven | 2 | - | Scripts need approval | - |
-| macOS shell scripts | unproven | 1 | - | Scripts need approval | - |
-| apps | covered | 1 | Apps need approval | - | - |
-| Intune RBAC | none | 1 | - | - | - |
+| macOS shell scripts | unproven | 2 | - | Scripts need approval | - |
+| apps | covered | 2 | Apps need approval | - | - |
+| Intune RBAC | none | 2 | - | - | - |
 
 ## Findings
 
@@ -76,10 +76,12 @@ Severity **critical**, 7 findings. [What it is and how to fix it](https://github
 
 ### EXM-R-001: Principal can wipe / retire / delete \>= threshold % of fleet with no MAA protection
 
-Severity **critical**, 5 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md).
+Severity **critical**, 6 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md).
 
+- BlueBook Autopatch can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.
+  - Path: BlueBook Autopatch → HasEntraRole → Intune Administrator
 - BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
-  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+  - Path: BlueBook Autopatch → HasEntraRole → Intune Administrator
 - Excluded from approval: BlueBook Autopatch can wipe 100 devices (10 personal) with no second approver, because MAA policy "Wipe needs approval" lists it as an exclusion.
   - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
 - hal@forged.bluebook.test can retire 40 of 100 devices (40%), 0 of them personal, and no Multi Admin Approval policy covers retire.
@@ -93,14 +95,14 @@ Severity **critical**, 5 findings. [What it is and how to fix it](https://github
 
 Severity **high**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md).
 
-- No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval.
+- No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator's approval.
 - No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval.
 
 ### EXM-F-004: No MAA policy covers Intune RBAC role changes
 
 Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md).
 
-- No Multi Admin Approval access policy covers change_rbac. 1 principal can change Intune roles and role assignments without a second administrator's approval.
+- No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator's approval.
 
 ### EXM-F-006: MAA policy has exclusions (list each excluded object and what it bypasses)
 
@@ -116,8 +118,9 @@ Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/
 
 ### EXM-F-010: A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`
 
-Severity **high**, 6 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md).
+Severity **high**, 7 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md).
 
+- BlueBook Autopatch is not an approver but can add members to the approver group MAA-Approvers (add_security_group_member through Intune Administrator). The group approves: Scripts need approval, Wipe needs approval.
 - BlueBook Group Sync is not an approver but can add members to the approver group MAA-Approvers (add_group_member through GroupMember.ReadWrite.All). The group approves: Scripts need approval, Wipe needs approval.
 - gina@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through Groups Administrator). The group approves: Scripts need approval, Wipe needs approval.
 - hal@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through User Administrator). The group approves: Scripts need approval, Wipe needs approval.
@@ -133,10 +136,12 @@ Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/
 
 ### EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)
 
-Severity **high**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md).
+Severity **high**, 3 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md).
 
+- BlueBook Autopatch is an app-only identity. Anyone holding its credentials can delete 100 devices (10 personal) without signing in.
+  - Path: BlueBook Autopatch → HasEntraRole → Intune Administrator
 - BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 100 devices (10 personal) without signing in.
-  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+  - Path: BlueBook Autopatch → HasEntraRole → Intune Administrator
 - BlueBook Autopatch is an app-only identity. Anyone holding its credentials can wipe 100 devices (10 personal) without signing in.
   - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
 
@@ -146,22 +151,23 @@ Severity **high**, 2 findings. [What it is and how to fix it](https://github.com
 
 - BlueBook Autopatch can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees' own data.
   - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-  - 1 more path in the JSON report.
+  - 2 more paths in the JSON report.
 - nathan@forged.bluebook.test can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees' own data.
   - Path: nathan@forged.bluebook.test → HasEntraRole → Global Administrator
-  - 5 more paths in the JSON report.
+  - 6 more paths in the JSON report.
 
 ### EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments
 
-Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md).
+Severity **high**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md).
 
+- BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
 - nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.
 
 ### EXM-F-011: Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership
 
 Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-011.md).
 
-- The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 6 principals can add members today.
+- The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 7 principals can add members today.
 
 ### EXM-F-013: A principal is PIM-eligible for a role that grants approver membership or MAA policy management
 
