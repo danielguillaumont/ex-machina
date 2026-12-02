@@ -36,6 +36,8 @@ jobs:
       - run: go test ./... -race -count=1
       - name: BlueBook answer keys
         run: go run ./cmd/exmachina fixtures verify --all
+      - name: Watch rules fire on their replays and stay quiet on benign ones
+        run: go run ./cmd/exmachina watch test
 
   test-windows:
     name: build + test (windows)
