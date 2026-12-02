@@ -104,6 +104,7 @@ fields, is data in `catalogs/watch/logs.yaml`, with a source per column.
 - **KQL** (Microsoft Sentinel / Log Analytics):
   - one query per rule, with `let` statements for the lists;
   - an `extend` that maps the log's columns to normalized names, then one `where` per condition.
+  - Threshold rules group without regard to case, as the engine does.
   - Threshold rules count in fixed bins, so a burst split across two bins can be missed. The engine's sliding window is the reference, and the query says so.
 - **Sigma 2:**
   - one multi-document stream with stable UUIDv5 IDs;
@@ -111,9 +112,10 @@ fields, is data in `catalogs/watch/logs.yaml`, with a source per column.
   - only the correlation carries `status` and `level`.
   - The Sigma taxonomy has no Intune service, so Intune rules are listed in the header and not exported.
 - **Fails closed:**
-  - A column that is mapped but not yet verified gets a `// TODO(verify)` line.
-  - A field or raw name that is not known at all becomes a `TODO_VERIFY_` token, which does not parse. An incomplete query fails to run instead of matching more than the rule means.
-  - Today that covers the Intune operation names (V2-007), the PIM role field, and the Sigma target and actor fields.
+  - A field the rule matches or groups on must be verified. If it is unknown, or mapped but not yet verified, it becomes a `TODO_VERIFY_` token, which does not parse, and a `// TODO(verify)` line gives the candidate. An unverified query fails to run instead of silently matching nothing, or more than the rule means.
+  - Raw operation names count only when the vocabulary marks them verified.
+  - A field that is only shown (projected) keeps its candidate expression, with a `// TODO(verify)` line, because it does not change what matches.
+  - Today that covers the Intune operation names (V2-007), the Entra target and PIM role fields, every Intune column, and the Sigma target and actor fields.
 - **CI checks:**
   - each generator runs a structural check before returning (quotes, brackets, known tables and Sigma required keys, condition terms and correlation references);
   - the output must match the reviewed golden files in `internal/watch/testdata`;

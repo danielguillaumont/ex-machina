@@ -185,3 +185,55 @@ func TestKQLThresholdOnEntraLog(t *testing.T) {
 		}
 	}
 }
+
+// Review findings: anything a rule matches or groups on that is not verified
+// must leave a TODO token in the query, so the query cannot run.
+func TestKQLFailsClosedOnEveryUnverifiedMatchedName(t *testing.T) {
+	c, logs, p := exportInputs(t)
+	for _, r := range c.Rules {
+		q, err := kqlRule(&r, c, logs, p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		lm, _ := logs.get(r.Log)
+		fields := []string{}
+		for _, cond := range r.Where {
+			fields = append(fields, cond.Field)
+		}
+		if r.Threshold != nil {
+			fields = append(fields, r.Threshold.By)
+		}
+		for _, f := range fields {
+			if cm, ok := lm.KQL.Columns[f]; (!ok || cm.Verified == nil) && !strings.Contains(q, todo(f+"_column")) {
+				t.Errorf("%s matches on unverified %s but the query has no TODO token", r.ID, f)
+			}
+		}
+		for _, cond := range r.Where {
+			if cond.Field != "action" {
+				continue
+			}
+			for _, a := range cond.values() {
+				for _, e := range c.Vocabulary.Actions {
+					if e.Log == r.Log && e.Action == a && e.Verified == nil && !strings.Contains(q, todo("raw_"+a)) {
+						t.Errorf("%s uses unverified action %s but the query has no TODO token", r.ID, a)
+					}
+				}
+			}
+		}
+	}
+}
+
+func TestRawNamesNeedVerification(t *testing.T) {
+	src := "https://example.test/s"
+	v := &Vocabulary{Actions: []Action{
+		{Action: "device.wipe", Log: LogIntuneAudit, Raw: []string{"wipe ManagedDevice", "wipe ManagedDevice"}, Source: &src},
+	}}
+	if got := rawNames(v, LogIntuneAudit, []string{"device.wipe"}); got != nil {
+		t.Errorf("unverified raw names were used: %v", got)
+	}
+	d := "2026-12-02"
+	v.Actions[0].Verified = &d
+	if got := rawNames(v, LogIntuneAudit, []string{"device.wipe"}); len(got) != 1 {
+		t.Errorf("verified raw names: got %v, want one deduplicated name", got)
+	}
+}

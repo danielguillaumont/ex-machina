@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"net/url"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 )
@@ -150,17 +151,22 @@ func span(d time.Duration) (string, error) {
 	return "", fmt.Errorf("window %s must be whole seconds", d)
 }
 
-// rawNames returns the raw names for a rule's actions, or nil if any action
-// has none yet.
+// rawNames returns the raw names for a rule's actions, without duplicates,
+// or nil if any action has none yet or its names are not verified. An
+// unverified name could match nothing, so it is treated as unknown.
 func rawNames(v *Vocabulary, l Log, actions []string) []string {
 	var out []string
 	for _, a := range actions {
 		for _, e := range v.Actions {
 			if e.Log == l && e.Action == a {
-				if len(e.Raw) == 0 {
+				if len(e.Raw) == 0 || e.Verified == nil {
 					return nil
 				}
-				out = append(out, e.Raw...)
+				for _, r := range e.Raw {
+					if !slices.Contains(out, r) {
+						out = append(out, r)
+					}
+				}
 			}
 		}
 	}

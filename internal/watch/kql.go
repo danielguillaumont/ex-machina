@@ -59,20 +59,32 @@ func kqlRule(r *Rule, c *Catalog, logs *LogMaps, p *Params) (string, error) {
 		return "", err
 	}
 	var notes []string
+	note := func(n string) {
+		if !slices.Contains(notes, n) {
+			notes = append(notes, n)
+		}
+	}
+	// A field the rule matches or groups on must be verified, or the query
+	// could silently match nothing; it fails closed with a TODO token. A
+	// field that is only shown keeps its candidate expression.
+	matched := map[string]bool{"time": true}
+	for _, cond := range r.Where {
+		matched[cond.Field] = true
+	}
+	if r.Threshold != nil {
+		matched[r.Threshold.By] = true
+	}
 	col := func(field string) string {
 		cm, ok := lm.KQL.Columns[field]
-		if !ok {
-			n := fmt.Sprintf("TODO(verify): no %s column known for %s", field, lm.KQL.Table)
-			if !slices.Contains(notes, n) {
-				notes = append(notes, n)
-			}
+		switch {
+		case !ok:
+			note(fmt.Sprintf("TODO(verify): no %s column known for %s", field, lm.KQL.Table))
 			return todo(field + "_column")
-		}
-		if cm.Verified == nil {
-			n := fmt.Sprintf("TODO(verify): %s = %s (from %s)", field, cm.Expr, cm.Source)
-			if !slices.Contains(notes, n) {
-				notes = append(notes, n)
-			}
+		case cm.Verified == nil && matched[field]:
+			note(fmt.Sprintf("TODO(verify): %s, candidate %s (from %s). The rule matches on it, so it stays a TODO until verified.", field, cm.Expr, cm.Source))
+			return todo(field + "_column")
+		case cm.Verified == nil:
+			note(fmt.Sprintf("TODO(verify): %s = %s (from %s). Shown only; it does not change what matches.", field, cm.Expr, cm.Source))
 		}
 		return cm.Expr
 	}
@@ -123,7 +135,8 @@ func kqlRule(r *Rule, c *Catalog, logs *LogMaps, p *Params) (string, error) {
 		}
 		notes = append(notes, fmt.Sprintf("Threshold: KQL counts in fixed %s bins. A burst split across two bins can be missed; the engine's sliding window is the reference.", w))
 		q = append(q,
-			fmt.Sprintf("| summarize Count = count(), FirstSeen = min(%s), LastSeen = max(%s) by %s, bin(%s, %s)", timeCol, timeCol, name(t.By), timeCol, w),
+			// Grouped without regard to case, as the engine does.
+			fmt.Sprintf("| summarize Count = count(), FirstSeen = min(%s), LastSeen = max(%s) by %s = tolower(%s), bin(%s, %s)", timeCol, timeCol, name(t.By), name(t.By), timeCol, w),
 			fmt.Sprintf("| where Count >= %d", t.Count))
 	} else {
 		proj := []string{timeCol}
