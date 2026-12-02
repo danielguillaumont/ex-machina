@@ -111,11 +111,13 @@ fields, is data in `catalogs/watch/logs.yaml`, with a source per column.
   - a threshold rule becomes an `event_count` correlation plus a named base rule (Sigma correlation spec v2.1.0);
   - only the correlation carries `status` and `level`.
   - The Sigma taxonomy has no Intune service, so Intune rules are listed in the header and not exported.
+  - Sigma cannot fail closed: a `TODO_VERIFY_` field is still valid Sigma, and it would silently match nothing, or everything under `not`. So a rule that needs any unverified field or raw name is listed in the header and not exported. Today that is W-001 to W-003 (the target field and the PIM role field), so the Sigma export holds no rules yet.
+  - Values escape Sigma's wildcards (`*`, `?` and the backslash), so they match literally, as in the engine.
 - **Fails closed:**
   - A field the rule matches or groups on must be verified. If it is unknown, or mapped but not yet verified, it becomes a `TODO_VERIFY_` token, which does not parse, and a `// TODO(verify)` line gives the candidate. An unverified query fails to run instead of silently matching nothing, or more than the rule means.
   - Raw operation names count only when the vocabulary marks them verified.
   - A field that is only shown (projected) keeps its candidate expression, with a `// TODO(verify)` line, because it does not change what matches.
-  - Today that covers the Intune operation names (V2-007), the Entra target and PIM role fields, every Intune column, and the Sigma target and actor fields.
+  - Today that covers the Intune operation names (V2-007), the Entra target and PIM role fields, every Intune column. In Sigma it also covers the target and actor fields.
 - **CI checks:**
   - each generator runs a structural check before returning (quotes, brackets, known tables and Sigma required keys, condition terms and correlation references);
   - the output must match the reviewed golden files in `internal/watch/testdata`;

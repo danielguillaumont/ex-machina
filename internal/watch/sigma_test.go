@@ -31,11 +31,20 @@ func TestSigmaThresholdOnEntraLog(t *testing.T) {
 		References:  []Reference{{Title: "r", URL: "https://example.test", Date: "2026-12-02"}},
 	}
 	c.Rules = []Rule{burst}
+	// The real field names for actor and target are not verified, so the
+	// rule would be skipped. Map them here to test the structure.
+	lm, err := logs.get(LogEntraAudit)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lm.Sigma.Fields["actor"], lm.Sigma.Fields["target"] = "Actor", "Target"
+	params.Lists["approver_groups"] = []string{`MAA-*`, `a?b\c`}
 	sigma, err := Sigma(c, logs, params)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"type: event_count", "- exm_w_901_event", "timespan: 90m", "gte: 3", "name: exm_w_901_event", "condition: selection and not filter_2", "TODO_VERIFY_actor_field"} {
+	for _, want := range []string{"type: event_count", "- exm_w_901_event", "timespan: 90m", "gte: 3", "name: exm_w_901_event",
+		"condition: selection and not filter_2", "- Actor", `MAA-\*`, `a\?b\\c`} {
 		if !strings.Contains(sigma, want) {
 			t.Errorf("Sigma lacks %q:\n%s", want, sigma)
 		}
@@ -43,6 +52,39 @@ func TestSigmaThresholdOnEntraLog(t *testing.T) {
 	// Only the correlation (the first document) carries a level.
 	if strings.Count(sigma, "level: ") != 1 || strings.Index(sigma, "level: ") > strings.Index(sigma, "\n---\n") {
 		t.Errorf("only the correlation may carry a level:\n%s", sigma)
+	}
+}
+
+// Review finding: a TODO_VERIFY_ field is valid Sigma and would silently
+// match nothing, or everything under "not". Such rules are not exported.
+func TestSigmaSkipsRulesWithUnverifiedNames(t *testing.T) {
+	c, logs, params := exportInputs(t)
+	sigma, err := Sigma(c, logs, params)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, line := range strings.Split(sigma, "\n") {
+		if strings.Contains(line, "TODO_VERIFY_") && !strings.HasPrefix(line, "#") {
+			t.Errorf("a TODO token reached a rule: %q", line)
+		}
+	}
+	for _, want := range []string{"EXM-W-001 (target field)", "EXM-W-003 (props.role field)"} {
+		if !strings.Contains(sigma, want) {
+			t.Errorf("header does not list %q:\n%s", want, sigma)
+		}
+	}
+	burst := Rule{
+		ID: "EXM-W-902", Title: "t", Stage: StagePrecursor, Severity: "high", Log: LogEntraAudit, Description: "d",
+		Where:      []Cond{{Field: "action", Op: OpEquals, Value: "group.member.add"}, {Field: "actor", Op: OpNotInList, List: "approver_groups"}},
+		References: []Reference{{Title: "r", URL: "https://example.test", Date: "2026-12-02"}},
+	}
+	c.Rules = []Rule{burst}
+	sigma, err = Sigma(c, logs, params)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(sigma, "\ntitle:") || !strings.Contains(sigma, "EXM-W-902 (actor field)") {
+		t.Errorf("a rule whose negative filter uses an unmapped field must not be exported:\n%s", sigma)
 	}
 }
 
