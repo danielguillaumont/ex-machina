@@ -41,7 +41,8 @@ the source, and move the item to **Resolved** with the date.
 ## Session 2 (proposed)
 
 Facts the Session 2 plan (BUILD_PLAN.md §2) depends on. IDs start with `V2-`
-so they cannot collide with Session 1 items. Nothing here is used by code yet.
+so they cannot collide with Session 1 items. Where code depends on one, it
+fails closed or says so in its docs (for example V2-007 in Watch).
 
 | # | What | Where | How to check |
 |---|---|---|---|
@@ -51,6 +52,7 @@ so they cannot collide with Session 1 items. Nothing here is used by code yet.
 | V2-004 | Log Analytics table and column names for Intune audit events, Entra audit logs, sign-in logs and Graph activity logs | BUILD_PLAN.md §2.7 (Watch KQL export) | Azure Monitor table reference on Microsoft Learn |
 | V2-005 | The Graph resource for MAA approval requests, its fields, and how long history is kept | BUILD_PLAN.md §2.8 (Caleb) | Graph reference for Intune operation approval requests (beta) |
 | V2-006 | Method and path for every write `exmachina-lab` may send (retire, wipe, group member add, password add, approval request) | ADR-020 | Graph reference, one entry per template, before it is added |
+| V2-007 | `IntuneAuditLogs.OperationName` values for wipe, retire, delete and MAA policy changes. Not documented on Learn (checked 2026-12-02); a community post shows "wipe ManagedDevice" | `catalogs/watch/vocabulary.yaml` (raw: [] for intune_audit) | `IntuneAuditLogs \| distinct OperationName` in a lab after each action |
 
 ## Resolved
 

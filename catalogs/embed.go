@@ -9,3 +9,9 @@ import "embed"
 //
 //go:embed *.yaml
 var FS embed.FS
+
+// WatchFS holds the Watch detection catalog: watch/vocabulary.yaml and
+// watch/rules/*.yaml (internal/watch).
+//
+//go:embed watch/vocabulary.yaml watch/rules/*.yaml
+var WatchFS embed.FS
