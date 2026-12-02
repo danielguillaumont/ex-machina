@@ -195,7 +195,7 @@ jobs:
       - run: npm run data
       - run: npm test
       - run: npm run build
-      # M10 gate: Lighthouse accessibility >= 0.90 on every page, light and dark.
+      # Lighthouse accessibility 100 on every page, light and dark (M10 asked for 0.90).
       - name: Accessibility (Lighthouse)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"

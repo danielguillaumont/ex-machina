@@ -5,6 +5,8 @@ import { Explorer } from "./pages/Explorer";
 import { FourEyes } from "./pages/FourEyes";
 import { DocPage, DocsIndex } from "./pages/Docs";
 import { Roadmap } from "./pages/Roadmap";
+import { HowItWorks } from "./pages/HowItWorks";
+import { Compare } from "./pages/Compare";
 import { repoURL } from "./site";
 
 import routeList from "./routes.json";
@@ -77,6 +79,8 @@ export function App() {
         {known && route === "docs" && <DocsIndex />}
         {known && route.startsWith("docs/") && <DocPage slug={route.slice("docs/".length)} anchor={anchor} />}
         {known && route === "roadmap" && <Roadmap />}
+        {known && route === "how-it-works" && <HowItWorks />}
+        {known && route === "compare" && <Compare />}
       </main>
       <footer className="site-footer">
         <p>

@@ -31,6 +31,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Site pages.
+  - `#/how-it-works`: a pipeline diagram (Graph, collect, snapshot, analyze, report) with a text alternative and one section per step.
+  - `#/compare`: a sourced comparison with Maester, IntuneAccess, BloodHound CE + AzureHound and native Intune MAA (`site/src/compare.ts`, read 2026-12-02).
+  - The site's accessibility gate is now a Lighthouse score of 100 on every page, in light and dark mode (it was 0.90). All 12 pages score 100.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:
@@ -285,6 +289,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Site roadmap: Session 1's status said `v1.0.0-rc.1`; it now says `v1.0.0-rc.2`.
 - Output files (independent review, 2026-12-02):
   - `report`, `diff` and `export` could overwrite a snapshot named in another letter case (`--out SNAP.EXM.DB` on Windows or macOS) or with a trailing dot. They now refuse any snapshot name in any case, and any existing SQLite file under any name.
   - `export` compares `--out` and `--az-links` as paths, not as strings.
