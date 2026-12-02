@@ -49,6 +49,19 @@
         }
       },
       {
+        "id": "EXM.36B8D480-3598-5B9A-96AB-2F4A953115E8",
+        "kinds": [
+          "EXM_Group"
+        ],
+        "properties": {
+          "displayname": "Helpdesk-Team",
+          "dynamic": false,
+          "entraid": "36B8D480-3598-5B9A-96AB-2F4A953115E8",
+          "isassignabletorole": true,
+          "name": "HELPDESK-TEAM"
+        }
+      },
+      {
         "id": "EXM.4414524B-3132-539B-8101-AC8A64B67AAE",
         "kinds": [
           "EXM_ServicePrincipal"
@@ -294,6 +307,23 @@
           "displayname": "BlueBook Autopatch",
           "entraid": "90230779-0272-5716-8F11-856BE2862450",
           "name": "BLUEBOOK AUTOPATCH"
+        }
+      },
+      {
+        "id": "EXM.95318DC2-5A4C-5B26-9FEC-23C8B8F8BE3C",
+        "kinds": [
+          "EXM_User"
+        ],
+        "properties": {
+          "displayname": "hana@forged.bluebook.test",
+          "enabled": true,
+          "entraid": "95318DC2-5A4C-5B26-9FEC-23C8B8F8BE3C",
+          "exmfindings": [
+            "EXM-F-017"
+          ],
+          "name": "HANA@FORGED.BLUEBOOK.TEST",
+          "userprincipalname": "hana@forged.bluebook.test",
+          "usertype": "Member"
         }
       },
       {
@@ -956,6 +986,24 @@
         "kind": "EXM_CanResetCredentials",
         "start": {
           "match_by": "id",
+          "value": "EXM.95318DC2-5A4C-5B26-9FEC-23C8B8F8BE3C"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.ECB29819-1CA2-5125-99D3-B816631AAD77"
+        },
+        "properties": {
+          "methods": false,
+          "pimrequired": false,
+          "via": [
+            "Helpdesk Administrator"
+          ]
+        }
+      },
+      {
+        "kind": "EXM_CanResetCredentials",
+        "start": {
+          "match_by": "id",
           "value": "EXM.AC381B48-F0DD-5EEB-9115-69A4538E251A"
         },
         "end": {
@@ -1340,6 +1388,18 @@
         },
         "end": {
           "match_by": "id",
+          "value": "EXM.36B8D480-3598-5B9A-96AB-2F4A953115E8"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
           "value": "EXM.4414524B-3132-539B-8101-AC8A64B67AAE"
         },
         "properties": {}
@@ -1557,6 +1617,18 @@
         "end": {
           "match_by": "id",
           "value": "EXM.90230779-0272-5716-8F11-856BE2862450"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.95318DC2-5A4C-5B26-9FEC-23C8B8F8BE3C"
         },
         "properties": {}
       },
@@ -1806,6 +1878,28 @@
         "kind": "EXM_HasEntraRole",
         "start": {
           "match_by": "id",
+          "value": "EXM.36B8D480-3598-5B9A-96AB-2F4A953115E8"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.729827E3-9C14-49F7-BB1B-9608F156BBB8"
+        },
+        "properties": {
+          "assignmentids": [
+            "3ab28c29-a1ec-5941-ad04-80e79de804c1"
+          ],
+          "assignmenttypes": [
+            "Assigned"
+          ],
+          "directoryscopes": [
+            "/"
+          ]
+        }
+      },
+      {
+        "kind": "EXM_HasEntraRole",
+        "start": {
+          "match_by": "id",
           "value": "EXM.510AA7F8-D583-589D-A6F3-3884EAF84A2B"
         },
         "end": {
@@ -1814,7 +1908,7 @@
         },
         "properties": {
           "assignmentids": [
-            "3ab28c29-a1ec-5941-ad04-80e79de804c1"
+            "a1d16b61-875c-5a60-a63d-3d75c4dfd728"
           ],
           "assignmenttypes": [
             "Assigned"
@@ -1984,6 +2078,20 @@
         },
         "properties": {
           "direct": true
+        }
+      },
+      {
+        "kind": "EXM_MemberOf",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.95318DC2-5A4C-5B26-9FEC-23C8B8F8BE3C"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.36B8D480-3598-5B9A-96AB-2F4A953115E8"
+        },
+        "properties": {
+          "direct": false
         }
       },
       {

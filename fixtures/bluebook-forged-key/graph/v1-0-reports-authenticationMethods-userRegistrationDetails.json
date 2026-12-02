@@ -99,6 +99,15 @@
             ],
             "userPrincipalName": "pia@forged.bluebook.test",
             "userType": "member"
+          },
+          {
+            "id": "95318dc2-5a4c-5b26-9fec-23c8b8f8be3c",
+            "isMfaRegistered": true,
+            "methodsRegistered": [
+              "microsoftAuthenticatorPush"
+            ],
+            "userPrincipalName": "hana@forged.bluebook.test",
+            "userType": "member"
           }
         ]
       }

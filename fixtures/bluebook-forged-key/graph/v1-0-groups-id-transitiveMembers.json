@@ -61,6 +61,23 @@
   {
     "request": {
       "method": "GET",
+      "url": "/v1.0/groups/36b8d480-3598-5b9a-96ab-2f4a953115e8/transitiveMembers?$select=id\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "95318dc2-5a4c-5b26-9fec-23c8b8f8be3c"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
       "url": "/v1.0/groups/acaddcc1-0afe-5d06-b7e6-c25e64467732/transitiveMembers?$select=id\u0026$top=999"
     },
     "response": {
