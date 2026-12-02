@@ -79,6 +79,27 @@ jobs:
           test "$CODE" = 0
           "$EXM" --version | tee version.txt
           grep -q "exmachina ${TAG#v} " version.txt
+      - name: README "Verify a release" steps, as written
+        if: runner.os != 'Windows'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          case "$RUNNER_OS-$RUNNER_ARCH" in
+            Linux-X64) t=linux_amd64 ;;
+            macOS-ARM64) t=darwin_arm64 ;;
+            macOS-X64) t=darwin_amd64 ;;
+          esac
+          ARCHIVE=exmachina_${VERSION#v}_${t}.tar.gz
+          d=$(mktemp -d) && cd "$d"
+          gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$ARCHIVE"             --pattern checksums.txt --pattern checksums.txt.sigstore.json
+          cosign verify-blob             --certificate-identity "https://github.com/${GITHUB_REPOSITORY}/.github/workflows/release.yml@refs/tags/${VERSION}"             --certificate-oidc-issuer https://token.actions.githubusercontent.com             --bundle checksums.txt.sigstore.json             checksums.txt
+          if [ "$RUNNER_OS" = macOS ]; then
+            grep "  ${ARCHIVE}\$" checksums.txt | shasum -a 256 --check
+          else
+            grep "  ${ARCHIVE}\$" checksums.txt | sha256sum --check
+          fi
       - name: github-oidc reaches Entra with a real GitHub token
         shell: bash
         env:

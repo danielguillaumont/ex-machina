@@ -277,6 +277,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- The Action's checksum check failed on macOS runners (found by the v1.0.0-rc.1 smoke test). macOS 15 ships a BSD `sha256sum` without `--check`, so the run stopped before running anything; it never passed a bad file. The Action now compares the hashes itself (`shasum -a 256` on macOS). The README gives a separate macOS command, and `release-smoke` runs the README's steps as written on Linux and macOS.
 - `CHANGELOG.md` is UTF-8 again (one Latin-1 byte had slipped in).
 
 ## [1.0.0-rc.1] - 2026-12-01

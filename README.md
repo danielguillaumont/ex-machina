@@ -76,8 +76,12 @@ cosign verify-blob \
   checksums.txt
 
 # 2. Your archive is the one in checksums.txt.
-grep "  ${ARCHIVE}\$" checksums.txt | sha256sum --check      # macOS: ... | shasum -a 256 --check
+grep "  ${ARCHIVE}\$" checksums.txt | sha256sum --check          # Linux
+grep "  ${ARCHIVE}\$" checksums.txt | shasum -a 256 --check      # macOS
 ```
+
+On macOS, use `shasum`: the `sha256sum` that macOS 15 ships has no
+`--check` option.
 
 Step 1 prints `Verified OK`. Step 2 prints `<archive>: OK`. Anything else
 means: do not run the binary. On Windows, run step 1 the same way in
