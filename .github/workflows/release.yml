@@ -84,6 +84,18 @@ jobs:
             checksums.txt
           sha256sum --check --strict checksums.txt
 
+      - name: Check the draft's release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > "$RUNNER_TEMP/published-notes.md"
+          first=$(grep -m1 '[^[:space:]]' "$RUNNER_TEMP/notes.md")
+          if ! grep -qF -- "$first" "$RUNNER_TEMP/published-notes.md"; then
+            echo "The draft's release notes do not contain the CHANGELOG section (first line: $first)." >&2
+            exit 1
+          fi
+
       - name: Publish the draft
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

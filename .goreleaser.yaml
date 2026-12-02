@@ -92,6 +92,8 @@ release:
   prerelease: auto
   draft: false
 
-# Release notes come from CHANGELOG.md (the workflow passes --release-notes).
-changelog:
-  disable: true
+# Release notes come from CHANGELOG.md: the workflow passes --release-notes,
+# which replaces the generated changelog. Do not set changelog.disable: it
+# skips goreleaser's changelog step, which is also the step that reads
+# --release-notes, so the release would have empty notes (v1.0.0-rc.1 and
+# rc.2 did; internal/pipe/changelog in goreleaser v2.20.3).
