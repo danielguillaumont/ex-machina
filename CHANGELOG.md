@@ -32,6 +32,7 @@ is a Session (see `BUILD_PLAN.md`).
 ### Added
 
 - Hedwig agent parser (Session 2, offline; proposed). It parses Windows event XML exports strictly: a stream of `<Event>` (optionally in one `<Events>`), no top-level DTD, and at most 64 KiB per event, enforced while reading. It searches named and unnamed `<Data>` and `<UserData>`, and deduplicates overlapping exports by record ID. `catalogs/hedwig/events.yaml` maps events to EXM-H-004. The only documented wipe event today is the failure event 400 for `./Vendor/MSFT/RemoteWipe/doWipe`. Fuzz tests cover the event and device parsers. Sources are in `docs/research/hedwig-sources.md`.
+  Review fixes (2026-12-02): a `<Data>` name used twice no longer overwrites the first value, and duplicate events are keyed by computer, channel, event ID, record ID and time, so a record ID reused after a log clear, or on another computer, still alerts.
 - Hedwig cloud watcher, read-only (Session 2, offline; proposed). `internal/hedwig` reads canary devices with the read-only Graph client (`GET /v1.0/deviceManagement/managedDevices/{id}`) and replays the polls. It raises:
   - EXM-H-001 for any new remote action on a canary. The values of `actionName` are not documented, so every action alerts and quotes the name;
   - EXM-H-002 when a canary's device record is deleted;

@@ -164,8 +164,10 @@ func (x xmlEvent) event() (WinEvent, error) {
 	e := WinEvent{Provider: s.Provider.Name, EventID: s.EventID, RecordID: s.RecordID, Time: tm, Channel: s.Channel, Computer: s.Computer, Data: map[string]string{}}
 	for i, d := range x.EventData.Data {
 		name := d.Name
-		if name == "" {
-			name = fmt.Sprintf("#%d", i+1) // unnamed <Data>: keep it by position
+		if _, dup := e.Data[name]; name == "" || dup {
+			// Unnamed, or a name used twice: keep it by position, so no
+			// value is overwritten and lost (review, 2026-12-02).
+			name = fmt.Sprintf("#%d", i+1)
 		}
 		e.Data[name] = d.Value
 	}
@@ -240,10 +242,12 @@ func AgentAlerts(c *EventCatalog, device string, events []WinEvent) []Alert {
 	var out []Alert
 	seen := map[string]bool{}
 	for _, e := range events {
-		key := fmt.Sprintf("%s|%d|%d", strings.ToLower(e.Channel), e.EventID, e.RecordID)
-		if e.RecordID == 0 {
-			key += "|" + e.Time.UTC().Format(time.RFC3339Nano)
-		}
+		// Record IDs are unique per channel on one computer only, and start
+		// again when the log is cleared, as a reset does. Only an event
+		// with the same computer, record ID and time is a duplicate (the
+		// same export read twice).
+		key := fmt.Sprintf("%s|%s|%d|%d|%s", strings.ToLower(e.Computer), strings.ToLower(e.Channel), e.EventID, e.RecordID,
+			e.Time.UTC().Format(time.RFC3339Nano))
 		if seen[key] {
 			continue
 		}
