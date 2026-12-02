@@ -90,7 +90,9 @@ func TestNoAuthMethodsNoPerApproverWarnings(t *testing.T) {
 // adds members: as the group's owner, or with a power through a role.
 func TestAdderVia(t *testing.T) {
 	r := analyze(forgeryTenant().s, mustCatalog(t))
+	seen := map[string]bool{}
 	for _, a := range r.Groups[0].Adders {
+		seen[a.PrincipalID] = true
 		switch a.PrincipalID {
 		case "outsider-owner":
 			if a.Via() != "group owner" {
@@ -102,5 +104,10 @@ func TestAdderVia(t *testing.T) {
 				t.Errorf("ga via %q (power %q, origin %q)", a.Via(), a.Power, a.Origin.Name)
 			}
 		}
+	}
+	// Both cases must actually run: with neither adder present the loop
+	// above would check nothing and pass.
+	if !seen["outsider-owner"] || !seen["ga"] {
+		t.Fatalf("adders %v, want outsider-owner and ga among them", seen)
 	}
 }

@@ -25,6 +25,21 @@ func TestSleepContextStopsOnCancel(t *testing.T) {
 	if err := sleepContext(context.Background(), time.Millisecond); err != nil {
 		t.Fatalf("short sleep: %v", err)
 	}
+
+	// Canceled while waiting, not before: checking ctx.Err() once and then
+	// sleeping would wait the full hour here.
+	ctx, cancel = context.WithCancel(context.Background())
+	go func() {
+		time.Sleep(20 * time.Millisecond)
+		cancel()
+	}()
+	start = time.Now()
+	if err := sleepContext(ctx, time.Hour); !errors.Is(err, context.Canceled) {
+		t.Fatalf("sleepContext canceled during the wait = %v, want context.Canceled", err)
+	}
+	if d := time.Since(start); d > 10*time.Second {
+		t.Fatalf("sleepContext waited %v after a cancel during the wait", d)
+	}
 }
 
 // TestBatchStopsWhenCancelledDuringRetryWait: a throttled inner request
