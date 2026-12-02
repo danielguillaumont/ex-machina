@@ -288,6 +288,20 @@ is a Session (see `BUILD_PLAN.md`).
 - The Action's checksum check failed on macOS runners (found by the v1.0.0-rc.1 smoke test). macOS 15 ships a BSD `sha256sum` without `--check`, so the run stopped before running anything; it never passed a bad file. The Action now compares the hashes itself (`shasum -a 256` on macOS). The README gives a separate macOS command, and `release-smoke` runs the README's steps as written on Linux and macOS.
 - `CHANGELOG.md` is UTF-8 again (one Latin-1 byte had slipped in).
 
+## [1.0.0-rc.2] - 2026-12-02
+
+Second pre-release, to test the release pipeline and the GitHub Action again.
+It supersedes 1.0.0-rc.1. Since rc.1:
+
+- **Fixed:** the Action's checksum check failed on macOS runners, because
+  macOS 15's `sha256sum` has no `--check`. The run stopped safely, before
+  running anything. The Action now compares the hashes itself.
+- **Added:** `collect --record`, the project site in `site/`, the CI secret
+  scan, and the `release-smoke` workflow.
+
+It contains everything listed under Unreleased above as of this tag. Not for
+production use.
+
 ## [1.0.0-rc.1] - 2026-12-01
 
 Pre-release to test the release pipeline end to end: build, SBOMs, keyless
