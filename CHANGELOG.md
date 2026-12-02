@@ -31,6 +31,16 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Fuzz tests (Go native fuzzing) for every parser of untrusted input:
+  - the read-only guard's `$batch` check (whatever it allows reaches Graph as GET only);
+  - Graph pages, `$batch` responses and error bodies;
+  - replay files;
+  - each catalog file;
+  - `tenant.yaml` and `answer-key.yaml`;
+  - `agents.yaml` and the MAA exclusions file;
+  - a whole collection with one Graph response replaced.
+
+  `scripts/fuzz.sh` runs them all; CI runs each for 10 seconds.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:
@@ -285,6 +295,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Fixture specs: a `{a..b}` range ending at the largest integer never finished expanding (the loop counter overflowed), and a huge one exhausted memory. Ranges are now limited to 1,000,000 values. Found while writing the fuzz tests.
 - Reach: a principal's protection and standing access were taken from one "best" grant (independent review, 2026-12-02). Two consequences:
   - An app excluded from an MAA policy that also held an Entra role the policy covers was counted as protected, which hid its EXM-R-001. Protection is now the policies that cover every grant on a path.
   - A principal with a standing role over a few devices and an eligible role over the whole fleet got one "standing" path over the whole fleet. Paths are now split by what the grants need (standing, PIM-activated, eligible), and each path reports only what its grants reach.

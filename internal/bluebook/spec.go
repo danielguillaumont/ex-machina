@@ -220,6 +220,10 @@ func ParseSpec(raw []byte) (*Spec, error) {
 
 var rangeRe = regexp.MustCompile(`\{(\d+)\.\.(\d+)\}`)
 
+// MaxRange is the most values one "{a..b}" range may expand to. The
+// largest synthetic tenant (the scale test) has 100,000 devices.
+const MaxRange = 1_000_000
+
 // Expand expands one "{a..b}" range in pattern, keeping zero padding:
 // "BB-{0001..0003}" gives BB-0001, BB-0002, BB-0003. It also returns the
 // range values so templates like "Staff {}" can reuse them. A pattern without
@@ -234,6 +238,11 @@ func Expand(pattern string) (names, values []string, err error) {
 	hi, err2 := strconv.Atoi(hiS)
 	if err1 != nil || err2 != nil || hi < lo {
 		return nil, nil, fmt.Errorf("bluebook: bad range in %q", pattern)
+	}
+	// A range ending at the largest int would never end (i++ overflows),
+	// and a huge one would exhaust memory: neither is a test tenant.
+	if hi-lo >= MaxRange {
+		return nil, nil, fmt.Errorf("bluebook: range in %q has more than %d values", pattern, MaxRange)
 	}
 	if rangeRe.MatchString(pattern[m[1]:]) {
 		return nil, nil, fmt.Errorf("bluebook: only one range allowed in %q", pattern)

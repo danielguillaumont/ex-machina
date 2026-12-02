@@ -156,3 +156,16 @@ must_find:
 		t.Fatalf("got %+v", k)
 	}
 }
+
+// TestExpandRefusesHugeRanges: a range ending at the largest int used to
+// loop forever (i++ overflows), and a huge one would exhaust memory.
+func TestExpandRefusesHugeRanges(t *testing.T) {
+	for _, p := range []string{"D-{0..9223372036854775807}", "D-{1..1000001}"} {
+		if _, _, err := Expand(p); err == nil {
+			t.Errorf("Expand(%q) = nil error, want a refusal", p)
+		}
+	}
+	if names, _, err := Expand("D-{1..1000000}"); err != nil || len(names) != 1_000_000 {
+		t.Errorf("Expand of the largest allowed range: %d names, %v", len(names), err)
+	}
+}
