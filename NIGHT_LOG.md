@@ -17,14 +17,25 @@ bottom of "Log". The summary is kept current.
    - #69 site "How it works" and "Compare" pages. Every page scores Lighthouse accessibility 100, and the gate now requires it.
 
    Please review the comparison wording before merging.
-8. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
+8. D, in progress, on the new `session-2` branch. PRs go into `session-2`, never `main`. Everything is offline and marked "proposed":
+   - #70: the Session 2 plan, plus ADR-019 to ADR-021 for the write boundary. Writes go only in a separate `exmachina-lab` binary, every write must target an object in `scope.yaml`, runs are dry by default, a lab-size guard applies, and a ledger records every write. The ADRs need your review.
+   - #71 to #75 (stacked): Watch. A rule format; 6 rules; an engine; a harness that fires each rule on its attack replay and keeps it quiet on a benign week; and KQL and Sigma export.
+   - The Entra operation names are verified on Learn. The Intune names are not documented anywhere official, so they stay TODO(verify).
+9. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
 
-- **GitHub Actions billing.** Fix the payment or spending limit (Settings → Billing and plans). Then land the queue, oldest first: #59, #60, #61, #62, #63, #65, #66, #67, #68, #69, then later PRs. #64 is this log.
+- **GitHub Actions billing.** Fix the payment or spending limit (Settings → Billing and plans). Then land the queue, oldest first: #59, #60, #61, #62, #63, #65, #66, #67, #68, #69. #64 is this log.
   - Each PR conflicts on CHANGELOG.md once the one before it merges. Keep both sides; the entries are independent.
   - Re-run CI on each PR, then squash-merge.
   - Every PR passed the full gate on my machine: build, vet, gofmt, tidy, golangci-lint, `go test ./...` and `fixtures verify --all`. CI's `-race`, the Action replay, the release dry run, the site and the secret scan have not run on them yet.
+- **Session 2 stack (into `session-2`, not main).** Merge #70 first. Then merge #71, #72, #73, #74 and #75 in order: each is based on the one before, and GitHub retargets the next one when its base merges. Before you merge, please decide on the open questions in BUILD_PLAN.md §2.13:
+  - a separate binary or a build tag;
+  - the lab-size default (25);
+  - whether `scope.yaml` is signed;
+  - Watch as a service or as scheduled runs;
+  - Caleb's data source.
+- **Watch: Intune audit operation names (V2-007).** Microsoft Learn does not list the IntuneAuditLogs `OperationName` values for wipe, retire, delete or MAA policy changes. A community post shows "wipe ManagedDevice". Until a lab confirms them with `IntuneAuditLogs | distinct OperationName`, the KQL for W-004 to W-006 holds `TODO_VERIFY_` tokens and will not run. That is deliberate: fail closed.
 - **Four Eyes ignores escalation for MAA adders and forgers** (review finding, design gap). The Four Eyes checks look at who can approve, add approvers or forge a second key directly. They do not follow a path where someone first gains such a role, for example a Groups Administrator who adds themselves to the approver group. Reach already models this kind of escalation. Should Four Eyes reuse it? That changes counts and wording, so I left it for you.
 - **Catalog: an app-only route into role-assignable groups.** `RoleManagement.ReadWrite.Directory` combined with `GroupMember.ReadWrite.All` may let an app add members to a role-assignable group. The catalog cannot express "needs both" (`all_of`), and I could not confirm the semantics on Microsoft Learn tonight. Not changed; worth a verify-list entry.
 - **Disabled principals are handled inconsistently.** Some findings skip disabled users and service principals, and some count them. Pick one rule (my suggestion: report them, marked "disabled", never count them toward device reach). This is a methodology decision.
@@ -181,3 +192,44 @@ Left open: see the four review items under "Needs Daniel". Also not confirmed: w
 - `#/compare`: the same sourced comparison as the README, with an accessible table and the sources listed.
 - Lighthouse accessibility is 1.00 on all 12 routes in light and dark (24/24). The gate in `site/scripts/a11y.mjs` is now 1.00 (it was 0.90).
 - Also fixed: the site roadmap still said rc.1.
+
+### D9. Session 2 plan and write-boundary ADRs (done; #70 into `session-2`, waits for CI)
+
+- I created the `session-2` branch from main.
+- BUILD_PLAN.md §2 is now a full plan:
+  - goals, non-goals and the write boundary;
+  - layout;
+  - Range, Hedwig, Watch, Caleb and Four Eyes proven;
+  - milestones M12 to M20 with gates;
+  - open questions.
+- The ADRs, all "proposed, needs Daniel's review":
+  - ADR-019: a separate binary;
+  - ADR-020: `scope.yaml`;
+  - ADR-021: dry run, size guard, rate limits, ledger and STOP file.
+
+  There is no write code anywhere.
+- Six `V2-` verify-list items.
+- I also added the missing ADR-018 (snapshot sync) to #65, which already cited it.
+
+### D10. Watch, offline (done; #71 to #75 stacked into `session-2`, wait for CI)
+
+- The work is split five ways to stay under about 800 lines each:
+  1. the format and vocabulary;
+  2. the engine;
+  3. the harness, fixtures and CLI;
+  4. the KQL export;
+  5. the Sigma export.
+- 6 rules, EXM-W-001 to 006, from precursor to impact.
+- 3 replays with answer keys. `benign-week` is full of near misses, such as 5 wipes in 10 minutes and 1 second, and a `CANARY-010`.
+- I mutation-checked the harness by hand, and it caught every change I made.
+- A research subagent checked the facts. Each has a source, read 2026-12-02:
+  - the Log Analytics tables;
+  - the Entra activity names (verified);
+  - the Sigma taxonomy and correlation spec.
+
+  The Intune operation names are **not** documented (V2-007).
+- The exports fail closed: an unknown name becomes a token that does not parse. Both exports are self-checked and compared with golden files in CI.
+- Mistakes I caught on the way:
+  - the first gate chain hid a gofmt failure, so I re-ran each step separately;
+  - an invented Sigma tag namespace, which I removed;
+  - a `panic` in library code, which I removed.
