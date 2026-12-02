@@ -17,7 +17,9 @@ This page covers only the read-only half: the cloud watcher logic and the agent'
 
 - It reads each canary with `GET /v1.0/deviceManagement/managedDevices/{id}`, through the read-only Graph client. The permission is `DeviceManagementManagedDevices.Read.All`.
 - **Every remote action alerts, whatever its name.** Graph documents `actionName` as a free string and lists no values, so the watcher cannot tell a wipe from a sync. A canary has no legitimate actions, so this is the safe reading. The alert quotes the name.
-- An action alerts once, on the first poll that shows it. Actions are keyed by device, name and start time.
+- An action alerts once, on the first poll that shows it. Actions are keyed by device, name and start time. An action first seen as history alerts if it later shows up live again.
+- A malformed action entry (no name, no start time, a time that does not parse) is kept and alerts. Refusing it would make the whole read an error and hide any real action next to it.
+- Every canary needs a name of its own, because alerts name the canary. An empty canary list is refused.
 - An action is history, and does not alert, only when all of these hold: its state is a documented finished one (`done`, `failed`, `canceled`, `notSupported` or `none`), and both its start and its last update are known and before watching began. Anything less certain alerts, including a state Graph adds later or a missing time.
 - A canary that answers 404 alerts each time it disappears. If it comes back and disappears again, that is a second alert.
 - Device IDs compare without regard to case. Polls dated before the watch began, or after "now", are refused.
@@ -29,7 +31,7 @@ Microsoft notes that a wipe or retire can stay `Pending` and never update, becau
 ## How the agent parser decides
 
 - It reads an XML export of Windows events (for example from `wevtutil qe <channel> /f:xml`). It accepts a stream of `<Event>` elements, optionally inside one `<Events>` element, in UTF-8. It refuses anything else at the top level, including a DTD there. (Go's XML decoder never expands custom entities anywhere.) Each event, and any other top-level item, is capped at 64 KiB while it is read, and an export at 100,000 events.
-- A rule's `data_contains` searches named `<Data>`, unnamed `<Data>` and the raw text of `<UserData>`. The same event in two overlapping exports alerts once (keyed by channel and record ID).
+- A rule's `data_contains` searches named `<Data>`, unnamed `<Data>` and the raw text of `<UserData>`. A `<Data>` name used twice keeps both values. The same event in two overlapping exports alerts once. Events are keyed by computer, channel, event ID, record ID and time, because record IDs repeat across computers and after a log is cleared.
 - `catalogs/hedwig/events.yaml` says which events matter. Each entry has a `source:` and a `verified:` date.
 - **Microsoft documents no event for a wipe, reset or unenrollment that succeeds.** The only documented wipe event is a failure: event 400 in `Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider/Admin` with the CSP URI `./Vendor/MSFT/RemoteWipe/doWipe` in its data (Microsoft Learn, "RemoteWipe fails when sending the doWipe command", dated 2026-03-30). That is the only rule today. A failed wipe still means someone sent one.
 - Finding the success events needs one lab wipe on a canary (V2-003).
