@@ -45,7 +45,17 @@ func FuzzParseAgents(f *testing.F) {
 		if err != nil {
 			return
 		}
-		_ = a
+		for _, x := range a.Agents {
+			set := 0
+			for _, v := range []string{x.AppID, x.ObjectID, x.UPN} {
+				if v != "" {
+					set++
+				}
+			}
+			if set != 1 {
+				t.Fatalf("accepted an agent without exactly one identifier: %+v", x)
+			}
+		}
 	})
 }
 
