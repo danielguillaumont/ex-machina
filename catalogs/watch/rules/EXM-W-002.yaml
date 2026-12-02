@@ -1,0 +1,17 @@
+id: EXM-W-002
+title: Credential added to a privileged application
+stage: precursor
+severity: high
+log: entra_audit
+description: >
+  A password or certificate was added to an application that holds a
+  destructive Intune capability or a forgery path. A new credential lets its
+  holder sign in as the app, with no human sign-in and no MFA (EXM-R-002).
+where:
+  - { field: action, op: equals, value: app.credential.add }
+  - { field: target, op: in_list, list: privileged_apps }
+references:
+  - { title: "Ex Machina EXM-R-002: app-only identity holds a destructive capability", url: "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md", date: "2026-12-02" }
+replays:
+  fires: [app-credential-abuse]
+  quiet: [benign-week, forged-key-attack]

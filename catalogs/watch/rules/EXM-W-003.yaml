@@ -1,0 +1,17 @@
+id: EXM-W-003
+title: Destructive role activated through PIM
+stage: precursor
+severity: medium
+log: entra_audit
+description: >
+  An eligible user activated a directory role that can wipe devices or change
+  approvers. Activations can be routine, so this is medium on its own; it
+  matters most next to EXM-W-001 or EXM-W-005 for the same actor.
+where:
+  - { field: action, op: equals, value: pim.role.activate }
+  - { field: props.role, op: in_list, list: destructive_roles }
+references:
+  - { title: "Ex Machina EXM-F-013: PIM-eligible for a role that grants approver membership", url: "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-013.md", date: "2026-12-02" }
+replays:
+  fires: [forged-key-attack]
+  quiet: [benign-week, app-credential-abuse]

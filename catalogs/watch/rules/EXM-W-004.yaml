@@ -1,0 +1,17 @@
+id: EXM-W-004
+title: MAA access policy changed or deleted
+stage: staging
+severity: high
+log: intune_audit
+description: >
+  A Multi Admin Approval access policy was changed or deleted. Removing a
+  policy, or adding an exclusion, takes the brake off before a wipe (EXM-F-005,
+  EXM-F-006).
+where:
+  - { field: action, op: in, values: [maa.policy.update, maa.policy.delete] }
+references:
+  - { title: "Ex Machina EXM-F-005: no MAA policy protects MAA policy changes", url: "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md", date: "2026-12-02" }
+  - { title: "Microsoft Learn: Use Multi Admin Approval in Intune", url: "https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval", date: "2026-12-02" }
+replays:
+  fires: [app-credential-abuse]
+  quiet: [benign-week, forged-key-attack]

@@ -38,6 +38,15 @@ the source, and move the item to **Resolved** with the date.
 | V-025 | Does a password reset alone let an attacker sign in as an approver and approve an MAA request, or do MFA and Conditional Access stop it? | EXM-F-017 for Password, Helpdesk and User Administrators and `User-PasswordProfile.ReadWrite.All` | Conditional Access is not collected. Weakest reading: a password reset is a takeover. Lab: reset a test approver's password and try to approve |
 | V-026 | What `User-PasswordProfile.ReadWrite.All` and `UserAuthenticationMethod.ReadWrite.All` can reset app-only (does the app also need an Entra role, and are admins excluded?), and which approvers an administrative-unit-scoped reset role reaches | EXM-F-017 app and scoped actors (`catalogs/credential_reset.yaml`) | The user-update page says the app needs at least User Administrator, but its example names only the permission. The resetPassword page returned 404. Weakest reading: every user |
 
+## Session 2 (proposed)
+
+V2-001 to V2-006 are added by the Session 2 plan (#70). The AuditLogs
+column and JSON-path question belongs to V2-004 there.
+
+| # | What | Where | How to check |
+|---|---|---|---|
+| V2-007 | `IntuneAuditLogs.OperationName` values for wipe, retire, delete and MAA policy changes. Not documented on Learn (checked 2026-12-02); a community post shows "wipe ManagedDevice" | `catalogs/watch/vocabulary.yaml` (raw: [] for intune_audit) | `IntuneAuditLogs \| distinct OperationName` in a lab after each action |
+
 ## Resolved
 
 | # | What | Resolution | Date |
