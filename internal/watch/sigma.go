@@ -134,8 +134,15 @@ func Sigma(c *Catalog, logs *LogMaps, p *Params) (string, error) {
 
 func sigmaRule(r *Rule, c *Catalog, lm *LogMap, p *Params) ([]*yaml.Node, error) {
 	var missing []string
+	// A Sigma field name is used only when it is the same name as the
+	// field's verified Log Analytics column. logs.yaml says its Sigma
+	// names follow those columns, and the column's verification is the only
+	// one there is: SigmaMap has no verified date of its own (review,
+	// 2026-12-02). Anything else withholds the rule.
 	field := func(f string) string {
-		if n, ok := lm.Sigma.Fields[f]; ok {
+		n, ok := lm.Sigma.Fields[f]
+		col, colOK := lm.KQL.Columns[f]
+		if ok && colOK && col.Verified != nil && col.Expr == n {
 			return n
 		}
 		if !slices.Contains(missing, f+" field") {

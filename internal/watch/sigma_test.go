@@ -37,7 +37,12 @@ func TestSigmaThresholdOnEntraLog(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	lm.Sigma.Fields["actor"], lm.Sigma.Fields["target"] = "Actor", "Target"
+	// A Sigma name is used only when it matches a verified column.
+	verified := "2026-12-02"
+	for f, n := range map[string]string{"actor": "Actor", "target": "Target"} {
+		lm.Sigma.Fields[f] = n
+		lm.KQL.Columns[f] = Column{Expr: n, Source: "https://example.test", Verified: &verified}
+	}
 	params.Lists["approver_groups"] = []string{`MAA-*`, `a?b\c`}
 	sigma, err := Sigma(c, logs, params)
 	if err != nil {
@@ -120,5 +125,53 @@ func TestSigmaIDIsStableUUIDv5(t *testing.T) {
 	a, b := sigmaID("EXM-W-001"), sigmaID("EXM-W-001")
 	if a != b || !regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`).MatchString(a) || a == sigmaID("EXM-W-002") {
 		t.Fatalf("sigmaID: %s %s", a, sigmaID("EXM-W-002"))
+	}
+}
+
+// Review finding: the Sigma export checked only that a field had a Sigma
+// name, not that the name was verified. A field is now used only when its
+// Sigma name equals its verified Log Analytics column.
+func TestSigmaNeedsVerifiedFieldNames(t *testing.T) {
+	c, logs, params := exportInputs(t)
+	var entra *LogMap
+	for i := range logs.Logs {
+		if logs.Logs[i].Log == LogEntraAudit {
+			entra = &logs.Logs[i]
+		}
+	}
+	if entra == nil || entra.Sigma == nil {
+		t.Fatal("no Sigma mapping for the Entra audit log")
+	}
+	for _, f := range []string{"action", "result"} {
+		col := entra.KQL.Columns[f]
+		if col.Verified == nil || col.Expr != entra.Sigma.Fields[f] {
+			t.Fatalf("%s: the catalog's Sigma name %q is not its verified column %+v", f, entra.Sigma.Fields[f], col)
+		}
+	}
+	r := Rule{
+		ID: "EXM-W-903", Title: "t", Stage: StagePrecursor, Severity: "high", Log: LogEntraAudit, Description: "d",
+		Where:      []Cond{{Field: "result", Op: OpEquals, Value: "failure"}},
+		References: []Reference{{Title: "r", URL: "https://example.test", Date: "2026-12-02"}},
+	}
+	c.Rules = []Rule{r}
+	sigma, err := Sigma(c, logs, params)
+	if err != nil || !strings.Contains(sigma, "\ntitle:") {
+		t.Fatalf("a rule on a verified field must be exported: %v\n%s", err, sigma)
+	}
+
+	col := entra.KQL.Columns["result"]
+	col.Verified = nil
+	entra.KQL.Columns["result"] = col
+	sigma, err = Sigma(c, logs, params)
+	if err != nil || strings.Contains(sigma, "\ntitle:") || !strings.Contains(sigma, "EXM-W-903 (result field)") {
+		t.Errorf("a rule on an unverified field must be withheld: %v\n%s", err, sigma)
+	}
+
+	col.Verified = entra.KQL.Columns["action"].Verified
+	entra.KQL.Columns["result"] = col
+	entra.Sigma.Fields["result"] = "ResultType"
+	sigma, err = Sigma(c, logs, params)
+	if err != nil || strings.Contains(sigma, "\ntitle:") {
+		t.Errorf("a Sigma name other than the verified column must be withheld: %v\n%s", err, sigma)
 	}
 }

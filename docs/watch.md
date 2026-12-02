@@ -46,7 +46,7 @@ replays:
 - **Fields:** `action`, `actor`, `target`, `target_type`, `result` and `props.<name>`.
 - **Operators:**
   - `equals`, `not_equals`, `in`, `not_in`, `prefix` and `contains`;
-  - `in_list` and `not_in_list`, which check against a named list from the params file, such as the approver groups or the canary devices.
+  - `in_list` and `not_in_list`, which check against a named list from the params file, such as the approver groups or the canary devices. A list must have at least one value, with no padding or invisible characters: an empty `canary_devices` list would silently turn off the wipe-on-canary rule. List names may not start with `exm_`.
 - **Matching is case-insensitive**, as in KQL's `=~` and Sigma's default.
 - **Every rule needs an `action` condition** with `equals` or `in`. Actions come from the vocabulary (`catalogs/watch/vocabulary.yaml`), so a rule never depends on a raw log string.
 
@@ -112,6 +112,7 @@ fields, is data in `catalogs/watch/logs.yaml`, with a source per column.
   - only the correlation carries `status` and `level`.
   - The Sigma taxonomy has no Intune service, so Intune rules are listed in the header and not exported.
   - Sigma cannot fail closed: a `TODO_VERIFY_` field is still valid Sigma, and it would silently match nothing, or everything under `not`. So a rule that needs any unverified field or raw name is listed in the header and not exported. Today that is W-001 to W-003 (the target field and the PIM role field), so the Sigma export holds no rules yet.
+  - A field's Sigma name is used only when it is the same as the field's verified Log Analytics column, since `logs.yaml` has no separate verification for Sigma names. Any other field withholds the rule.
   - Values escape Sigma's wildcards (`*`, `?` and the backslash), so they match literally, as in the engine.
 - **Fails closed:**
   - A field the rule matches or groups on must be verified. If it is unknown, or mapped but not yet verified, it becomes a `TODO_VERIFY_` token, which does not parse, and a `// TODO(verify)` line gives the candidate. An unverified query fails to run instead of silently matching nothing, or more than the rule means.
