@@ -17,11 +17,12 @@ bottom of "Log". The summary is kept current.
    - #69 site "How it works" and "Compare" pages. Every page scores Lighthouse accessibility 100, and the gate now requires it.
 
    Please review the comparison wording before merging.
-8. D, in progress, on the new `session-2` branch. PRs go into `session-2`, never `main`. Everything is offline and marked "proposed":
+8. D done, on the new `session-2` branch. PRs go into `session-2`, never `main`. Everything is offline and marked "proposed":
    - #70: the Session 2 plan, plus ADR-019 to ADR-021 for the write boundary. Writes go only in a separate `exmachina-lab` binary, every write must target an object in `scope.yaml`, runs are dry by default, a lab-size guard applies, and a ledger records every write. The ADRs need your review.
    - #71 to #75 (stacked): Watch. A rule format; 6 rules; an engine; a harness that fires each rule on its attack replay and keeps it quiet on a benign week; and KQL and Sigma export.
    - The Entra operation names are verified on Learn. The Intune names are not documented anywhere official, so they stay TODO(verify).
    - #76 and #77 (stacked): Caleb. Approver analytics with 6 findings (rubber-stamping, weak justifications, off-hours, fixed pairs, never rejects, unanswered queues), fixtures with answer keys, and CLI commands. **The thresholds are proposed and need your decision.**
+   - #78 to #80 (stacked): Hedwig, read-only parts. A canary watcher that alerts on any remote action, a deleted canary or its own silence. It polls through the read-only Graph client and is tested on replay. Also a strict parser for Windows event exports and 3 scenarios with expected alerts. Microsoft documents neither the `actionName` values nor any wipe success event, so Hedwig alerts on every action and uses the one documented failure event (400).
 9. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
@@ -37,7 +38,15 @@ bottom of "Log". The summary is kept current.
   - Watch as a service or as scheduled runs;
   - Caleb's data source.
 
-  Then merge #76 and #77 in order.
+  Then merge #76 and #77 in order, then #78, #79 and #80 in order.
+  - The Watch, Caleb and Hedwig stacks each start from `session-2`. Each one adds a line to `cmd/exmachina/root.go` (command registration), a CI step and a CHANGELOG entry. When the second and third stacks merge, those lines conflict. Keep both sides.
+- **Hedwig tuning (#78).** The heartbeat length and the poll interval are not set. They trade alert speed against Graph throttling. One choice is already made: a read that lands exactly on the deadline counts as silent, the stricter reading.
+- **Hedwig facts that need one lab wipe (V2-002, V2-003).**
+  - The real `actionName` strings.
+  - Whether `$select=deviceActionResults` works.
+  - Which Windows events log a wipe, a reset or an unenrollment that succeeds.
+
+  Until then Hedwig alerts on every action, and the agent knows only the documented failure event 400.
 - **Caleb thresholds (#76) are scoring decisions.** All the numbers live in `catalogs/caleb/caleb.yaml`, each with a reason, marked `status: proposed`:
   - 2-minute "fast" approvals, with half of all approvals that fast;
   - 3 weak or off-hours approvals;
@@ -258,3 +267,21 @@ Left open: see the four review items under "Needs Daniel". Also not confirmed: w
 - `exmachina caleb verify` (CI) and `caleb analyze`.
 - Split into two PRs to stay under about 800 lines.
 - Things I caught: a fixture that sat exactly on the C-006 threshold, an unsourced Stryker remark in a catalog comment, and a test string that defeated the ticket regex.
+
+### D12. Hedwig, read-only parts (done; #78 to #80 stacked into `session-2`, wait for CI)
+
+- A research subagent read Learn first. Sources and dates are in `docs/research/hedwig-sources.md`.
+  - `deviceActionResults` and the `actionState` enum are documented.
+  - The values of `actionName` are not.
+  - No success event exists for a wipe, a reset or an unenrollment. The only documented wipe event is the failure event 400 with the `./Vendor/MSFT/RemoteWipe/doWipe` URI.
+- #78, the watcher.
+  - It raises EXM-H-001 for any new action on a canary, H-002 when the record is deleted (404) and H-003 for silence.
+  - It polls `GET /v1.0/deviceManagement/managedDevices/{id}` through the read-only client. Its interface has only `Get`, and the test drives the real client and allowlist on a replay transport.
+  - Canary IDs must be GUIDs before they go into a URL.
+  - Unknown action states count as live.
+- #79, the agent. A strict event XML parser (no DTD, size caps), a sourced event catalog that raises H-004, and fuzz tests for both parsers. The fuzzer found no crash. While writing it I added an explicit refusal of the zero time.
+- #80, the scenarios: `wipe-on-canary` fires H-001, H-002 and H-004; `quiet` raises nothing; `silent-watcher` raises H-003 once. Also `exmachina hedwig verify` (a CI step), `hedwig run` and `docs/hedwig.md`.
+- Things I caught:
+  - The quiet fixture's throttled read put the next good read exactly on the heartbeat deadline. I kept the strict rule and added a realistic retry to the fixture.
+  - A branch-name clash made one commit land on the wrong local branch. I repointed the local branches before pushing; nothing pushed was rewritten.
+- Split into 3 PRs to stay under about 800 lines. No enrollment, no writes and no network.
