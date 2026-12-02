@@ -114,7 +114,7 @@ func currentAnalysis(ctx context.Context, opts *globalOptions, st *store.Store, 
 			return nil, err
 		}
 		for _, w := range a.Warnings {
-			_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", w)
+			_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", report.TerminalSafe(w))
 		}
 	}
 	return a, nil

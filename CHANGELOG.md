@@ -285,6 +285,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Tenant names could inject into terminal output, CI logs and Markdown (independent review, 2026-12-02). Anyone who can name a group, user or app controls these strings.
+  - The terminal report and diff, and warnings on stderr, now print newlines as spaces, and control characters (ANSI and OSC escapes) and Unicode bidi controls as U+FFFD. The report's own colors are kept, and the JSON, HTML and SARIF reports keep the data as it is.
+  - Markdown escapes the backslash, so `\<img>` can no longer turn back into live HTML in a job summary.
+  - The GitHub Action stops workflow commands (`::stop-commands::` with a random token) while exmachina runs, so a name such as `::error::…` in the log is not an annotation.
 - Read-only guard hardening (independent review, 2026-12-02):
   - A `$batch` is now sent as the guard's own re-encoding of what it checked, not the caller's bytes. JSON parsers differ on duplicate keys and key case (`"method":"POST","METHOD":"GET"`). No caller could build such a body, but the guard no longer depends on that.
   - A GET with a body of unknown length (sent chunked) is refused.

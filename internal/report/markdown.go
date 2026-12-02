@@ -129,11 +129,12 @@ func mdArrow(label string) string { return " → " + label + " → " }
 // mdText makes s safe as Markdown inline text: no line breaks, and no
 // characters that start HTML or links.
 func mdText(s string) string {
-	s = strings.Join(strings.Fields(s), " ")
+	s = strings.Join(strings.Fields(TerminalSafe(s)), " ")
 	// Underscores inside words do not start emphasis in GitHub-flavored
 	// Markdown, and titles use code spans, so only HTML and link
-	// characters are escaped.
-	return strings.NewReplacer("<", `\<`, ">", `\>`, "[", `\[`, "]", `\]`).Replace(s)
+	// characters are escaped. The backslash is escaped too: otherwise `\<`
+	// would become `\\<`, an escaped backslash followed by a live "<".
+	return strings.NewReplacer(`\`, `\\`, "<", `\<`, ">", `\>`, "[", `\[`, "]", `\]`).Replace(s)
 }
 
 // mdCell is mdText for a table cell: pipes are escaped too.
