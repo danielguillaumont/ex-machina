@@ -29,7 +29,20 @@
         "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Content hash of the collected data (SHA-256, hex)." },
         "collectedAt": { "type": "string", "format": "date-time" },
         "source": { "type": "string", "description": "Where the data came from, for example graph or replay:<dir>." },
-        "tenantId": { "type": "string" }
+        "tenantId": { "type": "string" },
+        "apiVersions": {
+          "type": "array",
+          "description": "The Microsoft Graph API version each collector used, sorted by collector.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["collector", "version"],
+            "properties": {
+              "collector": { "type": "string" },
+              "version": { "enum": ["v1.0", "beta"] }
+            }
+          }
+        }
       }
     },
     "analyzedAt": { "type": "string" },

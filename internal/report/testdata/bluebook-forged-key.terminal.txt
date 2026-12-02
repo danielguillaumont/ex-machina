@@ -1,6 +1,7 @@
 Ex Machina  When your defense turns on you.
 Snapshot 9bca47f32e3c  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
 Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
+Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users
 
 THE SECOND KEY CAN BE FORGED
   CRITICAL EXM-F-016  hal@forged.bluebook.test

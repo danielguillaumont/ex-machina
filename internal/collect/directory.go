@@ -190,6 +190,9 @@ func collectGraphPermissions(ctx context.Context, r *run, b *buffer) error {
 			AllowedMemberTypes []string `json:"allowedMemberTypes"`
 		} `json:"appRoles"`
 	}
+	if err := r.use(endpoints.GraphServicePrincipal); err != nil {
+		return err
+	}
 	if err := r.opts.Client.GetJSON(ctx, endpoints.GraphServicePrincipal.URL(""), &graphSP); err != nil {
 		return fmt.Errorf("read Microsoft Graph service principal: %w", err)
 	}
@@ -209,6 +212,9 @@ func collectGraphPermissions(ctx context.Context, r *run, b *buffer) error {
 		ResourceID    string `json:"resourceId"`
 	}
 	ep := endpoints.AppRoleAssignedTo
+	if err := r.use(ep); err != nil {
+		return err
+	}
 	return r.opts.Client.ForEach(ctx, ep.URL(graphSP.ID), func(raw json.RawMessage) error {
 		var a assignment
 		if err := json.Unmarshal(raw, &a); err != nil {

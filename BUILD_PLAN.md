@@ -264,7 +264,7 @@ exmachina fixtures verify [name|--all]     # run BlueBook answer keys
 exmachina version
 ```
 
-Global flags: `--tenant`, `--auth devicecode|azcli|cert`, `--beta-ok` (beta endpoints are needed for Intune), `--threshold`, `--no-color`, `--log-level`.
+Global flags: `--tenant`, `--auth devicecode|azcli|cert`, `--threshold`, `--no-color`, `--log-level`. Beta endpoints are always used where Intune needs them; every report lists the Graph API version of each collector (owner decision, 2026-12-01: `--beta-ok` removed).
 
 Exit codes: `0` no findings at or above `--fail-on` severity, `1` findings at or above it, `2` usage or auth error, `3` partial collection (some collectors failed; the report says which).
 

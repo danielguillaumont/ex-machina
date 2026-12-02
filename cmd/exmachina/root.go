@@ -18,7 +18,6 @@ import (
 type globalOptions struct {
 	tenant    string
 	auth      string
-	betaOK    bool
 	threshold float64
 	noColor   bool
 	logLevel  string
@@ -116,7 +115,6 @@ Session 1 is read-only. It never writes to your tenant.`,
 	pf := root.PersistentFlags()
 	pf.StringVar(&opts.tenant, "tenant", "", "Entra tenant ID or primary domain")
 	pf.StringVar(&opts.auth, "auth", "devicecode", "authentication mode: devicecode|azcli|cert")
-	pf.BoolVar(&opts.betaOK, "beta-ok", false, "allow Microsoft Graph beta endpoints (needed for Intune RBAC, scope tags and MAA)")
 	pf.Float64Var(&opts.threshold, "threshold", 10, "fleet share in percent at which an unprotected destructive capability is reported (EXM-R-001)")
 	pf.BoolVar(&opts.noColor, "no-color", false, "disable colored terminal output")
 	pf.StringVar(&opts.logLevel, "log-level", "warn", "log level: debug|info|warn|error")

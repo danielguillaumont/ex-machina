@@ -21,10 +21,20 @@ It:
 ## Keep the repository private
 
 Reports, job summaries and snapshots show which identities can wipe your
-devices and how to forge the second approval. Anyone who can read the
-repository can read its artifacts and job summaries. Run the Action in a
-private repository with few readers. In a public repository it stops with
-an error unless you set `allow-public-repository: true`.
+devices and how to forge the second approval. That is an attacker's map
+of your tenant.
+
+GitHub lets anyone who is signed in and has read access to a repository
+download its workflow artifacts (GitHub docs, "Downloading workflow
+artifacts", read 2026-12-01). In a public repository, that is every
+GitHub user. Workflow logs and job summaries of a public repository are
+public too.
+
+So the Action checks the repository's visibility first. In a public
+repository it stops with an error, before it signs in or collects
+anything, unless you set `allow-public-repo: true`. Run it in a private
+repository with few readers instead. Only set `allow-public-repo` for
+fixture data (`replay`), as this repository's own CI does.
 
 ## Setup
 
@@ -161,7 +171,7 @@ fingerprints merge alerts across weekly runs, is not yet tested (V-023 in
 | `artifact-name` | `exmachina` | Artifact name prefix: `<name>-report`, `<name>-snapshot` |
 | `upload-snapshot` | `false` | Also upload the snapshot. It holds tenant data |
 | `retention-days` | `30` | Days to keep the artifacts |
-| `allow-public-repository` | `false` | Run in a public repository anyway |
+| `allow-public-repo` | `false` | Run in a public repository anyway |
 | `replay` | | Collect from a BlueBook fixture instead of a tenant. No sign-in |
 | `exmachina-path` | | Use this binary instead of downloading a release. Skips the signature check |
 | `token` | `github.token` | Checks repository visibility and downloads the release |

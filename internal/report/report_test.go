@@ -12,6 +12,7 @@ import (
 	"github.com/danielguillaumont/ex-machina/internal/auth"
 	"github.com/danielguillaumont/ex-machina/internal/bluebook"
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
+	"github.com/danielguillaumont/ex-machina/internal/collect"
 	"github.com/danielguillaumont/ex-machina/internal/findings"
 	"github.com/danielguillaumont/ex-machina/internal/store"
 )
@@ -52,7 +53,8 @@ func fixtureReport(t *testing.T, name string) *Report {
 	an := findings.Analyze(snap, cat, findings.Options{Threshold: key.Threshold})
 	an.SnapshotHash, an.ToolVersion, an.AnalyzedAt = snap.Hash(), "v0.0.0-test", "2026-12-01T00:00:00Z"
 	return &Report{Analysis: an, Snapshot: Snapshot{Name: name + store.Extension, Hash: an.SnapshotHash,
-		CollectedAt: "2026-12-01T00:00:00Z", Source: "replay:fixtures/" + name, TenantID: tn.TenantID}}
+		CollectedAt: "2026-12-01T00:00:00Z", Source: "replay:fixtures/" + name, TenantID: tn.TenantID,
+		APIVersions: APIVersionsOf(collect.APIVersions())}}
 }
 
 func fixtureNames(t *testing.T) []string {
@@ -254,5 +256,18 @@ func TestFailOnSkipsExperimental(t *testing.T) {
 		if n, skipped := r.AtOrAbove(tt.p); n != tt.want || skipped != tt.skipped {
 			t.Errorf("%+v: %d counted, %d skipped; want %d, %d", tt.p, n, skipped, tt.want, tt.skipped)
 		}
+	}
+}
+
+func TestAPIVersionSummary(t *testing.T) {
+	s := Snapshot{APIVersions: APIVersionsOf([]store.CollectorRun{
+		{Name: "users", APIVersion: "v1.0"}, {Name: "maa", APIVersion: "beta"},
+		{Name: "apps", APIVersion: "v1.0"}, {Name: "devices", APIVersion: "beta"},
+	})}
+	if got, want := s.APIVersionSummary(), "beta: devices, maa; v1.0: apps, users"; got != want {
+		t.Errorf("summary %q, want %q", got, want)
+	}
+	if (Snapshot{}).APIVersionSummary() != "" {
+		t.Error("no runs should give an empty summary")
 	}
 }

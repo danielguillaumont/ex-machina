@@ -12,7 +12,61 @@
     "hash": "93bd32a9cf798e599e6761fbfbb3f1572d9cba84cd608036abd9c94c66079235",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-agents",
-    "tenantId": "3694622b-d5c1-5932-8bd5-c189f8d87e65"
+    "tenantId": "3694622b-d5c1-5932-8bd5-c189f8d87e65",
+    "apiVersions": [
+      {
+        "collector": "agent_identities",
+        "version": "v1.0"
+      },
+      {
+        "collector": "apps",
+        "version": "v1.0"
+      },
+      {
+        "collector": "auth_methods",
+        "version": "v1.0"
+      },
+      {
+        "collector": "devices",
+        "version": "beta"
+      },
+      {
+        "collector": "entra_devices",
+        "version": "v1.0"
+      },
+      {
+        "collector": "entra_pim",
+        "version": "v1.0"
+      },
+      {
+        "collector": "entra_roles",
+        "version": "v1.0"
+      },
+      {
+        "collector": "groups",
+        "version": "v1.0"
+      },
+      {
+        "collector": "intune_rbac",
+        "version": "beta"
+      },
+      {
+        "collector": "maa",
+        "version": "beta"
+      },
+      {
+        "collector": "oauth_grants",
+        "version": "v1.0"
+      },
+      {
+        "collector": "scope_tags",
+        "version": "beta"
+      },
+      {
+        "collector": "users",
+        "version": "v1.0"
+      }
+    ]
   },
   "analyzedAt": "2026-12-01T00:00:00Z",
   "threshold": 10,

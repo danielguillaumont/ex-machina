@@ -67,6 +67,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <dt>Snapshot</dt><dd class="mono">{{.Snapshot.Name}}</dd>
     <dt>Content hash</dt><dd class="mono">{{.Snapshot.Hash}}</dd>
     {{- if .Snapshot.CollectedAt}}<dt>Collected</dt><dd>{{.Snapshot.CollectedAt}}</dd>{{end}}
+    {{- with .Snapshot.APIVersionGroups}}<dt>Graph API versions</dt><dd>{{range $i, $g := .}}{{if $i}}; {{end}}<strong>{{$g.Version}}</strong>: {{join $g.Collectors ", "}}{{end}}</dd>{{end}}
     <dt>Fleet</dt><dd>{{.Analysis.Fleet.Devices}} devices, {{.Analysis.Fleet.Personal}} personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>{{.Analysis.Threshold}}% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina {{.Analysis.ToolVersion}}</dd>

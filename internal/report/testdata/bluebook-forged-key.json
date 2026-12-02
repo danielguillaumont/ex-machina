@@ -12,7 +12,61 @@
     "hash": "9bca47f32e3c040ccb70a2a0c1722cd63c30966afa4e991b99e48fb69efd2471",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
-    "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2"
+    "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
+    "apiVersions": [
+      {
+        "collector": "agent_identities",
+        "version": "v1.0"
+      },
+      {
+        "collector": "apps",
+        "version": "v1.0"
+      },
+      {
+        "collector": "auth_methods",
+        "version": "v1.0"
+      },
+      {
+        "collector": "devices",
+        "version": "beta"
+      },
+      {
+        "collector": "entra_devices",
+        "version": "v1.0"
+      },
+      {
+        "collector": "entra_pim",
+        "version": "v1.0"
+      },
+      {
+        "collector": "entra_roles",
+        "version": "v1.0"
+      },
+      {
+        "collector": "groups",
+        "version": "v1.0"
+      },
+      {
+        "collector": "intune_rbac",
+        "version": "beta"
+      },
+      {
+        "collector": "maa",
+        "version": "beta"
+      },
+      {
+        "collector": "oauth_grants",
+        "version": "v1.0"
+      },
+      {
+        "collector": "scope_tags",
+        "version": "beta"
+      },
+      {
+        "collector": "users",
+        "version": "v1.0"
+      }
+    ]
   },
   "analyzedAt": "2026-12-01T00:00:00Z",
   "threshold": 10,

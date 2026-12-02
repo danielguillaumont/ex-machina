@@ -88,6 +88,9 @@ func Terminal(w io.Writer, r *Report, o TerminalOptions) error {
 	t.printf("Snapshot %s  %s\n", short(r.Snapshot.Hash), strings.TrimSpace(r.Snapshot.Name+"  "+r.Snapshot.CollectedAt))
 	t.printf("Fleet    %d devices, %d personal. EXM-R-001 threshold %s%% of the fleet.\n",
 		a.Fleet.Devices, a.Fleet.Personal, trimFloat(a.Threshold))
+	if v := r.Snapshot.APIVersionSummary(); v != "" {
+		t.printf("Graph    %s\n", v)
+	}
 	if r.Partial() {
 		t.printf("%s\n", t.paint("Partial collection: some data is missing, so findings may be incomplete. See Collection below.", ansiBold, ansiYellow))
 	}

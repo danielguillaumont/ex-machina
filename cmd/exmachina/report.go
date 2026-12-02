@@ -154,6 +154,11 @@ func reportFor(ctx context.Context, st *store.Store, a *findings.Analysis) (*rep
 		}
 		*dst = v
 	}
+	runs, err := st.CollectorRuns(ctx)
+	if err != nil {
+		return nil, err
+	}
+	r.Snapshot.APIVersions = report.APIVersionsOf(runs)
 	return r, nil
 }
 

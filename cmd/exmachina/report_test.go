@@ -195,7 +195,11 @@ func TestReportJSON(t *testing.T) {
 	var r struct {
 		Version  int `json:"version"`
 		Snapshot struct {
-			Name string `json:"name"`
+			Name        string `json:"name"`
+			APIVersions []struct {
+				Collector string `json:"collector"`
+				Version   string `json:"version"`
+			} `json:"apiVersions"`
 		} `json:"snapshot"`
 		Findings []struct {
 			ID string `json:"id"`
@@ -207,6 +211,14 @@ func TestReportJSON(t *testing.T) {
 	}
 	if r.Version != 1 || r.Snapshot.Name != "small.exm.db" || len(r.Findings) != 38 || r.Notice != readOnlyFooter {
 		t.Errorf("report = %+v", r)
+	}
+	// The API versions come from the snapshot's collector status records.
+	versions := map[string]string{}
+	for _, v := range r.Snapshot.APIVersions {
+		versions[v.Collector] = v.Version
+	}
+	if len(versions) != 13 || versions["maa"] != "beta" || versions["users"] != "v1.0" {
+		t.Errorf("apiVersions = %v", versions)
 	}
 }
 

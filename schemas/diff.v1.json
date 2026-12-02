@@ -112,7 +112,20 @@
         "source": { "type": "string" },
         "tenantId": { "type": "string" },
         "analyzedAt": { "type": "string" },
-        "partial": { "type": "boolean", "description": "True when a required collector failed for this snapshot." }
+        "partial": { "type": "boolean", "description": "True when a required collector failed for this snapshot." },
+        "apiVersions": {
+          "type": "array",
+          "description": "The Microsoft Graph API version each collector used, sorted by collector.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["collector", "version"],
+            "properties": {
+              "collector": { "type": "string" },
+              "version": { "enum": ["v1.0", "beta"] }
+            }
+          }
+        }
       }
     },
     "reach": {
