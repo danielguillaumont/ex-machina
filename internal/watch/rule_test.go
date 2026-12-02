@@ -102,7 +102,10 @@ func TestLoadRejects(t *testing.T) {
 		"both lists":       {"quiet: [benign-b]", "quiet: [a]", "both fires and quiet"},
 		"threshold of 1":   {"replays:", "threshold: { count: 1, window: 10m, by: actor }\nreplays:", "at least 2"},
 		"bad window":       {"replays:", "threshold: { count: 2, window: soon, by: actor }\nreplays:", "duration"},
-		"bad by":           {"replays:", "threshold: { count: 2, window: 1m, by: shade }\nreplays:", "unknown field"},
+		"bad by":           {"replays:", "threshold: { count: 2, window: 1m, by: shade }\nreplays:", "must be one of"},
+		"by optional":      {"replays:", "threshold: { count: 2, window: 1m, by: target }\nreplays:", "must be one of"},
+		"bad prop name":    {"field: action", `field: "props.x//"`, "unknown field"},
+		"prop with space":  {"field: action", `field: "props.a b"`, "unknown field"},
 		"wrong file name":  {"id: EXM-W-001", "id: EXM-W-002", "file name"},
 	} {
 		rule := strings.Replace(goodRule, tc.from, tc.to, 1)
@@ -120,5 +123,10 @@ func TestVocabularyNeedsSourcesForRawNames(t *testing.T) {
 	_, err := Load(fstest.MapFS{"vocabulary.yaml": {Data: []byte(bad)}, "rules/EXM-W-001.yaml": {Data: []byte(goodRule)}})
 	if err == nil || !strings.Contains(err.Error(), "need a source") {
 		t.Fatalf("got %v, want a missing-source error", err)
+	}
+	dup := strings.Replace(vocab, "raw: [], source: null", `raw: [x, x], source: "https://example.test/s"`, 1)
+	_, err = Load(fstest.MapFS{"vocabulary.yaml": {Data: []byte(dup)}, "rules/EXM-W-001.yaml": {Data: []byte(goodRule)}})
+	if err == nil || !strings.Contains(err.Error(), "listed twice") {
+		t.Fatalf("got %v, want a duplicate raw name error", err)
 	}
 }
