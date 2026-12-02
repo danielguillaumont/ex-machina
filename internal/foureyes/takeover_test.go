@@ -11,7 +11,7 @@ import (
 // permissions-reference).
 const (
 	tmplHelpdesk  = "729827e3-9c14-49f7-bb1b-9608f156bbb8"
-	tmplAuthAdmin = "c4e39bd9-1100-46d3-8c65-fb160da0071f"
+	tmplAuthAdmin = "c4e39bd9-1100-46d3-8c65-fb160da0071f" // gitleaks:allow public role template ID
 	tmplPAA       = "7be44c8a-adaf-4e2a-84d6-ab2649e08a13"
 )
 

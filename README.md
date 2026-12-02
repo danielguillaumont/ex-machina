@@ -149,6 +149,7 @@ Requirements:
 | [golangci-lint](https://golangci-lint.run/) | v2.15+ | lint (`go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest`) |
 | [goreleaser](https://goreleaser.com/) | v2.20.3 | optional: a local release dry run (release binary from its GitHub releases, checked against its `checksums.txt`) |
 | [syft](https://github.com/anchore/syft) | v1.57.2 | optional: SBOMs in that dry run (release binary, checked the same way) |
+| [gitleaks](https://github.com/gitleaks/gitleaks) | v8.30.1 | optional: secret scan of the full history, as CI runs it (`gitleaks git --log-opts="--all" --redact`; release binary, checksum checked) |
 
 ```bash
 go build ./...

@@ -27,8 +27,17 @@ steps in the README ("Verify a release"). Design decisions are in
    - verifies the signature and every checksum, exactly as the README tells
      users to;
    - publishes the draft.
-5. Check the release page. It should have 6 archives, 1 source archive, 7
-   SBOMs, `checksums.txt` and `checksums.txt.sigstore.json`.
+5. Run the **release-smoke** workflow by hand (Actions > release-smoke >
+   Run workflow, with the tag). A release made by the workflow's own token
+   does not trigger other workflows. It checks:
+   - the assets: 6 archives, 1 source archive, 7 SBOMs, `checksums.txt` and
+     `checksums.txt.sigstore.json`;
+   - the Action's download, cosign check, unpack and run on Linux, Windows,
+     macOS arm64 and macOS x64;
+   - that `--auth github-oidc` gets a real GitHub OIDC token and Entra
+     answers it.
+
+For v1.0.0, also go through [`release-checklist.md`](release-checklist.md).
 
 A tag with a suffix (`v1.0.0-rc.1`) becomes a pre-release.
 

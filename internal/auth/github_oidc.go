@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"net/http"
 	"net/url"
 	"time"
@@ -43,6 +44,7 @@ type githubOIDC struct {
 	url    string
 	token  string
 	client *http.Client
+	log    *slog.Logger
 }
 
 func newGitHubOIDC(getenv func(string) string, client *http.Client) (*githubOIDC, error) {
@@ -60,7 +62,7 @@ func newGitHubOIDC(getenv func(string) string, client *http.Client) (*githubOIDC
 	if client == nil {
 		client = &http.Client{Timeout: 30 * time.Second}
 	}
-	return &githubOIDC{url: u.String(), token: tok, client: client}, nil
+	return &githubOIDC{url: u.String(), token: tok, client: client, log: slog.New(slog.DiscardHandler)}, nil
 }
 
 // assertion returns a new GitHub OIDC token. Neither the request token nor
@@ -93,5 +95,6 @@ func (g *githubOIDC) assertion(ctx context.Context) (string, error) {
 	if r.Value == "" {
 		return "", errors.New("auth: github oidc response has no token")
 	}
+	g.log.Debug("fetched a GitHub OIDC token", "audience", GitHubOIDCAudience)
 	return r.Value, nil
 }

@@ -1,0 +1,98 @@
+# Release smoke test: run by hand after a release is published.
+#
+# A release made with GITHUB_TOKEN does not trigger other workflows, so this
+# runs on workflow_dispatch. It checks a published release end to end on
+# Linux, Windows and macOS (arm64 and x64):
+#   - the release has every expected asset and is not a draft;
+#   - the Action downloads the release for the runner, verifies its cosign
+#     signature and checksum, unpacks it and runs it (replay, fixture data);
+#   - --auth github-oidc fetches a real GitHub OIDC token and sends it to
+#     Entra's "common" endpoint for an app ID that does not exist. Entra must
+#     answer with an AADSTS error, after the debug log shows the GitHub token
+#     was fetched. No tenant is involved.
+name: release-smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag to test, for example v1.0.0-rc.1
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    name: release assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check every expected asset is on the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.version }}
+        run: |
+          v="${TAG#v}"
+          names=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          echo "$names"
+          missing=0
+          for t in linux_amd64.tar.gz linux_arm64.tar.gz darwin_amd64.tar.gz darwin_arm64.tar.gz windows_amd64.zip windows_arm64.zip; do
+            for f in "exmachina_${v}_${t}" "exmachina_${v}_${t}.sbom.json"; do
+              grep -qx "$f" <<< "$names" || { echo "missing $f"; missing=1; }
+            done
+          done
+          for f in "exmachina_${v}_source.tar.gz" "exmachina_${v}_source.tar.gz.sbom.json" checksums.txt checksums.txt.sigstore.json; do
+            grep -qx "$f" <<< "$names" || { echo "missing $f"; missing=1; }
+          done
+          test "$missing" = 0
+          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false
+
+  action:
+    name: action download + verify (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write # for the github-oidc check below
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: exm
+        uses: ./
+        with:
+          version: ${{ inputs.version }}
+          replay: fixtures/bluebook-forged-key
+          artifact-name: smoke-${{ matrix.os }}
+          retention-days: "1"
+          allow-public-repo: "true" # fixture data only
+      - name: Check the run
+        shell: bash
+        env:
+          EXM: ${{ steps.exm.outputs.exmachina }}
+          CODE: ${{ steps.exm.outputs.exit-code }}
+          TAG: ${{ inputs.version }}
+        run: |
+          test "$CODE" = 0
+          "$EXM" --version | tee version.txt
+          grep -q "exmachina ${TAG#v} " version.txt
+      - name: github-oidc reaches Entra with a real GitHub token
+        shell: bash
+        env:
+          EXM: ${{ steps.exm.outputs.exmachina }}
+        run: |
+          # "common" passes MSAL's authority discovery, so the credential asks
+          # for an assertion (the debug line) and sends it. Entra then rejects
+          # the made-up app ID with an AADSTS error.
+          set +e
+          out=$("$EXM" auth check --auth github-oidc --log-level debug --tenant common --client-id 00000000-0000-0000-0000-00000000c0c0 2>&1)
+          code=$?
+          set -e
+          echo "$out" | sed -E 's/eyJ[A-Za-z0-9._-]+/<redacted>/g'
+          test "$code" != 0
+          echo "$out" | grep -q "fetched a GitHub OIDC token"
+          echo "$out" | grep -q "AADSTS"
+          ! echo "$out" | grep -q "ACTIONS_ID_TOKEN_REQUEST"
