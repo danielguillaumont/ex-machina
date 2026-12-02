@@ -23,7 +23,11 @@ bottom of "Log". The summary is kept current.
    - The Entra operation names are verified on Learn. The Intune names are not documented anywhere official, so they stay TODO(verify).
    - #76 and #77 (stacked): Caleb. Approver analytics with 6 findings (rubber-stamping, weak justifications, off-hours, fixed pairs, never rejects, unanswered queues), fixtures with answer keys, and CLI commands. **The thresholds are proposed and need your decision.**
    - #78 to #80 (stacked): Hedwig, read-only parts. A canary watcher that alerts on any remote action, a deleted canary or its own silence. It polls through the read-only Graph client and is tested on replay. Also a strict parser for Windows event exports and 3 scenarios with expected alerts. Microsoft documents neither the `actionName` values nor any wipe success event, so Hedwig alerts on every action and uses the one documented failure event (400).
-9. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
+9. E13 in progress: fresh-eyes reviews. Round 1 had three independent reviewers read the Session 2 code cold, one each for Hedwig, Watch and Caleb. They found 25 real issues, and I fixed them all on the existing PRs (#71 to #80), with a regression test for each. The ones that mattered most:
+   - Hedwig could silently drop a finished wipe, and missed a canary that disappeared twice.
+   - Watch's Sigma export could fire on every event, or on none, through an unverified field.
+   - Caleb raised a high finding on an approver who approved once and rejected four times.
+10. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
 
@@ -40,6 +44,12 @@ bottom of "Log". The summary is kept current.
 
   Then merge #76 and #77 in order, then #78, #79 and #80 in order.
   - The Watch, Caleb and Hedwig stacks each start from `session-2`. Each one adds a line to `cmd/exmachina/root.go` (command registration), a CI step and a CHANGELOG entry. When the second and third stacks merge, those lines conflict. Keep both sides.
+- **Watch exports after review (#74, #75): expect fewer runnable rules.**
+  - A KQL query now fails closed on any unverified name it matches or groups on. So W-001 to W-003 (the Entra target column) and every Intune rule do not run until V2-004 and V2-007 are settled. Before, they ran and could silently match nothing.
+  - The Sigma export now contains no rules, only a header that lists each rule and the name it is waiting for. Sigma cannot fail closed: a `TODO_VERIFY_` field is valid Sigma.
+  - Please check that you agree with "refuse rather than guess" here. The candidate expressions are kept in the query comments.
+- **Merge #70 first, for its references.** The Hedwig, Watch and Caleb PRs cite V2-002 to V2-005 in `docs/verify-list.md`. Those items exist only in #70.
+- **Caleb: new proposed settings (#76).** `weekend: [saturday, sunday]` moved from code into `caleb.yaml`, and work hours may now wrap past midnight. C-001 and C-004 now need 5 approvals, not 5 decisions. These are scoring choices, still `status: proposed`.
 - **Hedwig tuning (#78).** The heartbeat length and the poll interval are not set. They trade alert speed against Graph throttling. One choice is already made: a read that lands exactly on the deadline counts as silent, the stricter reading.
 - **Hedwig facts that need one lab wipe (V2-002, V2-003).**
   - The real `actionName` strings.
@@ -66,7 +76,12 @@ bottom of "Log". The summary is kept current.
 
 ## Ideas for Daniel
 
-(none yet)
+These are ideas only. Nothing here is built.
+
+- **Hedwig attribution.** Beta Graph has `GET /deviceManagement/remoteActionAudits`, with the initiator's UPN, the action as an enum (`factoryReset`, `removeCompanyData`, `delete`) and the target device. An H-001 alert could say who sent the wipe. It is beta only, and the enum-to-action mapping is my inference (see `docs/research/hedwig-sources.md`).
+- **Sigma field names.** logs.yaml notes that SigmaHQ's own `azure/auditlogs` rules mix field names (`properties.message`, `OperationName`, `ActivityDisplayName`). Choosing one, with a source, is needed before any Sigma rule can be exported.
+- **Caleb's default ticket pattern is loose.** It accepts `ISO27001` and `SHA256`, and refuses `inc0012345`. A per-tenant pattern in the docs' quick start would help more than a smarter default.
+- **Mutation checks.** Flipping each Caleb threshold from `>=` to `>` was a cheap and convincing test: all 7 mutants are caught now, and none were before. A small `make mutants` script over the threshold lines of Caleb, Watch and Reach could run in CI.
 
 ## Log
 
@@ -285,3 +300,36 @@ Left open: see the four review items under "Needs Daniel". Also not confirmed: w
   - The quiet fixture's throttled read put the next good read exactly on the heartbeat deadline. I kept the strict rule and added a realistic retry to the fixture.
   - A branch-name clash made one commit land on the wrong local branch. I repointed the local branches before pushing; nothing pushed was rewritten.
 - Split into 3 PRs to stay under about 800 lines. No enrollment, no writes and no network.
+
+### E13. Fresh-eyes reviews (round 1 done; fixes pushed to #71 to #80)
+
+Three reviewers each read one Session 2 stack cold, with the code but not my reasoning. Each fix is on the branch that owns the code, merged forward through its stack (no force-push), with a test that fails without it. Every branch passed the full gate again.
+
+- **Hedwig (#78 to #80), 10 findings.**
+  - A finished action with no last-update time, or one that started after watching began, counted as history. It now alerts unless every condition is certain.
+  - A canary that came back and disappeared again raised no second alert.
+  - Device IDs compared case-sensitively.
+  - Polls outside the watch window, or a zero start time, gave bogus silence alerts. They are now errors.
+  - The 64 KiB event cap was checked after decoding, so a 100 MB event used about 200 MB. It is now enforced while reading.
+  - Unnamed `<Data>` and `<UserData>` were ignored.
+  - The docs overstated the DTD refusal.
+  - Smaller: symlinks, trailing JSON, duplicate H-004s from overlapping exports, and alert times that no test checked.
+- **Watch (#71 to #75), 8 findings.**
+  - Sigma did not fail closed. A `not` filter on an unmapped field would fire on every event.
+  - Unverified raw names, and unverified matched columns, made runnable queries.
+  - Sigma wildcards were not escaped. `MAA-*` would have matched the benign near miss.
+  - KQL grouped thresholds case-sensitively; the engine does not.
+  - Grouping by a field an event lacks lumped events together. `by` is now `actor` or `action` only.
+  - Prop names allowed `//` and spaces.
+- **Caleb (#76, #77), 7 findings.**
+  - C-001 and C-004 judged approvers on 1 approval.
+  - 5 boundary mutations survived every test; all are caught now.
+  - Padded or zero-width names passed the self-approval check and split stats.
+  - The weekend was hard-coded.
+  - Verify ignored duplicates and unknown IDs.
+  - An empty result encoded as `null`.
+- Not fixed, by design or deferred:
+  - The default ticket pattern is still loose (documented, and in Ideas).
+  - The docs test for Caleb findings checks one way only.
+  - Cross-stack V2 references resolve once #70 merges (Needs Daniel).
+- Process note: the shell heredoc turned `\n` and `\u200b` escapes into real characters three more times tonight. Each was caught by the compiler or the linter. I now write edit scripts to files first.
