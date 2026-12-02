@@ -88,7 +88,7 @@ func expectations(fs []findings.Finding) []bluebook.Expectation {
 	out := make([]bluebook.Expectation, 0, len(fs))
 	for _, f := range fs {
 		out = append(out, bluebook.Expectation{ID: f.ID, Principal: f.Principal, Capability: f.Capability, Role: f.Role, Target: f.Target,
-			Devices: f.Devices, Personal: f.Personal})
+			Devices: f.Devices, Personal: f.Personal, Detail: f.Detail})
 	}
 	return out
 }

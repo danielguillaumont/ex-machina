@@ -9,6 +9,9 @@
 #                 the wipe policy, so neither is covered for it.
 # Fleet Agent     documented agent identity. ReadWrite.All = delete on all
 #                 40 devices. No policy covers delete.
+# Patch Agent     documented agent identity. PrivilegedOperations.All =
+#                 wipe and retire on all 40 devices. Wipe is covered by
+#                 "Wipe needs approval" (not excluded); retire is not.
 # ivy             documented agent user. Ops-Agents -> BlueBook Kiosk
 #                 Retire over Kiosk-Scope = AG-0001..0010: retire on 10
 #                 company devices. No policy covers retire.
@@ -20,9 +23,9 @@
 # Copilot Reports    an ordinary app that only reads: no finding.
 #
 # Four Eyes (ADR-008):
-# Coverage   only wipe has a policy. Retire (3 principals), delete (1),
+# Coverage   only wipe has a policy. Retire (4 principals), delete (1),
 #            scripts, apps and RBAC changes do not. PrivilegedOperations.All
-#            also grants Remediations, so 2 principals can run scripts.
+#            also grants Remediations, so 3 principals can run scripts.
 # Exclusion  MCP Automation is excluded from "Wipe needs approval" and holds
 #            wipe over all 40 devices (10 personal).
 # Approvers  Wipe-Approvers is role-assignable, has no owner, and both
@@ -42,6 +45,7 @@ must_find:
   - { id: EXM-R-001, principal: BlueBook MCP Automation, capability: retire, devices: 40, personal: 10 }
   - { id: EXM-R-001, principal: BlueBook Fleet Agent, capability: delete, devices: 40, personal: 10 }
   - { id: EXM-R-001, principal: BlueBook Copilot Connector, capability: retire, devices: 40, personal: 10 }
+  - { id: EXM-R-001, principal: BlueBook Patch Agent, capability: retire, devices: 40, personal: 10 }
   - { id: EXM-R-001, principal: ivy@agents.bluebook.test, capability: retire, devices: 10, personal: 0 }
 
   # EXM-R-002: app-only identity holds a destructive capability.
@@ -50,17 +54,54 @@ must_find:
   - { id: EXM-R-002, principal: BlueBook Fleet Agent, capability: delete, devices: 40, personal: 10 }
   - { id: EXM-R-002, principal: BlueBook Copilot Connector, capability: wipe, devices: 40, personal: 10 }
   - { id: EXM-R-002, principal: BlueBook Copilot Connector, capability: retire, devices: 40, personal: 10 }
+  - { id: EXM-R-002, principal: BlueBook Patch Agent, capability: wipe, devices: 40, personal: 10 }
+  - { id: EXM-R-002, principal: BlueBook Patch Agent, capability: retire, devices: 40, personal: 10 }
 
   # EXM-R-004: personal devices in destructive reach.
   - { id: EXM-R-004, principal: BlueBook MCP Automation, devices: 40, personal: 10 }
   - { id: EXM-R-004, principal: BlueBook Fleet Agent, devices: 40, personal: 10 }
   - { id: EXM-R-004, principal: BlueBook Copilot Connector, devices: 40, personal: 10 }
+  - { id: EXM-R-004, principal: BlueBook Patch Agent, devices: 40, personal: 10 }
 
-  # EXM-R-007: agent identities that can destroy devices.
-  - { id: EXM-R-007, principal: BlueBook MCP Automation, capability: wipe, devices: 40, personal: 10, note: "declared; excluded from the wipe policy" }
-  - { id: EXM-R-007, principal: BlueBook MCP Automation, capability: retire, devices: 40, personal: 10, note: declared }
-  - { id: EXM-R-007, principal: BlueBook Fleet Agent, capability: delete, devices: 40, personal: 10, note: documented agent identity }
-  - { id: EXM-R-007, principal: ivy@agents.bluebook.test, capability: retire, devices: 10, personal: 0, note: documented agent user }
+  # EXM-R-007: agent identities that can destroy devices. detail pins the
+  # wording approved by the repo owner (2026-12-01): one per agent source
+  # and per MAA form (excluded, covered, not covered).
+  - id: EXM-R-007
+    principal: BlueBook MCP Automation
+    capability: wipe
+    devices: 40
+    personal: 10
+    detail: '(Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100%), 10 of them personal. No second approver is needed, because MAA policy "Wipe needs approval" lists it as an exclusion.'
+    note: declared; excluded from the wipe policy
+  - id: EXM-R-007
+    principal: BlueBook MCP Automation
+    capability: retire
+    devices: 40
+    personal: 10
+    detail: '(Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers retire.'
+    note: declared
+  - id: EXM-R-007
+    principal: BlueBook Fleet Agent
+    capability: delete
+    devices: 40
+    personal: 10
+    detail: '(Experimental) BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers delete.'
+    note: documented agent identity
+  - id: EXM-R-007
+    principal: BlueBook Patch Agent
+    capability: wipe
+    devices: 40
+    personal: 10
+    detail: '(Experimental) BlueBook Patch Agent is a Microsoft Entra agent identity and can wipe 40 of 40 devices (100%), 10 of them personal. This is covered by MAA policy "Wipe needs approval": a second admin must approve each wipe.'
+    note: documented agent identity; wipe covered by MAA
+  - { id: EXM-R-007, principal: BlueBook Patch Agent, capability: retire, devices: 40, personal: 10, note: documented agent identity }
+  - id: EXM-R-007
+    principal: ivy@agents.bluebook.test
+    capability: retire
+    devices: 10
+    personal: 0
+    detail: '(Experimental) ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25%), 0 of them personal. No Multi Admin Approval policy covers retire.'
+    note: documented agent user
 
   # EXM-F-001 to -004: actions with no access policy.
   - { id: EXM-F-001, capability: retire }
@@ -80,6 +121,7 @@ must_not_find:
   - { id: EXM-R-007, principal: BlueBook Docs Agent }
   # Wipe is covered for Copilot Connector: it is not excluded.
   - { id: EXM-R-001, principal: BlueBook Copilot Connector, capability: wipe }
+  - { id: EXM-R-001, principal: BlueBook Patch Agent, capability: wipe }
   - { id: EXM-F-001, capability: wipe }
   # Role-assignable, ownerless, phishing-resistant approvers.
   - { id: EXM-F-010, target: Wipe-Approvers }

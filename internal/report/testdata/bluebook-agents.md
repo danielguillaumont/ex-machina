@@ -5,12 +5,12 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-agents.exm.db` |
-| Content hash | `3fc52476646d520c8bf42d2e6fc17abb8224e7c47de53b43e7fcb37924d88912` |
+| Content hash | `93bd32a9cf798e599e6761fbfbb3f1572d9cba84cd608036abd9c94c66079235` |
 | Collected | 2026-12-01T00:00:00Z |
 | Fleet | 40 devices, 10 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 23 (critical 5, high 14, medium 4, low 0) |
+| Findings | 29 (critical 6, high 17, medium 6, low 0) |
 
 ## Doomsday list
 
@@ -21,7 +21,8 @@ Every principal that can reach a managed device, by its highest path score. Brak
 | 1 | 100.0 | BlueBook Copilot Connector | 40 | 10 | none | - | wipe, retire, run_remediation | retire: BlueBook Copilot Connector → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph |
 | 2 | 100.0 | BlueBook Fleet Agent | 40 | 10 | none | - | delete | delete: BlueBook Fleet Agent → HasAppPermission (DeviceManagementManagedDevices.ReadWrite.All) → Microsoft Graph |
 | 3 | 100.0 | BlueBook MCP Automation | 40 | 10 | none | - | wipe, retire, run_remediation | wipe: BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph |
-| 4 | 56.6 | ivy@agents.bluebook.test | 10 | 0 | none | - | retire | retire: ivy@agents.bluebook.test → MemberOf → Ops-Agents → HasIntuneRole → BlueBook Kiosk Retire |
+| 4 | 100.0 | BlueBook Patch Agent | 40 | 10 | none | - | wipe, retire, run_remediation | retire: BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph |
+| 5 | 56.6 | ivy@agents.bluebook.test | 10 | 0 | none | - | retire | retire: ivy@agents.bluebook.test → MemberOf → Ops-Agents → HasIntuneRole → BlueBook Kiosk Retire |
 
 ## Four Eyes coverage
 
@@ -29,11 +30,11 @@ Multi Admin Approval access policies per capability. `unproven` gets no protecti
 
 | Capability | Status | Holders | Policies | Not documented | Excluded apps |
 |---|---|---:|---|---|---|
-| wipe | covered | 2 | Wipe needs approval | - | BlueBook MCP Automation |
-| retire | none | 3 | - | - | - |
+| wipe | covered | 3 | Wipe needs approval | - | BlueBook MCP Automation |
+| retire | none | 4 | - | - | - |
 | delete | none | 1 | - | - | - |
 | Windows platform scripts | none | 0 | - | - | - |
-| Remediations | none | 2 | - | - | - |
+| Remediations | none | 3 | - | - | - |
 | macOS shell scripts | none | 0 | - | - | - |
 | apps | none | 0 | - | - | - |
 | Intune RBAC | none | 0 | - | - | - |
@@ -42,17 +43,19 @@ Multi Admin Approval access policies per capability. `unproven` gets no protecti
 
 ### EXM-R-001: Principal can wipe / retire / delete \>= threshold % of fleet with no MAA protection
 
-Severity **critical**, 5 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md).
+Severity **critical**, 6 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md).
 
-- BlueBook Copilot Connector can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
+- BlueBook Copilot Connector can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: BlueBook Copilot Connector → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-- BlueBook Fleet Agent can delete 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete.
+- BlueBook Fleet Agent can delete 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.
   - Path: BlueBook Fleet Agent → HasAppPermission (DeviceManagementManagedDevices.ReadWrite.All) → Microsoft Graph
-- BlueBook MCP Automation can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
+- BlueBook MCP Automation can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
 - Excluded from approval: BlueBook MCP Automation can wipe 40 devices (10 personal) with no second approver, because MAA policy "Wipe needs approval" lists it as an exclusion.
   - Path: BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-- ivy@agents.bluebook.test can retire 10 of 40 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.
+- BlueBook Patch Agent can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
+  - Path: BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+- ivy@agents.bluebook.test can retire 10 of 40 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: ivy@agents.bluebook.test → MemberOf → Ops-Agents → HasIntuneRole → BlueBook Kiosk Retire
 
 ### EXM-F-001: No MAA policy covers device wipe / retire / delete
@@ -60,13 +63,13 @@ Severity **critical**, 5 findings. [What it is and how to fix it](https://github
 Severity **high**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md).
 
 - No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval.
-- No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval.
+- No Multi Admin Approval access policy covers retire. 4 principals can retire devices without a second administrator's approval.
 
 ### EXM-F-002: No MAA policy covers scripts
 
 Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md).
 
-- No Multi Admin Approval access policy covers scripts. 2 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
+- No Multi Admin Approval access policy covers scripts. 3 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
 
 ### EXM-F-003: No MAA policy covers apps
 
@@ -88,7 +91,7 @@ Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/
 
 ### EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)
 
-Severity **high**, 5 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md).
+Severity **high**, 7 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md).
 
 - BlueBook Copilot Connector is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.
   - Path: BlueBook Copilot Connector → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
@@ -100,10 +103,14 @@ Severity **high**, 5 findings. [What it is and how to fix it](https://github.com
   - Path: BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
 - BlueBook MCP Automation is an app-only identity. Anyone holding its credentials can wipe 40 devices (10 personal) without signing in.
   - Path: BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+- BlueBook Patch Agent is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.
+  - Path: BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+- BlueBook Patch Agent is an app-only identity. Anyone holding its credentials can wipe 40 devices (10 personal) without signing in.
+  - Path: BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
 
 ### EXM-R-004: Personal devices fall inside a destructive blast radius
 
-Severity **high**, 3 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md).
+Severity **high**, 4 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md).
 
 - BlueBook Copilot Connector can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees' own data.
   - Path: BlueBook Copilot Connector → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
@@ -113,18 +120,25 @@ Severity **high**, 3 findings. [What it is and how to fix it](https://github.com
 - BlueBook MCP Automation can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees' own data.
   - Path: BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
   - 1 more path in the JSON report.
+- BlueBook Patch Agent can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees' own data.
+  - Path: BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+  - 1 more path in the JSON report.
 
 ### EXM-R-007: Agent-like identity holds a destructive capability (experimental, labelled)
 
-Severity **medium**, 4 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md).
+Severity **medium**, 6 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md).
 
-- BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers delete.
+- (Experimental) BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers delete.
   - Path: BlueBook Fleet Agent → HasAppPermission (DeviceManagementManagedDevices.ReadWrite.All) → Microsoft Graph
-- BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers retire.
+- (Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers retire.
   - Path: BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-- BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100.0%), 10 of them personal. No second approver is needed, because MAA policy "Wipe needs approval" lists it as an exclusion.
+- (Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100%), 10 of them personal. No second approver is needed, because MAA policy "Wipe needs approval" lists it as an exclusion.
   - Path: BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-- ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25.0%), 0 of them personal. No Multi Admin Approval policy covers retire.
+- (Experimental) BlueBook Patch Agent is a Microsoft Entra agent identity and can retire 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers retire.
+  - Path: BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+- (Experimental) BlueBook Patch Agent is a Microsoft Entra agent identity and can wipe 40 of 40 devices (100%), 10 of them personal. This is covered by MAA policy "Wipe needs approval": a second admin must approve each wipe.
+  - Path: BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+- (Experimental) ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25%), 0 of them personal. No Multi Admin Approval policy covers retire.
   - Path: ivy@agents.bluebook.test → MemberOf → Ops-Agents → HasIntuneRole → BlueBook Kiosk Retire
 
 ---

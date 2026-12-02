@@ -10,6 +10,9 @@
 #   - BlueBook Fleet Agent: a Microsoft Entra agent identity (documented:
 #     @odata.type agentIdentity, servicePrincipalType ServiceIdentity) with
 #     DeviceManagementManagedDevices.ReadWrite.All: delete on every device.
+#   - BlueBook Patch Agent: a documented agent identity with
+#     PrivilegedOperations.All. MAA covers its wipe (it is not excluded),
+#     so EXM-R-007 shows the covered form; its retire is not covered.
 #   - ivy: a Microsoft Entra agent user in the Ops-Agents admin group, whose
 #     Intune role can retire the 10 kiosks (AG-0001..0010).
 #   - Negative cases, no EXM-R-007:
@@ -89,6 +92,11 @@ apps:
     type: ServiceIdentity
     odata_type: "#microsoft.graph.agentIdentity"
     permissions: [DeviceManagementManagedDevices.ReadWrite.All]
+  - key: patch-agent
+    name: BlueBook Patch Agent
+    type: ServiceIdentity
+    odata_type: "#microsoft.graph.agentIdentity"
+    permissions: [DeviceManagementManagedDevices.PrivilegedOperations.All]
   - key: docs-agent
     name: BlueBook Docs Agent
     type: ServiceIdentity

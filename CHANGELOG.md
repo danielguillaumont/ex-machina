@@ -9,6 +9,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Changed
 
+- EXM-R-007 wording, approved by the repo owner (2026-12-01).
+  - Every detail starts with "(Experimental) ".
+  - The MAA sentence uses the capability's verb, never a fixed "wipe": "This is covered by MAA policy "X": a second admin must approve each <verb>.", "No second approver is needed, because MAA policy "X" lists it as an exclusion." or "No Multi Admin Approval policy covers <verb>."
+  - Answer keys can pin a finding's exact `detail`. The `bluebook-agents` key pins all three MAA forms and all three agent sources. A new documented agent, BlueBook Patch Agent, gives the covered form a real example.
+- Percentages in finding details and the HTML report print without decimals when whole ("100%") and with one decimal otherwise ("37.5%"). Before, details always had one decimal and the HTML report rounded to whole numbers.
+- BUILD_PLAN.md: an opt-in "heuristic" agent mode moves to the Session 2 backlog. v1.0 classifies agents only from documented markers or `agents.yaml`.
 - `--fail-on` no longer counts experimental findings (EXM-R-007) in `report`, `stryker-test` and `diff`. Add `--fail-on-experimental` to count them. A note on stderr says how many were skipped.
 - OpenGraph node IDs for roles, scope tags, device sets and placeholders now include the tenant ID (`EXM.<tenant>.<ID>`). Before, two tenants in one BloodHound shared the Global Administrator role, the Groups Administrator role and scope tag `0`. Users, groups, service principals, applications and the tenant keep `EXM.<object ID>`.
 - docs/bloodhound.md, query 1: the filter is now 100 or more devices, not more than 1,000, so it returns results on the BlueBook fixtures.

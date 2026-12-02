@@ -22,9 +22,9 @@ Tenant-wide findings have no principal.
 - **Title:** Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection
 - **Severity:** critical
 - **Details:**
-  - (bluebook-agents) BlueBook Copilot Connector can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
-  - (bluebook-forged-key) BlueBook Autopatch can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
-  - (bluebook-scoped) exmachina-reader can retire 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.
+  - (bluebook-agents) BlueBook Copilot Connector can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
+  - (bluebook-forged-key) BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
+  - (bluebook-scoped) exmachina-reader can retire 120 of 120 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.
   - (bluebook-agents) Excluded from approval: BlueBook MCP Automation can wipe 40 devices (10 personal) with no second approver, because MAA policy "Wipe needs approval" lists it as an exclusion.
 
 ### EXM-R-002
@@ -78,10 +78,11 @@ Tenant-wide findings have no principal.
 - **Severity:** medium
 - **Experimental:** yes
 - **Details:**
-  - (bluebook-agents) BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers delete.
-  - (bluebook-agents) BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers retire.
-  - (bluebook-agents) BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100.0%), 10 of them personal. No second approver is needed, because MAA policy "Wipe needs approval" lists it as an exclusion.
-  - (bluebook-agents) ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25.0%), 0 of them personal. No Multi Admin Approval policy covers retire.
+  - (bluebook-agents) (Experimental) BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers delete.
+  - (bluebook-agents) (Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers retire.
+  - (bluebook-agents) (Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100%), 10 of them personal. No second approver is needed, because MAA policy "Wipe needs approval" lists it as an exclusion.
+  - (bluebook-agents) (Experimental) ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25%), 0 of them personal. No Multi Admin Approval policy covers retire.
+  - (bluebook-agents) (Experimental) BlueBook Patch Agent is a Microsoft Entra agent identity and can wipe 40 of 40 devices (100%), 10 of them personal. This is covered by MAA policy "Wipe needs approval": a second admin must approve each wipe.
 
 ### EXM-R-008
 
@@ -99,14 +100,14 @@ Tenant-wide findings have no principal.
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval.
   - (bluebook-small) No Multi Admin Approval access policy covers delete. 3 principals can delete devices without a second administrator's approval.
-  - (bluebook-agents) No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval.
+  - (bluebook-agents) No Multi Admin Approval access policy covers retire. 4 principals can retire devices without a second administrator's approval.
 
 ### EXM-F-002
 
 - **Title:** No MAA policy covers scripts
 - **Severity:** high
 - **Details:**
-  - (bluebook-agents) No Multi Admin Approval access policy covers scripts. 2 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
+  - (bluebook-agents) No Multi Admin Approval access policy covers scripts. 3 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
   - (bluebook-scoped) No Multi Admin Approval access policy covers scripts. 1 principal can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
   - (bluebook-small) No Multi Admin Approval access policy covers scripts. 4 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
 

@@ -58,7 +58,7 @@ func asExpectations(fs []Finding) []bluebook.Expectation {
 	var out []bluebook.Expectation
 	for _, f := range fs {
 		out = append(out, bluebook.Expectation{ID: f.ID, Principal: f.Principal, Capability: f.Capability, Role: f.Role,
-			Target: f.Target, Devices: f.Devices, Personal: f.Personal})
+			Target: f.Target, Devices: f.Devices, Personal: f.Personal, Detail: f.Detail})
 	}
 	return out
 }
@@ -240,11 +240,36 @@ func TestVerbAndPolicyList(t *testing.T) {
 	if got := policyList([]string{"A", "B", "C"}); got != `MAA policies "A", "B" and "C" list it` {
 		t.Errorf("three policies: %s", got)
 	}
+	// The MAA sentence of EXM-R-007 uses the capability's own verb.
+	for c, want := range map[model.Capability]string{
+		model.CapWipe: "wipe", model.CapDelete: "delete", model.CapRunRemediation: "run Remediations",
+		model.CapDeployApp: "deploy apps", model.CapChangeRBAC: "change Intune RBAC for",
+	} {
+		if got := brakeVerb(c); got != want {
+			t.Errorf("brakeVerb(%s) = %q, want %q", c, got, want)
+		}
+	}
 }
 
-// TestAgentFindingWording covers the EXM-R-007 forms no fixture raises: an
-// MAA policy that covers the agent, and a documented marker that wins over
-// a declaration.
+// TestPercent: whole numbers have no decimals, others one (approved by the
+// repo owner, 2026-12-01).
+func TestPercent(t *testing.T) {
+	for _, tt := range []struct {
+		n, of int
+		want  string
+	}{
+		{40, 40, "100%"}, {10, 40, "25%"}, {3, 8, "37.5%"}, {1, 3, "33.3%"},
+		{2, 3, "66.7%"}, {0, 40, "0%"}, {0, 0, "0%"}, {9999, 10000, "100%"}, {1, 1000, "0.1%"},
+	} {
+		if got := Percent(tt.n, tt.of); got != tt.want {
+			t.Errorf("Percent(%d, %d) = %q, want %q", tt.n, tt.of, got, tt.want)
+		}
+	}
+}
+
+// TestAgentFindingWording covers the EXM-R-007 forms no fixture raises: a
+// declared agent that MAA covers once its exclusion is gone, and a
+// documented marker that wins over a declaration.
 func TestAgentFindingWording(t *testing.T) {
 	snap := fixtureSnapshot(t, filepath.Join(fixturesRoot, "bluebook-agents"))
 	snap.MAAExclusions = nil
@@ -258,14 +283,14 @@ func TestAgentFindingWording(t *testing.T) {
 	fs := derive(t, snap, 10)
 
 	mcp := find(fs, ReachAgent, "BlueBook MCP Automation", "wipe")
-	if mcp == nil || !strings.HasSuffix(mcp.Detail, `A second admin must approve each wipe (MAA "Wipe needs approval").`) {
+	if mcp == nil || !strings.HasSuffix(mcp.Detail, `This is covered by MAA policy "Wipe needs approval": a second admin must approve each wipe.`) {
 		t.Errorf("covered agent: %+v", mcp)
 	}
 	if !mcp.Experimental {
 		t.Error("EXM-R-007 must be marked experimental")
 	}
 	fa := find(fs, ReachAgent, "BlueBook Fleet Agent", "delete")
-	if fa == nil || !strings.Contains(fa.Detail, "is a Microsoft Entra agent identity") {
+	if fa == nil || !strings.HasPrefix(fa.Detail, "(Experimental) BlueBook Fleet Agent is a Microsoft Entra agent identity") {
 		t.Errorf("documented and declared agent: %+v", fa)
 	}
 }

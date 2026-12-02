@@ -42,7 +42,7 @@
       "devices": 300,
       "personal": 20,
       "score": 100,
-      "detail": "BlueBook Autopatch can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
+      "detail": "BlueBook Autopatch can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
       "paths": [
         {
           "capability": "retire",
@@ -78,7 +78,7 @@
       "devices": 300,
       "personal": 20,
       "score": 100,
-      "detail": "BlueBook Autopatch can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "detail": "BlueBook Autopatch can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
       "paths": [
         {
           "capability": "wipe",
@@ -114,7 +114,7 @@
       "devices": 300,
       "personal": 20,
       "score": 80,
-      "detail": "ava@bluebook.test can delete 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.",
+      "detail": "ava@bluebook.test can delete 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers delete.",
       "paths": [
         {
           "capability": "delete",
@@ -150,7 +150,7 @@
       "devices": 300,
       "personal": 20,
       "score": 80,
-      "detail": "ava@bluebook.test can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
+      "detail": "ava@bluebook.test can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
       "paths": [
         {
           "capability": "retire",
@@ -186,7 +186,7 @@
       "devices": 300,
       "personal": 20,
       "score": 80,
-      "detail": "ava@bluebook.test can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "detail": "ava@bluebook.test can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
       "paths": [
         {
           "capability": "wipe",
@@ -308,7 +308,7 @@
       "devices": 300,
       "personal": 20,
       "score": 90,
-      "detail": "kyoko@bluebook.test can delete 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.",
+      "detail": "kyoko@bluebook.test can delete 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers delete.",
       "paths": [
         {
           "capability": "delete",
@@ -344,7 +344,7 @@
       "devices": 300,
       "personal": 20,
       "score": 90,
-      "detail": "kyoko@bluebook.test can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
+      "detail": "kyoko@bluebook.test can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
       "paths": [
         {
           "capability": "retire",
@@ -380,7 +380,7 @@
       "devices": 300,
       "personal": 20,
       "score": 90,
-      "detail": "kyoko@bluebook.test can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "detail": "kyoko@bluebook.test can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
       "paths": [
         {
           "capability": "wipe",
@@ -502,7 +502,7 @@
       "devices": 300,
       "personal": 20,
       "score": 90,
-      "detail": "nathan@bluebook.test can delete 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.",
+      "detail": "nathan@bluebook.test can delete 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers delete.",
       "paths": [
         {
           "capability": "delete",
@@ -538,7 +538,7 @@
       "devices": 300,
       "personal": 20,
       "score": 90,
-      "detail": "nathan@bluebook.test can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
+      "detail": "nathan@bluebook.test can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
       "paths": [
         {
           "capability": "retire",
@@ -574,7 +574,7 @@
       "devices": 300,
       "personal": 20,
       "score": 90,
-      "detail": "nathan@bluebook.test can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "detail": "nathan@bluebook.test can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
       "paths": [
         {
           "capability": "wipe",

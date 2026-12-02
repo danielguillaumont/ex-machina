@@ -24,7 +24,10 @@ const maxExamples = 3
 // first maxExamples, so every wording the owner approved is reviewable.
 var variants = map[string][]string{
 	"EXM-R-001": {"Excluded from approval:"},
-	"EXM-R-007": {"is a Microsoft Entra agent user"},
+	"EXM-R-007": {
+		"is a Microsoft Entra agent user", "is declared as an agent in agents.yaml",
+		"lists it as an exclusion.", "This is covered by MAA policy", "No Multi Admin Approval policy covers",
+	},
 }
 
 // TestFindingsWording keeps docs/findings-wording.md, the review copy of

@@ -27,8 +27,9 @@ type AnswerKey struct {
 
 // Expectation identifies one finding. ID is required; the identity fields
 // (Principal, Capability, Role, Target) are set when the finding type uses
-// them. A tenant-wide finding such as EXM-F-005 has none. Devices and
-// Personal, when set, must match exactly.
+// them. A tenant-wide finding such as EXM-F-005 has none. Devices,
+// Personal and Detail, when set, must match exactly. Detail pins the
+// approved public wording of a finding.
 type Expectation struct {
 	ID         string `yaml:"id"`
 	Principal  string `yaml:"principal"`
@@ -37,6 +38,7 @@ type Expectation struct {
 	Target     string `yaml:"target,omitempty"`
 	Devices    *int   `yaml:"devices,omitempty"`
 	Personal   *int   `yaml:"personal,omitempty"`
+	Detail     string `yaml:"detail,omitempty"`
 	Note       string `yaml:"note,omitempty"`
 }
 
@@ -104,6 +106,9 @@ func (k *AnswerKey) Check(got []Expectation) []string {
 		}
 		if c := countMismatch("personal", e.Personal, g.Personal); c != "" {
 			problems = append(problems, e.Key()+": "+c)
+		}
+		if e.Detail != "" && e.Detail != g.Detail {
+			problems = append(problems, fmt.Sprintf("%s: detail = %q, want %q", e.Key(), g.Detail, e.Detail))
 		}
 	}
 	for _, e := range k.MustNotFind {

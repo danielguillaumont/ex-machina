@@ -858,7 +858,7 @@
           "ruleId": "EXM-R-001",
           "level": "error",
           "message": {
-            "text": "BlueBook Autopatch can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire."
+            "text": "BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire."
           },
           "locations": [
             {
@@ -942,7 +942,7 @@
           "ruleId": "EXM-R-001",
           "level": "error",
           "message": {
-            "text": "hal@forged.bluebook.test can retire 40 of 100 devices (40.0%), 0 of them personal, and no Multi Admin Approval policy covers retire."
+            "text": "hal@forged.bluebook.test can retire 40 of 100 devices (40%), 0 of them personal, and no Multi Admin Approval policy covers retire."
           },
           "locations": [
             {
@@ -984,7 +984,7 @@
           "ruleId": "EXM-R-001",
           "level": "error",
           "message": {
-            "text": "nathan@forged.bluebook.test can delete 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete."
+            "text": "nathan@forged.bluebook.test can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete."
           },
           "locations": [
             {
@@ -1026,7 +1026,7 @@
           "ruleId": "EXM-R-001",
           "level": "error",
           "message": {
-            "text": "nathan@forged.bluebook.test can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire."
+            "text": "nathan@forged.bluebook.test can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire."
           },
           "locations": [
             {
