@@ -11,11 +11,17 @@ bottom of "Log". The summary is kept current.
 4. B3 done: 11 fuzz targets cover every parser of untrusted input. They found one hang: a fixture range ending at the largest integer looped forever. Fixed in #63 (open).
 5. B4 done (#65): a generated 100,000-device tenant, measured per stage, and two hotspots fixed. `collect` is 37% faster (an fsync per commit), and `analyze` peak memory fell from 765 MB to 292 MB (a fleet-sized bitset per user). A new CI job compares every PR with main and warns on a regression.
 6. B5 done (#66): new tests for behaviour that had none, raising coverage from 89.8% to 90.5%. One of them catches a mutation in PIM origin ranking that no earlier test caught. CI now writes coverage per package to the job summary.
-7. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
+7. C done:
+   - #67 README overhaul: a reproducible demo SVG, a finding table kept in step with the catalog by a test, and a sourced comparison;
+   - #68 blog draft, not published;
+   - #69 site "How it works" and "Compare" pages. Every page scores Lighthouse accessibility 100, and the gate now requires it.
+
+   Please review the comparison wording before merging.
+8. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
 
-- **GitHub Actions billing.** Fix the payment or spending limit (Settings → Billing and plans). Then land the queue, oldest first: #59, #60, #61, #62, #63, #65, #66, then later PRs. #64 is this log.
+- **GitHub Actions billing.** Fix the payment or spending limit (Settings → Billing and plans). Then land the queue, oldest first: #59, #60, #61, #62, #63, #65, #66, #67, #68, #69, then later PRs. #64 is this log.
   - Each PR conflicts on CHANGELOG.md once the one before it merges. Keep both sides; the entries are independent.
   - Re-run CI on each PR, then squash-merge.
   - Every PR passed the full gate on my machine: build, vet, gofmt, tidy, golangci-lint, `go test ./...` and `fixtures verify --all`. CI's `-race`, the Action replay, the release dry run, the site and the secret scan have not run on them yet.
@@ -127,3 +133,51 @@ Left open: see the four review items under "Needs Daniel". Also not confirmed: w
 - Removed two unused accessors (`Grants.MemberOf`, `Fleet.Device`).
 - The linux CI job now writes a per-package coverage table to the job summary. `shell: bash` keeps `pipefail` on, so `tee` cannot hide a failure.
 - Lowest coverage left: `internal/version` at 0% (#59 adds its tests), then `internal/auth` at 77% and `catalog`/`store` at 82%. These are mostly error branches for files that cannot be read.
+
+### C6. README overhaul (done; #67 waits for CI)
+
+- New layout:
+  - a hook in the first 5 lines;
+  - a demo image;
+  - quick start (offline fixture, then your own tenant);
+  - a table of all 23 finding IDs;
+  - "How it compares";
+  - safety;
+  - roadmap.
+- The demo image, `docs/img/stryker-test.svg`, is a text SVG rendered from the golden forged-key report by `TestDemoSVG`.
+  - Regenerate it with `go test ./internal/report -run TestDemoSVG -update`. The test fails if the image goes stale.
+  - It uses no external fonts and has a title and description for screen readers.
+  - I checked it visually in headless Chrome. The first render collapsed spaces; fixed.
+- `TestReadmeListsEveryFinding` keeps the README table in step with `catalogs/findings.yaml` (mutation-checked).
+- The comparison comes from a research subagent, and every cell has a source read on 2026-12-02:
+  - Maester: MT.1096 checks that at least one MAA policy exists; MT.1103 checks Intune RBAC group protection.
+  - IntuneAccess: Intune RBAC per admin; remote actions are "not part of the roadmap".
+  - BloodHound: AzureHound collects no Intune data, and `AZExecuteCommand` is defined for Intune Administrator.
+  - Microsoft Learn MAA page: quotes on self-approval and on excluded apps.
+
+  I left out claims the research could not confirm, such as BloodHound CE's licence.
+- Bug found on the way: the terminal report targets 100 columns, but the "Graph" line was about 164 columns, and some Four Eyes rows ran to 102–106. They now wrap, and `TestTerminalFitsWidth` checks every fixture and the diff.
+
+### C7. Blog draft (done; #68 waits for CI)
+
+- `docs/blog/who-can-wipe-your-fleet.md`, about 1,300 words, marked "Draft, not published". It covers:
+  - Stryker;
+  - the three routes to the wipe button;
+  - four questions to ask about MAA;
+  - a worked BlueBook example;
+  - what to fix first;
+  - limits;
+  - how to try it.
+- I fact-checked my own first draft and corrected:
+  - Nathan's and Hal's "no brake" (it comes from retire having no policy; wipe is covered but forgeable);
+  - Hal's scope;
+  - three unsourced claims.
+
+  "Notes for review" at the end lists what needs a citation before publishing.
+
+### C8. Site pages (done; #69 waits for CI)
+
+- `#/how-it-works`: a pipeline diagram (inline SVG, light and dark, with an accessible name and description) and one section per step.
+- `#/compare`: the same sourced comparison as the README, with an accessible table and the sources listed.
+- Lighthouse accessibility is 1.00 on all 12 routes in light and dark (24/24). The gate in `site/scripts/a11y.mjs` is now 1.00 (it was 0.90).
+- Also fixed: the site roadmap still said rc.1.
