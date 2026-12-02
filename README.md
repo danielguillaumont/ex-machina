@@ -179,7 +179,9 @@ Releases are cut by pushing a `v*` tag; see
 [`docs/releasing.md`](docs/releasing.md).
 
 Test tenants live in [`fixtures/`](fixtures/README.md). Tests never touch the
-network; they replay generated Graph JSON.
+network; they replay generated Graph JSON. CI writes statement coverage per
+package to the job summary (`go test ./... -coverprofile=coverage.out`
+locally).
 
 ## Security
 

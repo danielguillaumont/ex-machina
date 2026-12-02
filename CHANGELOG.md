@@ -27,10 +27,22 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Removed
 
+- Two unused Reach accessors, `Grants.MemberOf` and `Fleet.Device`.
 - `--beta-ok`. It was never read: collection always used beta where Intune needs it. Reports now show which collectors used beta instead (owner decision, 2026-12-01).
 
 ### Added
 
+- Tests for behaviour that had none. Coverage is now 90.5% of statements, from 89.8%. CI writes coverage per package to the job summary.
+  - Reach: a power held both standing and PIM-eligible is used through the standing grant, whatever order Graph lists them in. Mutation-checked: no earlier test failed when this rule was removed.
+  - Reach: service principal kinds, direct holders, principal lookup.
+  - Four Eyes: approver flags (disabled, agent user, no registration details), the per-approver warnings, and how an adder's route is described.
+  - graphhttp:
+    - cancellation during a retry wait;
+    - `$batch` envelope failures;
+    - `IsStatus` through wrapping;
+    - a recorded 404 replays as the same 404;
+    - a failed recording write is an error.
+  - Reports: every listed `--format` renders, and the diff's change lines.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:

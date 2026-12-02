@@ -33,7 +33,22 @@ jobs:
           test -z "$bad" || { echo "not UTF-8: $bad"; exit 1; }
       - run: go build ./...
       - run: go vet ./...
-      - run: go test ./... -race -count=1
+      - name: go test ./... -race (with coverage)
+        shell: bash # -o pipefail, so tee does not hide a failure
+        run: go test ./... -race -count=1 -coverprofile=coverage.out | tee test.out
+      - name: Coverage per package
+        shell: bash
+        run: |
+          {
+            echo "### Test coverage"
+            echo
+            echo "| Package | Statements covered |"
+            echo "|---|---:|"
+            grep -oE 'ex-machina/[^[:space:]]+[[:space:]].*coverage: [0-9.]+%' test.out |
+              sed -E 's#ex-machina/([^[:space:]]+).*coverage: ([0-9.]+%)#| \1 | \2 |#'
+            echo
+            echo "Total: $(go tool cover -func=coverage.out | tail -1 | awk '{print $NF}')"
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: BlueBook answer keys
         run: go run ./cmd/exmachina fixtures verify --all
 
