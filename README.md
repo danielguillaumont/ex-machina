@@ -291,9 +291,19 @@ Releases are cut by pushing a `v*` tag; see
 [`docs/releasing.md`](docs/releasing.md).
 
 Test tenants live in [`fixtures/`](fixtures/README.md). Tests never touch the
-network; they replay generated Graph JSON. CI writes statement coverage per
-package to the job summary (`go test ./... -coverprofile=coverage.out`
-locally).
+network; they replay generated Graph JSON. Two checks enforce this:
+
+- Every package with tests has a `TestMain` that swaps the default HTTP
+  transport for one that refuses every dial and fails the run
+  ([`internal/nonet`](internal/nonet/nonet.go)). A test checks that every
+  test package has one.
+- On Linux, CI runs `go test` inside a network namespace with only loopback
+  up ([`scripts/offline-test.sh`](scripts/offline-test.sh)), so any other
+  network attempt fails too. Run it yourself with
+  `scripts/offline-test.sh` (needs sudo).
+
+CI writes statement coverage per package to the job summary
+(`go test ./... -coverprofile=coverage.out` locally).
 
 ## Roadmap
 

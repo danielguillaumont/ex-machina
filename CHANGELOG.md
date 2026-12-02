@@ -17,6 +17,9 @@ is a Session (see `BUILD_PLAN.md`).
   - A sourced comparison with Maester, IntuneAccess, BloodHound CE/AzureHound and native Intune MAA (read 2026-12-02).
   - A safety section and the roadmap.
   - The demo image (`docs/img/stryker-test.svg`) is rendered from the golden report by `TestDemoSVG`, which fails when the image is stale. `TestReadmeListsEveryFinding` keeps the finding table in step with the catalog.
+- Unit tests are now kept off the network two ways. Every package with tests has a `TestMain` that replaces `http.DefaultTransport` with one that refuses every dial and fails the run (`internal/nonet`; a test proves it catches a request, and `internal/repocheck` checks every test package has the guard). On Linux, CI runs `go test` in a network namespace with only loopback up (`scripts/offline-test.sh`).
+- A repository test keeps macOS runners to release workflows (a `v*` tag or a manual run), never pull requests or branch pushes.
+
 - Every report lists the Microsoft Graph API version each collector used: a "Graph API versions" line in the terminal, Markdown and HTML headers, and `snapshot.apiVersions` in the JSON report and diff (an optional field added to both v1 schemas). A collector can no longer call an endpoint of another API version, so the list is exact.
 - The Action input `allow-public-repository` is now `allow-public-repo` (default `false`). docs/github-action.md explains why: anyone signed in to GitHub can download a public repository's artifacts.
 

@@ -33,9 +33,13 @@ jobs:
           test -z "$bad" || { echo "not UTF-8: $bad"; exit 1; }
       - run: go build ./...
       - run: go vet ./...
-      - name: go test ./... -race (with coverage)
+      # Unit tests never use the network. Each package's TestMain refuses
+      # dials through the default transport (internal/nonet), and this runs
+      # them in a network namespace with only loopback up, so any other
+      # attempt fails too.
+      - name: go test ./... -race, no network (with coverage)
         shell: bash # -o pipefail, so tee does not hide a failure
-        run: go test ./... -race -count=1 -coverprofile=coverage.out | tee test.out
+        run: scripts/offline-test.sh go test ./... -race -count=1 -coverprofile=coverage.out | tee test.out
       - name: Coverage per package
         shell: bash
         run: |
