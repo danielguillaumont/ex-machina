@@ -3,9 +3,68 @@
 Overnight autonomous run, started 2026-12-02. The newest entries are at the
 bottom of "Log". The summary is kept current.
 
+## Handoff (2026-12-02, 18:10 UTC): merging paused for a GitHub outage
+
+Merging stopped at a clean point. GitHub Actions has a major outage ("Incident with Webhooks and Actions", githubstatus.com). From about 17:00 UTC no new workflow runs start, so no PR can get the checks the rulesets require. Nothing else merges today.
+
+**Merged into main** (squash; each only after every check passed on its final commit): #59, #60, #61, #62, #63, #65, #66, #67, #68, #69, #81. Main is at `71fa657` (#81).
+
+**Merged into session-2:** #70, #71, #72. session-2 is at `fd747fe` (#72).
+
+**Still open, in merge order:**
+1. **session-2:**
+   - **#73**: already prepared. It has session-2 merged in, #72's squash commit absorbed, the local gate green, and it is retargeted to session-2 and pushed (`17767e2`). Its CI never ran, because the push and a close-and-reopen both fell in the outage. Close and reopen it again (or push an empty commit) to start CI.
+   - **#74, #75**, in order. Each is still based on the previous stack branch.
+   - **#76, #77** (Caleb), then **#78, #79, #80** (Hedwig).
+2. **main: #64** (this log), last. It is 11 commits behind main: merge main in first.
+
+**How each stacked PR is updated:**
+- Merge the old base branch's final tip.
+- Check that the base PR's squash commit has the same tree as that tip, then absorb it with `git merge -s ours <squash>`. This brings in nothing new and drops nothing.
+- Merge `origin/session-2`, run the gate, `gh pr edit <n> --base session-2`, push, then wait for every check on that exact commit.
+- Squash-merge with `gh pr merge <n> --squash --match-head-commit <sha>`.
+
+GitHub does not retarget a PR when its base merges, because branches are never deleted, so the retarget is done by hand.
+
+**Conflicts to expect (none changes behaviour):**
+- CHANGELOG.md: keep both sides.
+- `docs/verify-list.md`: keep #70's V2 table and add the new V2 rows.
+- Caleb and Hedwig against Watch: a trial merge showed purely additive conflicts. Keep both sides, with a blank line between Go declarations:
+  - one more CI step each in `ci.yml`;
+  - one more `embed.FS` each in `catalogs/embed.go`;
+  - one more command each in `cmd/exmachina/root.go`.
+
+**To resume** (one line, in a new Claude Code session in the repo):
+
+    claude "Resume the merge queue from NIGHT_LOG.md 'Handoff (2026-12-02)': one PR at a time, wait for every check on the exact pushed commit, squash-merge with --match-head-commit, go test -p 2, one gate at a time."
+
+**Repository rules now in place** (rulesets, approved 2026-12-02):
+- `protect main` requires 10 checks: build + test (linux, race), build + test (windows), golangci-lint, release dry run, action (replay, ubuntu-latest), action (replay, windows-latest), site (build, test, accessibility, preview), secret scan (full history), fuzz (short), scale test (100,000 devices).
+- `protect session-2` requires the first 8.
+- Both require the branch to be up to date, and block force pushes and deletion.
+- The offline test namespace (#81) runs inside the required "build + test (linux, race)" check. It was checked in the #81 run log: "no network (loopback only)".
+
+**What is left on docs/release-checklist.md:**
+- Before going public. The repository is already public, so these became after-the-fact checks:
+  - The full-history gitleaks scan runs in CI on every PR and passed on all of today's merges. The checklist also asks for a recorded result: version, date, commit count and findings.
+  - Checked locally today: no `*.exm.db`, key, certificate or `.env` file in any of the 239 commits.
+  - Every fixture identity uses a `bluebook.test` domain. The only `microsoft.com` hits are Graph paging URLs with generated IDs and one Learn link.
+  - Still to tick: the generator check that every fixture GUID is generated, and the boxes themselves.
+- After going public:
+  - **owner:** enable GitHub Pages (source: GitHub Actions);
+  - V-023, the SARIF upload to code scanning twice;
+  - optional artifact attestations.
+- The release itself:
+  - M11 (lab tenant run) is done, or accepted as open;
+  - a `## [1.0.0]` CHANGELOG section;
+  - the site roadmap marks Session 1 as shipped;
+  - the release workflow publishes `v1.0.0`;
+  - `release-smoke` passes on every runner;
+  - a stranger runs `stryker-test` from the README.
+
 ## Summary
 
-1. **CI is blocked by GitHub billing since 06:52 UTC.** Every job fails before it starts, with "The job was not started because recent account payments have failed or your spending limit needs to be increased". So nothing has merged since #57. Every later PR passed the full gate locally and waits open for CI (see "Needs Daniel").
+1. **CI billing: resolved 2026-12-02** (the repository is now public). The main queue merged after it, apart from this log (#64). The Session 2 queue is paused at #73 by a GitHub Actions outage. See "Handoff" above.
 2. A1 done: **v1.0.0-rc.2** is a published pre-release, and the Action runs on ubuntu, windows and both macOS architectures. Every earlier release had empty notes; #52 fixed the cause.
 3. B2 done: an independent review in 4 parts found 9 issues worth fixing. #54, #55, #56, #57 and #58 are merged. #59, #60, #61 and #62 are open, gated locally, and waiting for CI.
 4. B3 done: 11 fuzz targets cover every parser of untrusted input. They found one hang: a fixture range ending at the largest integer looped forever. Fixed in #63 (open).
@@ -51,7 +110,19 @@ bottom of "Log". The summary is kept current.
 
 ## Needs Daniel
 
-- **GitHub Actions billing.** Fix the payment or spending limit (Settings → Billing and plans). Then land the queue, oldest first: #59, #60, #61, #62, #63, #65, #66, #67, #68, #69. #64 is this log.
+- **New, 2026-12-02 (merge day):**
+  - **Session 2 decisions are still open.** #70 to #72 were merged into session-2 as "proposed", as instructed. BUILD_PLAN.md §2.13 is still undecided:
+    - a separate binary or a build tag;
+    - the lab-size default;
+    - whether `scope.yaml` is signed;
+    - Watch as a service or as scheduled runs;
+    - Caleb's data source.
+  - **One merge-script slip, no harm done.** #71 was squash-merged while 3 of its 8 checks on the final commit were still running: the script read the PR head before GitHub had registered the push. All 8 passed afterwards. Every merge since has used the pushed commit and `--match-head-commit`, and the rulesets now enforce green checks.
+  - **Low memory on this machine stopped background work twice.** Docker Desktop's WSL VM holds about 2.4 GB. Quit it before resuming, or start Claude Code with `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1`.
+  - **Pushes during the outage lost their CI events.** After it ends, check that #73 has a run on `17767e2`. If not, close and reopen it.
+  - **Main has no CI run on `71fa657` (#81).** The push-to-main event after #81 was also lost in the outage. The PR run on the same tree passed all 10 checks. The next merge to main will run it again.
+
+- **Resolved: CI billing.** The repository was made public on 2026-12-02. The original queue order for merging is kept below for the record; what merged and what is still open is under "Handoff". Merge order: #59, #60, #61, #62, #63, #65, #66, #67, #68, #69. #64 is this log.
   - Each PR conflicts on CHANGELOG.md once the one before it merges. Keep both sides; the entries are independent.
   - #63 and #65 also conflict in `.github/workflows/ci.yml`: each adds a job (fuzz, scale). Keep both. I trial-merged them: the build passes and the 100,000-device tenant still generates under #63's new per-spec name budget.
   - Re-run CI on each PR, then squash-merge.
