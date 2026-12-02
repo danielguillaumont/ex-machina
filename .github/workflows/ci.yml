@@ -33,7 +33,12 @@ jobs:
           test -z "$bad" || { echo "not UTF-8: $bad"; exit 1; }
       - run: go build ./...
       - run: go vet ./...
-      - run: go test ./... -race -count=1
+      # Unit tests never use the network. Each package's TestMain refuses
+      # dials through the default transport (internal/nonet), and this runs
+      # them in a network namespace with only loopback up, so any other
+      # attempt fails too.
+      - name: go test (race, no network)
+        run: scripts/offline-test.sh go test ./... -race -count=1
       - name: BlueBook answer keys
         run: go run ./cmd/exmachina fixtures verify --all
 
