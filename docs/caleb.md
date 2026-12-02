@@ -64,7 +64,7 @@ a file.
 ## Fixtures and the gate
 
 `fixtures/caleb/<name>/` holds `approvals.jsonl` and `answer-key.yaml`. The
-gate is `go test ./internal/caleb` (and `exmachina caleb verify`, Caleb 2/2). It fails on
+gate is `go test ./internal/caleb` and `exmachina caleb verify`. It fails on
 any missed or unexpected finding.
 
 | Fixture | What happens | Findings |
@@ -72,7 +72,7 @@ any missed or unexpected finding.
 | `rubber-stamp` | Ana approves every wipe Hal asks for, in 45 seconds, four times at 22:30. Ben is careful. Carl is fast but has only 3 decisions. Two of four script requests expire | Ana: C-001 to C-005. Scripts policy: C-006 |
 | `healthy` | Near misses for every threshold | none |
 
-## Commands (Caleb 2/2)
+## Commands
 
 ```bash
 exmachina caleb verify [--dir fixtures/caleb]
