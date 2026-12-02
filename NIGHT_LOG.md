@@ -32,12 +32,18 @@ bottom of "Log". The summary is kept current.
    - #65 (scale) had a real regression. The new end-of-collect fsync could fail silently, so `collect` reported success for a snapshot that was not on disk. Fixed and tested. The reach rewrite itself gives byte-identical answers.
    - #67 and #69: the README and site claims now match the code.
    - #70: the write-boundary ADRs gained 18 proposed stricter rules for your review.
+
+   Round 3 reviewed the blog draft (#68) and my own earlier fixes (#59 to #63).
+   - **#63's hang fix was incomplete.** The range cap still let `{MaxInt-1..MaxInt}` through, and that looped forever. Fixed properly now, with a 2,000,000-name budget per spec and fuzz targets that check real properties, not only that nothing panics.
+   - #60, #62 and #59 got follow-up fixes. #61 checked out clean.
+   - The blog and README now quote Stryker's own statement, with exact dates for both sources.
 10. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
 
 - **GitHub Actions billing.** Fix the payment or spending limit (Settings → Billing and plans). Then land the queue, oldest first: #59, #60, #61, #62, #63, #65, #66, #67, #68, #69. #64 is this log.
   - Each PR conflicts on CHANGELOG.md once the one before it merges. Keep both sides; the entries are independent.
+  - #63 and #65 also conflict in `.github/workflows/ci.yml`: each adds a job (fuzz, scale). Keep both. I trial-merged them: the build passes and the 100,000-device tenant still generates under #63's new per-spec name budget.
   - Re-run CI on each PR, then squash-merge.
   - Every PR passed the full gate on my machine: build, vet, gofmt, tidy, golangci-lint, `go test ./...` and `fixtures verify --all`. CI's `-race`, the Action replay, the release dry run, the site and the secret scan have not run on them yet.
 - **Session 2 stack (into `session-2`, not main).** Merge #70 first. Then merge #71, #72, #73, #74 and #75 in order: each is based on the one before, and GitHub retargets the next one when its base merges. Before you merge, please decide on the open questions in BUILD_PLAN.md §2.13:
@@ -65,7 +71,7 @@ bottom of "Log". The summary is kept current.
   - "loads into BloodHound" became "writes JSON you upload";
   - the collector pool and the `--record` contents are described correctly.
 
-  In the Stryker paragraph, I attributed "no malware" to Security Affairs only (BleepingComputer's headline says "wiper malware") and dropped the unsourced "One identity with Intune power was enough." The sources are still dated "March 2026" only. Exact article dates need a web check.
+  In the Stryker paragraph, I dropped the unsourced "One identity with Intune power was enough." Round 3 read both articles. The README, blog and threat model now quote Stryker's 8-K wording as BleepingComputer reported it ("no indication of ransomware or malware", 11 March 2026), date Security Affairs 17 March 2026, and give both device counts with their sources: about 80,000 from a source, and over 200,000 claimed by the attackers.
 - **#67 and #69 say "tests and fuzzing check" the allowlist.** That becomes true when #63 (the fuzz tests) merges, so keep the queue order: #63 before #67 and #69.
 - **Merge #70 first, for its references.** The Hedwig, Watch and Caleb PRs cite V2-002 to V2-005 in `docs/verify-list.md`. Those items exist only in #70.
 - **Caleb: new proposed settings (#76).** `weekend: [saturday, sunday]` moved from code into `caleb.yaml`, and work hours may now wrap past midnight. C-001 and C-004 now need 5 approvals, not 5 decisions. These are scoring choices, still `status: proposed`.
@@ -363,3 +369,43 @@ Three reviewers each read one Session 2 stack cold, with the code but not my rea
   - What the reviewer confirmed: the reach rewrite matched the old code on 300 random fleets, and reports on the 100,000-device tenant are byte-identical to main's apart from names and times.
 - **#67 README and #69 site, 7 findings.** Overclaims ("every"), excluded apps without the file caveat, "loads" for a JSON export, the collector pool, and `--record` contents. Licences and MT.1103 now have direct sources: I checked them with `gh api`, and BloodHound CE is Apache-2.0, not just "open source". Every other command, flag, exit code, finding ID and count checked out. Site tests pass 39 of 39, and accessibility is 1.00 on every page.
 - **#70 ADRs, 12 findings plus 4 contradictions.** Recorded as proposed review notes (see Needs Daniel). BUILD_PLAN §2.3 gained the STOP-file row, and the M15 gate now points at ADR-021's full refusal list instead of a shorter copy.
+
+### E13. Fresh-eyes reviews, round 3 (done; fixes pushed to #59, #60, #62, #63, #67, #68)
+
+- **#68 blog draft, 9 findings.**
+  - The Stryker facts are now attributed and dated. Stryker said "no indication of ransomware or malware" (BleepingComputer, 11 March 2026). The device counts are about 80,000 from a source and over 200,000 claimed by the attackers (Security Affairs, 17 March 2026). The post says the facts are contested.
+  - I checked both articles myself. The README (#67) and the threat model now carry the same wording and dates.
+  - Each Microsoft claim now links to a Learn page already cited in the catalogs.
+  - Two claims are hedged to match the tool's own weakest-reading model:
+    - "can approve as them" became "may be able to" (V-025);
+    - a new approver account may also need an Intune licence, which the tool does not model.
+  - Other corrections:
+    - the scope-tag sentence applies only to scoped assignments;
+    - the client allows GETs and all-GET batches, not only GETs;
+    - Autopatch's delete power comes from Intune Administrator;
+    - the 17 s figure is a median of 3 replay runs.
+  - A publishing note says the repo is private, so the links and clone command do not work yet.
+  - The reviewer confirmed that the doomsday sample output matches the real output exactly, and that the post never claims "proven".
+- **#63 fuzz: the hang it claimed to fix was still there.**
+  - The cap checked `hi-lo`, so `{MaxInt-1..MaxInt}` (2 values) passed it and then looped forever. The loop now counts values.
+  - The cap was per range, so 1,000 ranges of 1,000,000 values could still exhaust memory. `Resolve` now counts every range in the spec first (by reflection, so new fields are covered), with a limit of 2,000,000 names.
+  - A NaN scoring weight was accepted. It is now refused.
+  - The fuzz targets now assert properties:
+    - accepted requests carry no method-override header, nested batch or more than 20 inner requests;
+    - a new target fuzzes the outer method, URL and header;
+    - batch responses keep request order;
+    - every collector is reported, and a failed one has an error;
+    - loaded weights are valid.
+  - A mutation check: with the batch header guard deleted, the fuzz seed corpus now fails.
+  - `fuzz.sh` no longer hides a package that does not build.
+- **#60 retry, 3 findings.**
+  - Replay misses were retried 7 times. They now fail at once.
+  - Oversized responses were written to the recording before being refused. They no longer are.
+  - Since #60 stopped retrying token errors, one GitHub 5xx failed a collector. The GitHub OIDC token request now retries 429, 5xx and network errors (3 attempts), and a 403 fails at once.
+- **#62 weekly workflow.**
+  - Requiring a *successful* baseline run meant one failed comparison froze the baseline, and once that expired after 30 days, the job failed every week.
+  - The baseline is now the newest unexpired snapshot from a default-branch, same-repository run, found with the artifacts API. I ran the step against this repo to check both paths.
+  - The doc explains how a new finding, an expired baseline and a partial collection behave.
+- **#59:** a database error while reading the analysis hash was reported as "analysis changed". It is now reported as itself; a missing hash still counts as changed.
+- **#61:** confirmed correct and complete.
+- Process note: one commit on #60 was pushed before lint finished (a `cancelled` spelling). It was fixed in the next commit. Commits now go through a gate script that stops on the first failure.
