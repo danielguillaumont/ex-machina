@@ -285,6 +285,13 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Output files (independent review, 2026-12-02):
+  - `report`, `diff` and `export` could overwrite a snapshot named in another letter case (`--out SNAP.EXM.DB` on Windows or macOS) or with a trailing dot. They now refuse any snapshot name in any case, and any existing SQLite file under any name.
+  - `export` compares `--out` and `--az-links` as paths, not as strings.
+  - Reports and exports are written 0600, like snapshots, through a temporary file that is renamed into place. A failed render no longer leaves half a file.
+  - `exmachina-report.*` and `exmachina-diff.*` are git-ignored.
+  - A snapshot path containing `#`, `?` or `%` is refused. SQLite reads these specially in its `file:` URI, so the data went to a different file (`a#.exm.db` wrote to `a`).
+  - `collect` and `stryker-test` check that `--out` does not exist, and that `--report-dir` exists, before signing in or creating the recording directory, not after the collection.
 - Read-only guard hardening (independent review, 2026-12-02):
   - A `$batch` is now sent as the guard's own re-encoding of what it checked, not the caller's bytes. JSON parsers differ on duplicate keys and key case (`"method":"POST","METHOD":"GET"`). No caller could build such a body, but the guard no longer depends on that.
   - A GET with a body of unknown length (sent chunked) is refused.

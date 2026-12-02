@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"os"
+	"io"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -43,11 +43,11 @@ See docs/bloodhound.md for kinds, upload steps and Cypher queries.`,
 				azLinks = strings.TrimSuffix(out, ".json") + ".az-links.json"
 			}
 			for _, p := range []string{out, azLinks} {
-				if strings.HasSuffix(p, store.Extension) {
-					return withCode(exitUsage, fmt.Errorf("%s: refusing to write an export over a snapshot", p))
+				if err := checkOutputPath("export", p); err != nil {
+					return err
 				}
 			}
-			if !noLinks && azLinks == out {
+			if !noLinks && samePath(azLinks, out) {
 				return withCode(exitUsage, fmt.Errorf("--out and --az-links are both %s", out))
 			}
 			res, err := exportOpenGraph(cmd, opts, args[0])
@@ -120,8 +120,8 @@ func writeJSON(path string, v any) error {
 	if err != nil {
 		return err
 	}
-	if err := os.WriteFile(path, append(raw, '\n'), 0o600); err != nil {
-		return withCode(exitUsage, fmt.Errorf("export: %w", err))
-	}
-	return nil
+	return writeOutput(path, func(w io.Writer) error {
+		_, err := w.Write(append(raw, '\n'))
+		return err
+	})
 }
