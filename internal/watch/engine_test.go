@@ -106,3 +106,23 @@ func TestRunNeedsEveryList(t *testing.T) {
 		t.Fatalf("got %v, want an error naming the missing list", err)
 	}
 }
+
+// Review finding: an empty, null or padded list was accepted, and a rule
+// matching on it (EXM-W-006, wipe on a canary) then never fired, while the
+// KQL and Sigma exports refused the same list.
+func TestParseParamsRefusesListsThatDisableRules(t *testing.T) {
+	for name, in := range map[string]string{
+		"null":       "lists:\n  canary_devices:\n",
+		"empty":      "lists:\n  canary_devices: []\n",
+		"padded":     "lists:\n  canary_devices: [\"CANARY-01 \"]\n",
+		"invisible":  "lists:\n  canary_devices: [\"CANARY\\u200b-01\"]\n",
+		"exm prefix": "lists:\n  exm_target: [x]\n",
+	} {
+		if _, err := ParseParams([]byte(in)); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+	if _, err := ParseParams([]byte("lists:\n  canary_devices: [CANARY-01]\n")); err != nil {
+		t.Errorf("a valid list: %v", err)
+	}
+}

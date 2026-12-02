@@ -38,6 +38,8 @@ func FuzzReadEvents(f *testing.F) {
 func FuzzParseParams(f *testing.F) {
 	f.Add("lists:\n  canary_devices: [CANARY-01]\n")
 	f.Add("lists: {}\n")
+	f.Add("lists:\n  canary_devices:\n")
+	f.Add("lists:\n  canary_devices: [\"CANARY-01 \"]\n")
 	f.Fuzz(func(t *testing.T, in string) {
 		p, err := ParseParams([]byte(in))
 		if err != nil {
@@ -47,9 +49,12 @@ func FuzzParseParams(f *testing.F) {
 			if !listName.MatchString(name) {
 				t.Fatalf("accepted list name %q", name)
 			}
+			if len(vals) == 0 || strings.HasPrefix(name, "exm_") {
+				t.Fatalf("accepted list %s with %d values", name, len(vals))
+			}
 			for _, v := range vals {
-				if v == "" {
-					t.Fatalf("accepted empty value in %s", name)
+				if v == "" || strings.TrimSpace(v) != v {
+					t.Fatalf("accepted value %q in %s", v, name)
 				}
 			}
 		}
