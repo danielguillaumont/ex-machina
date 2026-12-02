@@ -7,6 +7,7 @@
 | Snapshot | `bluebook-forged-key.exm.db` |
 | Content hash | `9bca47f32e3c040ccb70a2a0c1722cd63c30966afa4e991b99e48fb69efd2471` |
 | Collected | 2026-12-01T00:00:00Z |
+| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users |
 | Fleet | 100 devices, 10 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |

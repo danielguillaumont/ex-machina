@@ -23,6 +23,9 @@ func Markdown(w io.Writer, r *Report) error {
 	if r.Snapshot.CollectedAt != "" {
 		t.printf("| Collected | %s |\n", r.Snapshot.CollectedAt)
 	}
+	if v := r.Snapshot.APIVersionSummary(); v != "" {
+		t.printf("| Graph API versions | %s |\n", mdCell(v))
+	}
 	t.printf("| Fleet | %d devices, %d personal |\n", a.Fleet.Devices, a.Fleet.Personal)
 	t.printf("| EXM-R-001 threshold | %s%% of the fleet |\n", trimFloat(a.Threshold))
 	t.printf("| Tool | exmachina %s |\n", mdCell(a.ToolVersion))

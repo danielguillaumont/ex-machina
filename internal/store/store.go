@@ -256,6 +256,21 @@ func (s *Store) Load(ctx context.Context) (*Snapshot, error) {
 	return snap, nil
 }
 
+// CollectorRuns reads only the collector status records (with each
+// collector's Graph API version), without loading the whole snapshot.
+func (s *Store) CollectorRuns(ctx context.Context) ([]CollectorRun, error) {
+	var out []CollectorRun
+	for _, td := range tables() {
+		if td.name == "collector_runs" {
+			if err := s.loadTable(ctx, td, reflect.ValueOf(&out).Elem()); err != nil {
+				return nil, err
+			}
+			return out, nil
+		}
+	}
+	return nil, fmt.Errorf("store: no collector_runs table")
+}
+
 func (s *Store) loadTable(ctx context.Context, td tableDef, dst reflect.Value) error {
 	names := make([]string, len(td.cols))
 	for i, c := range td.cols {

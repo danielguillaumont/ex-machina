@@ -36,7 +36,12 @@ role assignments are not visible. The report says so.
 ## Per collector
 
 `v1.0` and `beta` are the Graph API versions. Intune RBAC scope fields, scope
-tags, device scope tags and MAA exist only in `beta`.
+tags, device scope tags and MAA exist only in `beta`. Collection always uses
+`beta` where it is needed; there is no flag to turn it off. Every report
+lists the API version each collector used: the "Graph API versions" line in
+the terminal, Markdown and HTML headers, and `snapshot.apiVersions` in JSON.
+A collector cannot call an endpoint of another version (`run.use` in
+`internal/collect`), so the list is exact.
 
 | Collector | Endpoint | Version | Least-privileged permission (from the API page) |
 |---|---|---|---|

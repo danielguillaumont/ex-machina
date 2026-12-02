@@ -9,6 +9,9 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Changed
 
+- Every report lists the Microsoft Graph API version each collector used: a "Graph API versions" line in the terminal, Markdown and HTML headers, and `snapshot.apiVersions` in the JSON report and diff (an optional field added to both v1 schemas). A collector can no longer call an endpoint of another API version, so the list is exact.
+- The Action input `allow-public-repository` is now `allow-public-repo` (default `false`). docs/github-action.md explains why: anyone signed in to GitHub can download a public repository's artifacts.
+
 - EXM-R-007 wording, approved by the repo owner (2026-12-01).
   - Every detail starts with "(Experimental) ".
   - The MAA sentence uses the capability's verb, never a fixed "wipe": "This is covered by MAA policy "X": a second admin must approve each <verb>.", "No second approver is needed, because MAA policy "X" lists it as an exclusion." or "No Multi Admin Approval policy covers <verb>."
@@ -22,6 +25,10 @@ is a Session (see `BUILD_PLAN.md`).
   - The verb follows the capability (wipe, retire, delete, run scripts on, deploy apps to).
   - docs/findings-wording.md always shows an example of this form.
 
+### Removed
+
+- `--beta-ok`. It was never read: collection always used beta where Intune needs it. Reports now show which collectors used beta instead (owner decision, 2026-12-01).
+
 ### Added
 
 - GitHub Action (`action.yml`, M9 part 2 of 2). Guide in docs/github-action.md.
@@ -29,7 +36,7 @@ is a Session (see `BUILD_PLAN.md`).
   - Downloads the release for the runner and checks its cosign signature and checksum before running it.
   - Runs `stryker-test`, adds the Markdown report and an optional diff against last week's snapshot to the job summary, and uploads the reports (and, if asked, the snapshot) as artifacts.
   - Exits with exmachina's exit code.
-  - Refuses to run in a public repository unless `allow-public-repository: true` is set, because reports describe how to attack the tenant.
+  - Refuses to run in a public repository unless `allow-public-repo: true` is set, because reports describe how to attack the tenant.
   - CI runs the Action on Linux and Windows with the `bluebook-forged-key` fixture. `internal/repocheck` checks OIDC-only sign-in, env-only inputs in scripts, SHA pins and safe defaults.
 - docs/verify-list.md: V-028 (does the Azure CLI renew the Graph token after GitHub's OIDC token expires?). V-023 is blocked until the repository is public, because code scanning is not available for a personal private repository.
 - Release pipeline (M9, part 1 of 2).

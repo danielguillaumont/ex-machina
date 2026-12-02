@@ -73,7 +73,7 @@ inputs:
     description: Days to keep the uploaded artifacts.
     required: false
     default: "30"
-  allow-public-repository:
+  allow-public-repo:
     description: Run in a public repository. Reports and snapshots describe how to attack your tenant, and anyone who can read the repository can download its artifacts and see its job summaries. Leave this false for real tenants.
     required: false
     default: "false"
@@ -114,7 +114,7 @@ runs:
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.token }}
-        ALLOW_PUBLIC: ${{ inputs.allow-public-repository }}
+        ALLOW_PUBLIC: ${{ inputs.allow-public-repo }}
         REPLAY: ${{ inputs.replay }}
         TENANT_ID: ${{ inputs.tenant-id }}
         CLIENT_ID: ${{ inputs.client-id }}
@@ -125,7 +125,7 @@ runs:
         fi
         private=$(gh api "repos/${GITHUB_REPOSITORY}" --jq .private)
         if [ "$private" != "true" ] && [ "$ALLOW_PUBLIC" != "true" ]; then
-          echo "::error::${GITHUB_REPOSITORY} is public. Ex Machina reports describe how to attack your tenant, and anyone can read this repository's artifacts and job summaries. Run it in a private repository, or set allow-public-repository: true if you accept that."
+          echo "::error::${GITHUB_REPOSITORY} is public. Ex Machina reports describe how to attack your tenant, and anyone can read this repository's artifacts and job summaries. Run it in a private repository, or set allow-public-repo: true if you accept that."
           exit 2
         fi
 
@@ -249,7 +249,7 @@ runs:
         if [ -n "$REPLAY" ]; then
           args+=(--replay "$REPLAY")
         else
-          args+=(--auth azcli --tenant "$TENANT_ID" --beta-ok)
+          args+=(--auth azcli --tenant "$TENANT_ID")
         fi
         [ "$FAIL_ON_EXPERIMENTAL" = true ] && args+=(--fail-on-experimental)
         [ -n "$THRESHOLD" ] && args+=(--threshold "$THRESHOLD")

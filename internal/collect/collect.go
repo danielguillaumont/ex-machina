@@ -94,6 +94,16 @@ var collectors = []collector{
 	{name: "auth_methods", version: endpoints.V1, optional: true, run: collectAuthMethods},
 }
 
+// APIVersions returns every collector with the Graph API version it uses,
+// in run order, as the status records a full run would store.
+func APIVersions() []store.CollectorRun {
+	out := make([]store.CollectorRun, len(collectors))
+	for i, c := range collectors {
+		out[i] = store.CollectorRun{Name: c.name, APIVersion: c.version}
+	}
+	return out
+}
+
 // Names lists every collector in run order.
 func Names() []string {
 	out := make([]string, len(collectors))
@@ -107,6 +117,10 @@ func Names() []string {
 type run struct {
 	opts Options
 	log  *slog.Logger
+	// version is the Graph API version of the running collector. Every
+	// endpoint it calls must use it, so the stored collector_runs
+	// api_version (shown in reports as "API versions used") is exact.
+	version string
 
 	approverGroups map[string]bool // from maa
 	agentIDs       map[string]bool // from agent_identities
@@ -137,6 +151,7 @@ func Run(ctx context.Context, opts Options) (*Result, error) {
 		if err := ctx.Err(); err != nil {
 			return res, err
 		}
+		r.version = c.version
 		n, err := c.run(ctx, r)
 		rec := store.CollectorRun{Name: c.name, APIVersion: c.version, Items: n, Status: store.CollectorOK}
 		switch {
@@ -207,8 +222,19 @@ func (b *buffer) flush() error {
 	return nil
 }
 
+// use checks that ep has the running collector's API version.
+func (r *run) use(ep endpoints.Endpoint) error {
+	if ep.Version != r.version {
+		return fmt.Errorf("%s is %s but the collector is declared %s; fix the collectors table", ep.Path, ep.Version, r.version)
+	}
+	return nil
+}
+
 // list streams every item of a paged collection, decoding each into T.
 func list[T any](ctx context.Context, r *run, ep endpoints.Endpoint, fn func(T) error) error {
+	if err := r.use(ep); err != nil {
+		return err
+	}
 	return r.opts.Client.ForEach(ctx, ep.URL(""), func(raw json.RawMessage) error {
 		var v T
 		if err := json.Unmarshal(raw, &v); err != nil {
@@ -222,6 +248,9 @@ func list[T any](ctx context.Context, r *run, ep endpoints.Endpoint, fn func(T) 
 // response's nextLink, and calls fn with the id and its items. Calls to fn
 // are serialized and made in id order, so output is deterministic.
 func perObject[T any](ctx context.Context, r *run, ep endpoints.Endpoint, ids []string, fn func(id string, items []T) error) error {
+	if err := r.use(ep); err != nil {
+		return err
+	}
 	type result struct {
 		items []T
 		err   error

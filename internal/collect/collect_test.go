@@ -293,3 +293,38 @@ func TestNamesAreUniqueAndOrdered(t *testing.T) {
 		t.Fatalf("collector order breaks dependencies: %v", names)
 	}
 }
+
+// TestCollectorVersionGuard: a collector cannot call an endpoint of another
+// API version, so the stored api_version is exact.
+func TestCollectorVersionGuard(t *testing.T) {
+	r := &run{version: endpoints.V1}
+	if err := r.use(endpoints.Users); err != nil {
+		t.Errorf("v1.0 collector, v1.0 endpoint: %v", err)
+	}
+	if err := r.use(endpoints.MAAPolicies); err == nil || !strings.Contains(err.Error(), "is beta but the collector is declared v1.0") {
+		t.Errorf("v1.0 collector, beta endpoint: %v", err)
+	}
+}
+
+// TestCollectorRunsRecordAPIVersion: every status record carries the
+// collector's API version, as APIVersions lists it.
+func TestCollectorRunsRecordAPIVersion(t *testing.T) {
+	snap, _, _ := collectInto(t, fixtureEntries(t, "bluebook-small"), Options{})
+	want := map[string]string{}
+	for _, c := range APIVersions() {
+		want[c.Name] = c.APIVersion
+	}
+	if len(snap.CollectorRuns) != len(want) {
+		t.Fatalf("%d runs, want %d", len(snap.CollectorRuns), len(want))
+	}
+	for _, r := range snap.CollectorRuns {
+		if r.APIVersion != want[r.Name] || r.APIVersion == "" {
+			t.Errorf("%s: api_version %q, want %q", r.Name, r.APIVersion, want[r.Name])
+		}
+	}
+	for _, beta := range []string{"maa", "intune_rbac", "scope_tags", "devices"} {
+		if want[beta] != endpoints.Beta {
+			t.Errorf("%s should be beta (docs/permissions.md), is %q", beta, want[beta])
+		}
+	}
+}

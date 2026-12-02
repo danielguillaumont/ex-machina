@@ -113,7 +113,7 @@ jobs:
         run: go build -o "$RUNNER_TEMP/bin/exmachina$(go env GOEXE)" ./cmd/exmachina && echo "EXM=$RUNNER_TEMP/bin/exmachina$(go env GOEXE)" >> "$GITHUB_ENV"
 
       # 1. A clean run: no findings counted, reports and snapshot uploaded.
-      #    allow-public-repository: fixture data only, so the CI test keeps
+      #    allow-public-repo: fixture data only, so the CI test keeps
       #    working if this repository becomes public.
       - id: before
         uses: ./
@@ -124,7 +124,7 @@ jobs:
           upload-snapshot: "true"
           artifact-name: before-${{ matrix.os }}
           retention-days: "1"
-          allow-public-repository: "true"
+          allow-public-repo: "true"
       - name: Check the clean run
         shell: bash
         env:
@@ -149,7 +149,7 @@ jobs:
           previous-snapshot: ${{ runner.temp }}/previous.exm.db
           artifact-name: gated-${{ matrix.os }}
           retention-days: "1"
-          allow-public-repository: "true"
+          allow-public-repo: "true"
       - name: Check the gated run failed
         shell: bash
         env:
@@ -165,7 +165,7 @@ jobs:
         uses: ./
         with:
           exmachina-path: ${{ env.EXM }}
-          allow-public-repository: "true"
+          allow-public-repo: "true"
       - name: Check the missing-inputs run failed
         shell: bash
         env:

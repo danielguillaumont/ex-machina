@@ -7,6 +7,7 @@
 | Snapshot | `bluebook-agents.exm.db` |
 | Content hash | `93bd32a9cf798e599e6761fbfbb3f1572d9cba84cd608036abd9c94c66079235` |
 | Collected | 2026-12-01T00:00:00Z |
+| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users |
 | Fleet | 40 devices, 10 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |

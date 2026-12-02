@@ -11,6 +11,7 @@ import (
 
 	"github.com/danielguillaumont/ex-machina/internal/bluebook"
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
+	"github.com/danielguillaumont/ex-machina/internal/collect"
 	"github.com/danielguillaumont/ex-machina/internal/findings"
 	"github.com/danielguillaumont/ex-machina/internal/store"
 )
@@ -86,7 +87,8 @@ func nextWeek(t *testing.T) *Report {
 	an := findings.Analyze(snap, cat, findings.Options{Threshold: key.Threshold})
 	an.SnapshotHash, an.ToolVersion, an.AnalyzedAt = snap.Hash(), "v0.0.0-test", "2026-12-08T00:00:00Z"
 	return &Report{Analysis: an, Snapshot: Snapshot{Name: "bluebook-forged-key-next" + store.Extension, Hash: an.SnapshotHash,
-		CollectedAt: "2026-12-08T00:00:00Z", Source: "replay:fixtures/bluebook-forged-key", TenantID: tn.TenantID}}
+		CollectedAt: "2026-12-08T00:00:00Z", Source: "replay:fixtures/bluebook-forged-key", TenantID: tn.TenantID,
+		APIVersions: APIVersionsOf(collect.APIVersions())}}
 }
 
 func forgedDiff(t *testing.T) *Diff {

@@ -106,11 +106,11 @@ func TestActionScriptsTakeInputsFromEnv(t *testing.T) {
 func TestActionDefaults(t *testing.T) {
 	a := loadAction(t)
 	for name, want := range map[string]string{
-		"allow-public-repository": "false",
-		"upload-snapshot":         "false",
-		"fail-on":                 "none",
-		"fail-on-experimental":    "false",
-		"version":                 "latest",
+		"allow-public-repo":    "false",
+		"upload-snapshot":      "false",
+		"fail-on":              "none",
+		"fail-on-experimental": "false",
+		"version":              "latest",
 	} {
 		in, ok := a.Inputs[name]
 		if !ok {

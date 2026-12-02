@@ -12,6 +12,7 @@ import (
 
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
 	"github.com/danielguillaumont/ex-machina/internal/findings"
+	"github.com/danielguillaumont/ex-machina/internal/store"
 )
 
 // ReadOnlyFooter ends every report.
@@ -36,6 +37,61 @@ type Snapshot struct {
 	CollectedAt string `json:"collectedAt,omitempty"`
 	Source      string `json:"source,omitempty"`
 	TenantID    string `json:"tenantId,omitempty"`
+	// APIVersions is the Microsoft Graph API version each collector used,
+	// sorted by collector. Intune RBAC, scope tags, managed devices and
+	// MAA exist only in beta (docs/permissions.md).
+	APIVersions []APIVersion `json:"apiVersions,omitempty"`
+}
+
+// APIVersion is the Graph API version one collector used.
+type APIVersion struct {
+	Collector string `json:"collector"`
+	Version   string `json:"version"`
+}
+
+// APIVersionsOf lists the API versions of collector runs, sorted by
+// collector name.
+func APIVersionsOf(runs []store.CollectorRun) []APIVersion {
+	out := make([]APIVersion, 0, len(runs))
+	for _, r := range runs {
+		out = append(out, APIVersion{Collector: r.Name, Version: r.APIVersion})
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Collector < out[j].Collector })
+	return out
+}
+
+// APIVersionGroup is the collectors that used one API version.
+type APIVersionGroup struct {
+	Version    string
+	Collectors []string
+}
+
+// APIVersionGroups groups the snapshot's collectors by API version, beta
+// first, for report headers.
+func (s Snapshot) APIVersionGroups() []APIVersionGroup {
+	var out []APIVersionGroup
+	idx := map[string]int{}
+	for _, v := range s.APIVersions {
+		i, ok := idx[v.Version]
+		if !ok {
+			i = len(out)
+			idx[v.Version] = i
+			out = append(out, APIVersionGroup{Version: v.Version})
+		}
+		out[i].Collectors = append(out[i].Collectors, v.Collector)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Version < out[j].Version })
+	return out
+}
+
+// APIVersionSummary is APIVersionGroups as one line:
+// "beta: devices, maa; v1.0: apps, users".
+func (s Snapshot) APIVersionSummary() string {
+	var parts []string
+	for _, g := range s.APIVersionGroups() {
+		parts = append(parts, g.Version+": "+strings.Join(g.Collectors, ", "))
+	}
+	return strings.Join(parts, "; ")
 }
 
 // Report is what every renderer reads.
