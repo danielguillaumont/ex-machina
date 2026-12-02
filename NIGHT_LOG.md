@@ -37,6 +37,11 @@ bottom of "Log". The summary is kept current.
    - **#63's hang fix was incomplete.** The range cap still let `{MaxInt-1..MaxInt}` through, and that looped forever. Fixed properly now, with a 2,000,000-name budget per spec and fuzz targets that check real properties, not only that nothing panics.
    - #60, #62 and #59 got follow-up fixes. #61 checked out clean.
    - The blog and README now quote Stryker's own statement, with exact dates for both sources.
+
+   Round 4 re-checked the round-1 fixes on Session 2 and #66's new tests.
+   - Hedwig had another false negative. One malformed action entry made the whole device read fail, which hid a real wipe listed next to it. Fixed, along with 4 smaller gaps.
+   - Watch: an empty `canary_devices` list silently turned off the wipe-on-canary rule. Such lists are now refused.
+   - Caleb: two small identity fixes. #66: two weak tests strengthened.
 10. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
@@ -73,6 +78,10 @@ bottom of "Log". The summary is kept current.
 
   In the Stryker paragraph, I dropped the unsourced "One identity with Intune power was enough." Round 3 read both articles. The README, blog and threat model now quote Stryker's 8-K wording as BleepingComputer reported it ("no indication of ransomware or malware", 11 March 2026), date Security Affairs 17 March 2026, and give both device counts with their sources: about 80,000 from a source, and over 200,000 claimed by the attackers.
 - **#67 and #69 say "tests and fuzzing check" the allowlist.** That becomes true when #63 (the fuzz tests) merges, so keep the queue order: #63 before #67 and #69.
+- **Two behaviours to confirm (round 4).**
+  - Hedwig's heartbeat is strict: a read exactly at the deadline still raises H-003. I kept that because it fails loud, but "within" could reasonably include the deadline.
+  - Hedwig's agent events are not limited to the watch window, and the agent's device is not checked against the canary list. Both stay permissive, which alerts on more.
+  - In Caleb, the weekend is the calendar day of the decision. With an overnight shift, 01:00 on Saturday after a Friday-night shift counts as off-hours. The docs now say so. Tell me if a shift should belong to the day it started.
 - **Merge #70 first, for its references.** The Hedwig, Watch and Caleb PRs cite V2-002 to V2-005 in `docs/verify-list.md`. Those items exist only in #70.
 - **Caleb: new proposed settings (#76).** `weekend: [saturday, sunday]` moved from code into `caleb.yaml`, and work hours may now wrap past midnight. C-001 and C-004 now need 5 approvals, not 5 decisions. These are scoring choices, still `status: proposed`.
 - **Hedwig tuning (#78).** The heartbeat length and the poll interval are not set. They trade alert speed against Graph throttling. One choice is already made: a read that lands exactly on the deadline counts as silent, the stricter reading.
@@ -409,3 +418,21 @@ Three reviewers each read one Session 2 stack cold, with the code but not my rea
 - **#59:** a database error while reading the analysis hash was reported as "analysis changed". It is now reported as itself; a missing hash still counts as changed.
 - **#61:** confirmed correct and complete.
 - Process note: one commit on #60 was pushed before lint finished (a `cancelled` spelling). It was fixed in the next commit. Commits now go through a gate script that stops on the first failure.
+
+### E13. Fresh-eyes reviews, round 4 (done; fixes pushed to #66, #71 to #80)
+
+- **Hedwig (#78 to #80), 5 fixes, each with a test that fails without it.**
+  - A malformed `deviceActionResults` entry (Graph's zero time `0001-01-01`, no name, or a time that does not parse) made `ParseDevice` refuse the whole device. The poll became an error, so a real wipe next to it never alerted; only H-003 fired, an hour later, blaming the watcher. Malformed entries are now kept, and they alert.
+  - An action first seen as history (finished before the watch) that came back live, with the same name and start time, was silent. It now alerts.
+  - A `<Data>` name used twice overwrote the first value, which could drop the wipe payload. Both values are now kept.
+  - The agent dedup key now includes the computer and the time. Record IDs repeat across computers, and after a log clear, which is what a reset does.
+  - An empty canary list, and two canaries with the same name, are refused.
+- **Watch (#71 to #75), 3 fixes.**
+  - An empty, null or padded params list was accepted, so EXM-W-006 (wipe on a canary) never fired, while the exports refused the same list. Such lists are now refused, along with invisible characters.
+  - The `exm_` prefix is reserved, so a list name cannot shadow a KQL column the export adds.
+  - The Sigma export now uses a field's Sigma name only when it equals that field's *verified* Log Analytics column. Before, any mapped name was used, verified or not. No exported rule changes today.
+- **Caleb (#76, #77), 2 fixes.** Request IDs that differ only in case now count as duplicates. Names not in Unicode NFC form are refused, so `José` cannot appear twice (precomposed and decomposed) and slip past the self-approval check. This uses `golang.org/x/text`, which was already in the module graph; it moved from indirect to direct.
+- **#66 coverage tests.** The reviewer ran 15 mutants, and the new tests killed 14; 10 of those 14 survived the old tests.
+  - The survivor showed that `TestSleepContextStopsOnCancel` canceled only *before* the call. It now also cancels during the wait, and kills that mutant (checked with a test overlay).
+  - `TestAdderVia` could pass while checking nothing. It now fails if either expected adder is missing.
+- The gate script caught a lint issue before commit this round, as intended.
