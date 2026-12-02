@@ -1,0 +1,40 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/users?$select=id,userPrincipalName,displayName,accountEnabled,userType,onPremisesSyncEnabled\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "accountEnabled": true,
+            "displayName": "Ana Approver",
+            "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "ana@agents.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Ben Approver",
+            "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "ben@agents.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "@odata.type": "#microsoft.graph.agentUser",
+            "accountEnabled": true,
+            "displayName": "Ivy Agent-User",
+            "id": "faa590e2-6823-532d-ae10-f7c5e950dbce",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "ivy@agents.bluebook.test",
+            "userType": "Member"
+          }
+        ]
+      }
+    }
+  }
+]

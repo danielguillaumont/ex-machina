@@ -1,0 +1,125 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/f79c0e1a-d7a6-5eae-9133-c9afe104c8af/appRoleAssignedTo?$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "appRoleId": "4094e961-935f-5413-95a6-8fe910ab615c",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "d06155e1-ff2e-5b49-9d84-d79d45f58022",
+            "principalDisplayName": "BlueBook MCP Automation",
+            "principalId": "cafb5a11-5710-5e99-9806-e9a8794321a9",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
+            "appRoleId": "f51a4d0f-39f4-57db-be86-3e7410c0b05f",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "38d13c55-de94-5b11-a821-dcd6d2ff1b5e",
+            "principalDisplayName": "BlueBook Fleet Agent",
+            "principalId": "31bd0575-8820-56cf-9473-2659b92a3d74",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
+            "appRoleId": "a3b70fa7-6abd-5923-951b-e58c9e8bfbfd",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "5c93bb78-2b63-5db2-b512-8b1a26c98c34",
+            "principalDisplayName": "BlueBook Docs Agent",
+            "principalId": "95f57784-fd61-5123-9bd7-c5d608d6ba68",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
+            "appRoleId": "4094e961-935f-5413-95a6-8fe910ab615c",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "b9868181-02e1-533c-ab46-bfd0d3bfcd89",
+            "principalDisplayName": "BlueBook Copilot Connector",
+            "principalId": "7fd167d7-f5e7-5b69-a0e3-6588a38ef151",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
+            "appRoleId": "a3b70fa7-6abd-5923-951b-e58c9e8bfbfd",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "e41946dd-8933-56c2-a2ec-9062ba9d3b4a",
+            "principalDisplayName": "BlueBook Copilot Reports",
+            "principalId": "61ce30b7-d4c0-568a-9cc3-3250b9b67a33",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
+            "appRoleId": "fa62afc6-9bd7-50a0-9056-b7d8614c802a",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "bc69b840-8979-5be4-96af-1f1e428ba822",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "0fd833eb-369d-545e-9741-50d7ef35ac36",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
+            "appRoleId": "8430926b-1185-519f-8a47-dd1ba6e5446e",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "4ba27eee-3ff7-55ad-8d07-6dcfe4a14921",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "0fd833eb-369d-545e-9741-50d7ef35ac36",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
+            "appRoleId": "bf6f2c72-dade-5875-9f00-891d6bb7e85b",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "e6534040-0f1a-5948-aeb5-720ed614695c",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "0fd833eb-369d-545e-9741-50d7ef35ac36",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
+            "appRoleId": "217d5839-8a14-58f1-a3b9-085918d3b28e",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "8111a53d-f795-5a8b-82be-6f023692fdd3",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "0fd833eb-369d-545e-9741-50d7ef35ac36",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
+            "appRoleId": "a3b70fa7-6abd-5923-951b-e58c9e8bfbfd",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "bc2db50e-9e9b-5a7b-a862-9f9c5af661c3",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "0fd833eb-369d-545e-9741-50d7ef35ac36",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
+            "appRoleId": "f81b1783-0165-53a5-ae36-692c5e79d0b6",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "12b80fa4-8b5e-5b76-b46d-54ec80387812",
+            "principalDisplayName": "exmachina-reader",
+            "principalId": "0fd833eb-369d-545e-9741-50d7ef35ac36",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          }
+        ]
+      }
+    }
+  }
+]

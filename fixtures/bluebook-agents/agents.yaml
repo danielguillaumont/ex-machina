@@ -1,0 +1,5 @@
+# Generated from tenant.yaml by `exmachina fixtures generate`. Do not edit.
+version: 1
+agents:
+    - app_id: b768cb8f-639a-585d-92b4-2dc3a38cab0c
+      note: Intune MCP server for the service desk

@@ -1,0 +1,148 @@
+# bluebook-agents: AI agents and agent automation that can destroy devices
+# (EXM-R-007, experimental). 40 devices, 10 personal. Threshold 10% = 4
+# devices.
+#
+# Planted (BUILD_PLAN.md §1.14):
+#   - BlueBook MCP Automation: an MCP-style automation app with Intune write
+#     permissions (PrivilegedOperations.All: wipe and retire on every
+#     device). Entra Agent ID does not mark it; the tenant owner declares it
+#     in agents.yaml. It is also excluded from the wipe policy.
+#   - BlueBook Fleet Agent: a Microsoft Entra agent identity (documented:
+#     @odata.type agentIdentity, servicePrincipalType ServiceIdentity) with
+#     DeviceManagementManagedDevices.ReadWrite.All: delete on every device.
+#   - ivy: a Microsoft Entra agent user in the Ops-Agents admin group, whose
+#     Intune role can retire the 10 kiosks (AG-0001..0010).
+#   - Negative cases, no EXM-R-007:
+#       BlueBook Docs Agent, a documented agent identity with no device
+#       permission;
+#       BlueBook Copilot Connector, an ordinary app with wipe and retire
+#       (agent-like only by name, so not an agent without a heuristic);
+#       BlueBook Copilot Reports, an ordinary app that only reads.
+#   - MAA covers wipe only. Its approvers are a role-assignable group of
+#     two users with FIDO2 keys.
+#
+# Device layout:
+#   AG-0001..0030  company, Windows; AG-0001..0010 are kiosks (Kiosk-Scope)
+#   AG-0031..0040  personal, iOS
+#
+# All names, IDs and domains are fictional.
+
+name: bluebook-agents
+domain: agents.bluebook.test
+page_size: 25
+pim: true
+
+token:
+  principal: exmachina-reader
+  app_only: true
+  permissions:
+    - Directory.Read.All
+    - Application.Read.All
+    - RoleManagement.Read.Directory
+    - DeviceManagementRBAC.Read.All
+    - DeviceManagementManagedDevices.Read.All
+    - AuditLog.Read.All
+
+auth_methods:
+  - { users: [ana, ben], methods: [fido2SecurityKey] }
+
+users:
+  - { key: ana, name: Ana Approver }
+  - { key: ben, name: Ben Approver }
+  - { key: ivy, name: Ivy Agent-User, agent_user: true }
+
+groups:
+  - key: wipe-approvers
+    name: Wipe-Approvers
+    members: [ana, ben]
+    role_assignable: true
+  # Intune admin group. Role-assignable, so only owners and privileged
+  # roles can change its membership.
+  - key: ops-agents
+    name: Ops-Agents
+    members: [ivy]
+    role_assignable: true
+  - key: kiosk-scope
+    name: Kiosk-Scope
+    devices: ["AG-{0001..0010}"]
+
+apps:
+  - key: graph
+    name: Microsoft Graph
+    app_id: 00000003-0000-0000-c000-000000000000
+    app_roles:
+      - Directory.Read.All
+      - Application.Read.All
+      - RoleManagement.Read.Directory
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+      - AuditLog.Read.All
+      - DeviceManagementManagedDevices.PrivilegedOperations.All
+      - DeviceManagementManagedDevices.ReadWrite.All
+  - key: mcp
+    name: BlueBook MCP Automation
+    registration: true
+    permissions: [DeviceManagementManagedDevices.PrivilegedOperations.All]
+    key_credentials: 1
+  - key: fleet-agent
+    name: BlueBook Fleet Agent
+    type: ServiceIdentity
+    odata_type: "#microsoft.graph.agentIdentity"
+    permissions: [DeviceManagementManagedDevices.ReadWrite.All]
+  - key: docs-agent
+    name: BlueBook Docs Agent
+    type: ServiceIdentity
+    odata_type: "#microsoft.graph.agentIdentity"
+    permissions: [DeviceManagementManagedDevices.Read.All]
+  - key: copilot
+    name: BlueBook Copilot Connector
+    registration: true
+    permissions: [DeviceManagementManagedDevices.PrivilegedOperations.All]
+    password_credentials: 1
+  - key: copilot-reports
+    name: BlueBook Copilot Reports
+    registration: true
+    permissions: [DeviceManagementManagedDevices.Read.All]
+    password_credentials: 1
+  - key: exmachina-reader
+    name: exmachina-reader
+    registration: true
+    permissions:
+      - Directory.Read.All
+      - Application.Read.All
+      - RoleManagement.Read.Directory
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+      - AuditLog.Read.All
+    key_credentials: 1
+
+# Intune resource action strings are community-sourced (V-008).
+intune_roles:
+  - key: kiosk-retire
+    name: BlueBook Kiosk Retire
+    actions:
+      - Microsoft.Intune_RemoteTasks_Retire
+      - Microsoft.Intune_ManagedDevices_Read
+      - Microsoft.Intune_Organization_Read
+
+intune_assignments:
+  - { key: kiosk, name: Kiosk retire - Ops-Agents, role: kiosk-retire, members: [ops-agents], scope_groups: [kiosk-scope] }
+
+scope_tags:
+  - { key: default, id: "0", name: Default, builtin: true }
+
+devices:
+  - { names: "AG-{0001..0030}", owner: company, os: Windows, tags: [default] }
+  - { names: "AG-{0031..0040}", owner: personal, os: iOS, tags: [default], enrollment: userEnrollment }
+
+# operationApprovalPolicyType values (Graph beta).
+maa_policies:
+  - { key: wipe, name: Wipe needs approval, type: deviceWipe, approvers: [wipe-approvers] }
+
+# Exclusions are not in Graph; they render to maa-exclusions.yaml (V-017).
+maa_exclusions:
+  - { policy: wipe, app: mcp }
+
+# Agents that Entra Agent ID does not mark; they render to agents.yaml.
+agents:
+  - { principal: mcp, note: Intune MCP server for the service desk }

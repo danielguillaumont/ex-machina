@@ -1,0 +1,77 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications?$select=id,appId,displayName,keyCredentials,passwordCredentials\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "appId": "b768cb8f-639a-585d-92b4-2dc3a38cab0c",
+            "displayName": "BlueBook MCP Automation",
+            "id": "9d7bf77a-0774-52e4-8902-d323fc30b3f5",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": []
+          },
+          {
+            "appId": "9c71ce69-fd93-5b7b-b8bc-ca21c0298abc",
+            "displayName": "BlueBook Copilot Connector",
+            "id": "1b5e5b63-3675-5818-aa2c-5ce1d4713aaa",
+            "keyCredentials": [],
+            "passwordCredentials": [
+              {
+                "displayName": "secret 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "hint": "abc",
+                "keyId": "d1e16273-237e-580c-8238-1ddc8975a2df",
+                "startDateTime": "2026-01-01T00:00:00Z"
+              }
+            ]
+          },
+          {
+            "appId": "0a7ce220-3184-544d-8c6f-2a2f91052315",
+            "displayName": "BlueBook Copilot Reports",
+            "id": "f3cabd72-1220-5417-af89-67f6a5edd2d8",
+            "keyCredentials": [],
+            "passwordCredentials": [
+              {
+                "displayName": "secret 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "hint": "abc",
+                "keyId": "d1e16273-237e-580c-8238-1ddc8975a2df",
+                "startDateTime": "2026-01-01T00:00:00Z"
+              }
+            ]
+          },
+          {
+            "appId": "62e3faf3-7686-5292-bfdd-9a29df3b7b17",
+            "displayName": "exmachina-reader",
+            "id": "e5b72f71-d5bc-52a1-bd91-e8247f01aa7d",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": []
+          }
+        ]
+      }
+    }
+  }
+]

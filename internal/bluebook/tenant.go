@@ -41,6 +41,8 @@ type Tenant struct {
 	MAAPolicies []*MAAPolicy
 	// MAAExclusions pairs a policy with an excluded app, in spec order.
 	MAAExclusions []MAAExclusion
+	// Agents are the declared agents, in spec order.
+	Agents []DeclaredAgent
 
 	refs    map[string]ref // key -> object
 	devices map[string]*Device
@@ -132,6 +134,14 @@ type MAAExclusion struct {
 	App    *App
 }
 
+// DeclaredAgent is a resolved agents.yaml entry: exactly one of User and
+// App is set.
+type DeclaredAgent struct {
+	User *User
+	App  *App
+	Note string
+}
+
 // MAAPolicy is a resolved MAA policy.
 type MAAPolicy struct {
 	Key, ID, Name, Type, Platform string
@@ -158,7 +168,7 @@ func Resolve(s *Spec) (*Tenant, error) {
 		roles: map[string]*EntraRole{}, iroles: map[string]*IntuneRole{}, policy: map[string]*MAAPolicy{},
 	}
 	steps := []func() error{t.users, t.groupsShell, t.apps, t.scopeTags, t.devicesAll, t.groupsFill,
-		t.entraRoles, t.intuneRoles, t.maa}
+		t.entraRoles, t.intuneRoles, t.maa, t.agents}
 	for _, step := range steps {
 		if err := step(); err != nil {
 			return nil, err
@@ -550,6 +560,22 @@ func (t *Tenant) maa() error {
 			return fmt.Errorf("bluebook: MAA exclusion %+v names an unknown policy or app", x)
 		}
 		t.MAAExclusions = append(t.MAAExclusions, MAAExclusion{Policy: p, App: a})
+	}
+	return nil
+}
+
+func (t *Tenant) agents() error {
+	for _, as := range t.Spec.Agents {
+		d := DeclaredAgent{App: t.appByKey(as.Principal), Note: as.Note}
+		for _, u := range t.Users {
+			if u.Key == as.Principal {
+				d.User = u
+			}
+		}
+		if (d.User == nil) == (d.App == nil) {
+			return fmt.Errorf("bluebook: agent %q is not a user or app key", as.Principal)
+		}
+		t.Agents = append(t.Agents, d)
 	}
 	return nil
 }

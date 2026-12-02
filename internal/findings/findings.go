@@ -84,15 +84,16 @@ type Options struct {
 }
 
 // Reach derives the EXM-R findings from a snapshot and its Reach result
-// (docs/findings/EXM-R-*.md). EXM-R-007 arrives with agent identities (M8).
+// (docs/findings/EXM-R-*.md).
 func Reach(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog, opts Options) []Finding {
-	d := &deriver{snap: snap, res: res, cat: cat, opts: opts, names: names(snap)}
+	d := &deriver{snap: snap, res: res, cat: cat, opts: opts, names: names(snap), agents: model.AgentSources(snap)}
 	for _, p := range res.Principals {
 		d.unprotected(p)
 		d.appOnly(p)
 		d.escalation(p)
 		d.personal(p)
 		d.standingAdmin(p)
+		d.agent(p)
 	}
 	d.broadScope()
 	d.tokenWrite()
@@ -122,7 +123,10 @@ type deriver struct {
 	cat   *catalog.Catalog
 	opts  Options
 	names map[string]string
-	out   []Finding
+	// agents maps agent principals to model.AgentSourceDocumented or
+	// model.AgentSourceDeclared.
+	agents map[string]string
+	out    []Finding
 }
 
 func (d *deriver) add(id string, f Finding) {

@@ -139,6 +139,15 @@ func (t *Tenant) Snapshot() *store.Snapshot {
 	for _, x := range t.MAAExclusions {
 		s.MAAExclusions = append(s.MAAExclusions, store.MAAExclusion{PolicyID: x.Policy.ID, AppID: x.App.AppID, Source: "file:" + ExclusionsFile})
 	}
+	for _, a := range t.Agents {
+		id := ""
+		if a.App != nil {
+			id = a.App.SPID
+		} else {
+			id = a.User.ID
+		}
+		s.AgentDeclarations = append(s.AgentDeclarations, store.AgentDeclaration{PrincipalID: id, Source: "file:" + AgentsFile})
+	}
 	for _, am := range t.Spec.AuthMethods {
 		keys, _ := expandAll(am.Users) // validated by Entries
 		for _, k := range keys {

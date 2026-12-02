@@ -127,3 +127,46 @@ func TestCollectExclusionsErrors(t *testing.T) {
 		t.Errorf("analyze after failed exclusions: exit %d, stderr %q", code, stderr)
 	}
 }
+
+// TestCollectAgentsFile: --agents declares agents (EXM-R-007); a bad file or
+// an entry that matches nobody is a usage error, and the snapshot stays
+// unsealed.
+func TestCollectAgentsFile(t *testing.T) {
+	dir := t.TempDir()
+	bad := filepath.Join(dir, "bad.yaml")
+	if err := os.WriteFile(bad, []byte("version: 1\nagents:\n  - {name: bot}\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, _, stderr := runCLI(t, "collect", "--replay", smallFixture, "--agents", bad, "--out", filepath.Join(dir, "a.exm.db"))
+	if code != exitUsage || !strings.Contains(stderr, "agents") {
+		t.Errorf("bad file: exit %d, stderr %q", code, stderr)
+	}
+
+	unknown := filepath.Join(dir, "unknown.yaml")
+	if err := os.WriteFile(unknown, []byte("version: 1\nagents:\n  - {upn: nobody@bluebook.test}\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	out := filepath.Join(dir, "b.exm.db")
+	code, _, stderr = runCLI(t, "collect", "--replay", smallFixture, "--agents", unknown, "--out", out)
+	if code != exitUsage || !strings.Contains(stderr, "upn nobody@bluebook.test") {
+		t.Errorf("unknown agent: exit %d, stderr %q", code, stderr)
+	}
+	if code, _, stderr := runCLI(t, "analyze", out); code != exitUsage || !strings.Contains(stderr, "not sealed") {
+		t.Errorf("analyze after failed agents: exit %d, stderr %q", code, stderr)
+	}
+
+	// Declaring a bluebook-small user makes no agent finding appear unless
+	// they hold a destructive capability; nathan does.
+	nathan := filepath.Join(dir, "nathan.yaml")
+	if err := os.WriteFile(nathan, []byte("version: 1\nagents:\n  - {upn: nathan@bluebook.test}\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	out = filepath.Join(dir, "c.exm.db")
+	if code, _, stderr := runCLI(t, "collect", "--replay", smallFixture, "--agents", nathan, "--out", out); code != exitOK {
+		t.Fatalf("collect: exit %d, stderr %q", code, stderr)
+	}
+	code, stdout, _ := runCLI(t, "report", out, "--format", "md")
+	if code != exitOK || !strings.Contains(stdout, "nathan@bluebook.test is declared as an agent in agents.yaml and can wipe") {
+		t.Errorf("declared agent: exit %d, report has no EXM-R-007 for nathan", code)
+	}
+}

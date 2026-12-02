@@ -1,0 +1,42 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups?$select=id,displayName,isAssignableToRole,securityEnabled,mailEnabled,groupTypes,membershipRule\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "displayName": "Wipe-Approvers",
+            "groupTypes": [],
+            "id": "ea81a225-d169-5bf2-8373-a1d55c63bcdd",
+            "isAssignableToRole": true,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Ops-Agents",
+            "groupTypes": [],
+            "id": "5767d1d4-7f9e-56c4-8049-47380eb59c9d",
+            "isAssignableToRole": true,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Kiosk-Scope",
+            "groupTypes": [],
+            "id": "b6701c08-f80b-5d1a-bf1a-b5ee5e6c3e7c",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          }
+        ]
+      }
+    }
+  }
+]

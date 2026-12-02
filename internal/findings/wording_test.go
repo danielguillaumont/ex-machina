@@ -24,6 +24,7 @@ const maxExamples = 3
 // first maxExamples, so every wording the owner approved is reviewable.
 var variants = map[string][]string{
 	"EXM-R-001": {"Excluded from approval:"},
+	"EXM-R-007": {"is a Microsoft Entra agent user"},
 }
 
 // TestFindingsWording keeps docs/findings-wording.md, the review copy of
@@ -134,7 +135,8 @@ Do not edit it by hand. Change the catalog or ` + "`internal/findings`" + `, the
 
 CI fails when this file is out of date. Each finding shows up to
 ` + fmt.Sprint(maxExamples) + ` example details from different fixtures, plus one example of
-each special wording, such as the excluded-app form of EXM-R-001.
+each special wording, such as the excluded-app form of EXM-R-001 and the
+agent-user form of EXM-R-007.
 Tenant-wide findings have no principal.
 `)
 	section := ""

@@ -11,7 +11,8 @@ go test ./internal/findings -run TestFindingsWording -update
 
 CI fails when this file is out of date. Each finding shows up to
 3 example details from different fixtures, plus one example of
-each special wording, such as the excluded-app form of EXM-R-001.
+each special wording, such as the excluded-app form of EXM-R-001 and the
+agent-user form of EXM-R-007.
 Tenant-wide findings have no principal.
 
 ## Reach
@@ -21,19 +22,19 @@ Tenant-wide findings have no principal.
 - **Title:** Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection
 - **Severity:** critical
 - **Details:**
+  - (bluebook-agents) BlueBook Copilot Connector can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
   - (bluebook-forged-key) BlueBook Autopatch can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
   - (bluebook-scoped) exmachina-reader can retire 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.
-  - (bluebook-small) BlueBook Autopatch can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.
-  - (bluebook-forged-key) Excluded from approval: BlueBook Autopatch can wipe 100 devices (10 personal) with no second approver, because MAA policy "Wipe needs approval" lists it as an exclusion.
+  - (bluebook-agents) Excluded from approval: BlueBook MCP Automation can wipe 40 devices (10 personal) with no second approver, because MAA policy "Wipe needs approval" lists it as an exclusion.
 
 ### EXM-R-002
 
 - **Title:** App-only identity holds a destructive capability (no human sign-in needed)
 - **Severity:** high
 - **Details:**
+  - (bluebook-agents) BlueBook Copilot Connector is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.
   - (bluebook-forged-key) BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 100 devices (10 personal) without signing in.
   - (bluebook-scoped) exmachina-reader is an app-only identity. Anyone holding its credentials can retire 120 devices (20 personal) without signing in.
-  - (bluebook-small) BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 300 devices (20 personal) without signing in.
 
 ### EXM-R-003
 
@@ -49,9 +50,9 @@ Tenant-wide findings have no principal.
 - **Title:** Personal devices fall inside a destructive blast radius
 - **Severity:** high
 - **Details:**
+  - (bluebook-agents) BlueBook Copilot Connector can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees' own data.
   - (bluebook-forged-key) BlueBook Autopatch can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees' own data.
   - (bluebook-scoped) exmachina-reader can wipe, retire or delete 20 personal devices (of 120 devices in reach). Personal devices hold employees' own data.
-  - (bluebook-small) BlueBook Autopatch can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees' own data.
 
 ### EXM-R-005
 
@@ -76,7 +77,11 @@ Tenant-wide findings have no principal.
 - **Title:** Agent-like identity holds a destructive capability (experimental, labelled)
 - **Severity:** medium
 - **Experimental:** yes
-- **Details:** not raised by any fixture yet.
+- **Details:**
+  - (bluebook-agents) BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers delete.
+  - (bluebook-agents) BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers retire.
+  - (bluebook-agents) BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100.0%), 10 of them personal. No second approver is needed, because MAA policy "Wipe needs approval" lists it as an exclusion.
+  - (bluebook-agents) ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25.0%), 0 of them personal. No Multi Admin Approval policy covers retire.
 
 ### EXM-R-008
 
@@ -92,15 +97,16 @@ Tenant-wide findings have no principal.
 - **Title:** No MAA policy covers device wipe / retire / delete
 - **Severity:** high
 - **Details:**
-  - (bluebook-forged-key) No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval.
+  - (bluebook-agents) No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval.
   - (bluebook-small) No Multi Admin Approval access policy covers delete. 3 principals can delete devices without a second administrator's approval.
-  - (bluebook-forged-key) No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval.
+  - (bluebook-agents) No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval.
 
 ### EXM-F-002
 
 - **Title:** No MAA policy covers scripts
 - **Severity:** high
 - **Details:**
+  - (bluebook-agents) No Multi Admin Approval access policy covers scripts. 2 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
   - (bluebook-scoped) No Multi Admin Approval access policy covers scripts. 1 principal can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
   - (bluebook-small) No Multi Admin Approval access policy covers scripts. 4 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
 
@@ -109,7 +115,7 @@ Tenant-wide findings have no principal.
 - **Title:** No MAA policy covers apps
 - **Severity:** high
 - **Details:**
-  - (bluebook-scoped) No Multi Admin Approval access policy covers deploy_app. 0 principals can deploy apps without a second administrator's approval.
+  - (bluebook-agents) No Multi Admin Approval access policy covers deploy_app. 0 principals can deploy apps without a second administrator's approval.
   - (bluebook-small) No Multi Admin Approval access policy covers deploy_app. 3 principals can deploy apps without a second administrator's approval.
 
 ### EXM-F-004
@@ -117,8 +123,8 @@ Tenant-wide findings have no principal.
 - **Title:** No MAA policy covers Intune RBAC role changes
 - **Severity:** high
 - **Details:**
+  - (bluebook-agents) No Multi Admin Approval access policy covers change_rbac. 0 principals can change Intune roles and role assignments without a second administrator's approval.
   - (bluebook-forged-key) No Multi Admin Approval access policy covers change_rbac. 1 principal can change Intune roles and role assignments without a second administrator's approval.
-  - (bluebook-scoped) No Multi Admin Approval access policy covers change_rbac. 0 principals can change Intune roles and role assignments without a second administrator's approval.
   - (bluebook-small) No Multi Admin Approval access policy covers change_rbac. 3 principals can change Intune roles and role assignments without a second administrator's approval.
 
 ### EXM-F-005
@@ -133,6 +139,7 @@ Tenant-wide findings have no principal.
 - **Title:** MAA policy has exclusions (list each excluded object and what it bypasses)
 - **Severity:** high
 - **Details:**
+  - (bluebook-agents) BlueBook MCP Automation is excluded from the access policy Wipe needs approval, so its app-only calls bypass approval for wipe. It can wipe 40 devices (10 personal) app-only with no approval.
   - (bluebook-forged-key) BlueBook Autopatch is excluded from the access policy Wipe needs approval, so its app-only calls bypass approval for wipe. It can wipe 100 devices (10 personal) app-only with no approval.
 
 ### EXM-F-007

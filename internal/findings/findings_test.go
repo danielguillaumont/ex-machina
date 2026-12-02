@@ -241,3 +241,31 @@ func TestVerbAndPolicyList(t *testing.T) {
 		t.Errorf("three policies: %s", got)
 	}
 }
+
+// TestAgentFindingWording covers the EXM-R-007 forms no fixture raises: an
+// MAA policy that covers the agent, and a documented marker that wins over
+// a declaration.
+func TestAgentFindingWording(t *testing.T) {
+	snap := fixtureSnapshot(t, filepath.Join(fixturesRoot, "bluebook-agents"))
+	snap.MAAExclusions = nil
+	var fleetAgent string
+	for _, sp := range snap.ServicePrincipals {
+		if sp.DisplayName == "BlueBook Fleet Agent" {
+			fleetAgent = sp.ID
+		}
+	}
+	snap.AgentDeclarations = append(snap.AgentDeclarations, store.AgentDeclaration{PrincipalID: fleetAgent, Source: "file:agents.yaml"})
+	fs := derive(t, snap, 10)
+
+	mcp := find(fs, ReachAgent, "BlueBook MCP Automation", "wipe")
+	if mcp == nil || !strings.HasSuffix(mcp.Detail, `A second admin must approve each wipe (MAA "Wipe needs approval").`) {
+		t.Errorf("covered agent: %+v", mcp)
+	}
+	if !mcp.Experimental {
+		t.Error("EXM-R-007 must be marked experimental")
+	}
+	fa := find(fs, ReachAgent, "BlueBook Fleet Agent", "delete")
+	if fa == nil || !strings.Contains(fa.Detail, "is a Microsoft Entra agent identity") {
+		t.Errorf("documented and declared agent: %+v", fa)
+	}
+}

@@ -22,7 +22,7 @@ import (
 )
 
 func newCollectCmd(opts *globalOptions) *cobra.Command {
-	var out, replay, exclusions string
+	var out, replay, exclusions, agents string
 	cmd := &cobra.Command{
 		Use:   "collect",
 		Short: "Collect a read-only snapshot of Entra and Intune into a .exm.db file",
@@ -36,6 +36,11 @@ Multi Admin Approval exclusions are not in Microsoft Graph. List them in a
 file and pass it with --maa-exclusions (format: docs/permissions.md). With
 --replay, maa-exclusions.yaml in the fixture directory is used by default.
 
+Agent identities that Microsoft Entra Agent ID does not mark, such as an MCP
+server's service principal, can be listed in a file passed with --agents
+(format: docs/permissions.md). With --replay, agents.yaml in the fixture
+directory is used by default.
+
 Exit code 3 means some collectors failed; the snapshot says which.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
@@ -46,7 +51,7 @@ Exit code 3 means some collectors failed; the snapshot says which.`,
 			if err != nil {
 				return err
 			}
-			if err := src.loadExclusions(exclusions, replay); err != nil {
+			if err := src.loadFiles(exclusions, agents, replay); err != nil {
 				return withCode(exitUsage, err)
 			}
 			return runCollect(cmd.Context(), opts, src, out)
@@ -55,6 +60,7 @@ Exit code 3 means some collectors failed; the snapshot says which.`,
 	cmd.Flags().StringVar(&out, "out", "tenant.exm.db", "snapshot path (must end in .exm.db; never overwritten)")
 	cmd.Flags().StringVar(&replay, "replay", "", "collect from a fixture directory instead of the network")
 	cmd.Flags().StringVar(&exclusions, "maa-exclusions", "", "YAML file listing apps excluded from MAA access policies")
+	cmd.Flags().StringVar(&agents, "agents", "", "YAML file listing identities that are AI agents (EXM-R-007)")
 	return cmd
 }
 
@@ -66,6 +72,81 @@ type source struct {
 
 	exclusions     *collect.Exclusions // nil when no file was given
 	exclusionsFrom string              // "file:<name>"
+
+	agents     *collect.Agents // nil when no file was given
+	agentsFrom string          // "file:<name>"
+}
+
+// resolveFiles matches the user-supplied files to collected objects and
+// stores the result. Exclusions name policies and agents name principals,
+// so both are resolved after collection. On error the snapshot stays
+// unsealed and analyze refuses it.
+func resolveFiles(ctx context.Context, src *source, st *store.Store) error {
+	if src.exclusions == nil && src.agents == nil {
+		return nil
+	}
+	snap, err := st.Load(ctx)
+	if err != nil {
+		return err
+	}
+	var recs []any
+	if src.exclusions != nil {
+		xs, err := src.exclusions.Resolve(snap.MAAPolicies, src.exclusionsFrom)
+		if err != nil {
+			return withCode(exitUsage, err)
+		}
+		for _, x := range xs {
+			recs = append(recs, x)
+		}
+	}
+	if src.agents != nil {
+		as, err := src.agents.Resolve(snap, src.agentsFrom)
+		if err != nil {
+			return withCode(exitUsage, err)
+		}
+		for _, a := range as {
+			recs = append(recs, a)
+		}
+	}
+	for _, r := range recs {
+		if err := st.Insert(ctx, r); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// loadFiles reads the user-supplied files that Graph cannot provide: MAA
+// exclusions and declared agents.
+func (s *source) loadFiles(exclusions, agents, replay string) error {
+	if err := s.loadExclusions(exclusions, replay); err != nil {
+		return err
+	}
+	return s.loadAgents(agents, replay)
+}
+
+// loadAgents reads the agents file: path if set, otherwise agents.yaml in
+// the replay directory if it exists.
+func (s *source) loadAgents(path, replay string) error {
+	if path == "" && replay != "" {
+		p := filepath.Join(replay, collect.AgentsFile)
+		if _, err := os.Stat(p); err == nil {
+			path = p
+		}
+	}
+	if path == "" {
+		return nil
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return fmt.Errorf("agents: %w", err)
+	}
+	a, err := collect.ParseAgents(raw)
+	if err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	s.agents, s.agentsFrom = a, "file:"+filepath.Base(path)
+	return nil
 }
 
 // loadExclusions reads the MAA exclusions file: path if set, otherwise
@@ -196,22 +277,8 @@ func collectInto(ctx context.Context, opts *globalOptions, src *source, st *stor
 	if err != nil {
 		return nil, "", fmt.Errorf("collect: %w", err)
 	}
-	if src.exclusions != nil {
-		// Exclusions name policies, so they are resolved after collection.
-		// On error the snapshot stays unsealed and analyze refuses it.
-		snap, err := st.Load(ctx)
-		if err != nil {
-			return nil, "", err
-		}
-		recs, err := src.exclusions.Resolve(snap.MAAPolicies, src.exclusionsFrom)
-		if err != nil {
-			return nil, "", withCode(exitUsage, err)
-		}
-		for _, r := range recs {
-			if err := st.Insert(ctx, r); err != nil {
-				return nil, "", err
-			}
-		}
+	if err := resolveFiles(ctx, src, st); err != nil {
+		return nil, "", err
 	}
 	hash, err := st.Seal(ctx)
 	if err != nil {

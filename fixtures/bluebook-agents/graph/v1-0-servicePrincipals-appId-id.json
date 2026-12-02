@@ -1,0 +1,90 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals(appId='00000003-0000-0000-c000-000000000000')?$select=id,appId,displayName,appRoles"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "appId": "00000003-0000-0000-c000-000000000000",
+        "appRoles": [
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "Directory.Read.All",
+            "id": "fa62afc6-9bd7-50a0-9056-b7d8614c802a",
+            "isEnabled": true,
+            "value": "Directory.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "Application.Read.All",
+            "id": "8430926b-1185-519f-8a47-dd1ba6e5446e",
+            "isEnabled": true,
+            "value": "Application.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "RoleManagement.Read.Directory",
+            "id": "bf6f2c72-dade-5875-9f00-891d6bb7e85b",
+            "isEnabled": true,
+            "value": "RoleManagement.Read.Directory"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementRBAC.Read.All",
+            "id": "217d5839-8a14-58f1-a3b9-085918d3b28e",
+            "isEnabled": true,
+            "value": "DeviceManagementRBAC.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementManagedDevices.Read.All",
+            "id": "a3b70fa7-6abd-5923-951b-e58c9e8bfbfd",
+            "isEnabled": true,
+            "value": "DeviceManagementManagedDevices.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "AuditLog.Read.All",
+            "id": "f81b1783-0165-53a5-ae36-692c5e79d0b6",
+            "isEnabled": true,
+            "value": "AuditLog.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementManagedDevices.PrivilegedOperations.All",
+            "id": "4094e961-935f-5413-95a6-8fe910ab615c",
+            "isEnabled": true,
+            "value": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementManagedDevices.ReadWrite.All",
+            "id": "f51a4d0f-39f4-57db-be86-3e7410c0b05f",
+            "isEnabled": true,
+            "value": "DeviceManagementManagedDevices.ReadWrite.All"
+          }
+        ],
+        "displayName": "Microsoft Graph",
+        "id": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+      }
+    }
+  }
+]

@@ -17,6 +17,11 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- EXM-R-007 (experimental): an agent identity can wipe, retire or delete devices.
+  - Agents come only from Microsoft Entra Agent ID markers (agent identities and agent users) or a user-supplied `agents.yaml`. Names are never used.
+  - The details say which source applies and whether MAA covers the action.
+- `collect --agents <file>` and `stryker-test --agents <file>` read `agents.yaml` (format in docs/permissions.md). An entry that matches no collected principal stops the collection.
+- Fixture `bluebook-agents`: an MCP-style automation app declared in `agents.yaml`, a Microsoft Entra agent identity, an agent user, and agent-like names that are not agents.
 - V-027 resolved: the OpenGraph export was tested in BloodHound CE v9.10.1 (PostgreSQL) with all 3 BlueBook exports.
   - docs/bloodhound.md now has the results, screenshots of all 7 queries, the clean-up steps and how the test was run.
   - `docs/bloodhound-icons.json` gives every `EXM_` kind an icon. The guide has a tested loop that loads it through BloodHound's API.
