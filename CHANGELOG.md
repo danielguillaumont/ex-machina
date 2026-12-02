@@ -24,6 +24,13 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Release pipeline (M9, part 1 of 2).
+  - `.goreleaser.yaml` builds Linux, macOS and Windows binaries on amd64 and arm64, archives them with the docs, and makes an SPDX SBOM per archive and for the source archive with syft.
+  - `checksums.txt` is signed with cosign keyless signing (GitHub OIDC, Sigstore bundle `checksums.txt.sigstore.json`). No signing key exists.
+  - `.github/workflows/release.yml` runs on a `v*` tag. It runs the gate again, takes the notes from CHANGELOG.md, creates a draft release, verifies the signature and checksums the way users will, then publishes.
+  - CI runs a release dry run on every pull request and runs the Linux binary on a fixture.
+  - README: install and "Verify a release" (`cosign verify-blob`, then the archive checksum). docs/releasing.md and ADR-015.
+- Every third-party GitHub Action is pinned to a full commit SHA. `internal/repocheck` tests the pins, the release targets, keyless signing and the README's verification command.
 - EXM-R-007 (experimental): an agent identity can wipe, retire or delete devices.
   - Agents come only from Microsoft Entra Agent ID markers (agent identities and agent users) or a user-supplied `agents.yaml`. Names are never used.
   - The details say which source applies and whether MAA covers the action.

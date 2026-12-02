@@ -27,6 +27,66 @@ Ex Machina answers two questions for your tenant:
 2. **Four Eyes:** if MAA protects those actions, can an attacker supply the
    second approval themselves?
 
+## Install
+
+Download the archive for your system from the
+[releases page](https://github.com/danielguillaumont/ex-machina/releases).
+There are builds for Linux, macOS and Windows, each on amd64 (x86-64) and
+arm64:
+
+| System | Archive |
+|---|---|
+| Linux | `exmachina_<version>_linux_amd64.tar.gz`, `exmachina_<version>_linux_arm64.tar.gz` |
+| macOS (Intel, Apple silicon) | `exmachina_<version>_darwin_amd64.tar.gz`, `exmachina_<version>_darwin_arm64.tar.gz` |
+| Windows | `exmachina_<version>_windows_amd64.zip`, `exmachina_<version>_windows_arm64.zip` |
+
+Each release also has:
+
+- `checksums.txt`: SHA-256 of every archive, the source archive and every SBOM;
+- `checksums.txt.sigstore.json`: a [cosign](https://docs.sigstore.dev/) keyless
+  signature of `checksums.txt`, in Sigstore bundle format;
+- `<archive>.sbom.json`: an SPDX software bill of materials for each archive,
+  made by [syft](https://github.com/anchore/syft).
+
+Or build from source with Go 1.27+:
+`go install github.com/danielguillaumont/ex-machina/cmd/exmachina@latest`.
+
+### Verify a release
+
+Releases are signed by the release workflow itself. No signing key exists:
+cosign gets a short-lived certificate from Sigstore for the workflow's GitHub
+OIDC identity, and the signature is logged in Sigstore's public transparency
+log. Verifying proves two things: `checksums.txt` was signed by
+`.github/workflows/release.yml` in this repository for that tag, and your
+archive matches it.
+
+You need [cosign](https://docs.sigstore.dev/cosign/system_config/installation/)
+v3 or later; the release workflow signs and verifies with v3. On Linux or
+macOS:
+
+```bash
+VERSION=v1.0.0   # the tag you downloaded
+ARCHIVE=exmachina_${VERSION#v}_linux_amd64.tar.gz
+
+# 1. checksums.txt was signed by this repository's release workflow for $VERSION.
+cosign verify-blob \
+  --certificate-identity "https://github.com/danielguillaumont/ex-machina/.github/workflows/release.yml@refs/tags/${VERSION}" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --bundle checksums.txt.sigstore.json \
+  checksums.txt
+
+# 2. Your archive is the one in checksums.txt.
+grep "  ${ARCHIVE}\$" checksums.txt | sha256sum --check      # macOS: ... | shasum -a 256 --check
+```
+
+Step 1 prints `Verified OK`. Step 2 prints `<archive>: OK`. Anything else
+means: do not run the binary. On Windows, run step 1 the same way in
+PowerShell (use a backtick, not a backslash, to continue lines), then compare
+`(Get-FileHash $ARCHIVE -Algorithm SHA256).Hash` with the line for your
+archive in `checksums.txt` (case does not matter).
+
+The release workflow runs these same checks before it publishes a release.
+
 ## Commands
 
 ```
@@ -84,6 +144,8 @@ Requirements:
 |---|---|---|
 | Go | 1.27+ | build and test |
 | [golangci-lint](https://golangci-lint.run/) | v2.15+ | lint (`go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest`) |
+| [goreleaser](https://goreleaser.com/) | v2.20.3 | optional: a local release dry run (release binary from its GitHub releases, checked against its `checksums.txt`) |
+| [syft](https://github.com/anchore/syft) | v1.57.2 | optional: SBOMs in that dry run (release binary, checked the same way) |
 
 ```bash
 go build ./...
@@ -91,7 +153,11 @@ go test ./... -race     # -race needs a C toolchain; CI runs it on Linux
 golangci-lint run
 go run ./cmd/exmachina fixtures generate --all   # after editing a fixtures/*/tenant.yaml
 go run ./cmd/exmachina fixtures verify --all     # answer keys; CI fails on any miss or extra finding
+goreleaser release --snapshot --clean --skip=sign  # optional: release dry run into dist/ (CI runs it too)
 ```
+
+Releases are cut by pushing a `v*` tag; see
+[`docs/releasing.md`](docs/releasing.md).
 
 Test tenants live in [`fixtures/`](fixtures/README.md). Tests never touch the
 network; they replay generated Graph JSON.

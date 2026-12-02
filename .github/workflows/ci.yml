@@ -1,3 +1,5 @@
+# Every third-party action is pinned to a full commit SHA. The comment gives
+# the tag it was resolved from (2026-12-01). TestWorkflowsPinActions checks it.
 name: ci
 
 on:
@@ -17,8 +19,8 @@ jobs:
     name: build + test (linux, race)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Check formatting and module tidiness
@@ -39,8 +41,8 @@ jobs:
     name: build + test (windows)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - run: go build ./...
@@ -50,10 +52,44 @@ jobs:
     name: golangci-lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-      - uses: golangci/golangci-lint-action@v9
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           version: v2.15.0
+
+  release-dry-run:
+    name: release dry run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+      # A snapshot builds, archives, makes SBOMs and checksums, but does not
+      # sign or publish. Signing needs the release workflow's OIDC token.
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          distribution: goreleaser
+          version: v2.20.3
+          args: release --snapshot --clean --skip=sign
+      - name: Check the dry run
+        working-directory: dist
+        run: |
+          for t in linux_amd64 linux_arm64 darwin_amd64 darwin_arm64; do
+            ls exmachina_*_"$t".tar.gz exmachina_*_"$t".tar.gz.sbom.json
+          done
+          for t in windows_amd64 windows_arm64; do
+            ls exmachina_*_"$t".zip exmachina_*_"$t".zip.sbom.json
+          done
+          ls exmachina_*_source.tar.gz.sbom.json
+          test "$(wc -l < checksums.txt)" -eq 14
+          sha256sum --check --strict checksums.txt
+          ./exmachina_linux_amd64_v1/exmachina --version
+          ./exmachina_linux_amd64_v1/exmachina stryker-test --replay ../fixtures/bluebook-forged-key --out "$RUNNER_TEMP/s.exm.db" --report-dir "$RUNNER_TEMP" >/dev/null
