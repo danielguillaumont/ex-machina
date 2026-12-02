@@ -24,6 +24,14 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- GitHub Action (`action.yml`, M9 part 2 of 2). Guide in docs/github-action.md.
+  - Signs in with OIDC workload identity federation through `azure/login`. No client secret or certificate is stored.
+  - Downloads the release for the runner and checks its cosign signature and checksum before running it.
+  - Runs `stryker-test`, adds the Markdown report and an optional diff against last week's snapshot to the job summary, and uploads the reports (and, if asked, the snapshot) as artifacts.
+  - Exits with exmachina's exit code.
+  - Refuses to run in a public repository unless `allow-public-repository: true` is set, because reports describe how to attack the tenant.
+  - CI runs the Action on Linux and Windows with the `bluebook-forged-key` fixture. `internal/repocheck` checks OIDC-only sign-in, env-only inputs in scripts, SHA pins and safe defaults.
+- docs/verify-list.md: V-028 (does the Azure CLI renew the Graph token after GitHub's OIDC token expires?). V-023 is blocked until the repository is public, because code scanning is not available for a personal private repository.
 - Release pipeline (M9, part 1 of 2).
   - `.goreleaser.yaml` builds Linux, macOS and Windows binaries on amd64 and arm64, archives them with the docs, and makes an SPDX SBOM per archive and for the source archive with syft.
   - `checksums.txt` is signed with cosign keyless signing (GitHub OIDC, Sigstore bundle `checksums.txt.sigstore.json`). No signing key exists.

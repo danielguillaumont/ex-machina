@@ -129,6 +129,9 @@ terminal|json|md`; the JSON follows
 [`schemas/diff.v1.json`](schemas/diff.v1.json). With `--fail-on`, exit 1
 means a *new* finding at or above that severity.
 
+To run it weekly from GitHub with OIDC sign-in (no stored secret), use the
+[GitHub Action](docs/github-action.md).
+
 Exit codes: 0 no findings at or above `--fail-on` (default `none`), 1
 findings at or above it, 2 usage or auth error, 3 partial collection.
 Experimental findings (EXM-R-007) do not count towards `--fail-on` unless
