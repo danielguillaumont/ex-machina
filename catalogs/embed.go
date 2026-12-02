@@ -9,3 +9,9 @@ import "embed"
 //
 //go:embed *.yaml
 var FS embed.FS
+
+// CalebFS holds caleb/caleb.yaml: Caleb's findings and thresholds
+// (internal/caleb).
+//
+//go:embed caleb/caleb.yaml
+var CalebFS embed.FS
