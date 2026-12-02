@@ -5,8 +5,10 @@ The project site. Its pages:
 | Route | Page |
 |---|---|
 | `#/` | Home: the tagline, headline numbers and the CLI's own `stryker-test` output |
+| `#/how-it-works` | How it works: the pipeline diagram (Graph, collect, snapshot, analyze, report) and each step |
 | `#/explorer` | BlueBook explorer: a graph of who can reach the devices and who can forge the MAA second key |
 | `#/four-eyes` | Four Eyes: MAA coverage per capability and the forgery matrix |
+| `#/compare` | How Ex Machina compares with Maester, IntuneAccess, BloodHound CE and native MAA, with sources (`src/compare.ts`) |
 | `#/docs/...` | The repository's `docs/` Markdown, rendered at build time |
 | `#/roadmap` | Sessions 1 to 5 (`src/roadmap.ts`) |
 
@@ -37,7 +39,7 @@ Run these from `site/`:
 | `npm run dev` | dev server with hot reload |
 | `npm test` | unit and component tests (Vitest, jsdom; no network) |
 | `npm run build` | type-check, then build into `dist/` |
-| `npm run a11y` | serve `dist/` and require a Lighthouse accessibility score of at least 0.90 on every page in `src/routes.json`, in light and dark mode |
+| `npm run a11y` | serve `dist/` and require a Lighthouse accessibility score of 100 on every page in `src/routes.json`, in light and dark mode |
 
 ## Rules
 

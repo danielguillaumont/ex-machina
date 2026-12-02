@@ -1,5 +1,5 @@
 // Accessibility gate (BUILD_PLAN M10): Lighthouse's accessibility score must
-// be at least 0.90 on every page, in light and dark colour schemes.
+// be 100 (1.00) on every page, in light and dark colour schemes.
 //
 // Run from site/ after `npm run build`: `npm run a11y`. It serves dist/ with
 // `vite preview` and runs the pinned Lighthouse CLI against each route in
@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { preview } from "vite";
 
-const MIN = 0.9;
+const MIN = 1; // 100: every page passed at 1.00 on 2026-12-02
 const run = promisify(execFile);
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const routes = JSON.parse(readFileSync(join(site, "src", "routes.json"), "utf8"));

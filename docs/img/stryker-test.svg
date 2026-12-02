@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872" height="834" viewBox="0 0 872 834" role="img" aria-labelledby="t d">
+<title id="t">exmachina stryker-test on the BlueBook forged-key fixture</title>
+<desc id="d">Terminal output: two principals can wipe devices and forge the Multi Admin Approval second key; the doomsday list ranks BlueBook Autopatch first with 100 of 100 devices and no brake.</desc>
+<rect width="872" height="834" rx="8" fill="#0d1117"/>
+<circle cx="18" cy="14" r="5" fill="#ff5f56"/>
+<circle cx="34" cy="14" r="5" fill="#ffbd2e"/>
+<circle cx="50" cy="14" r="5" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#e6edf3" style="white-space:pre">
+<text x="16" y="56" xml:space="preserve">$ exmachina stryker-test --replay fixtures/bluebook-forged-key</text>
+<text x="16" y="74" xml:space="preserve"></text>
+<text x="16" y="92" xml:space="preserve"><tspan font-weight="bold">Ex Machina</tspan>  When your defense turns on you.</text>
+<text x="16" y="110" xml:space="preserve">Snapshot 86922ae86944  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z</text>
+<text x="16" y="128" xml:space="preserve">Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.</text>
+<text x="16" y="146" xml:space="preserve">Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,</text>
+<text x="16" y="164" xml:space="preserve">         entra_devices, entra_pim, entra_roles, groups, oauth_grants, users</text>
+<text x="16" y="182" xml:space="preserve"></text>
+<text x="16" y="200" xml:space="preserve"><tspan font-weight="bold">THE SECOND KEY CAN BE FORGED</tspan></text>
+<text x="16" y="218" xml:space="preserve">  <tspan fill="#ff7b72" font-weight="bold">CRITICAL</tspan> EXM-F-016  <tspan font-weight="bold">hal@forged.bluebook.test</tspan></text>
+<text x="16" y="236" xml:space="preserve">    hal@forged.bluebook.test can wipe 40 of 100 devices (0 personal) and can also supply its own</text>
+<text x="16" y="254" xml:space="preserve">    approval: it can create an account and add it to the approver group. Covered actions: wipe under</text>
+<text x="16" y="272" xml:space="preserve">    Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering</text>
+<text x="16" y="290" xml:space="preserve">    policy's approver group is enough, which Microsoft does not document (V-021).</text>
+<text x="16" y="308" xml:space="preserve">  <tspan fill="#ff7b72" font-weight="bold">CRITICAL</tspan> EXM-F-016  <tspan font-weight="bold">nathan@forged.bluebook.test</tspan></text>
+<text x="16" y="326" xml:space="preserve">    nathan@forged.bluebook.test can wipe 100 of 100 devices (10 personal) and can also supply its</text>
+<text x="16" y="344" xml:space="preserve">    own approval: it can create an account and add it to the approver group. Covered actions: wipe</text>
+<text x="16" y="362" xml:space="preserve">    under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering</text>
+<text x="16" y="380" xml:space="preserve">    policy's approver group is enough, which Microsoft does not document (V-021).</text>
+<text x="16" y="398" xml:space="preserve">  Other second-key weaknesses:</text>
+<text x="16" y="416" xml:space="preserve">  <tspan fill="#ff7b72" font-weight="bold">CRITICAL</tspan> EXM-F-012    3  A principal can create a new account and make it an approver (for exam...</text>
+<text x="16" y="434" xml:space="preserve">  <tspan fill="#ff7b72" font-weight="bold">CRITICAL</tspan> EXM-F-017    7  Approver takeover: a principal can reset an approver's credentials</text>
+<text x="16" y="452" xml:space="preserve">  <tspan fill="#ff7b72">HIGH    </tspan> EXM-F-010    7  A principal outside the approver group can add members to it: group ow...</text>
+<text x="16" y="470" xml:space="preserve">  <tspan fill="#ff7b72">HIGH    </tspan> EXM-F-014    1  Approvers without phishing-resistant MFA registered (when `auth_method...</text>
+<text x="16" y="488" xml:space="preserve">  <tspan fill="#d29922">MEDIUM  </tspan> EXM-F-011    1  Approver group is not role-assignable (`isAssignableToRole = false`), ...</text>
+<text x="16" y="506" xml:space="preserve">  <tspan fill="#d29922">MEDIUM  </tspan> EXM-F-013    1  A principal is PIM-eligible for a role that grants approver membership...</text>
+<text x="16" y="524" xml:space="preserve">  <tspan fill="#d29922">MEDIUM  </tspan> EXM-F-015    1  Approver group has fewer than 2 enabled human members (operational and...</text>
+<text x="16" y="542" xml:space="preserve"></text>
+<text x="16" y="560" xml:space="preserve"><tspan font-weight="bold">DOOMSDAY LIST  top 3 of 3 principals, by score</tspan></text>
+<text x="16" y="578" xml:space="preserve">    # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN</text>
+<text x="16" y="596" xml:space="preserve">    1 100.0  BlueBook Autopatch                     100       10  <tspan fill="#ff7b72">none     </tspan> <tspan fill="#ff7b72">add    </tspan>  wipe, retire +6</text>
+<text x="16" y="614" xml:space="preserve">             top path: wipe 100 devices via BlueBook Autopatch -HasAppPermission</text>
+<text x="16" y="632" xml:space="preserve">               (DeviceManagementManagedDevices.PrivilegedOperations.All)-&gt; Microsoft Graph</text>
+<text x="16" y="650" xml:space="preserve">    2  90.0  nathan@forged.bluebook.test            100       10  <tspan fill="#ff7b72">none     </tspan> <tspan fill="#ff7b72">forge  </tspan>  wipe, retire +6</text>
+<text x="16" y="668" xml:space="preserve">             top path: retire 100 devices via nathan@forged.bluebook.test -HasEntraRole-&gt; Global</text>
+<text x="16" y="686" xml:space="preserve">               Administrator</text>
+<text x="16" y="704" xml:space="preserve">    3  63.7  hal@forged.bluebook.test                40        0  <tspan fill="#ff7b72">none     </tspan> <tspan fill="#ff7b72">forge  </tspan>  wipe, retire</text>
+<text x="16" y="722" xml:space="preserve">             top path: retire 40 devices via hal@forged.bluebook.test -MemberOf-&gt; Ops-Wipe</text>
+<text x="16" y="740" xml:space="preserve">               -HasIntuneRole-&gt; BlueBook Remote Wipe</text>
+<text x="16" y="758" xml:space="preserve">  BRAKE: none = no MAA policy on the top path; forgeable = it can supply its own approval.</text>
+<text x="16" y="776" xml:space="preserve">  2ND KEY: forge = can create an approver (EXM-F-012); add = can add approvers (EXM-F-010).</text>
+<text x="16" y="794" xml:space="preserve"></text>
+<text x="16" y="812" xml:space="preserve">... Four Eyes coverage and all 41 findings follow; exmachina-report.html has the rest.</text>
+</g>
+</svg>

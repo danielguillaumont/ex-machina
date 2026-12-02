@@ -5,7 +5,10 @@ import { Explorer } from "./pages/Explorer";
 import { FourEyes } from "./pages/FourEyes";
 import { DocPage, DocsIndex } from "./pages/Docs";
 import { Roadmap } from "./pages/Roadmap";
+import { HowItWorks } from "./pages/HowItWorks";
+import { Compare } from "./pages/Compare";
 import { repoURL } from "./site";
+import { ErrorBoundary } from "./ErrorBoundary";
 
 import routeList from "./routes.json";
 
@@ -70,6 +73,7 @@ export function App() {
       </header>
       <main id="main" ref={main} tabIndex={-1}>
         {error && <p role="alert">The demo data could not be loaded ({error}).</p>}
+        <ErrorBoundary resetKey={route}>
         {!known && <NotFound />}
         {known && route === "" && <Home report={report} />}
         {known && route === "explorer" && (report ? <Explorer report={report} /> : <Loading />)}
@@ -77,6 +81,9 @@ export function App() {
         {known && route === "docs" && <DocsIndex />}
         {known && route.startsWith("docs/") && <DocPage slug={route.slice("docs/".length)} anchor={anchor} />}
         {known && route === "roadmap" && <Roadmap />}
+        {known && route === "how-it-works" && <HowItWorks />}
+        {known && route === "compare" && <Compare />}
+        </ErrorBoundary>
       </main>
       <footer className="site-footer">
         <p>

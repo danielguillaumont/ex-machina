@@ -40,6 +40,10 @@ var ErrSchemaVersion = errors.New("store: snapshot schema version not supported"
 type Store struct {
 	db   *sql.DB
 	path string
+	// created is set for a snapshot made by Create. Its writes skip the
+	// per-commit fsync, and Close syncs the file once (ADR-018).
+	created bool
+	closed  bool
 }
 
 // CheckPath verifies a snapshot path ends in .exm.db and has none of the
@@ -85,7 +89,7 @@ func Create(ctx context.Context, path string) (*Store, error) {
 	if err := f.Close(); err != nil {
 		return nil, fmt.Errorf("store: create %s: %w", path, err)
 	}
-	s, err := open(path)
+	s, err := open(path, true)
 	if err != nil {
 		_ = os.Remove(path)
 		return nil, err
@@ -106,7 +110,7 @@ func Open(ctx context.Context, path string) (*Store, error) {
 	if _, err := os.Stat(path); err != nil {
 		return nil, fmt.Errorf("store: open %s: %w", path, err)
 	}
-	s, err := open(path)
+	s, err := open(path, false)
 	if err != nil {
 		return nil, err
 	}
@@ -122,20 +126,54 @@ func Open(ctx context.Context, path string) (*Store, error) {
 	return s, nil
 }
 
-func open(path string) (*Store, error) {
+func open(path string, created bool) (*Store, error) {
 	// journal_mode=MEMORY keeps tenant data out of side files whose
 	// permissions we don't control.
 	dsn := "file:" + path + "?_pragma=journal_mode(MEMORY)&_pragma=foreign_keys(0)"
+	if created {
+		// A new snapshot is written in many small transactions. Syncing
+		// each one took 70% of a 100,000-device collection
+		// (docs/performance.md). A snapshot interrupted part way is
+		// incomplete whether or not its pages reached the disk, so the
+		// file is synced once, on Close.
+		dsn += "&_pragma=synchronous(OFF)"
+	}
 	db, err := sql.Open("sqlite", dsn)
 	if err != nil {
 		return nil, fmt.Errorf("store: open %s: %w", path, err)
 	}
 	db.SetMaxOpenConns(1)
-	return &Store{db: db, path: path}, nil
+	return &Store{db: db, path: path, created: created}, nil
 }
 
-// Close closes the file.
-func (s *Store) Close() error { return s.db.Close() }
+// Close closes the file. A snapshot made by Create is synced to disk first.
+// Callers must check its error: for a new snapshot it is the only place a
+// failed write to disk shows up. Close is safe to call again; later calls
+// do nothing and return nil.
+func (s *Store) Close() error {
+	if s.closed {
+		return nil
+	}
+	s.closed = true
+	if err := s.db.Close(); err != nil {
+		return fmt.Errorf("store: close %s: %w", s.path, err)
+	}
+	if !s.created {
+		return nil
+	}
+	f, err := os.OpenFile(s.path, os.O_RDWR, 0)
+	if err != nil {
+		return fmt.Errorf("store: sync %s: %w", s.path, err)
+	}
+	if err := f.Sync(); err != nil {
+		_ = f.Close()
+		return fmt.Errorf("store: sync %s: %w", s.path, err)
+	}
+	if err := f.Close(); err != nil {
+		return fmt.Errorf("store: sync %s: %w", s.path, err)
+	}
+	return nil
+}
 
 // Path returns the snapshot file path.
 func (s *Store) Path() string { return s.path }

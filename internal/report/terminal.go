@@ -90,7 +90,7 @@ func Terminal(w io.Writer, r *Report, o TerminalOptions) error {
 	t.printf("Fleet    %d devices, %d personal. EXM-R-001 threshold %s%% of the fleet.\n",
 		a.Fleet.Devices, a.Fleet.Personal, trimFloat(a.Threshold))
 	if v := r.Snapshot.APIVersionSummary(); v != "" {
-		t.printf("Graph    %s\n", v)
+		t.printf("%s", wrap(v, "Graph    ", "         "))
 	}
 	if r.Partial() {
 		t.printf("%s\n", t.paint("Partial collection: some data is missing, so findings may be incomplete. See Collection below.", ansiBold, ansiYellow))
@@ -226,7 +226,11 @@ func (t *termWriter) coverage(rows []findings.CoverageRow) {
 			status = t.paint(status, ansiRed)
 			detail = "no access policy"
 		}
-		t.printf("  %-26s %s %3d %s  %s\n", c.Label, status, c.Holders, plural(c.Holders, "holder ", "holders"), detail)
+		// Wrap the detail under itself; measure without color codes.
+		lead := fmt.Sprintf("  %-26s %-9s %3d %s  ", c.Label, c.Status, c.Holders, plural(c.Holders, "holder ", "holders"))
+		painted := fmt.Sprintf("  %-26s %s %3d %s  ", c.Label, status, c.Holders, plural(c.Holders, "holder ", "holders"))
+		text := wrap(detail, lead, strings.Repeat(" ", len([]rune(lead))))
+		t.printf("%s", painted+strings.TrimPrefix(text, lead))
 	}
 }
 

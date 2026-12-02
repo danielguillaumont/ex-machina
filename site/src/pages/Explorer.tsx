@@ -10,7 +10,7 @@ import {
 } from "d3";
 import { buildGraph, FLEET_ID, nodesOf, shortLabel, type GraphNode, type NodeKind, type Principal } from "../graph";
 import { layout } from "../layout";
-import type { Report } from "../report";
+import { findingID, type Report } from "../report";
 import { repoURL } from "../site";
 import "./explorer.css";
 
@@ -262,7 +262,7 @@ function Detail({ p, fleet, forgery }: { p: Principal; fleet: number; forgery: b
           {findings.map((f, i) => (
             <li key={`${f.id}-${i}`}>
               <span className={`sev sev-${f.severity}`}>{f.severity}</span>{" "}
-              <a href={`${repoURL}/blob/main/docs/findings/${f.id}.md`}>{f.id}</a>
+              {findingID.test(f.id) ? <a href={`${repoURL}/blob/main/docs/findings/${f.id}.md`}>{f.id}</a> : f.id}
               <p>{f.detail}</p>
             </li>
           ))}

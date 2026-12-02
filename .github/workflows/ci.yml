@@ -37,10 +37,69 @@ jobs:
       # dials through the default transport (internal/nonet), and this runs
       # them in a network namespace with only loopback up, so any other
       # attempt fails too.
-      - name: go test (race, no network)
-        run: scripts/offline-test.sh go test ./... -race -count=1
+      - name: go test ./... -race, no network (with coverage)
+        shell: bash # -o pipefail, so tee does not hide a failure
+        run: scripts/offline-test.sh go test ./... -race -count=1 -coverprofile=coverage.out | tee test.out
+      - name: Coverage per package
+        shell: bash
+        run: |
+          {
+            echo "### Test coverage"
+            echo
+            echo "| Package | Statements covered |"
+            echo "|---|---:|"
+            grep -oE 'ex-machina/[^[:space:]]+[[:space:]].*coverage: [0-9.]+%' test.out |
+              sed -E 's#ex-machina/([^[:space:]]+).*coverage: ([0-9.]+%)#| \1 | \2 |#'
+            echo
+            echo "Total: $(go tool cover -func=coverage.out | tail -1 | awk '{print $NF}')"
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: BlueBook answer keys
         run: go run ./cmd/exmachina fixtures verify --all
+
+  fuzz:
+    name: fuzz (short)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      # Every parser of Graph responses, replay files, catalogs, fixtures,
+      # agents.yaml and MAA exclusions, 10 seconds each.
+      - run: scripts/fuzz.sh 10s
+      - name: Keep failing inputs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-failures
+          path: "**/testdata/fuzz/**"
+          retention-days: 14
+
+  scale:
+    name: scale test (100,000 devices)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      # Both binaries run on the same runner, so the comparison does not
+      # depend on the machine. A regression is a warning, never a failure
+      # (docs/performance.md).
+      - name: Build this PR and its base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          go build -o "$RUNNER_TEMP/head" ./cmd/exmachina
+          git worktree add -q "$RUNNER_TEMP/base-src" "$BASE_SHA"
+          (cd "$RUNNER_TEMP/base-src" && go build -o "$RUNNER_TEMP/base" ./cmd/exmachina)
+      - run: scripts/scale.sh "$RUNNER_TEMP/head" "$RUNNER_TEMP/base"
 
   test-windows:
     name: build + test (windows)
@@ -200,7 +259,7 @@ jobs:
       - run: npm run data
       - run: npm test
       - run: npm run build
-      # M10 gate: Lighthouse accessibility >= 0.90 on every page, light and dark.
+      # Lighthouse accessibility 100 on every page, light and dark (M10 asked for 0.90).
       - name: Accessibility (Lighthouse)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
