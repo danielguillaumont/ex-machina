@@ -14,6 +14,7 @@ import (
 	"bytes"
 	"fmt"
 	"os"
+	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
@@ -220,6 +221,14 @@ func ParseSpec(raw []byte) (*Spec, error) {
 
 var rangeRe = regexp.MustCompile(`\{(\d+)\.\.(\d+)\}`)
 
+// MaxRange is the most values one "{a..b}" range may expand to. The
+// largest synthetic tenant (the scale test) has 100,000 devices.
+const MaxRange = 1_000_000
+
+// MaxNames is the most names a whole spec may expand to, over every range
+// in it. The scale test's spec expands to about 350,000.
+const MaxNames = 2_000_000
+
 // Expand expands one "{a..b}" range in pattern, keeping zero padding:
 // "BB-{0001..0003}" gives BB-0001, BB-0002, BB-0003. It also returns the
 // range values so templates like "Staff {}" can reuse them. A pattern without
@@ -235,16 +244,82 @@ func Expand(pattern string) (names, values []string, err error) {
 	if err1 != nil || err2 != nil || hi < lo {
 		return nil, nil, fmt.Errorf("bluebook: bad range in %q", pattern)
 	}
+	// A huge range would exhaust memory: it is not a test tenant. The
+	// loop below counts values instead of comparing i with hi, so a range
+	// ending at the largest int cannot overflow and never end.
+	if hi-lo >= MaxRange {
+		return nil, nil, fmt.Errorf("bluebook: range in %q has more than %d values", pattern, MaxRange)
+	}
 	if rangeRe.MatchString(pattern[m[1]:]) {
 		return nil, nil, fmt.Errorf("bluebook: only one range allowed in %q", pattern)
 	}
 	width := len(loS)
-	for i := lo; i <= hi; i++ {
-		v := fmt.Sprintf("%0*d", width, i)
+	n := hi - lo + 1 // lo and hi are not negative, so this cannot overflow
+	names, values = make([]string, 0, n), make([]string, 0, n)
+	for k := range n {
+		v := fmt.Sprintf("%0*d", width, lo+k)
 		names = append(names, pattern[:m[0]]+v+pattern[m[1]:])
 		values = append(values, v)
 	}
 	return names, values, nil
+}
+
+// rangeCount returns how many names pattern expands to, without expanding
+// it. A malformed range counts as one: Expand reports it.
+func rangeCount(pattern string) int {
+	m := rangeRe.FindStringSubmatch(pattern)
+	if m == nil {
+		return 1
+	}
+	lo, err1 := strconv.Atoi(m[1])
+	hi, err2 := strconv.Atoi(m[2])
+	switch {
+	case err1 != nil || err2 != nil || hi < lo:
+		return 1
+	case hi-lo >= MaxRange:
+		return MaxRange
+	}
+	return hi - lo + 1
+}
+
+// specNames counts the names every string in s would expand to, stopping
+// once the count passes MaxNames. It walks every string field by
+// reflection, so a field added later cannot escape the limit. Strings that
+// are never expanded count too, which only makes the limit stricter.
+func specNames(s *Spec) int {
+	n := 0
+	var walk func(v reflect.Value)
+	walk = func(v reflect.Value) {
+		if n > MaxNames {
+			return
+		}
+		switch v.Kind() {
+		case reflect.String:
+			n += rangeCount(v.String())
+		case reflect.Pointer, reflect.Interface:
+			if !v.IsNil() {
+				walk(v.Elem())
+			}
+		case reflect.Struct:
+			for i := range v.NumField() {
+				if v.Type().Field(i).IsExported() {
+					walk(v.Field(i))
+				}
+			}
+		case reflect.Slice, reflect.Array:
+			for i := range v.Len() {
+				walk(v.Index(i))
+			}
+		case reflect.Map:
+			for it := v.MapRange(); it.Next(); {
+				walk(it.Key())
+				walk(it.Value())
+			}
+		default:
+		}
+	}
+	walk(reflect.ValueOf(s).Elem())
+	return n
 }
 
 // expandAll expands every pattern in list.

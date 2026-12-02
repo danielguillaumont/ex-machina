@@ -1,6 +1,8 @@
 # Release: on a v* tag, test, build, sign and publish.
 #
-# 1. Run the gate again on the tagged commit.
+# 1. Run the gate again on the tagged commit, in a job that cannot sign or
+#    write: tests and their dependencies never run where the signing OIDC
+#    token can be minted.
 # 2. goreleaser builds Linux, macOS and Windows binaries (amd64 and arm64),
 #    archives them, makes SPDX SBOMs with syft, writes checksums.txt and
 #    signs it with cosign keyless signing. The release is created as a draft.
@@ -24,8 +26,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Gate
+        run: |
+          go build ./...
+          go test ./... -race -count=1
+          go run ./cmd/exmachina fixtures verify --all
+
   release:
     name: build, sign and publish
+    needs: gate
     runs-on: ubuntu-latest
     permissions:
       contents: write # create the release and upload its assets
@@ -35,15 +57,13 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      # No cache: a release is built from modules verified against go.sum
+      # and a clean build cache, never from a cache other workflows (and
+      # their npm install scripts) could have written.
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-
-      - name: Gate
-        run: |
-          go build ./...
-          go test ./... -race -count=1
-          go run ./cmd/exmachina fixtures verify --all
+          cache: false
 
       - name: Release notes from CHANGELOG.md
         env:

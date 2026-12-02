@@ -188,3 +188,47 @@ func TestReleaseWorkflow(t *testing.T) {
 		}
 	}
 }
+
+type workflowFile struct {
+	Jobs map[string]struct {
+		Needs       any               `yaml:"needs"`
+		Permissions map[string]string `yaml:"permissions"`
+		Steps       []struct {
+			Uses string         `yaml:"uses"`
+			Run  string         `yaml:"run"`
+			With map[string]any `yaml:"with"`
+		} `yaml:"steps"`
+	} `yaml:"jobs"`
+}
+
+// TestReleaseJobsSeparateTestsFromSigning: tests (and every dependency
+// they load) run in a job that cannot mint the signing token or write the
+// release, and the release build uses no Go cache another workflow could
+// have written.
+func TestReleaseJobsSeparateTestsFromSigning(t *testing.T) {
+	var wf workflowFile
+	if err := yaml.Unmarshal([]byte(read(t, ".github/workflows/release.yml")), &wf); err != nil {
+		t.Fatal(err)
+	}
+	for name, job := range wf.Jobs {
+		runsTests := false
+		for _, s := range job.Steps {
+			if strings.Contains(s.Run, "go test") || strings.Contains(s.Run, "go run") {
+				runsTests = true
+			}
+			if strings.HasPrefix(s.Uses, "actions/setup-go@") && s.With["cache"] != false {
+				t.Errorf("job %s: setup-go must set cache: false", name)
+			}
+		}
+		signs := job.Permissions["id-token"] == "write" || job.Permissions["contents"] == "write"
+		if runsTests && signs {
+			t.Errorf("job %s runs tests with id-token or contents write", name)
+		}
+		if signs && job.Needs != "gate" {
+			t.Errorf("job %s signs or publishes without needs: gate (needs = %v)", name, job.Needs)
+		}
+	}
+	if _, ok := wf.Jobs["gate"]; !ok {
+		t.Error("release.yml has no gate job")
+	}
+}

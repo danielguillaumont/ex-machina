@@ -162,6 +162,11 @@ func guid(fixture, kind, key string) string {
 
 // Resolve expands a spec into a Tenant.
 func Resolve(s *Spec) (*Tenant, error) {
+	// Each range is capped by Expand, but many ranges together could still
+	// ask for billions of names. Count before expanding anything.
+	if n := specNames(s); n > MaxNames {
+		return nil, fmt.Errorf("bluebook: spec %q expands to more than %d names", s.Name, MaxNames)
+	}
 	t := &Tenant{
 		Spec: s, TenantID: guid(s.Name, "tenant", s.Name),
 		refs: map[string]ref{}, devices: map[string]*Device{}, tags: map[string]*ScopeTag{},
