@@ -6,6 +6,7 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/danielguillaumont/ex-machina/internal/graphhttp"
 )
@@ -81,9 +82,6 @@ func TestParseDeviceRejects(t *testing.T) {
 	for name, body := range map[string]string{
 		"not json":   `{`,
 		"wrong id":   strings.Replace(device1, id1, id2, 1),
-		"no name":    strings.Replace(device1, `"actionName":"wipe",`, ``, 1),
-		"no start":   strings.Replace(device1, `"startDateTime":"2026-11-30T10:04:00Z",`, ``, 1),
-		"bad time":   strings.Replace(device1, `2026-11-30T10:04:00Z","lastUpdated`, `soon","lastUpdated`, 1),
 		"wrong type": strings.Replace(device1, `[`, `{`, 1),
 	} {
 		if _, err := ParseDevice([]byte(body), id1); err == nil {
@@ -93,5 +91,36 @@ func TestParseDeviceRejects(t *testing.T) {
 	got, err := ParseDevice([]byte(`{"id":"`+id1+`","deviceName":"x","osVersion":"10"}`), id1)
 	if err != nil || len(got) != 0 {
 		t.Errorf("no actions: %v %v", got, err)
+	}
+}
+
+// Review finding: one malformed action entry made ParseDevice refuse the
+// whole device, so the poll became an error and a real wipe listed next to
+// it never alerted. Malformed entries are now kept, and every action on the
+// device alerts.
+func TestMalformedActionEntryDoesNotHideAWipe(t *testing.T) {
+	start := time.Date(2026, 11, 30, 10, 0, 0, 0, time.UTC)
+	body := `{"id":"` + id1 + `","deviceActionResults":[
+		{"actionName":"wipe","actionState":"pending","startDateTime":"2026-11-30T10:04:00Z","lastUpdatedDateTime":"2026-11-30T10:04:00Z"},
+		{"actionName":"","actionState":"done","startDateTime":"0001-01-01T00:00:00Z"},
+		{"actionName":"retire","actionState":"done","startDateTime":"soon"}]}`
+	acts, err := ParseDevice([]byte(body), id1)
+	if err != nil || len(acts) != 3 {
+		t.Fatalf("ParseDevice = %v, %v; want 3 actions", acts, err)
+	}
+	cfg := Config{Canaries: []Canary{{ID: id1, Name: "CANARY-01"}}, Heartbeat: time.Hour, Started: start}
+	alerts, err := Evaluate(cfg, []Poll{{Time: start.Add(5 * time.Minute), Device: id1, Actions: acts}}, start.Add(10*time.Minute))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var wipe bool
+	for _, a := range alerts {
+		if a.ID != AlertCanaryAction {
+			t.Errorf("unexpected alert %+v", a)
+		}
+		wipe = wipe || strings.Contains(a.Details, `"wipe"`)
+	}
+	if len(alerts) != 3 || !wipe {
+		t.Errorf("alerts %+v, want 3 including the wipe", alerts)
 	}
 }

@@ -173,3 +173,42 @@ func TestEvaluateRejectsTimesOutsideTheWatch(t *testing.T) {
 		}
 	}
 }
+
+// Review finding: an action first seen as history (finished before the
+// watch) that later shows up live again, with the same name and start, was
+// silent because its key was already seen.
+func TestHistoryThatComesBackLiveAlerts(t *testing.T) {
+	start := time.Date(2026, 11, 30, 10, 0, 0, 0, time.UTC)
+	began := start.Add(-24 * time.Hour)
+	old := ActionResult{Name: "wipe", State: "done", Started: began, Updated: began.Add(time.Minute)}
+	again := ActionResult{Name: "wipe", State: "pending", Started: began, Updated: start.Add(20 * time.Minute)}
+	cfg := Config{Canaries: []Canary{{ID: "c1", Name: "CANARY-01"}}, Heartbeat: time.Hour, Started: start}
+	polls := []Poll{
+		{Time: start.Add(10 * time.Minute), Device: "c1", Actions: []ActionResult{old}},
+		{Time: start.Add(30 * time.Minute), Device: "c1", Actions: []ActionResult{again}},
+		{Time: start.Add(40 * time.Minute), Device: "c1", Actions: []ActionResult{again}},
+	}
+	alerts, err := Evaluate(cfg, polls, start.Add(45*time.Minute))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(alerts) != 1 || alerts[0].ID != AlertCanaryAction || !alerts[0].Time.Equal(start.Add(30*time.Minute)) {
+		t.Errorf("alerts %+v, want one H-001 at the 10:30 poll", alerts)
+	}
+}
+
+// Review findings: an empty canary list watched nothing without saying so,
+// and two canaries with one name could not be told apart in alerts.
+func TestConfigNeedsDistinctNamedCanaries(t *testing.T) {
+	start := time.Date(2026, 11, 30, 10, 0, 0, 0, time.UTC)
+	for name, cs := range map[string][]Canary{
+		"none":       nil,
+		"same name":  {{ID: "c1", Name: "CANARY"}, {ID: "c2", Name: "canary"}},
+		"empty name": {{ID: "c1"}},
+	} {
+		cfg := Config{Canaries: cs, Heartbeat: time.Hour, Started: start}
+		if _, err := Evaluate(cfg, nil, start); err == nil {
+			t.Errorf("%s: want an error", name)
+		}
+	}
+}
