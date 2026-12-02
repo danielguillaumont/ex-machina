@@ -41,3 +41,21 @@ func TestAnalysisIsOutsideTheContentHash(t *testing.T) {
 		t.Errorf("writing an analysis changed the content hash: %s -> %s", before, after)
 	}
 }
+
+func TestEditedAnalysisIsRefused(t *testing.T) {
+	ctx := context.Background()
+	st, err := Create(ctx, filepath.Join(t.TempDir(), "a.exm.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = st.Close() }()
+	if err := st.SetAnalysis(ctx, AnalysisKey, []byte(`{"findings":2}`)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := st.db.ExecContext(ctx, `UPDATE analysis SET value = '{"findings":0}' WHERE key = ?`, AnalysisKey); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := st.Analysis(ctx, AnalysisKey); !errors.Is(err, ErrAnalysisChanged) {
+		t.Errorf("edited analysis: err = %v, want ErrAnalysisChanged", err)
+	}
+}

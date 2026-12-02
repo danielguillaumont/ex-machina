@@ -285,6 +285,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Stored analysis reuse (independent review, 2026-12-02):
+  - `report`, `diff` and `export` reused the analysis stored in a snapshot without checking it. Editing its findings made `report --fail-on` pass, and data edited after collection went unnoticed. A stored analysis now carries a SHA-256 and is analyzed again if it does not match. The collected data is checked against its seal before any reuse.
+  - Development builds (version `dev`, or `+dirty`) no longer reuse a stored analysis. A build without ldflags reports the module version from the Go build info.
+  - ADR-007 has an amendment, and the threat model gains T10.
 - EXM-F-017 got roles held through a group wrong whenever that group was not an MAA approver group (independent review, 2026-12-02). A snapshot stores direct members only for approver groups, so the group itself was reported as the actor and its members were never named. Approvers who held a role through such a group also lost the protection it gives them. Takeover analysis now reads transitive membership, which is the same as direct membership for role-assignable groups. `bluebook-forged-key` gains Helpdesk-Team (Helpdesk Administrator, held as a group) to keep this covered.
 - Read-only guard hardening (independent review, 2026-12-02):
   - A `$batch` is now sent as the guard's own re-encoding of what it checked, not the caller's bytes. JSON parsers differ on duplicate keys and key case (`"method":"POST","METHOD":"GET"`). No caller could build such a body, but the guard no longer depends on that.
