@@ -31,6 +31,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Session 2 plan (proposed, needs the repo owner's review): BUILD_PLAN.md §2 in full, ADR-019 (writes only in a separate `exmachina-lab` binary), ADR-020 (`scope.yaml`: every write names a listed target), ADR-021 (dry run by default, lab-size guard, rate limits, hash-chained ledger, stop file), and `V2-` items in the verify list.
 - Watch rule format (Session 2, offline; proposed).
   - A YAML detection rule format with strict validation (`catalogs/watch/rules`).
   - Six rules, EXM-W-001 to EXM-W-006, from precursor to impact.

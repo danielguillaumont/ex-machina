@@ -40,11 +40,17 @@ the source, and move the item to **Resolved** with the date.
 
 ## Session 2 (proposed)
 
-V2-001 to V2-006 are added by the Session 2 plan (#70). The AuditLogs
-column and JSON-path question belongs to V2-004 there.
+Facts the Session 2 plan (BUILD_PLAN.md §2) depends on. IDs start with `V2-`
+so they cannot collide with Session 1 items. Nothing here is used by code yet.
 
 | # | What | Where | How to check |
 |---|---|---|---|
+| V2-001 | Intune trial licensing terms and enrollment limits for a lab tenant | BUILD_PLAN.md §2.5 | Microsoft Learn: Intune trial and licensing pages |
+| V2-002 | `managedDevice.deviceActionResults` is documented (v1.0 and beta, read 2026-12-02). Still open: the values of `actionName`, whether `$select` works on it, and how soon an issued action appears | BUILD_PLAN.md §2.6 (Hedwig cloud watcher) | Graph reference for `managedDevice`; one lab wipe on a canary |
+| V2-003 | Windows 11 events that show an MDM wipe, reset or unenrollment succeeding. Learn documents only the failure event 400 for `RemoteWipe/doWipe` (read 2026-12-02) | BUILD_PLAN.md §2.6 (Hedwig agent) | Microsoft Learn MDM diagnostics; one lab wipe |
+| V2-004 | Log Analytics table and column names for Intune audit events, Entra audit logs, sign-in logs and Graph activity logs | BUILD_PLAN.md §2.7 (Watch KQL export) | Azure Monitor table reference on Microsoft Learn |
+| V2-005 | The Graph resource for MAA approval requests, its fields, and how long history is kept | BUILD_PLAN.md §2.8 (Caleb) | Graph reference for Intune operation approval requests (beta) |
+| V2-006 | Method and path for every write `exmachina-lab` may send (retire, wipe, group member add, password add, approval request) | ADR-020 | Graph reference, one entry per template, before it is added |
 | V2-007 | `IntuneAuditLogs.OperationName` values for wipe, retire, delete and MAA policy changes. Not documented on Learn (checked 2026-12-02); a community post shows "wipe ManagedDevice" | `catalogs/watch/vocabulary.yaml` (raw: [] for intune_audit) | `IntuneAuditLogs \| distinct OperationName` in a lab after each action |
 
 ## Resolved
