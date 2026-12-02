@@ -154,6 +154,8 @@ Requirements:
 | [goreleaser](https://goreleaser.com/) | v2.20.3 | optional: a local release dry run (release binary from its GitHub releases, checked against its `checksums.txt`) |
 | [syft](https://github.com/anchore/syft) | v1.57.2 | optional: SBOMs in that dry run (release binary, checked the same way) |
 | [gitleaks](https://github.com/gitleaks/gitleaks) | v8.30.1 | optional: secret scan of the full history, as CI runs it (`gitleaks git --log-opts="--all" --redact`; release binary, checksum checked) |
+| [Node.js](https://nodejs.org/) | 22.12+ (developed on 26.13.1; CI uses 24) | the project site in `site/` |
+| Google Chrome | any current | optional: the site's accessibility check (`npm run a11y`; set `CHROME_PATH` if Lighthouse cannot find it) |
 
 ```bash
 go build ./...
@@ -162,6 +164,14 @@ golangci-lint run
 go run ./cmd/exmachina fixtures generate --all   # after editing a fixtures/*/tenant.yaml
 go run ./cmd/exmachina fixtures verify --all     # answer keys; CI fails on any miss or extra finding
 goreleaser release --snapshot --clean --skip=sign  # optional: release dry run into dist/ (CI runs it too)
+```
+
+The project site (Vite, React, TypeScript, D3) is in [`site/`](site/README.md):
+
+```bash
+cd site && npm ci
+npm run data      # runs the CLI on bluebook-forged-key; needs Go
+npm test && npm run build && npm run a11y
 ```
 
 Releases are cut by pushing a `v*` tag; see
