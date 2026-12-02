@@ -90,7 +90,7 @@ func runStrykerTest(ctx context.Context, opts *globalOptions, f strykerFlags) er
 	if err != nil {
 		return withCode(exitUsage, err)
 	}
-	defer func() { _ = st.Close() }()
+	defer func() { _ = st.Close() }() // only on an early return; Close is idempotent
 	if _, _, err := collectInto(ctx, opts, src, st); err != nil {
 		return err
 	}
@@ -103,6 +103,10 @@ func runStrykerTest(ctx context.Context, opts *globalOptions, f strykerFlags) er
 	}
 	r, err := reportFor(ctx, st, a)
 	if err != nil {
+		return err
+	}
+	// The snapshot is complete: sync it (ADR-018) before claiming success.
+	if err := closeStore(st); err != nil {
 		return err
 	}
 

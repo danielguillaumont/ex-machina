@@ -30,16 +30,16 @@ type Fleet struct {
 	all      Set
 	personal Set
 	byTag    map[string]Set
-	byUser   map[string]Set // primary user -> devices
-	withUser Set            // devices that have a primary user
-	byGroup  map[string]Set // group -> device members (transitive)
+	byUser   map[string][]int // primary user -> device indexes (a few each; a Set per user would cost fleet/8 bytes)
+	withUser Set              // devices that have a primary user
+	byGroup  map[string]Set   // group -> device members (transitive)
 	users    map[string][]string
 	warnings []string
 }
 
 // NewFleet indexes snap's managed devices, scope tags and group membership.
 func NewFleet(snap *store.Snapshot) *Fleet {
-	f := &Fleet{byTag: map[string]Set{}, byUser: map[string]Set{}, byGroup: map[string]Set{}, users: map[string][]string{}}
+	f := &Fleet{byTag: map[string]Set{}, byUser: map[string][]int{}, byGroup: map[string]Set{}, users: map[string][]string{}}
 	f.devices = append(f.devices, snap.ManagedDevices...)
 	// Stable order, so device indexes and set output never depend on
 	// collection order.
@@ -61,9 +61,7 @@ func NewFleet(snap *store.Snapshot) *Fleet {
 			f.byTag[t] = s
 		}
 		if d.UserID != "" {
-			s := f.byUser[d.UserID]
-			s.Add(i)
-			f.byUser[d.UserID] = s
+			f.byUser[d.UserID] = append(f.byUser[d.UserID], i)
 			f.withUser.Add(i)
 		}
 		if d.AzureADDeviceID != "" {
@@ -119,9 +117,6 @@ func (f *Fleet) Count(s Set) (devices, personal int) {
 	return s.Len(), s.Intersect(f.personal).Len()
 }
 
-// Device returns the device at index i.
-func (f *Fleet) Device(i int) store.ManagedDevice { return f.devices[i] }
-
 // Warnings returns notes about data that could not be counted.
 func (f *Fleet) Warnings() []string { return f.warnings }
 
@@ -142,10 +137,14 @@ func (f *Fleet) ForAssignment(a store.IntuneRoleAssignment) Set {
 	case ScopeAllLicensedUsers:
 		scope = f.withUser
 	case ScopeResource, "":
+		// Built in place: a new Set per member user made this the largest
+		// allocation of a 100,000-device analysis (docs/performance.md).
 		for _, g := range a.ResourceScopes {
-			scope = scope.Union(f.byGroup[g])
+			scope.UnionWith(f.byGroup[g])
 			for _, u := range f.users[g] {
-				scope = scope.Union(f.byUser[u])
+				for _, i := range f.byUser[u] {
+					scope.Add(i)
+				}
 			}
 		}
 	default:
@@ -158,7 +157,7 @@ func (f *Fleet) ForAssignment(a store.IntuneRoleAssignment) Set {
 	}
 	var tagged Set
 	for _, t := range a.ScopeTagIDs {
-		tagged = tagged.Union(f.byTag[t])
+		tagged.UnionWith(f.byTag[t])
 	}
 	return scope.Intersect(tagged)
 }

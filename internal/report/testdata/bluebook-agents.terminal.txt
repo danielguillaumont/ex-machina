@@ -1,7 +1,8 @@
 Ex Machina  When your defense turns on you.
 Snapshot 93bd32a9cf79  bluebook-agents.exm.db  2026-12-01T00:00:00Z
 Fleet    40 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
-Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users
+Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
+         entra_devices, entra_pim, entra_roles, groups, oauth_grants, users
 
 DOOMSDAY LIST  top 5 of 5 principals, by score
     # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN
@@ -24,7 +25,8 @@ DOOMSDAY LIST  top 5 of 5 principals, by score
   2ND KEY: forge = can create an approver (EXM-F-012); add = can add approvers (EXM-F-010).
 
 FOUR EYES COVERAGE  (Multi Admin Approval access policies)
-  wipe                       covered     3 holders  Wipe needs approval; excluded: BlueBook MCP Automation
+  wipe                       covered     3 holders  Wipe needs approval; excluded: BlueBook MCP
+                                                    Automation
   retire                     none        4 holders  no access policy
   delete                     none        1 holder   no access policy
   Windows platform scripts   none        0 holders  no access policy
