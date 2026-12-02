@@ -45,3 +45,7 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Session 2 lab scope files hold real lab tenant IDs (ADR-020)
+scope.yaml
+STOP
