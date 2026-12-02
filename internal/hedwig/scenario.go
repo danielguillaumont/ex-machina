@@ -4,7 +4,9 @@ import (
 	"bufio"
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -48,7 +50,23 @@ type ExpectedAlert struct {
 	Count  int    `yaml:"count"`
 }
 
+// regular refuses anything but a plain file, so a symlink in a scenario
+// directory cannot point the replay at a file outside it.
+func regular(path string) error {
+	fi, err := os.Lstat(path)
+	if err != nil {
+		return err
+	}
+	if !fi.Mode().IsRegular() {
+		return fmt.Errorf("%s: not a regular file", filepath.Base(path))
+	}
+	return nil
+}
+
 func decodeYAML(path string, v any) error {
+	if err := regular(path); err != nil {
+		return err
+	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		return err
@@ -82,6 +100,9 @@ func RunScenario(dir string, events *EventCatalog) ([]Alert, error) {
 	}
 	cfg := Config{Canaries: sc.Canaries, Heartbeat: hb, Started: sc.Started}
 
+	if err := regular(filepath.Join(dir, "polls.jsonl")); err != nil {
+		return nil, err
+	}
 	f, err := os.Open(filepath.Join(dir, "polls.jsonl"))
 	if err != nil {
 		return nil, err
@@ -99,6 +120,9 @@ func RunScenario(dir string, events *EventCatalog) ([]Alert, error) {
 		var rp recordedPoll
 		if err := dec.Decode(&rp); err != nil {
 			return nil, fmt.Errorf("polls.jsonl line %d: %w", n, err)
+		}
+		if _, err := dec.Token(); !errors.Is(err, io.EOF) {
+			return nil, fmt.Errorf("polls.jsonl line %d: more than one JSON value", n)
 		}
 		p := Poll{Time: rp.Time, Device: rp.Device}
 		switch {
@@ -124,7 +148,11 @@ func RunScenario(dir string, events *EventCatalog) ([]Alert, error) {
 		return nil, err
 	}
 	if sc.Agent != nil {
-		ef, err := os.Open(filepath.Join(dir, filepath.Base(sc.Agent.Events)))
+		ep := filepath.Join(dir, filepath.Base(sc.Agent.Events))
+		if err := regular(ep); err != nil {
+			return nil, err
+		}
+		ef, err := os.Open(ep)
 		if err != nil {
 			return nil, err
 		}
