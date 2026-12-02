@@ -424,8 +424,8 @@ All offline modules read synthetic data first. They follow the same
 | Decoy PIM-eligible admin | An activation request | Entra audit log (Watch) |
 | Heartbeat | Silence: the agent or watcher stops reporting | The watcher alarms when the last heartbeat is older than its interval |
 
-- **Cloud watcher (read-only).** It uses the Session 1 Graph client, so it can only `GET`, and reads the canary devices' action state. TODO(verify): which managedDevice fields expose pending remote actions (`deviceActionResults` on beta is the candidate; check its shape and timing; V2-002).
-- **Windows agent.** It reads the local event logs that show an MDM wipe or reset arriving, and reports to the watcher. It enrolls nothing and changes nothing on the device. TODO(verify): the event log channels and IDs for an MDM wipe on Windows 11 (V2-003).
+- **Cloud watcher (read-only).** It uses the Session 1 Graph client, so it can only `GET`, and reads the canary devices' action state from `managedDevice.deviceActionResults`. That property is documented on v1.0 and beta, with `actionName`, `actionState`, `startDateTime` and `lastUpdatedDateTime` (Microsoft Learn, read 2026-12-02). TODO(verify): the values of `actionName`, which are not documented, whether `$select` works on it, and how soon an issued action appears (V2-002). Until then the watcher alerts on every action on a canary.
+- **Windows agent.** It reads the local event logs that show an MDM wipe or reset arriving, and reports to the watcher. It enrolls nothing and changes nothing on the device. Microsoft Learn documents no event for a wipe, reset or unenrollment that succeeds. The only documented wipe event is a failure: event 400 in the `DeviceManagement-Enterprise-Diagnostics-Provider/Admin` channel for `./Vendor/MSFT/RemoteWipe/doWipe` (read 2026-12-02). TODO(verify): success events, from one lab wipe (V2-003).
 - Creating the canaries is a write. It lives in `exmachina-lab` behind ADR-019 to ADR-021.
 
 ### 2.7 Watch: detections
