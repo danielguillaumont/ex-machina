@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -52,26 +53,34 @@ func LoadFixture(dir string) ([]Record, *AnswerKey, error) {
 	return records, &key, nil
 }
 
-// Verify compares findings with an answer key, both ways. Subjects compare
-// without regard to case.
+// Verify compares findings with an answer key, both ways, counting
+// duplicates: a finding raised twice, or listed twice in the key, is a
+// problem. Subjects compare without regard to case. Unknown finding IDs in
+// the key are problems too.
 func Verify(got []Finding, key *AnswerKey) []string {
 	type k struct{ id, subject string }
-	want := map[k]bool{}
-	for _, e := range key.Findings {
-		want[k{e.ID, strings.ToLower(e.Subject)}] = true
-	}
-	have := map[k]bool{}
-	for _, f := range got {
-		have[k{f.ID, strings.ToLower(f.Subject)}] = true
-	}
 	var problems []string
-	for w := range want {
-		if !have[w] {
+	want := map[k]int{}
+	for _, e := range key.Findings {
+		if !slices.Contains(findingIDs, e.ID) {
+			problems = append(problems, fmt.Sprintf("answer key names unknown finding %s", e.ID))
+		}
+		want[k{e.ID, strings.ToLower(e.Subject)}]++
+	}
+	have := map[k]int{}
+	for _, f := range got {
+		have[k{f.ID, strings.ToLower(f.Subject)}]++
+	}
+	for w, n := range want {
+		switch {
+		case have[w] == 0:
 			problems = append(problems, fmt.Sprintf("missed %s for %s", w.id, w.subject))
+		case have[w] != n:
+			problems = append(problems, fmt.Sprintf("%s for %s: expected %d, got %d", w.id, w.subject, n, have[w]))
 		}
 	}
 	for h := range have {
-		if !want[h] {
+		if want[h] == 0 {
 			problems = append(problems, fmt.Sprintf("unexpected %s for %s", h.id, h.subject))
 		}
 	}

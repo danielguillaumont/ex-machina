@@ -3,6 +3,7 @@ package caleb
 import (
 	"fmt"
 	"math"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -56,14 +57,17 @@ type Result struct {
 	Findings  []Finding `json:"findings"`
 }
 
-// offHours reports whether t falls outside work hours, or at the weekend,
+// offHours reports whether t falls outside work hours, or on a weekend day,
 // in the configured time zone.
 func (c *Config) offHours(t time.Time) bool {
 	l := t.In(c.loc)
-	if l.Weekday() == time.Saturday || l.Weekday() == time.Sunday {
+	if slices.Contains(c.weekend, l.Weekday()) {
 		return true
 	}
 	since := time.Duration(l.Hour())*time.Hour + time.Duration(l.Minute())*time.Minute + time.Duration(l.Second())*time.Second
+	if c.end < c.start { // an overnight shift: work runs from start past midnight to end
+		return since < c.start && since >= c.end
+	}
 	return since < c.start || since >= c.end
 }
 
@@ -117,7 +121,7 @@ func Analyze(c *Config, records []Record) Result {
 		}
 	}
 
-	res := Result{Status: c.Status}
+	res := Result{Status: c.Status, Approvers: []Stats{}, Findings: []Finding{}}
 	keys := make([]string, 0, len(by))
 	for k := range by {
 		keys = append(keys, k)
@@ -134,16 +138,19 @@ func Analyze(c *Config, records []Record) Result {
 		if s.Decisions < c.MinDecisions {
 			continue // too little data to judge
 		}
-		if d := c.def("EXM-C-001"); s.Approved > 0 && share(s.Fast, s.Approved) >= d.Share {
+		// The shares in C-001 and C-004 are over approvals, so they need
+		// min_decisions approvals, not just decisions: one quick approval
+		// among many rejections says nothing.
+		if d := c.def("EXM-C-001"); s.Approved >= c.MinDecisions && share(s.Fast, s.Approved) >= d.Share {
 			add(d.ID, s.Approver, fmt.Sprintf("%d of %d approvals within %g minutes of the request", s.Fast, s.Approved, d.FastMinutes))
 		}
 		if d := c.def("EXM-C-002"); s.Weak >= d.Count {
 			add(d.ID, s.Approver, fmt.Sprintf("%d approvals with a short, copied or ticketless justification", s.Weak))
 		}
 		if d := c.def("EXM-C-003"); s.OffHours >= d.Count {
-			add(d.ID, s.Approver, fmt.Sprintf("%d approvals outside %s to %s (%s) or at the weekend", s.OffHours, c.WorkHours.Start, c.WorkHours.End, c.Timezone))
+			add(d.ID, s.Approver, fmt.Sprintf("%d approvals outside %s to %s (%s) or on %s", s.OffHours, c.WorkHours.Start, c.WorkHours.End, c.Timezone, strings.Join(c.Weekend, " or ")))
 		}
-		if d := c.def("EXM-C-004"); s.Approved > 0 {
+		if d := c.def("EXM-C-004"); s.Approved >= c.MinDecisions {
 			top, n := topRequester(s.ByRequest)
 			if share(n, s.Approved) >= d.Share {
 				add(d.ID, s.Approver, fmt.Sprintf("%d of %d approvals were for %s", n, s.Approved, top))

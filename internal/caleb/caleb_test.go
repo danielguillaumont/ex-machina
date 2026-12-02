@@ -143,6 +143,12 @@ func TestReadRecordsRejects(t *testing.T) {
 		"decided too early": {`10:05:00Z`, `09:05:00Z`},
 		"unknown key":       {`"id":"1"`, `"id":"1","extra":1`},
 		"no policy":         {`"policy":"P"`, `"policy":""`},
+		"blank policy":      {`"policy":"P"`, `"policy":" "`},
+		"padded approver":   {`"approver":"x"`, `"approver":"r "`},
+		"zero-width":        {`"approver":"x"`, `"approver":"r\u200b"`},
+		"control char":      {`"requester":"r"`, `"requester":"r\u0007"`},
+		"trailing value":    {`:05:00Z"}`, `:05:00Z"} {}`},
+		"trailing brace":    {`:05:00Z"}`, `:05:00Z"}}`},
 	} {
 		bad := strings.Replace(ok, tc.from, tc.to, 1)
 		if _, err := ReadRecords(strings.NewReader(bad)); err == nil {
@@ -161,7 +167,9 @@ func TestParseConfigRejects(t *testing.T) {
 	}
 	for name, tc := range map[string]struct{ from, to string }{
 		"bad zone":       {"timezone: UTC", "timezone: Mars/Olympus"},
-		"bad hours":      {`end: "19:00"`, `end: "06:00"`},
+		"bad hours":      {`end: "19:00"`, `end: "07:00"`},
+		"bad weekend":    {"weekend: [saturday, sunday]", "weekend: [saturday, caturday]"},
+		"weekend twice":  {"weekend: [saturday, sunday]", "weekend: [saturday, Saturday]"},
 		"bad clock":      {`start: "07:00"`, `start: "7am"`},
 		"bad pattern":    {`ticket_pattern: '\b[A-Z]{2,}-?[0-9]{3,}\b'`, `ticket_pattern: '['`},
 		"share over 1":   {"share: 0.6", "share: 1.5"},
