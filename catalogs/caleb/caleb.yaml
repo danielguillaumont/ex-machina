@@ -15,6 +15,9 @@ min_decisions: 5
 # them, or on Saturday and Sunday, are off-hours.
 timezone: UTC
 work_hours: { start: "07:00", end: "19:00" }
+# Weekend days are off hours all day. Set your own. An end before the start
+# above means an overnight shift.
+weekend: [saturday, sunday]
 
 # A justification is weak when it is shorter than min_length characters,
 # names no ticket, or repeats text used on repeat_count or more requests.

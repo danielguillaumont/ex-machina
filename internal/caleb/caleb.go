@@ -21,6 +21,7 @@ import (
 	"strings"
 	"time"
 	_ "time/tzdata" // IANA time zones on every OS, for work hours
+	"unicode"
 
 	"go.yaml.in/yaml/v3"
 
@@ -48,7 +49,27 @@ type Record struct {
 	Decided       time.Time `json:"decided"`
 }
 
+// cleanText refuses text with leading or trailing space, or with control or
+// invisible format characters (such as a zero-width space). Those would let
+// one person appear as two, or slip past the self-approval check.
+func cleanText(name, v string) error {
+	if strings.TrimSpace(v) != v {
+		return fmt.Errorf("%s %q has leading or trailing space", name, v)
+	}
+	for _, r := range v {
+		if unicode.IsControl(r) || unicode.Is(unicode.Cf, r) {
+			return fmt.Errorf("%s %q contains an invisible character", name, v)
+		}
+	}
+	return nil
+}
+
 func (r Record) check() error {
+	for _, f := range []struct{ name, v string }{{"id", r.ID}, {"policy", r.Policy}, {"requester", r.Requester}, {"approver", r.Approver}} {
+		if err := cleanText(f.name, f.v); err != nil {
+			return err
+		}
+	}
 	switch {
 	case r.ID == "" || r.Policy == "" || r.Requester == "":
 		return errors.New("needs id, policy and requester")
@@ -94,7 +115,7 @@ func ReadRecords(r io.Reader) ([]Record, error) {
 		if err := dec.Decode(&rec); err != nil {
 			return nil, fmt.Errorf("line %d: %w", n, err)
 		}
-		if dec.More() {
+		if _, err := dec.Token(); !errors.Is(err, io.EOF) {
 			return nil, fmt.Errorf("line %d: more than one JSON value", n)
 		}
 		if err := rec.check(); err != nil {
@@ -126,10 +147,11 @@ type FindingDef struct {
 
 // Config is catalogs/caleb/caleb.yaml.
 type Config struct {
-	Version      int    `yaml:"version"`
-	Status       string `yaml:"status"`
-	MinDecisions int    `yaml:"min_decisions"`
-	Timezone     string `yaml:"timezone"`
+	Version      int      `yaml:"version"`
+	Status       string   `yaml:"status"`
+	MinDecisions int      `yaml:"min_decisions"`
+	Timezone     string   `yaml:"timezone"`
+	Weekend      []string `yaml:"weekend"`
 	WorkHours    struct {
 		Start string `yaml:"start"`
 		End   string `yaml:"end"`
@@ -142,6 +164,7 @@ type Config struct {
 	Findings []FindingDef `yaml:"findings"`
 
 	loc        *time.Location
+	weekend    []time.Weekday
 	start, end time.Duration
 	ticket     *regexp.Regexp
 }
@@ -150,6 +173,11 @@ type Config struct {
 var findingIDs = []string{"EXM-C-001", "EXM-C-002", "EXM-C-003", "EXM-C-004", "EXM-C-005", "EXM-C-006"}
 
 var severities = []string{"critical", "high", "medium", "low"}
+
+var weekdays = map[string]time.Weekday{
+	"sunday": time.Sunday, "monday": time.Monday, "tuesday": time.Tuesday, "wednesday": time.Wednesday,
+	"thursday": time.Thursday, "friday": time.Friday, "saturday": time.Saturday,
+}
 
 // Default loads the embedded catalogs/caleb/caleb.yaml.
 func Default() (*Config, error) {
@@ -210,8 +238,15 @@ func (c *Config) prepare() error {
 	if c.end, err = clock(c.WorkHours.End); err != nil {
 		return err
 	}
-	if c.end <= c.start {
-		return errors.New("work_hours: end must be after start")
+	if c.end == c.start {
+		return errors.New("work_hours: start and end must differ (an end before the start means an overnight shift)")
+	}
+	for _, d := range c.Weekend {
+		wd, ok := weekdays[strings.ToLower(d)]
+		if !ok || slices.Contains(c.weekend, wd) {
+			return fmt.Errorf("weekend: %q is not a day name, or is listed twice", d)
+		}
+		c.weekend = append(c.weekend, wd)
 	}
 	if c.ticket, err = regexp.Compile(c.Justification.TicketPattern); err != nil || c.Justification.TicketPattern == "" {
 		return fmt.Errorf("ticket_pattern: %w", err)
