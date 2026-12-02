@@ -182,6 +182,7 @@ golangci-lint run
 go run ./cmd/exmachina fixtures generate --all   # after editing a fixtures/*/tenant.yaml
 go run ./cmd/exmachina fixtures verify --all     # answer keys; CI fails on any miss or extra finding
 goreleaser release --snapshot --clean --skip=sign  # optional: release dry run into dist/ (CI runs it too)
+scripts/fuzz.sh 1m   # fuzz every parser of untrusted input for 1 minute each (CI: 10s each)
 ```
 
 The project site (Vite, React, TypeScript, D3) is in [`site/`](site/README.md):
