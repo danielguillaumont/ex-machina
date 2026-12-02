@@ -1,0 +1,97 @@
+# goreleaser configuration for Ex Machina releases.
+#
+# The release workflow (.github/workflows/release.yml) runs this on a v* tag.
+# CI runs a snapshot dry run on every pull request (no signing, no upload).
+# Verification steps for users are in README.md ("Verify a release").
+#
+# Docs: https://goreleaser.com/customization/ (read 2026-12-01). The signing
+# setup follows goreleaser's cosign v3 guide (bundle format):
+# https://goreleaser.com/blog/cosign-v3/ and github.com/goreleaser/example-secure.
+
+version: 2
+
+project_name: exmachina
+
+before:
+  hooks:
+    - go mod verify
+
+builds:
+  - id: exmachina
+    main: ./cmd/exmachina
+    binary: exmachina
+    env:
+      # Pure Go (modernc.org/sqlite), so every target cross-compiles.
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    # Reproducible: file times and the build date come from the commit.
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    ldflags:
+      - -s -w
+      - -X github.com/danielguillaumont/ex-machina/internal/version.Version={{ .Version }}
+      - -X github.com/danielguillaumont/ex-machina/internal/version.Commit={{ .FullCommit }}
+      - -X github.com/danielguillaumont/ex-machina/internal/version.Date={{ .CommitDate }}
+
+archives:
+  - id: exmachina
+    ids: [exmachina]
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    # exmachina_1.0.0_linux_amd64.tar.gz. The GitHub Action builds this name
+    # from the runner's OS and architecture.
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - CHANGELOG.md
+      - SECURITY.md
+    builds_info:
+      mtime: "{{ .CommitDate }}"
+
+source:
+  enabled: true
+  name_template: "{{ .ProjectName }}_{{ .Version }}_source"
+
+# One SPDX SBOM per archive and one for the source archive, made by syft.
+sboms:
+  - id: archives
+    artifacts: archive
+  - id: source
+    artifacts: source
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+# Sign checksums.txt with cosign keyless signing. In GitHub Actions, cosign
+# gets a short-lived certificate from Sigstore's Fulcio using the workflow's
+# OIDC token, so no signing key exists anywhere. checksums.txt lists every
+# archive, the source archive and every SBOM, so one signature covers all.
+signs:
+  - id: cosign
+    cmd: cosign
+    artifacts: checksum
+    signature: "${artifact}.sigstore.json"
+    args:
+      - sign-blob
+      - "--bundle=${signature}"
+      - "${artifact}"
+      - "--yes"
+    output: true
+
+release:
+  github:
+    owner: danielguillaumont
+    name: ex-machina
+  # v1.0.0-rc.1 and similar are marked as pre-releases.
+  prerelease: auto
+  draft: false
+
+# Release notes come from CHANGELOG.md (the workflow passes --release-notes).
+changelog:
+  disable: true
