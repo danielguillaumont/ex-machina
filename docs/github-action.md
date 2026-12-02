@@ -100,16 +100,26 @@ jobs:
         with:
           persist-credentials: false
 
+      # The last successful run on the default branch is the baseline. A
+      # run on another branch, or one that failed, never is: a branch
+      # could upload a crafted snapshot, and a failed run may have none.
       - name: Download last week's snapshot
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          default_branch=$(gh repo view "$GITHUB_REPOSITORY" --json defaultBranchRef --jq .defaultBranchRef.name)
           run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow exmachina-weekly.yml \
-            --status completed --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" \
-              --name exmachina-snapshot --dir "$RUNNER_TEMP/previous"; then
-            echo "PREVIOUS=$RUNNER_TEMP/previous/exmachina.exm.db" >> "$GITHUB_ENV"
+            --branch "$default_branch" --status success --limit 1 \
+            --json databaseId --jq '.[0].databaseId // empty')
+          if [ -z "$run_id" ]; then
+            echo "::notice::No earlier successful run: this run sets the baseline."
+            exit 0
           fi
+          # A baseline that exists but cannot be downloaded fails the job,
+          # rather than silently skipping the comparison below.
+          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" \
+            --name exmachina-snapshot --dir "$RUNNER_TEMP/previous"
+          echo "PREVIOUS=$RUNNER_TEMP/previous/exmachina.exm.db" >> "$GITHUB_ENV"
 
       - id: exm
         uses: danielguillaumont/ex-machina@<commit-sha> # v1.0.0
