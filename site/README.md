@@ -1,8 +1,9 @@
 # Ex Machina site
 
 The project site: a home page with the CLI's own output on the BlueBook
-"forged key" tenant. Later pull requests in M10 add the BlueBook explorer, the
-Four Eyes matrix, docs pages and the roadmap. It is built with Vite, React,
+"forged key" tenant, and the BlueBook explorer (`#/explorer`), a graph of who
+can reach the devices and who can forge the MAA second key. The next pull
+request in M10 adds the Four Eyes matrix, docs pages and the roadmap. It is built with Vite, React,
 TypeScript and D3, and served from GitHub Pages at `/ex-machina/`.
 
 ## Data

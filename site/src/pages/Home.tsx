@@ -40,8 +40,8 @@ export function Home({ report }: { report: Report | null }) {
         </p>
         <p className="lede">It is read-only. It never writes to your tenant.</p>
         <p className="actions">
-          <a className="button primary" href={`${repoURL}#install`}>Install</a>
-          <a className="button" href={repoURL}>Source on GitHub</a>
+          <a className="button primary" href="#/explorer">Explore the BlueBook demo</a>
+          <a className="button" href={`${repoURL}#install`}>Install</a>
         </p>
       </section>
 

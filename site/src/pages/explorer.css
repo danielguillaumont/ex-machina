@@ -1,0 +1,47 @@
+/* BlueBook explorer. Colours come from the tokens in ../styles.css. */
+.explorer-grid { display: grid; grid-template-columns: 16rem 1fr; grid-template-areas: "list graph" "list detail"; gap: 1rem 1.5rem; align-items: start; }
+@media (max-width: 52rem) { .explorer-grid { grid-template-columns: 1fr; grid-template-areas: "list" "graph" "detail"; } }
+.principal-list { grid-area: list; }
+.principal-list h2, .detail h2 { margin-top: 0; font-size: 1.15rem; }
+.principal-list ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.principal-list button { width: 100%; text-align: left; font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.45rem 0.65rem; cursor: pointer; display: flex; flex-direction: column; }
+.principal-list button[aria-pressed="true"] { border: 2px solid var(--identity); padding: calc(0.45rem - 1px) calc(0.65rem - 1px); font-weight: 600; }
+.principal-list .who { overflow-wrap: anywhere; }
+.principal-list .meta { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+.toggle { display: flex; gap: 0.5rem; align-items: center; }
+
+.graph { grid-area: graph; margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem; }
+.graph > svg { width: 100%; height: auto; display: block; }
+.node path { stroke: var(--bg); stroke-width: 2px; }
+.node.identity path { fill: var(--identity); }
+.node.approver path { fill: var(--approver); }
+.node.other path { fill: var(--other); }
+.node.fleet path { fill: var(--fg); }
+.node.dim path { opacity: 0.25; }
+.node.dim .node-label { fill: var(--muted); }
+.node.selected path { stroke: var(--fg); stroke-width: 3px; }
+.node.selectable { cursor: pointer; }
+.node .hit { fill: transparent; }
+.node-label { fill: var(--fg); font-size: 15px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.edge { stroke: var(--edge); stroke-width: 1.5px; }
+.edge.lit { stroke: var(--edge-lit); stroke-width: 2px; }
+.edge.forgery { stroke: var(--forgery); stroke-dasharray: 6 4; stroke-width: 2px; }
+.edge.dim { opacity: 0.3; }
+.edge-label { fill: var(--fg); font-size: 14px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.arrowhead.reach { fill: var(--edge); }
+.arrowhead.lit { fill: var(--edge-lit); }
+.arrowhead.forgery { fill: var(--forgery); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; padding: 0.25rem 0.5rem; margin: 0; font-size: 0.85rem; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 0.35rem; }
+
+.detail { grid-area: detail; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; }
+.detail meter { width: 100%; height: 1rem; }
+.findings { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.findings p { margin: 0.25rem 0 0; }
+
+@media (forced-colors: active) {
+  .node path, .arrowhead { fill: CanvasText; }
+  .edge { stroke: CanvasText; }
+  .principal-list button[aria-pressed="true"] { border-color: Highlight; }
+}
+.paths { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; overflow-wrap: anywhere; }

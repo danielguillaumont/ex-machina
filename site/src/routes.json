@@ -1,3 +1,4 @@
 [
-  { "path": "", "label": "Home" }
+  { "path": "", "label": "Home" },
+  { "path": "explorer", "label": "BlueBook explorer" }
 ]

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { loadReport, type Report } from "./report";
 import { Home } from "./pages/Home";
+import { Explorer } from "./pages/Explorer";
 import { repoURL } from "./site";
 
 import routeList from "./routes.json";
@@ -64,6 +65,7 @@ export function App() {
         {error && <p role="alert">The demo data could not be loaded ({error}).</p>}
         {!known && <NotFound />}
         {known && route === "" && <Home report={report} />}
+        {known && route === "explorer" && (report ? <Explorer report={report} /> : <Loading />)}
       </main>
       <footer className="site-footer">
         <p>
@@ -74,6 +76,10 @@ export function App() {
       </footer>
     </>
   );
+}
+
+function Loading() {
+  return <p aria-live="polite">Loading the BlueBook report…</p>;
 }
 
 function NotFound() {
