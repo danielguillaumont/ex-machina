@@ -31,6 +31,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Hedwig cloud watcher, read-only (Session 2, offline; proposed). `internal/hedwig` reads canary devices with the read-only Graph client (`GET /v1.0/deviceManagement/managedDevices/{id}`) and replays the polls. It raises:
+  - EXM-H-001 for any new remote action on a canary. The values of `actionName` are not documented, so every action alerts and quotes the name;
+  - EXM-H-002 when a canary's device record is deleted;
+  - EXM-H-003 when a canary has no successful read within the heartbeat.
+
+  Finished actions from before watching began are history. Unknown action states count as live.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:
