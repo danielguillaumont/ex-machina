@@ -11,7 +11,10 @@ import (
 	"github.com/danielguillaumont/ex-machina/internal/store"
 )
 
-const forgedFixture = "../../fixtures/bluebook-forged-key"
+const (
+	forgedFixture = "../../fixtures/bluebook-forged-key"
+	agentsFixture = "../../fixtures/bluebook-agents"
+)
 
 func TestReportTerminal(t *testing.T) {
 	path, _ := collected(t)

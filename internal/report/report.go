@@ -114,19 +114,39 @@ func CheckFailOn(s string) error {
 	return fmt.Errorf("--fail-on %q: want %s or %s", s, FailOnNone, strings.Join(catalog.Severities, ", "))
 }
 
-// AtOrAbove counts findings at or above severity. It is 0 for "none".
-func (r *Report) AtOrAbove(severity string) int {
-	if severity == FailOnNone {
-		return 0
+// FailPolicy is what --fail-on counts.
+type FailPolicy struct {
+	// Severity is FailOnNone or a catalog severity.
+	Severity string
+	// Experimental also counts experimental findings, such as EXM-R-007
+	// (--fail-on-experimental). They are skipped by default: they are
+	// marked as unsettled, so they should not break a build on their own.
+	Experimental bool
+}
+
+// Count returns how many of fs are at or above p.Severity, and how many
+// experimental findings at or above it were skipped. Both are 0 for "none".
+func (p FailPolicy) Count(fs []findings.Finding) (n, skipped int) {
+	if p.Severity == FailOnNone {
+		return 0, 0
 	}
-	limit := SeverityRank(severity)
-	n := 0
-	for _, f := range r.Analysis.Findings {
-		if SeverityRank(f.Severity) <= limit {
+	limit := SeverityRank(p.Severity)
+	for _, f := range fs {
+		switch {
+		case SeverityRank(f.Severity) > limit:
+		case f.Experimental && !p.Experimental:
+			skipped++
+		default:
 			n++
 		}
 	}
-	return n
+	return n, skipped
+}
+
+// AtOrAbove counts the findings that p fails on, and the experimental
+// findings it skipped.
+func (r *Report) AtOrAbove(p FailPolicy) (n, skipped int) {
+	return p.Count(r.Analysis.Findings)
 }
 
 // Render writes r in format to w. Color applies to the terminal format

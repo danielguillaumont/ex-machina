@@ -160,16 +160,18 @@ func TestDiffForgedKeyNextWeek(t *testing.T) {
 func TestDiffIdenticalIsEmpty(t *testing.T) {
 	r := fixtureReport(t, "bluebook-forged-key")
 	d := Compare(r, r)
-	if !d.Empty() || d.NewAtOrAbove("low") != 0 {
+	if n, _ := d.NewAtOrAbove(FailPolicy{Severity: "low"}); !d.Empty() || n != 0 {
 		t.Errorf("same report: %+v", d)
 	}
 }
 
 func TestDiffNewAtOrAbove(t *testing.T) {
 	d := forgedDiff(t)
-	all := d.NewAtOrAbove("low")
-	if all != len(d.NewFindings) || d.NewAtOrAbove(FailOnNone) != 0 || d.NewAtOrAbove("critical") > all {
-		t.Errorf("low %d, none %d, critical %d of %d", all, d.NewAtOrAbove(FailOnNone), d.NewAtOrAbove("critical"), len(d.NewFindings))
+	all, _ := d.NewAtOrAbove(FailPolicy{Severity: "low"})
+	none, _ := d.NewAtOrAbove(FailPolicy{Severity: FailOnNone})
+	crit, _ := d.NewAtOrAbove(FailPolicy{Severity: "critical"})
+	if all != len(d.NewFindings) || none != 0 || crit > all {
+		t.Errorf("low %d, none %d, critical %d of %d", all, none, crit, len(d.NewFindings))
 	}
 }
 

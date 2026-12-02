@@ -39,7 +39,9 @@ the collection status. Several choices have trade-offs.
    again, offline, and stores the result. A report never shows findings
    from older code.
 6. **`--fail-on` defaults to `none`.** Running a report locally should not
-   fail. CI and the Action set `--fail-on` themselves.
+   fail. CI and the Action set `--fail-on` themselves. Experimental findings
+   do not count unless `--fail-on-experimental` is set (added 2026-12-01,
+   M8): a labelled, unsettled finding should not break a build on its own.
 7. **Exit precedence.** A partial collection exits 3, even when findings
    would exit 1. An incomplete report must not look like a complete one.
 8. **Colour.** Only on a terminal, and never with `--no-color` or

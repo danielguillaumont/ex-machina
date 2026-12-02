@@ -21,6 +21,7 @@ import (
 
 func newReportCmd(opts *globalOptions) *cobra.Command {
 	var format, out, failOn string
+	var experimental bool
 	cmd := &cobra.Command{
 		Use:   "report <snapshot.exm.db>",
 		Short: "Render findings as terminal, json, md, html or sarif",
@@ -29,6 +30,9 @@ been analyzed by this version of Ex Machina, or --threshold differs from
 the stored analysis, it is analyzed first (offline) and the result stored.
 
 Findings are listed with EXM-F-016 first, then by severity.
+
+Experimental findings (EXM-R-007) do not count towards --fail-on unless
+--fail-on-experimental is set.
 
 Exit codes: 0 no findings at or above --fail-on; 1 findings at or above it;
 2 usage error; 3 the snapshot is from a partial collection.`,
@@ -45,13 +49,29 @@ Exit codes: 0 no findings at or above --fail-on; 1 findings at or above it;
 			if err := writeReport(opts, r, format, out, hint); err != nil {
 				return err
 			}
-			return reportExit(r, failOn)
+			return reportExit(opts, r, report.FailPolicy{Severity: failOn, Experimental: experimental})
 		},
 	}
 	cmd.Flags().StringVar(&format, "format", "terminal", "output format: "+strings.Join(report.Formats, "|"))
 	cmd.Flags().StringVar(&out, "out", "", "output path (default: stdout)")
-	cmd.Flags().StringVar(&failOn, "fail-on", report.FailOnNone, "exit 1 when a finding is at or above this severity: none|critical|high|medium|low")
+	addFailOnFlags(cmd, &failOn, &experimental, "a finding")
 	return cmd
+}
+
+// addFailOnFlags adds --fail-on and --fail-on-experimental. what is "a
+// finding" or "a new finding".
+func addFailOnFlags(cmd *cobra.Command, failOn *string, experimental *bool, what string) {
+	cmd.Flags().StringVar(failOn, "fail-on", report.FailOnNone, "exit 1 when "+what+" is at or above this severity: none|critical|high|medium|low")
+	cmd.Flags().BoolVar(experimental, "fail-on-experimental", false, "let experimental findings (EXM-R-007) count towards --fail-on")
+}
+
+// skippedNote tells the user that --fail-on skipped experimental findings.
+func skippedNote(opts *globalOptions, skipped int, p report.FailPolicy) {
+	if skipped == 0 {
+		return
+	}
+	_, _ = fmt.Fprintf(opts.stderr, "note: %d experimental %s at or above %s not counted by --fail-on (add --fail-on-experimental to count them)\n",
+		skipped, plural(skipped, "finding", "findings"), p.Severity)
 }
 
 func checkReportFlags(formats []string, failOn string) error {
@@ -160,13 +180,15 @@ func writeReport(opts *globalOptions, r *report.Report, format, out, hint string
 }
 
 // reportExit maps a rendered report to the exit code: 3 for a partial
-// collection, else 1 when findings are at or above failOn.
-func reportExit(r *report.Report, failOn string) error {
+// collection, else 1 when findings that p counts are at or above it.
+func reportExit(opts *globalOptions, r *report.Report, p report.FailPolicy) error {
 	if r.Partial() {
 		return withCode(exitPartial, errors.New("partial collection: the report is missing data (see Collection)"))
 	}
-	if n := r.AtOrAbove(failOn); n > 0 {
-		return withCode(exitFindings, fmt.Errorf("%d %s at or above %s (--fail-on)", n, plural(n, "finding", "findings"), failOn))
+	n, skipped := r.AtOrAbove(p)
+	skippedNote(opts, skipped, p)
+	if n > 0 {
+		return withCode(exitFindings, fmt.Errorf("%d %s at or above %s (--fail-on)", n, plural(n, "finding", "findings"), p.Severity))
 	}
 	return nil
 }

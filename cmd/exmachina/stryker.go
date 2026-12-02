@@ -22,6 +22,7 @@ var reportExt = map[string]string{"json": ".json", "md": ".md", "html": ".html",
 type strykerFlags struct {
 	replay, exclusions, agents, out, reportDir, failOn string
 	formats                                            []string
+	failOnExperimental                                 bool
 }
 
 func newStrykerTestCmd(opts *globalOptions) *cobra.Command {
@@ -51,7 +52,7 @@ collectors failed).`,
 	cmd.Flags().StringVar(&f.out, "out", "", "snapshot path (default: exmachina-<UTC time>.exm.db; never overwritten)")
 	cmd.Flags().StringVar(&f.reportDir, "report-dir", ".", "directory for report files")
 	cmd.Flags().StringSliceVar(&f.formats, "format", []string{"html"}, "report files to write besides the terminal output (comma-separated: json,md,html,sarif)")
-	cmd.Flags().StringVar(&f.failOn, "fail-on", report.FailOnNone, "exit 1 when a finding is at or above this severity: none|critical|high|medium|low")
+	addFailOnFlags(cmd, &f.failOn, &f.failOnExperimental, "a finding")
 	return cmd
 }
 
@@ -116,5 +117,5 @@ func runStrykerTest(ctx context.Context, opts *globalOptions, f strykerFlags) er
 	if err := report.Terminal(opts.stdout, r, report.TerminalOptions{Color: useColor(opts, opts.stdout), Hint: hint}); err != nil {
 		return err
 	}
-	return reportExit(r, f.failOn)
+	return reportExit(opts, r, report.FailPolicy{Severity: f.failOn, Experimental: f.failOnExperimental})
 }

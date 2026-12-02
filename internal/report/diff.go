@@ -115,19 +115,10 @@ func (d *Diff) Empty() bool {
 // Partial reports whether either snapshot is from a partial collection.
 func (d *Diff) Partial() bool { return d.Old.Partial() || d.New.Partial() }
 
-// NewAtOrAbove counts new findings at or above severity. It is 0 for
-// "none".
-func (d *Diff) NewAtOrAbove(severity string) int {
-	if severity == FailOnNone {
-		return 0
-	}
-	n := 0
-	for _, f := range d.NewFindings {
-		if SeverityRank(f.Severity) <= SeverityRank(severity) {
-			n++
-		}
-	}
-	return n
+// NewAtOrAbove counts the new findings that p fails on, and the
+// experimental new findings it skipped.
+func (d *Diff) NewAtOrAbove(p FailPolicy) (n, skipped int) {
+	return p.Count(d.NewFindings)
 }
 
 // Compare diffs two reports of the same tenant. The caller makes sure both

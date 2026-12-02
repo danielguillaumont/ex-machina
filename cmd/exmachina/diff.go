@@ -15,6 +15,7 @@ import (
 
 func newDiffCmd(opts *globalOptions) *cobra.Command {
 	var format, out, failOn string
+	var experimental bool
 	cmd := &cobra.Command{
 		Use:   "diff <old.exm.db> <new.exm.db>",
 		Short: "Show the blast-radius and findings delta between two snapshots",
@@ -25,6 +26,9 @@ changed, and which Four Eyes coverage changed (ADR-014).
 Findings are matched by the same fingerprint SARIF uses. Both snapshots are
 analyzed with the same EXM-R-001 threshold: --threshold, or the new
 snapshot's stored threshold.
+
+Experimental findings (EXM-R-007) do not count towards --fail-on unless
+--fail-on-experimental is set.
 
 Exit codes: 0 no new finding at or above --fail-on; 1 new findings at or
 above it; 2 usage error; 3 a snapshot is from a partial collection.`,
@@ -62,7 +66,10 @@ above it; 2 usage error; 3 a snapshot is from a partial collection.`,
 			if d.Partial() {
 				return withCode(exitPartial, errors.New("partial collection: a snapshot is missing data, so the diff may show false changes"))
 			}
-			if n := d.NewAtOrAbove(failOn); n > 0 {
+			p := report.FailPolicy{Severity: failOn, Experimental: experimental}
+			n, skipped := d.NewAtOrAbove(p)
+			skippedNote(opts, skipped, p)
+			if n > 0 {
 				return withCode(exitFindings, fmt.Errorf("%d new %s at or above %s (--fail-on)", n, plural(n, "finding", "findings"), failOn))
 			}
 			return nil
@@ -70,7 +77,7 @@ above it; 2 usage error; 3 a snapshot is from a partial collection.`,
 	}
 	cmd.Flags().StringVar(&format, "format", "terminal", "output format: "+strings.Join(report.DiffFormats, "|"))
 	cmd.Flags().StringVar(&out, "out", "", "output path (default: stdout)")
-	cmd.Flags().StringVar(&failOn, "fail-on", report.FailOnNone, "exit 1 when a new finding is at or above this severity: none|critical|high|medium|low")
+	addFailOnFlags(cmd, &failOn, &experimental, "a new finding")
 	return cmd
 }
 

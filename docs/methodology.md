@@ -302,6 +302,12 @@ principals that hold it directly over at least one device.
 | 2 | Usage error |
 | 3 | Partial collection. This wins over 1, because the report is missing data |
 
+**Experimental findings.** Findings marked experimental in
+`catalogs/findings.yaml` (today only EXM-R-007) do not count towards
+`--fail-on`. `--fail-on-experimental` counts them. When some are skipped,
+a note on stderr says how many. This applies to `report`, `stryker-test`
+and `diff`.
+
 ## 8. Diff
 
 `exmachina diff old.exm.db new.exm.db` compares two snapshots of one tenant
@@ -319,7 +325,8 @@ principals that hold it directly over at least one device.
 - Both snapshots are analyzed with the same EXM-R-001 threshold.
   Two different tenants are refused.
 - `--fail-on <severity>` exits 1 when a **new** finding is at or above it.
-  A partial collection on either side exits 3.
+  Experimental findings count only with `--fail-on-experimental`. A
+  partial collection on either side exits 3.
 
 In the worked example (`internal/report/diff_test.go`), a week later:
 - four new devices take nathan from 100 to 104 devices;

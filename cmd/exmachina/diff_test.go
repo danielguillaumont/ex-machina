@@ -87,3 +87,40 @@ func TestDiffRefusals(t *testing.T) {
 		}
 	}
 }
+
+// TestFailOnExperimental: declaring agents adds only experimental findings
+// (EXM-R-007), which --fail-on skips unless --fail-on-experimental is set.
+func TestFailOnExperimental(t *testing.T) {
+	dir := t.TempDir()
+	none := filepath.Join(dir, "none.yaml")
+	if err := os.WriteFile(none, []byte("version: 1\nagents: []\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	before, after := filepath.Join(dir, "before.exm.db"), filepath.Join(dir, "after.exm.db")
+	if code, _, stderr := runCLI(t, "collect", "--replay", agentsFixture, "--agents", none, "--out", before); code != exitOK {
+		t.Fatalf("collect before: %s", stderr)
+	}
+	if code, _, stderr := runCLI(t, "collect", "--replay", agentsFixture, "--out", after); code != exitOK {
+		t.Fatalf("collect after: %s", stderr)
+	}
+
+	code, _, stderr := runCLI(t, "diff", before, after, "--fail-on", "low")
+	if code != exitOK || !strings.Contains(stderr, "note: 2 experimental findings at or above low not counted") {
+		t.Errorf("--fail-on low: exit %d, stderr %q", code, stderr)
+	}
+	code, _, stderr = runCLI(t, "diff", before, after, "--fail-on", "low", "--fail-on-experimental")
+	if code != exitFindings || !strings.Contains(stderr, "2 new findings at or above low") {
+		t.Errorf("--fail-on-experimental: exit %d, stderr %q", code, stderr)
+	}
+
+	// report counts the non-experimental findings and notes the rest.
+	code, _, stderr = runCLI(t, "report", after, "--format", "json", "--fail-on", "medium")
+	if code != exitFindings || !strings.Contains(stderr, "note: 4 experimental findings at or above medium not counted") ||
+		!strings.Contains(stderr, "19 findings at or above medium") {
+		t.Errorf("report --fail-on medium: exit %d, stderr %q", code, stderr)
+	}
+	code, _, stderr = runCLI(t, "report", after, "--format", "json", "--fail-on", "medium", "--fail-on-experimental")
+	if code != exitFindings || strings.Contains(stderr, "note:") || !strings.Contains(stderr, "23 findings at or above medium") {
+		t.Errorf("report --fail-on-experimental: exit %d, stderr %q", code, stderr)
+	}
+}

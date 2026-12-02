@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Severity | medium |
-| Status | derived, **experimental**. Agents are recognized only from Microsoft Entra Agent ID markers or the user's `agents.yaml`. |
+| Status | derived, **experimental**. Agents are recognized only from Microsoft Entra Agent ID markers or the user's `agents.yaml`. `--fail-on` does not count it unless `--fail-on-experimental` is set. |
 | Since | v1.0 |
 
 ## What it is
@@ -53,8 +53,10 @@ faster than a person can notice.
 
 Microsoft Entra Agent ID is new, and agents built before it look like
 ordinary app registrations. Ex Machina finds those only if you list them.
-The finding's title says it is experimental, and SARIF tags it
-`experimental`.
+The finding's title says it is experimental, the JSON report sets
+`"experimental": true`, and SARIF tags it `experimental`. `--fail-on` does
+not count it unless you add `--fail-on-experimental`, and it prints a note
+when it skips one.
 
 ## How to fix it
 

@@ -70,7 +70,9 @@ terminal|json|md`; the JSON follows
 means a *new* finding at or above that severity.
 
 Exit codes: 0 no findings at or above `--fail-on` (default `none`), 1
-findings at or above it, 2 usage or auth error, 3 partial collection. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
+findings at or above it, 2 usage or auth error, 3 partial collection.
+Experimental findings (EXM-R-007) do not count towards `--fail-on` unless
+you add `--fail-on-experimental`. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
 
 The permissions to grant are listed in [`docs/permissions.md`](docs/permissions.md).
 
