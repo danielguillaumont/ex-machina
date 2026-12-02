@@ -9,3 +9,9 @@ import "embed"
 //
 //go:embed *.yaml
 var FS embed.FS
+
+// HedwigFS holds hedwig/events.yaml: the Windows events that tell the
+// Hedwig agent an MDM action reached a canary (internal/hedwig).
+//
+//go:embed hedwig/events.yaml
+var HedwigFS embed.FS
