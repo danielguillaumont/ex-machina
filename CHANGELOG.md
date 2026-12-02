@@ -285,6 +285,9 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Release workflow (independent review, 2026-12-02):
+  - The gate ran `go test` in the job that holds `id-token: write`, so any test or dependency could mint the signing token. The gate is now its own job with read-only permissions, and the signing job needs it.
+  - The release build used `setup-go`'s cache, which other workflows on main write (the site job runs `npm ci`). Both release jobs now build with no cache.
 - EXM-F-017 got roles held through a group wrong whenever that group was not an MAA approver group (independent review, 2026-12-02). A snapshot stores direct members only for approver groups, so the group itself was reported as the actor and its members were never named. Approvers who held a role through such a group also lost the protection it gives them. Takeover analysis now reads transitive membership, which is the same as direct membership for role-assignable groups. `bluebook-forged-key` gains Helpdesk-Team (Helpdesk Administrator, held as a group) to keep this covered.
 - Read-only guard hardening (independent review, 2026-12-02):
   - A `$batch` is now sent as the guard's own re-encoding of what it checked, not the caller's bytes. JSON parsers differ on duplicate keys and key case (`"method":"POST","METHOD":"GET"`). No caller could build such a body, but the guard no longer depends on that.
