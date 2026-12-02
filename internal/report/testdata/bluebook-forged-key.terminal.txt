@@ -1,7 +1,8 @@
 Ex Machina  When your defense turns on you.
 Snapshot 86922ae86944  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
 Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
-Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users
+Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
+         entra_devices, entra_pim, entra_roles, groups, oauth_grants, users
 
 THE SECOND KEY CAN BE FORGED
   CRITICAL EXM-F-016  hal@forged.bluebook.test
@@ -38,12 +39,15 @@ DOOMSDAY LIST  top 3 of 3 principals, by score
   2ND KEY: forge = can create an approver (EXM-F-012); add = can add approvers (EXM-F-010).
 
 FOUR EYES COVERAGE  (Multi Admin Approval access policies)
-  wipe                       covered     3 holders  Wipe needs approval; excluded: BlueBook Autopatch
+  wipe                       covered     3 holders  Wipe needs approval; excluded: BlueBook
+                                                    Autopatch
   retire                     none        3 holders  no access policy
   delete                     none        2 holders  no access policy
   Windows platform scripts   covered     2 holders  Scripts need approval
-  Remediations               unproven    2 holders  not documented as covered by Scripts need approval
-  macOS shell scripts        unproven    2 holders  not documented as covered by Scripts need approval
+  Remediations               unproven    2 holders  not documented as covered by Scripts need
+                                                    approval
+  macOS shell scripts        unproven    2 holders  not documented as covered by Scripts need
+                                                    approval
   apps                       covered     2 holders  Apps need approval
   Intune RBAC                none        2 holders  no access policy
 

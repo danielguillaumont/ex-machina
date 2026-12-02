@@ -28,8 +28,8 @@ reported that personal phones enrolled in Intune were affected.
 
 Sources (all accessed 2026-12-01):
 
-- BleepingComputer, March 2026: <https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/>
-- Security Affairs, March 2026: <https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html>
+- BleepingComputer, 11 March 2026 (Stryker: "no indication of ransomware or malware"): <https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/>
+- Security Affairs, 17 March 2026 (cites a later BleepingComputer report for the 80,000 figure, and the attackers' claim of 200,000): <https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html>
 - TechTarget, March 2026: <https://www.techtarget.com/searchsecurity/news/366640592/News-brief-Stryker-recovering-after-large-scale-cyberattack>
 - MedTech Dive, March 2026: <https://www.medtechdive.com/news/stryker-attack-device-management-microsoft-iran/814844/>
 
@@ -84,3 +84,4 @@ from configuration, not demonstrated in a lab.
 | T7 | Supply chain: tampered release binary or Action | Code execution in the user's CI with tenant read access | Signed checksums, SBOM, pinned Action versions (M9) |
 | T8 | Wrong capability mapping | False sense of safety (false negatives) or noise (false positives) | Catalogs carry `source:` and `verified:` fields; BlueBook answer keys fail CI on any miss or false positive; M11 hand-checked lab run |
 | T9 | Beta Graph endpoints change shape | Silent gaps in collection | Version pinned per collector; partial collection exits with code 3 and the report names the failed collectors |
+| T10 | A snapshot is edited after collection: findings removed from the stored analysis, or data changed | A CI gate (`report --fail-on`, `diff`) passes on a tenant that should fail | The content hash and the stored analysis's hash are checked before any reuse (ADR-007 amendment). Both are unkeyed: they catch edits and stale data, not someone who can write the file and recompute them. Keep snapshots where only the gate can write them, as artifacts of the workflow that produced them |
