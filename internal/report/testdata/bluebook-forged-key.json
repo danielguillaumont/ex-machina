@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "9bca47f32e3c040ccb70a2a0c1722cd63c30966afa4e991b99e48fb69efd2471",
+    "hash": "86922ae869440f1b2e02668e05d5b40cbd70f804cb76efdbefee513c6eb7bf7f",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -75,10 +75,10 @@
     "personal": 10
   },
   "summary": {
-    "findings": 36,
+    "findings": 41,
     "bySeverity": {
-      "critical": 16,
-      "high": 17,
+      "critical": 18,
+      "high": 20,
       "low": 0,
       "medium": 3
     },
@@ -220,6 +220,16 @@
       "id": "EXM-F-017",
       "title": "Approver takeover: a principal can reset an approver's credentials",
       "severity": "critical",
+      "principal": "hana@forged.bluebook.test",
+      "principalId": "95318dc2-5a4c-5b26-9fec-23c8b8f8be3c",
+      "principalKind": "User",
+      "target": "MAA-Approvers",
+      "detail": "hana@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025)."
+    },
+    {
+      "id": "EXM-F-017",
+      "title": "Approver takeover: a principal can reset an approver's credentials",
+      "severity": "critical",
       "principal": "nathan@forged.bluebook.test",
       "principalId": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
       "principalKind": "User",
@@ -263,6 +273,42 @@
       "principal": "BlueBook Autopatch",
       "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
       "principalKind": "ServicePrincipal",
+      "capability": "delete",
+      "devices": 100,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook Autopatch can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.",
+      "paths": [
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "HasEntraRole",
+              "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+              "fromName": "BlueBook Autopatch",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 100,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "BlueBook Autopatch",
+      "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+      "principalKind": "ServicePrincipal",
       "capability": "retire",
       "devices": 100,
       "personal": 10,
@@ -273,12 +319,12 @@
           "capability": "retire",
           "steps": [
             {
-              "kind": "HasAppPermission",
+              "kind": "HasEntraRole",
               "from": "4414524b-3132-539b-8101-ac8a64b67aae",
               "fromName": "BlueBook Autopatch",
-              "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
-              "toName": "Microsoft Graph",
-              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
             }
           ],
           "devices": 100,
@@ -450,7 +496,7 @@
       "principal": "",
       "principalKind": "Tenant",
       "capability": "delete",
-      "detail": "No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval."
+      "detail": "No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator's approval."
     },
     {
       "id": "EXM-F-001",
@@ -468,7 +514,7 @@
       "principal": "",
       "principalKind": "Tenant",
       "capability": "change_rbac",
-      "detail": "No Multi Admin Approval access policy covers change_rbac. 1 principal can change Intune roles and role assignments without a second administrator's approval."
+      "detail": "No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator's approval."
     },
     {
       "id": "EXM-F-006",
@@ -490,6 +536,16 @@
       "principal": "",
       "principalKind": "Tenant",
       "detail": "Script access policies (Scripts need approval) cover Windows platform scripts, as Microsoft documents. Not proven covered: Remediations (coverage unverified, see V-022); macOS shell scripts (not listed: Microsoft says the policy applies to devices that run Windows, see V-022). 2 principals can use these channels without a documented approval step."
+    },
+    {
+      "id": "EXM-F-010",
+      "title": "A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`",
+      "severity": "high",
+      "principal": "BlueBook Autopatch",
+      "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+      "principalKind": "ServicePrincipal",
+      "target": "MAA-Approvers",
+      "detail": "BlueBook Autopatch is not an approver but can add members to the approver group MAA-Approvers (add_security_group_member through Intune Administrator). The group approves: Scripts need approval, Wipe needs approval."
     },
     {
       "id": "EXM-F-010",
@@ -568,6 +624,42 @@
       "principal": "BlueBook Autopatch",
       "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
       "principalKind": "ServicePrincipal",
+      "capability": "delete",
+      "devices": 100,
+      "personal": 10,
+      "score": 100,
+      "detail": "BlueBook Autopatch is an app-only identity. Anyone holding its credentials can delete 100 devices (10 personal) without signing in.",
+      "paths": [
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "HasEntraRole",
+              "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+              "fromName": "BlueBook Autopatch",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 100,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-002",
+      "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+      "severity": "high",
+      "principal": "BlueBook Autopatch",
+      "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+      "principalKind": "ServicePrincipal",
       "capability": "retire",
       "devices": 100,
       "personal": 10,
@@ -578,12 +670,12 @@
           "capability": "retire",
           "steps": [
             {
-              "kind": "HasAppPermission",
+              "kind": "HasEntraRole",
               "from": "4414524b-3132-539b-8101-ac8a64b67aae",
               "fromName": "BlueBook Autopatch",
-              "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
-              "toName": "Microsoft Graph",
-              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
             }
           ],
           "devices": 100,
@@ -670,12 +762,33 @@
           "capability": "retire",
           "steps": [
             {
-              "kind": "HasAppPermission",
+              "kind": "HasEntraRole",
               "from": "4414524b-3132-539b-8101-ac8a64b67aae",
               "fromName": "BlueBook Autopatch",
-              "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
-              "toName": "Microsoft Graph",
-              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 100,
+          "personal": 10,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        },
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "HasEntraRole",
+              "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+              "fromName": "BlueBook Autopatch",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
             }
           ],
           "devices": 100,
@@ -786,12 +899,12 @@
               "via": "add_app_credential (Global Administrator)"
             },
             {
-              "kind": "HasAppPermission",
+              "kind": "HasEntraRole",
               "from": "4414524b-3132-539b-8101-ac8a64b67aae",
               "fromName": "BlueBook Autopatch",
-              "to": "9fac64de-0dc9-537b-bb00-eace3a676071",
-              "toName": "Microsoft Graph",
-              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
             }
           ],
           "devices": 100,
@@ -828,6 +941,35 @@
           "capability": "delete",
           "steps": [
             {
+              "kind": "CanBecome",
+              "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+              "fromName": "nathan@forged.bluebook.test",
+              "to": "4414524b-3132-539b-8101-ac8a64b67aae",
+              "toName": "BlueBook Autopatch",
+              "via": "add_app_credential (Global Administrator)"
+            },
+            {
+              "kind": "HasEntraRole",
+              "from": "4414524b-3132-539b-8101-ac8a64b67aae",
+              "fromName": "BlueBook Autopatch",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 100,
+          "personal": 10,
+          "hops": 1,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 87.5
+        },
+        {
+          "capability": "delete",
+          "steps": [
+            {
               "kind": "CanGrant",
               "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
               "fromName": "nathan@forged.bluebook.test",
@@ -851,6 +993,16 @@
       "id": "EXM-R-005",
       "title": "Standing (non-PIM) Global Admin / Intune Admin assignments",
       "severity": "high",
+      "principal": "BlueBook Autopatch",
+      "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+      "principalKind": "ServicePrincipal",
+      "role": "Intune Administrator",
+      "detail": "BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit."
+    },
+    {
+      "id": "EXM-R-005",
+      "title": "Standing (non-PIM) Global Admin / Intune Admin assignments",
+      "severity": "high",
       "principal": "nathan@forged.bluebook.test",
       "principalId": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
       "principalKind": "User",
@@ -864,7 +1016,7 @@
       "principal": "",
       "principalKind": "Group",
       "target": "MAA-Approvers",
-      "detail": "The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 6 principals can add members today."
+      "detail": "The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 7 principals can add members today."
     },
     {
       "id": "EXM-F-013",
@@ -897,9 +1049,15 @@
       "capabilities": [
         "wipe",
         "retire",
-        "run_remediation"
+        "delete",
+        "run_platform_script",
+        "run_remediation",
+        "run_shell_script",
+        "deploy_app",
+        "change_rbac"
       ],
       "brake": "none",
+      "secondKey": "add",
       "best": {
         "capability": "wipe",
         "steps": [
@@ -1031,7 +1189,7 @@
       "label": "delete",
       "status": "none",
       "policies": [],
-      "holders": 1
+      "holders": 2
     },
     {
       "capability": "run_platform_script",
@@ -1040,7 +1198,7 @@
       "policies": [
         "Scripts need approval"
       ],
-      "holders": 1
+      "holders": 2
     },
     {
       "capability": "run_remediation",
@@ -1060,7 +1218,7 @@
       "unprovenBy": [
         "Scripts need approval"
       ],
-      "holders": 1
+      "holders": 2
     },
     {
       "capability": "deploy_app",
@@ -1069,14 +1227,14 @@
       "policies": [
         "Apps need approval"
       ],
-      "holders": 1
+      "holders": 2
     },
     {
       "capability": "change_rbac",
       "label": "Intune RBAC",
       "status": "none",
       "policies": [],
-      "holders": 1
+      "holders": 2
     }
   ],
   "collection": [],

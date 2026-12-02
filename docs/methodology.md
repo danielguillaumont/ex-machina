@@ -174,8 +174,25 @@ Each path carries:
 | `standing` | No PIM activation is needed, and no step relies on a PIM-activated (time-bound) assignment |
 | `protectedBy` | IDs of MAA policies whose type protects the capability (`catalogs/maa_policy_types.yaml`). A policy does not protect an app permission held by a service principal that is excluded from it: "Excluding an application bypasses MAA protection for the affected resource type", and exclusions apply only to app-only calls ([MAA docs](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval)). Four Eyes (M5) checks whether the remaining policies can be defeated |
 
-Device counts on a path are the union over every grant of that capability
-at the path's last position.
+At the path's last position, a principal may hold the capability through
+several grants: a standing Intune role, an eligible Entra role, an app
+permission. Reach groups them by what they need: standing, active through an
+earlier PIM activation, then eligible. It emits one path per group that
+reaches more devices than the group before:
+
+- The first path counts only the devices of the easiest grants. A path
+  marked `standing` reaches only what standing access reaches.
+- Each later path adds the next group's devices and carries that group's
+  flags (`requiresPIMActivation` for eligible roles).
+- `protectedBy` on a path is the policies that cover **every** grant it
+  counts. The principal uses whichever grant is least protected. For
+  example, an app excluded from the wipe policy that also holds Intune
+  Administrator calls with its app permission, so the policy does not
+  protect its wipe.
+- A capability counts as protected for EXM-R-001 only when every direct
+  path is protected.
+- A Graph app permission reached through escalation (`grant.app-permission`)
+  is granted to the principal itself, so that principal's exclusions apply.
 
 ## 5. Scoring
 

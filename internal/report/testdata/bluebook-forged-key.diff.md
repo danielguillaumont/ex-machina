@@ -4,7 +4,7 @@
 |---|---|---|
 | Snapshot | `bluebook-forged-key.exm.db` | `bluebook-forged-key-next.exm.db` |
 | Collected | 2026-12-01T00:00:00Z | 2026-12-08T00:00:00Z |
-| Content hash | `9bca47f32e3c` | `1a7f116a703c` |
+| Content hash | `86922ae86944` | `9e2deec295ad` |
 
 EXM-R-001 threshold: 10% of the fleet.
 
@@ -16,9 +16,9 @@ EXM-R-001 threshold: 10% of the fleet.
 | personal devices | 10 | 10 | 0 |
 | principals that reach a device | 3 | 4 | +1 |
 | widest reach (devices) | 100 | 104 | +4 |
-| findings | 36 | 32 | -4 |
-| critical | 16 | 13 | -3 |
-| high | 17 | 16 | -1 |
+| findings | 41 | 37 | -4 |
+| critical | 18 | 15 | -3 |
+| high | 20 | 19 | -1 |
 | medium | 3 | 3 | 0 |
 | low | 0 | 0 | 0 |
 
@@ -33,7 +33,7 @@ EXM-R-001 threshold: 10% of the fleet.
 
 ## Findings
 
-1 new, 5 resolved, 8 changed.
+1 new, 5 resolved, 10 changed.
 
 ### New
 
@@ -56,9 +56,11 @@ EXM-R-001 threshold: 10% of the fleet.
 | Severity | ID | About | Change |
 |---|---|---|---|
 | critical | [EXM-F-016](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-016.md) | nathan@forged.bluebook.test | devices 100 → 104 |
+| critical | [EXM-R-001](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md) | BlueBook Autopatch / delete | devices 100 → 104 |
 | critical | [EXM-R-001](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md) | BlueBook Autopatch / wipe | devices 100 → 104 |
 | critical | [EXM-R-001](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md) | nathan@forged.bluebook.test / delete | devices 100 → 104 |
 | high | [EXM-F-006](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-006.md) | BlueBook Autopatch / wipe / Wipe needs approval | devices 100 → 104 |
+| high | [EXM-R-002](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md) | BlueBook Autopatch / delete | devices 100 → 104 |
 | high | [EXM-R-002](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md) | BlueBook Autopatch / retire | devices 100 → 104 |
 | high | [EXM-R-002](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md) | BlueBook Autopatch / wipe | devices 100 → 104 |
 | high | [EXM-R-004](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md) | BlueBook Autopatch | devices 100 → 104 |

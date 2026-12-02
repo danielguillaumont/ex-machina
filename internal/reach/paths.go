@@ -264,26 +264,119 @@ func (a *analyzer) collect(p *Principal, s *state, hold *held) {
 		if p.Any[c].Len() < a.fleet.Size() {
 			p.Any[c] = p.Any[c].Union(r.Devices)
 		}
-		if len(p.Paths[c]) > a.opts.Alternatives {
-			continue
-		}
-		o := best(r.Origins)
-		steps := s.steps()
-		if s.at.kind != 'v' {
-			node := s.at.id
-			if o.Holder != node {
-				steps = append(steps, Step{Kind: model.EdgeMemberOf, From: node, To: o.Holder})
+		for _, t := range a.tiers(p, c, r) {
+			if len(p.Paths[c]) > a.opts.Alternatives {
+				break
 			}
-			steps = append(steps, Step{Kind: holdKind(o), From: o.Holder, To: o.RoleID, Via: o.Name})
+			o := t.origin
+			steps := s.steps()
+			if s.at.kind != 'v' {
+				node := s.at.id
+				if o.Holder != node {
+					steps = append(steps, Step{Kind: model.EdgeMemberOf, From: node, To: o.Holder})
+				}
+				steps = append(steps, Step{Kind: holdKind(o), From: o.Holder, To: o.RoleID, Via: o.Name})
+			}
+			path := Path{Capability: c, Steps: steps, Devices: t.devices, Escalation: s.escalation, Hops: s.depth,
+				RequiresPIMActivation: s.pim || t.rank == rankEligible, RequiresHumanSignIn: s.human,
+				ProtectedBy: t.protectedBy}
+			path.Standing = !path.RequiresPIMActivation && !s.activated && t.rank == rankStanding
+			path.DeviceCount, path.Personal = a.fleet.Count(t.devices)
+			path.Score = Score(a.cat.Weights, path, a.fleet.Size())
+			p.Paths[c] = append(p.Paths[c], path)
 		}
-		path := Path{Capability: c, Steps: steps, Devices: r.Devices, Escalation: s.escalation, Hops: s.depth,
-			RequiresPIMActivation: s.pim || o.Eligible, RequiresHumanSignIn: s.human,
-			ProtectedBy: a.protectedBy(c, o)}
-		path.Standing = !path.RequiresPIMActivation && !s.activated && !o.Activated
-		path.DeviceCount, path.Personal = a.fleet.Count(r.Devices)
-		path.Score = Score(a.cat.Weights, path, a.fleet.Size())
-		p.Paths[c] = append(p.Paths[c], path)
 	}
+}
+
+// Origin ranks: what using an origin needs. Lower is easier.
+const (
+	rankStanding  = iota // no PIM activation, now or earlier
+	rankActivated        // active through an earlier PIM activation
+	rankEligible         // needs a PIM activation
+)
+
+func originRank(o Origin) int {
+	switch {
+	case o.Standing():
+		return rankStanding
+	case !o.Eligible:
+		return rankActivated
+	}
+	return rankEligible
+}
+
+// tier is what a principal can do with capability c using every origin up
+// to one rank: the devices and protection of those origins together.
+type tier struct {
+	rank        int
+	origin      Origin // the origin the path's steps show
+	devices     Set
+	protectedBy []string
+}
+
+// tiers splits the origins of capability c by rank. Each tier holds the
+// devices of its own and every easier rank, so a standing path reports only
+// what standing access reaches. A tier is kept only if it reaches more
+// devices than the tier before. Protection is the policies that cover every
+// origin in the tier: the principal picks the origin with the least
+// protection (an excluded app permission bypasses a policy that still
+// covers its Entra role).
+func (a *analyzer) tiers(p *Principal, c model.Capability, r *Reach) []tier {
+	var out []tier
+	var devices Set
+	var prot []string
+	first := true
+	for rank := rankStanding; rank <= rankEligible; rank++ {
+		var rep Origin
+		repN, repProt := -1, 0
+		for i, o := range r.Origins {
+			if originRank(o) != rank {
+				continue
+			}
+			ps := a.protectedBy(c, a.actingOrigin(p, o))
+			if first {
+				prot, first = ps, false
+			} else {
+				prot = intersect(prot, ps)
+			}
+			devices = devices.Union(r.OriginDevices[i])
+			// The steps show the origin reaching the most devices; on a tie,
+			// the less protected one, which is the one the principal uses.
+			n := r.OriginDevices[i].Len()
+			if n > repN || (n == repN && len(ps) < repProt) {
+				rep, repN, repProt = o, n, len(ps)
+			}
+		}
+		if repN < 0 {
+			continue // no origin of this rank
+		}
+		if len(out) > 0 && devices.Len() == out[len(out)-1].devices.Len() {
+			continue // reaches nothing more than the tier before
+		}
+		out = append(out, tier{rank: rank, origin: rep, devices: devices, protectedBy: slices.Clone(prot)})
+	}
+	return out
+}
+
+// actingOrigin is the origin as the principal uses it. A Graph app
+// permission granted through escalation is granted to the principal itself
+// (selfGrants), so an exclusion of that principal applies to it.
+func (a *analyzer) actingOrigin(p *Principal, o Origin) Origin {
+	if o.Kind == OriginAppPermission && o.Holder == GrantAppPermissionID {
+		o.Holder = p.ID
+	}
+	return o
+}
+
+// intersect returns the IDs in both a and b, in a's order.
+func intersect(a, b []string) []string {
+	var out []string
+	for _, x := range a {
+		if slices.Contains(b, x) {
+			out = append(out, x)
+		}
+	}
+	return out
 }
 
 // protectedBy returns the MAA policies that protect capability c when used
@@ -324,18 +417,9 @@ func holdKind(o Origin) model.EdgeKind {
 // best picks the origin a path relies on: standing first, then active
 // through PIM, then eligible.
 func best(origins []Origin) Origin {
-	rank := func(o Origin) int {
-		switch {
-		case o.Standing():
-			return 0
-		case !o.Eligible:
-			return 1
-		}
-		return 2
-	}
 	b := origins[0]
 	for _, o := range origins[1:] {
-		if rank(o) < rank(b) {
+		if originRank(o) < originRank(b) {
 			b = o
 		}
 	}

@@ -129,6 +129,55 @@ func TestTakeovers(t *testing.T) {
 
 // TestTakeoverRoleThroughGroup: a reset role assigned to a role-assignable
 // group is held by its members.
+// collectorShaped drops the direct membership rows of every group that is
+// not an MAA approver group, as the collector does (it stores transitive
+// rows for all groups, direct rows only for approver groups).
+func collectorShaped(s *store.Snapshot) {
+	approver := map[string]bool{}
+	for _, p := range s.MAAPolicies {
+		for _, g := range p.ApproverGroupIDs {
+			approver[g] = true
+		}
+	}
+	kept := s.GroupMembers[:0]
+	for _, m := range s.GroupMembers {
+		if m.Transitive || approver[m.GroupID] {
+			kept = append(kept, m)
+		}
+	}
+	s.GroupMembers = kept
+}
+
+// TestTakeoverRoleThroughGroupCollectorShape: a role held through a
+// role-assignable group that is not an approver group. Its members are the
+// actors and are protected; the group itself is never an actor.
+func TestTakeoverRoleThroughGroupCollectorShape(t *testing.T) {
+	b := &builder{&store.Snapshot{}}
+	b.users("ann", "carl", "pia").
+		group("APPROVERS", false, "ann", "carl").
+		group("T0", true, "carl").group("HD", true, "pia").group("EMPTY", true).
+		builtIn("T0", tmplGA, "Global Administrator", store.AssignmentActive, "/").
+		builtIn("HD", tmplHelpdesk, "Helpdesk Administrator", store.AssignmentActive, "/").
+		builtIn("EMPTY", tmplHelpdesk, "Helpdesk Administrator", store.AssignmentActive, "/")
+	b.s.MAAPolicies = []store.MAAPolicy{{ID: "P1", DisplayName: "Wipe", PolicyType: "deviceWipe", ApproverGroupIDs: []string{"APPROVERS"}}}
+	collectorShaped(b.s)
+	r := analyze(b.s, mustCatalog(t))
+	got := map[string][]string{}
+	for _, x := range r.Takeovers {
+		got[x.PrincipalID] = x.Approvers
+	}
+	for _, g := range []string{"T0", "HD", "EMPTY"} {
+		if _, ok := got[g]; ok {
+			t.Errorf("group %s reported as an actor: %+v", g, r.Takeovers)
+		}
+	}
+	// pia (Helpdesk, through HD) can reset ann (no role) but not carl
+	// (Global Administrator through T0, and in a role-assignable group).
+	if !reflect.DeepEqual(got["pia"], []string{"ann"}) {
+		t.Errorf("pia can reset %v, want [ann]; takeovers %+v", got["pia"], r.Takeovers)
+	}
+}
+
 func TestTakeoverRoleThroughGroup(t *testing.T) {
 	b := &builder{&store.Snapshot{}}
 	b.users("approver", "member").group("APPROVERS", false, "approver").group("HD", true, "member").

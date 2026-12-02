@@ -292,6 +292,16 @@ is a Session (see `BUILD_PLAN.md`).
   - `exmachina-report.*` and `exmachina-diff.*` are git-ignored.
   - A snapshot path containing `#`, `?` or `%` is refused. SQLite reads these specially in its `file:` URI, so the data went to a different file (`a#.exm.db` wrote to `a`).
   - `collect` and `stryker-test` check that `--out` does not exist, and that `--report-dir` exists, before signing in or creating the recording directory, not after the collection.
+- Tenant names could inject into terminal output, CI logs and Markdown (independent review, 2026-12-02). Anyone who can name a group, user or app controls these strings.
+  - The terminal report and diff, and warnings on stderr, now print newlines as spaces, and control characters (ANSI and OSC escapes) and Unicode bidi controls as U+FFFD. The report's own colors are kept, and the JSON, HTML and SARIF reports keep the data as it is.
+  - Markdown escapes the backslash, so `\<img>` can no longer turn back into live HTML in a job summary.
+  - The GitHub Action stops workflow commands (`::stop-commands::` with a random token) while exmachina runs, so a name such as `::error::…` in the log is not an annotation.
+- Reach: a principal's protection and standing access were taken from one "best" grant (independent review, 2026-12-02). Two consequences:
+  - An app excluded from an MAA policy that also held an Entra role the policy covers was counted as protected, which hid its EXM-R-001. Protection is now the policies that cover every grant on a path.
+  - A principal with a standing role over a few devices and an eligible role over the whole fleet got one "standing" path over the whole fleet. Paths are now split by what the grants need (standing, PIM-activated, eligible), and each path reports only what its grants reach.
+
+  An app permission granted through escalation now keeps the granting app's exclusions. `bluebook-forged-key`'s Autopatch also holds Intune Administrator to keep this covered.
+- EXM-F-017 got roles held through a group wrong whenever that group was not an MAA approver group (independent review, 2026-12-02). A snapshot stores direct members only for approver groups, so the group itself was reported as the actor and its members were never named. Approvers who held a role through such a group also lost the protection it gives them. Takeover analysis now reads transitive membership, which is the same as direct membership for role-assignable groups. `bluebook-forged-key` gains Helpdesk-Team (Helpdesk Administrator, held as a group) to keep this covered.
 - Read-only guard hardening (independent review, 2026-12-02):
   - A `$batch` is now sent as the guard's own re-encoding of what it checked, not the caller's bytes. JSON parsers differ on duplicate keys and key case (`"method":"POST","METHOD":"GET"`). No caller could build such a body, but the guard no longer depends on that.
   - A GET with a body of unknown length (sent chunked) is refused.

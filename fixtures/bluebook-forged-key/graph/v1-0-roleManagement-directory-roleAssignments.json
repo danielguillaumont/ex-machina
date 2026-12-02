@@ -35,8 +35,20 @@
           {
             "directoryScopeId": "/",
             "id": "3ab28c29-a1ec-5941-ad04-80e79de804c1",
+            "principalId": "36b8d480-3598-5b9a-96ab-2f4a953115e8",
+            "roleDefinitionId": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
+          },
+          {
+            "directoryScopeId": "/",
+            "id": "a1d16b61-875c-5a60-a63d-3d75c4dfd728",
             "principalId": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
             "roleDefinitionId": "c4e39bd9-1100-46d3-8c65-fb160da0071f"
+          },
+          {
+            "directoryScopeId": "/",
+            "id": "ea8e35e0-181c-510b-82b6-63431c57d226",
+            "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+            "roleDefinitionId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
           }
         ]
       }

@@ -54,6 +54,18 @@
         "kind": "EXM_SameAs",
         "start": {
           "match_by": "id",
+          "value": "36B8D480-3598-5B9A-96AB-2F4A953115E8"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.36B8D480-3598-5B9A-96AB-2F4A953115E8"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_SameAs",
+        "start": {
+          "match_by": "id",
           "value": "41AFAB74-9B63-5133-BD6A-4EDA2E6C5C32"
         },
         "end": {
@@ -107,6 +119,18 @@
         "end": {
           "match_by": "id",
           "value": "EXM.87C6B46B-7E07-544D-AD29-ADA1B47E962F"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_SameAs",
+        "start": {
+          "match_by": "id",
+          "value": "95318DC2-5A4C-5B26-9FEC-23C8B8F8BE3C"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.95318DC2-5A4C-5B26-9FEC-23C8B8F8BE3C"
         },
         "properties": {}
       },

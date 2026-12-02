@@ -99,7 +99,7 @@ func runStrykerTest(ctx context.Context, opts *globalOptions, f strykerFlags) er
 		return err
 	}
 	for _, w := range a.Warnings {
-		_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", w)
+		_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", report.TerminalSafe(w))
 	}
 	r, err := reportFor(ctx, st, a)
 	if err != nil {

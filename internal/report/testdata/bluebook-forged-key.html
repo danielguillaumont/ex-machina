@@ -65,15 +65,15 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <p class="tagline">When your defense turns on you.</p>
   <dl class="facts">
     <dt>Snapshot</dt><dd class="mono">bluebook-forged-key.exm.db</dd>
-    <dt>Content hash</dt><dd class="mono">9bca47f32e3c040ccb70a2a0c1722cd63c30966afa4e991b99e48fb69efd2471</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users</dd>
+    <dt>Content hash</dt><dd class="mono">86922ae869440f1b2e02668e05d5b40cbd70f804cb76efdbefee513c6eb7bf7f</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users</dd>
     <dt>Fleet</dt><dd>100 devices, 10 personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
   </dl>
   <ul class="tiles" aria-label="Findings by severity">
-    <li><span class="n">36</span> findings</li>
-    <li><span class="n sev-critical">16</span> critical</li>
-    <li><span class="n sev-high">17</span> high</li>
+    <li><span class="n">41</span> findings</li>
+    <li><span class="n sev-critical">18</span> critical</li>
+    <li><span class="n sev-high">20</span> high</li>
     <li><span class="n sev-medium">3</span> medium</li>
     <li><span class="n sev-low">0</span> low</li>
     <li><span class="n">3</span> principals can reach devices</li>
@@ -114,8 +114,8 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <td class="num">100 <span class="muted">(100%)</span></td>
       <td class="num">10</td>
       <td><span class="bad">none</span></td>
-      <td>-</td>
-      <td class="mono">wipe, retire, run_remediation</td>
+      <td><span class="bad">add</span></td>
+      <td class="mono">wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac</td>
     </tr>
     <tr>
       <td class="num">2</td>
@@ -146,18 +146,22 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <h2 id="paths-h">Path cards</h2>
   <p class="muted">One card per principal: its top path step by step, and every finding about it.</p>
   <details id="p-4414524b-3132-539b-8101-ac8a64b67aae">
-    <summary><h3>BlueBook Autopatch</h3> <span class="muted">score 100.0, 100 devices, 6 findings</span></summary>
+    <summary><h3>BlueBook Autopatch</h3> <span class="muted">score 100.0, 100 devices, 10 findings</span></summary>
     <p>Top path: <strong>wipe</strong> on 100 devices (10 personal), no MAA policy, app-only.</p>
     <ol class="steps">
       <li><span class="mono">BlueBook Autopatch</span> <strong>HasAppPermission</strong> (DeviceManagementManagedDevices.PrivilegedOperations.All) <span class="mono">Microsoft Graph</span></li>
     </ol>
     <ul class="findings">
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook Autopatch can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> Excluded from approval: BlueBook Autopatch can wipe 100 devices (10 personal) with no second approver, because MAA policy &#34;Wipe needs approval&#34; lists it as an exclusion.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-006.md">EXM-F-006</a> BlueBook Autopatch is excluded from the access policy Wipe needs approval, so its app-only calls bypass approval for wipe. It can wipe 100 devices (10 personal) app-only with no approval.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md">EXM-F-010</a> BlueBook Autopatch is not an approver but can add members to the approver group MAA-Approvers (add_security_group_member through Intune Administrator). The group approves: Scripts need approval, Wipe needs approval.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Autopatch is an app-only identity. Anyone holding its credentials can delete 100 devices (10 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 100 devices (10 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Autopatch is an app-only identity. Anyone holding its credentials can wipe 100 devices (10 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook Autopatch can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees&#39; own data.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md">EXM-R-005</a> BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.</li>
     </ul>
   </details>
   <details id="p-e812fccf-59d0-53f6-9cbb-6d6506247e36">
@@ -223,7 +227,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <tr>
       <th scope="row">delete</th>
       <td><span class="bad">none</span></td>
-      <td class="num">1</td>
+      <td class="num">2</td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -231,7 +235,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <tr>
       <th scope="row">Windows platform scripts</th>
       <td><span class="good">covered</span></td>
-      <td class="num">1</td>
+      <td class="num">2</td>
       <td>Scripts need approval</td>
       <td>-</td>
       <td>-</td>
@@ -247,7 +251,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <tr>
       <th scope="row">macOS shell scripts</th>
       <td><span class="warn">unproven</span></td>
-      <td class="num">1</td>
+      <td class="num">2</td>
       <td>-</td>
       <td>Scripts need approval</td>
       <td>-</td>
@@ -255,7 +259,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <tr>
       <th scope="row">apps</th>
       <td><span class="good">covered</span></td>
-      <td class="num">1</td>
+      <td class="num">2</td>
       <td>Apps need approval</td>
       <td>-</td>
       <td>-</td>
@@ -263,7 +267,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <tr>
       <th scope="row">Intune RBAC</th>
       <td><span class="bad">none</span></td>
-      <td class="num">1</td>
+      <td class="num">2</td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -302,11 +306,12 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
-    <summary><span class="sev sev-critical">critical</span> <h3>EXM-F-017: Approver takeover: a principal can reset an approver&#39;s credentials</h3> <span class="muted">(6)</span></summary>
+    <summary><span class="sev sev-critical">critical</span> <h3>EXM-F-017: Approver takeover: a principal can reset an approver&#39;s credentials</h3> <span class="muted">(7)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md">What EXM-F-017 is and how to fix it</a></p>
     <ul class="findings">
       <li>ben@forged.bluebook.test can reset the password or authentication methods of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Authentication Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval.</li>
       <li>hal@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as User Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025).</li>
+      <li>hana@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025).</li>
       <li>nathan@forged.bluebook.test can reset the password or authentication methods of 1 of 1 enabled approvers in App-Approvers (carl@forged.bluebook.test), as Global Administrator. Signed in as one of them, it can approve requests for: Apps need approval.</li>
       <li>nathan@forged.bluebook.test can reset the password or authentication methods of 2 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test, ben@forged.bluebook.test), as Global Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval.</li>
       <li>pia@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025).</li>
@@ -314,10 +319,11 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
-    <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-001: Principal can wipe / retire / delete &gt;= threshold % of fleet with no MAA protection</h3> <span class="muted">(5)</span></summary>
+    <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-001: Principal can wipe / retire / delete &gt;= threshold % of fleet with no MAA protection</h3> <span class="muted">(6)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">What EXM-R-001 is and how to fix it</a></p>
     <ul class="findings">
-      <li>BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Autopatch can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasEntraRole → Intune Administrator</span></li>
+      <li>BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasEntraRole → Intune Administrator</span></li>
       <li>Excluded from approval: BlueBook Autopatch can wipe 100 devices (10 personal) with no second approver, because MAA policy &#34;Wipe needs approval&#34; lists it as an exclusion.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>hal@forged.bluebook.test can retire 40 of 100 devices (40%), 0 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe</span></li>
       <li>nathan@forged.bluebook.test can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.<br><span class="muted">Path:</span> <span class="mono">nathan@forged.bluebook.test → HasEntraRole → Global Administrator</span></li>
@@ -328,7 +334,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-001: No MAA policy covers device wipe / retire / delete</h3> <span class="muted">(2)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a></p>
     <ul class="findings">
-      <li>No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator&#39;s approval.</li>
+      <li>No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator&#39;s approval.</li>
       <li>No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator&#39;s approval.</li>
     </ul>
   </details>
@@ -336,7 +342,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-004: No MAA policy covers Intune RBAC role changes</h3> <span class="muted">(1)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md">What EXM-F-004 is and how to fix it</a></p>
     <ul class="findings">
-      <li>No Multi Admin Approval access policy covers change_rbac. 1 principal can change Intune roles and role assignments without a second administrator&#39;s approval.</li>
+      <li>No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
@@ -354,9 +360,10 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
-    <summary><span class="sev sev-high">high</span> <h3>EXM-F-010: A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`</h3> <span class="muted">(6)</span></summary>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-F-010: A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`</h3> <span class="muted">(7)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md">What EXM-F-010 is and how to fix it</a></p>
     <ul class="findings">
+      <li>BlueBook Autopatch is not an approver but can add members to the approver group MAA-Approvers (add_security_group_member through Intune Administrator). The group approves: Scripts need approval, Wipe needs approval.</li>
       <li>BlueBook Group Sync is not an approver but can add members to the approver group MAA-Approvers (add_group_member through GroupMember.ReadWrite.All). The group approves: Scripts need approval, Wipe needs approval.</li>
       <li>gina@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through Groups Administrator). The group approves: Scripts need approval, Wipe needs approval.</li>
       <li>hal@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through User Administrator). The group approves: Scripts need approval, Wipe needs approval.</li>
@@ -373,10 +380,11 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
-    <summary><span class="sev sev-high">high</span> <h3>EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)</h3> <span class="muted">(2)</span></summary>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)</h3> <span class="muted">(3)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">What EXM-R-002 is and how to fix it</a></p>
     <ul class="findings">
-      <li>BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 100 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Autopatch is an app-only identity. Anyone holding its credentials can delete 100 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasEntraRole → Intune Administrator</span></li>
+      <li>BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 100 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasEntraRole → Intune Administrator</span></li>
       <li>BlueBook Autopatch is an app-only identity. Anyone holding its credentials can wipe 100 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
     </ul>
   </details>
@@ -389,9 +397,10 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
-    <summary><span class="sev sev-high">high</span> <h3>EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments</h3> <span class="muted">(1)</span></summary>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments</h3> <span class="muted">(2)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md">What EXM-R-005 is and how to fix it</a></p>
     <ul class="findings">
+      <li>BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.</li>
       <li>nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.</li>
     </ul>
   </details>
@@ -399,7 +408,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-011: Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership</h3> <span class="muted">(1)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-011.md">What EXM-F-011 is and how to fix it</a></p>
     <ul class="findings">
-      <li>The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 6 principals can add members today.</li>
+      <li>The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 7 principals can add members today.</li>
     </ul>
   </details>
   <details>
@@ -419,7 +428,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
 </section>
 
 <footer>
-  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">9bca47f32e3c040ccb70a2a0c1722cd63c30966afa4e991b99e48fb69efd2471</span>.</p>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">86922ae869440f1b2e02668e05d5b40cbd70f804cb76efdbefee513c6eb7bf7f</span>.</p>
   <p><strong>Read-only. No changes were made to your tenant.</strong></p>
 </footer>
 </main>
