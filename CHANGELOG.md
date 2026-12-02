@@ -71,6 +71,11 @@ is a Session (see `BUILD_PLAN.md`).
     - a failed recording write is an error.
   - Reports: every listed `--format` renders, and the diff's change lines.
 - `docs/blog/who-can-wipe-your-fleet.md`: a draft blog post for the repo owner to review. It is not published or linked from the site.
+- Site hardening (security review, 2026-12-02): the Docs renderer shows raw HTML as text and turns any link scheme other than https: and mailto: into a dead link; a Content-Security-Policy allows only the site's own scripts, styles and data; a page that fails to render shows a message and keeps the navigation; report.json is checked for its top-level shape; finding links are made only for real finding IDs; the graph layout no longer spreads large arrays into Math.max.
+- Site pages.
+  - `#/how-it-works`: a pipeline diagram (Graph, collect, snapshot, analyze, report) with a text alternative and one section per step.
+  - `#/compare`: a sourced comparison with Maester, IntuneAccess, BloodHound CE + AzureHound and native Intune MAA (`site/src/compare.ts`, read 2026-12-02).
+  - The site's accessibility gate is now a Lighthouse score of 100 on every page, in light and dark mode (it was 0.90). All 12 pages score 100.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:
@@ -333,6 +338,7 @@ is a Session (see `BUILD_PLAN.md`).
 - Fixture specs: a `{a..b}` range ending at the largest integer never finished expanding (the loop counter overflowed), and a huge one exhausted memory. Ranges are now limited to 1,000,000 values. Found while writing the fuzz tests. A review then showed the cap still allowed `{MaxInt-1..MaxInt}`; the loop now counts values instead of comparing with the end. A whole spec may expand to at most 2,000,000 names, checked before anything is expanded, so many large ranges cannot exhaust memory either.
 - Scoring catalog: a NaN weight was accepted, because every comparison with NaN is false. It is now refused.
 - Terminal output stays within its 100 columns. The "Graph" API-version line and Four Eyes coverage details now wrap. `TestTerminalFitsWidth` checks the report and the diff on every fixture.
+- Site roadmap: Session 1's status said `v1.0.0-rc.1`; it now says `v1.0.0-rc.2`.
 - Output files (independent review, 2026-12-02):
   - `report`, `diff` and `export` could overwrite a snapshot named in another letter case (`--out SNAP.EXM.DB` on Windows or macOS) or with a trailing dot. They now refuse any snapshot name in any case, and any existing SQLite file under any name.
   - `export` compares `--out` and `--az-links` as paths, not as strings.
