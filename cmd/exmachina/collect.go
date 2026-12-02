@@ -51,7 +51,7 @@ never recorded.
 Exit code 3 means some collectors failed; the snapshot says which.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			if err := store.CheckPath(out); err != nil {
+			if err := store.CheckNew(out); err != nil {
 				return withCode(exitUsage, err)
 			}
 			if record != "" {

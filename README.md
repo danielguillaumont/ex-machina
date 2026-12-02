@@ -83,11 +83,28 @@ grep "  ${ARCHIVE}\$" checksums.txt | shasum -a 256 --check      # macOS
 On macOS, use `shasum`: the `sha256sum` that macOS 15 ships has no
 `--check` option.
 
+On Windows, in PowerShell:
+
+```powershell
+$VERSION = "v1.0.0"   # the tag you downloaded
+$ARCHIVE = "exmachina_$($VERSION.Substring(1))_windows_amd64.zip"
+
+# 1. checksums.txt was signed by this repository's release workflow for $VERSION.
+cosign verify-blob `
+  --certificate-identity "https://github.com/danielguillaumont/ex-machina/.github/workflows/release.yml@refs/tags/$VERSION" `
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com `
+  --bundle checksums.txt.sigstore.json `
+  checksums.txt
+
+# 2. Your archive is the one in checksums.txt.
+$want = (Get-Content checksums.txt | Where-Object { $_ -like "*  $ARCHIVE" } | ForEach-Object { ($_ -split '\s+')[0] })
+$got = (Get-FileHash $ARCHIVE -Algorithm SHA256).Hash
+if ($want -and $got -ieq $want) { "${ARCHIVE}: OK" } else { "${ARCHIVE}: MISMATCH, do not run it" }
+```
+
 Step 1 prints `Verified OK`. Step 2 prints `<archive>: OK`. Anything else
-means: do not run the binary. On Windows, run step 1 the same way in
-PowerShell (use a backtick, not a backslash, to continue lines), then compare
-`(Get-FileHash $ARCHIVE -Algorithm SHA256).Hash` with the line for your
-archive in `checksums.txt` (case does not matter).
+means: do not run the binary. The PowerShell steps were checked against
+the v1.0.0-rc.2 release in Windows PowerShell 5.1 (2026-12-02).
 
 The release workflow runs these same checks before it publishes a release.
 
@@ -165,6 +182,7 @@ golangci-lint run
 go run ./cmd/exmachina fixtures generate --all   # after editing a fixtures/*/tenant.yaml
 go run ./cmd/exmachina fixtures verify --all     # answer keys; CI fails on any miss or extra finding
 goreleaser release --snapshot --clean --skip=sign  # optional: release dry run into dist/ (CI runs it too)
+scripts/fuzz.sh 1m   # fuzz every parser of untrusted input for 1 minute each (CI: 10s each)
 ```
 
 The project site (Vite, React, TypeScript, D3) is in [`site/`](site/README.md):
