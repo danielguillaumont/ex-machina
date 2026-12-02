@@ -27,6 +27,11 @@ bottom of "Log". The summary is kept current.
    - Hedwig could silently drop a finished wipe, and missed a canary that disappeared twice.
    - Watch's Sigma export could fire on every event, or on none, through an unverified field.
    - Caleb raised a high finding on an approver who approved once and rejected four times.
+
+   Round 2 reviewed #65, #67, #69 and #70.
+   - #65 (scale) had a real regression. The new end-of-collect fsync could fail silently, so `collect` reported success for a snapshot that was not on disk. Fixed and tested. The reach rewrite itself gives byte-identical answers.
+   - #67 and #69: the README and site claims now match the code.
+   - #70: the write-boundary ADRs gained 18 proposed stricter rules for your review.
 10. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
@@ -48,6 +53,20 @@ bottom of "Log". The summary is kept current.
   - A KQL query now fails closed on any unverified name it matches or groups on. So W-001 to W-003 (the Entra target column) and every Intune rule do not run until V2-004 and V2-007 are settled. Before, they ran and could silently match nothing.
   - The Sigma export now contains no rules, only a header that lists each rule and the name it is waiting for. Sigma cannot fail closed: a `TODO_VERIFY_` field is valid Sigma.
   - Please check that you agree with "refuse rather than guess" here. The candidate expressions are kept in the query comments.
+- **Review notes in ADR-019 to ADR-021 (#70).** A security review of the write-boundary design found real gaps. Each ADR now ends with "Review notes (2026-12-02): proposed additions"; none is accepted.
+  - The most important: never retry a write automatically. Session 1's client retries 502, 503 and 504, and copying that would send a wipe twice.
+  - Scope-check object IDs in request bodies, not only paths.
+  - Check the tenant on every token.
+  - Make the ledger mandatory, at a fixed path, so a shell loop cannot reset the limits.
+  - Treat an approval request as destructive.
+- **Public wording changed in the README (#67) and site (#69), please check.** I corrected claims the code does not support:
+  - "every identity" and "every way" became "the identities" and "the ways it models";
+  - excluded apps are marked as coming from a file you supply;
+  - "loads into BloodHound" became "writes JSON you upload";
+  - the collector pool and the `--record` contents are described correctly.
+
+  In the Stryker paragraph, I attributed "no malware" to Security Affairs only (BleepingComputer's headline says "wiper malware") and dropped the unsourced "One identity with Intune power was enough." The sources are still dated "March 2026" only. Exact article dates need a web check.
+- **#67 and #69 say "tests and fuzzing check" the allowlist.** That becomes true when #63 (the fuzz tests) merges, so keep the queue order: #63 before #67 and #69.
 - **Merge #70 first, for its references.** The Hedwig, Watch and Caleb PRs cite V2-002 to V2-005 in `docs/verify-list.md`. Those items exist only in #70.
 - **Caleb: new proposed settings (#76).** `weekend: [saturday, sunday]` moved from code into `caleb.yaml`, and work hours may now wrap past midnight. C-001 and C-004 now need 5 approvals, not 5 decisions. These are scoring choices, still `status: proposed`.
 - **Hedwig tuning (#78).** The heartbeat length and the poll interval are not set. They trade alert speed against Graph throttling. One choice is already made: a read that lands exactly on the deadline counts as silent, the stricter reading.
@@ -333,3 +352,14 @@ Three reviewers each read one Session 2 stack cold, with the code but not my rea
   - The docs test for Caleb findings checks one way only.
   - Cross-stack V2 references resolve once #70 merges (Needs Daniel).
 - Process note: the shell heredoc turned `\n` and `\u200b` escapes into real characters three more times tonight. Each was caught by the compiler or the linter. I now write edit scripts to files first.
+
+### E13. Fresh-eyes reviews, round 2 (done; fixes pushed to #65, #67, #69, #70)
+
+- **#65 scale, 4 findings.**
+  - The fsync that ADR-018 moved into `Store.Close` ran in a deferred close whose error was dropped, so `collect` and `stryker-test` printed success and exited 0 for a snapshot that may not be on disk. Both now close explicitly and check the error before printing. A test forces the failure. `Close` is idempotent.
+  - The scale job never compared answers. Against main, it now diffs the JSON reports without run-specific fields and warns on any change.
+  - The large tenant now has a user-group-scoped assignment, so the primary-user path runs at scale.
+  - ADR-018's crash argument was wrong: with sync off, the seal is not last on disk. The real protection is the hash recheck on every analysis, which I verified (`analyze.go:66`).
+  - What the reviewer confirmed: the reach rewrite matched the old code on 300 random fleets, and reports on the 100,000-device tenant are byte-identical to main's apart from names and times.
+- **#67 README and #69 site, 7 findings.** Overclaims ("every"), excluded apps without the file caveat, "loads" for a JSON export, the collector pool, and `--record` contents. Licences and MT.1103 now have direct sources: I checked them with `gh api`, and BloodHound CE is Apache-2.0, not just "open source". Every other command, flag, exit code, finding ID and count checked out. Site tests pass 39 of 39, and accessibility is 1.00 on every page.
+- **#70 ADRs, 12 findings plus 4 contradictions.** Recorded as proposed review notes (see Needs Daniel). BUILD_PLAN §2.3 gained the STOP-file row, and the M15 gate now points at ADR-021's full refusal list instead of a shorter copy.
