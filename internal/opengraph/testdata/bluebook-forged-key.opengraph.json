@@ -75,12 +75,15 @@
           "exmdevices": 100,
           "exmfindings": [
             "EXM-F-006",
+            "EXM-F-010",
             "EXM-R-001",
             "EXM-R-002",
-            "EXM-R-004"
+            "EXM-R-004",
+            "EXM-R-005"
           ],
           "exmpersonal": 10,
           "exmscore": 100,
+          "exmsecondkey": "add",
           "name": "BLUEBOOK AUTOPATCH",
           "serviceprincipaltype": "Application"
         }
@@ -141,6 +144,18 @@
           "displayname": "40 devices",
           "name": "40 DEVICES",
           "personal": 0
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.3A2C62DB-5318-420D-8D74-23AFFEE5D9D5",
+        "kinds": [
+          "EXM_EntraRole"
+        ],
+        "properties": {
+          "builtin": true,
+          "displayname": "Intune Administrator",
+          "name": "INTUNE ADMINISTRATOR",
+          "templateid": "3a2c62db-5318-420d-8d74-23affee5d9d5"
         }
       },
       {
@@ -571,6 +586,22 @@
         "kind": "EXM_CanAddMember",
         "start": {
           "match_by": "id",
+          "value": "EXM.4414524B-3132-539B-8101-AC8A64B67AAE"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.CC8FEEB4-636B-5932-BDED-924B59760B99"
+        },
+        "properties": {
+          "via": [
+            "add_security_group_member through Intune Administrator"
+          ]
+        }
+      },
+      {
+        "kind": "EXM_CanAddMember",
+        "start": {
+          "match_by": "id",
           "value": "EXM.87C6B46B-7E07-544D-AD29-ADA1B47E962F"
         },
         "end": {
@@ -817,6 +848,30 @@
         "kind": "EXM_CanChangeRBAC",
         "start": {
           "match_by": "id",
+          "value": "EXM.4414524B-3132-539B-8101-AC8A64B67AAE"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
+        },
+        "properties": {
+          "devices": 100,
+          "maaprotected": false,
+          "origins": [
+            "entra_role"
+          ],
+          "personal": 10,
+          "pimrequired": false,
+          "standing": true,
+          "via": [
+            "Intune Administrator"
+          ]
+        }
+      },
+      {
+        "kind": "EXM_CanChangeRBAC",
+        "start": {
+          "match_by": "id",
           "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
         },
         "end": {
@@ -860,6 +915,30 @@
         "kind": "EXM_CanDelete",
         "start": {
           "match_by": "id",
+          "value": "EXM.4414524B-3132-539B-8101-AC8A64B67AAE"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
+        },
+        "properties": {
+          "devices": 100,
+          "maaprotected": false,
+          "origins": [
+            "entra_role"
+          ],
+          "personal": 10,
+          "pimrequired": false,
+          "standing": true,
+          "via": [
+            "Intune Administrator"
+          ]
+        }
+      },
+      {
+        "kind": "EXM_CanDelete",
+        "start": {
+          "match_by": "id",
           "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
         },
         "end": {
@@ -896,6 +975,33 @@
           "standing": true,
           "via": [
             "Global Administrator"
+          ]
+        }
+      },
+      {
+        "kind": "EXM_CanDeployApp",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.4414524B-3132-539B-8101-AC8A64B67AAE"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
+        },
+        "properties": {
+          "devices": 100,
+          "maapolicies": [
+            "Apps need approval"
+          ],
+          "maaprotected": true,
+          "origins": [
+            "entra_role"
+          ],
+          "personal": 10,
+          "pimrequired": false,
+          "standing": true,
+          "via": [
+            "Intune Administrator"
           ]
         }
       },
@@ -1146,13 +1252,15 @@
           "devices": 100,
           "maaprotected": false,
           "origins": [
-            "app_permission"
+            "app_permission",
+            "entra_role"
           ],
           "personal": 10,
           "pimrequired": false,
           "standing": true,
           "via": [
-            "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            "DeviceManagementManagedDevices.PrivilegedOperations.All",
+            "Intune Administrator"
           ]
         }
       },
@@ -1192,18 +1300,25 @@
         },
         "properties": {
           "channels": [
-            "run_remediation"
+            "run_platform_script",
+            "run_remediation",
+            "run_shell_script"
           ],
           "devices": 100,
+          "maapolicies": [
+            "Scripts need approval"
+          ],
           "maaprotected": false,
           "origins": [
-            "app_permission"
+            "app_permission",
+            "entra_role"
           ],
           "personal": 10,
           "pimrequired": false,
           "standing": true,
           "via": [
-            "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            "DeviceManagementManagedDevices.PrivilegedOperations.All",
+            "Intune Administrator"
           ]
         }
       },
@@ -1305,15 +1420,20 @@
         },
         "properties": {
           "devices": 100,
+          "maapolicies": [
+            "Wipe needs approval"
+          ],
           "maaprotected": false,
           "origins": [
-            "app_permission"
+            "app_permission",
+            "entra_role"
           ],
           "personal": 10,
           "pimrequired": false,
           "standing": true,
           "via": [
-            "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            "DeviceManagementManagedDevices.PrivilegedOperations.All",
+            "Intune Administrator"
           ]
         }
       },
@@ -1449,6 +1569,18 @@
         "end": {
           "match_by": "id",
           "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2A733D7838D5DCA5"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.3A2C62DB-5318-420D-8D74-23AFFEE5D9D5"
         },
         "properties": {}
       },
@@ -1887,6 +2019,28 @@
         "properties": {
           "assignmentids": [
             "3ab28c29-a1ec-5941-ad04-80e79de804c1"
+          ],
+          "assignmenttypes": [
+            "Assigned"
+          ],
+          "directoryscopes": [
+            "/"
+          ]
+        }
+      },
+      {
+        "kind": "EXM_HasEntraRole",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.4414524B-3132-539B-8101-AC8A64B67AAE"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.3A2C62DB-5318-420D-8D74-23AFFEE5D9D5"
+        },
+        "properties": {
+          "assignmentids": [
+            "ea8e35e0-181c-510b-82b6-63431c57d226"
           ],
           "assignmenttypes": [
             "Assigned"

@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 	"path/filepath"
 	"time"
 
@@ -68,8 +69,11 @@ func runStrykerTest(ctx context.Context, opts *globalOptions, f strykerFlags) er
 	if f.out == "" {
 		f.out = "exmachina-" + time.Now().UTC().Format("20060102T150405Z") + store.Extension
 	}
-	if err := store.CheckPath(f.out); err != nil {
+	if err := store.CheckNew(f.out); err != nil {
 		return withCode(exitUsage, err)
+	}
+	if fi, err := os.Stat(f.reportDir); err != nil || !fi.IsDir() {
+		return withCode(exitUsage, fmt.Errorf("--report-dir %s: not an existing directory", f.reportDir))
 	}
 	src, err := openSource(ctx, opts, f.replay, "")
 	if err != nil {
@@ -95,7 +99,7 @@ func runStrykerTest(ctx context.Context, opts *globalOptions, f strykerFlags) er
 		return err
 	}
 	for _, w := range a.Warnings {
-		_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", w)
+		_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", report.TerminalSafe(w))
 	}
 	r, err := reportFor(ctx, st, a)
 	if err != nil {
