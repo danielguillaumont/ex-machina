@@ -285,6 +285,11 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Stored analysis reuse (independent review, 2026-12-02):
+  - `report`, `diff` and `export` reused the analysis stored in a snapshot without checking it. Editing its findings made `report --fail-on` pass, and data edited after collection went unnoticed. A stored analysis now carries a SHA-256 and is analyzed again if it does not match. The collected data is checked against its seal before any reuse.
+  - Development builds (version `dev`, or `+dirty`) no longer reuse a stored analysis. A build without ldflags reports the module version from the Go build info.
+  - A database error while reading the stored analysis's hash is now reported as itself, not as an edited analysis. A missing hash still counts as edited.
+  - ADR-007 has an amendment, and the threat model gains T10.
 - Output files (independent review, 2026-12-02):
   - `report`, `diff` and `export` could overwrite a snapshot named in another letter case (`--out SNAP.EXM.DB` on Windows or macOS) or with a trailing dot. They now refuse any snapshot name in any case, and any existing SQLite file under any name.
   - `export` compares `--out` and `--az-links` as paths, not as strings.

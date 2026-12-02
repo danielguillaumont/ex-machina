@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -9,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/danielguillaumont/ex-machina/internal/store"
+	"github.com/danielguillaumont/ex-machina/internal/version"
 )
 
 const (
@@ -37,7 +39,17 @@ func TestReportTerminal(t *testing.T) {
 	}
 }
 
+// asRelease runs the test as a release build: only those reuse a stored
+// analysis.
+func asRelease(t *testing.T) {
+	t.Helper()
+	old := version.Version
+	version.Version = "9.9.9-test"
+	t.Cleanup(func() { version.Version = old })
+}
+
 func TestReportUsesStoredAnalysisUnlessThresholdChanges(t *testing.T) {
+	asRelease(t)
 	path, _ := collected(t)
 	if code, _, stderr := runCLI(t, "analyze", path, "--threshold", "50"); code != exitOK {
 		t.Fatalf("analyze: %s", stderr)
@@ -243,4 +255,85 @@ func TestStrykerTestWritesReportFiles(t *testing.T) {
 			t.Errorf("%s not written or not announced: %v", name, err)
 		}
 	}
+}
+
+// TestStoredAnalysisIsSealed: an edited stored analysis is not reused (the
+// snapshot is analyzed again), and a stored analysis does not vouch for
+// collected data that changed after the seal.
+func TestStoredAnalysisIsSealed(t *testing.T) {
+	asRelease(t)
+	path, _ := collected(t)
+	_, want, _ := runCLI(t, "report", path, "--format", "json")
+	ctx := context.Background()
+	st, err := store.Open(ctx, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := st.Analysis(ctx, store.AnalysisKey)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var a map[string]any
+	if err := json.Unmarshal(raw, &a); err != nil {
+		t.Fatal(err)
+	}
+	a["findings"] = []any{}
+	edited, _ := json.Marshal(a)
+	_ = st.Close()
+	// Write the edited analysis without its seal, as sqlite3 would.
+	db, err := sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.ExecContext(ctx, `UPDATE analysis SET value = ? WHERE key = ?`, edited, store.AnalysisKey); err != nil {
+		t.Fatal(err)
+	}
+	_ = db.Close()
+	code, got, stderr := runCLI(t, "report", path, "--format", "json", "--fail-on", "low")
+	if n, m := findingCount(t, got), findingCount(t, want); code != exitFindings || n != m || n == 0 {
+		t.Errorf("edited analysis reused: exit %d, %d findings, want %d: %s", code, n, m, stderr)
+	}
+
+	// Change collected data after the seal: report refuses, like analyze.
+	st, err = store.Open(ctx, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := st.Insert(ctx, store.User{ID: "added-later", UserPrincipalName: "x@t.test"}); err != nil {
+		t.Fatal(err)
+	}
+	_ = st.Close()
+	for _, args := range [][]string{{"report", path}, {"export", "opengraph", path, "--out", filepath.Join(t.TempDir(), "g.json")}} {
+		code, _, stderr := runCLI(t, args...)
+		if code != exitUsage || !strings.Contains(stderr, "changed after collection") {
+			t.Errorf("%v: exit %d, stderr %q", args, code, stderr)
+		}
+	}
+}
+
+// TestDevBuildsDoNotReuseAnalysis: every development build reports
+// version "dev", so an analysis it stored may come from other code.
+func TestDevBuildsDoNotReuseAnalysis(t *testing.T) {
+	old := version.Version
+	version.Version = "dev"
+	t.Cleanup(func() { version.Version = old })
+	path, _ := collected(t)
+	if code, _, stderr := runCLI(t, "analyze", path, "--threshold", "50"); code != exitOK {
+		t.Fatalf("analyze: %s", stderr)
+	}
+	_, stdout, _ := runCLI(t, "report", path)
+	if !strings.Contains(stdout, "threshold 10% of the fleet") {
+		t.Errorf("a dev build reused the stored analysis:\n%s", stdout)
+	}
+}
+
+func findingCount(t *testing.T, reportJSON string) int {
+	t.Helper()
+	var r struct {
+		Findings []json.RawMessage `json:"findings"`
+	}
+	if err := json.Unmarshal([]byte(reportJSON), &r); err != nil {
+		t.Fatalf("report JSON: %v", err)
+	}
+	return len(r.Findings)
 }
