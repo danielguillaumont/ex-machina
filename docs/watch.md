@@ -66,7 +66,7 @@ The research is in [research/watch-log-schemas.md](research/watch-log-schemas.md
 - **Order:** events are sorted by time (stable).
 - **Single-event rules:** a rule without a threshold raises one alert per matching event, keyed by actor.
 - **Threshold rules:**
-  - A threshold rule raises an alert when `count` matching events with the same `by` value fall within `window`. The window includes both ends: events exactly 10 minutes apart are within a 10-minute window.
+  - A threshold rule raises an alert when `count` matching events with the same `by` value fall within `window`. `by` must be `actor` or `action`, which every event has, so events that lack a field are never counted together under an empty key. Grouping ignores case. The window includes both ends: events exactly 10 minutes apart are within a 10-minute window.
   - The events behind an alert are then used up, so the next alert for that key needs `count` new events. A burst of 10 wipes raises 2 alerts at a threshold of 5, not 6.
 - **Determinism:** the same input always gives the same alerts. Nothing reads the clock or the network.
 
