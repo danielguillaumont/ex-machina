@@ -22,7 +22,7 @@ import (
 )
 
 func newCollectCmd(opts *globalOptions) *cobra.Command {
-	var out, replay, exclusions, agents string
+	var out, replay, record, exclusions, agents string
 	cmd := &cobra.Command{
 		Use:   "collect",
 		Short: "Collect a read-only snapshot of Entra and Intune into a .exm.db file",
@@ -41,15 +41,33 @@ server's service principal, can be listed in a file passed with --agents
 (format: docs/permissions.md). With --replay, agents.yaml in the fixture
 directory is used by default.
 
+With --record <dir>, every Graph response is also written to <dir> in the
+replay format, so "collect --replay <dir>" repeats the collection offline.
+The directory must be new or empty. A recording of a real tenant holds real
+tenant data: keep it out of the repository, and sanitize it before it
+becomes a fixture (docs/m11-lab-run.md). Request headers, and so tokens, are
+never recorded.
+
 Exit code 3 means some collectors failed; the snapshot says which.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			if err := store.CheckPath(out); err != nil {
 				return withCode(exitUsage, err)
 			}
-			src, err := openSource(cmd.Context(), opts, replay)
+			if record != "" {
+				if err := prepareRecording(record); err != nil {
+					return withCode(exitUsage, err)
+				}
+			}
+			src, err := openSource(cmd.Context(), opts, replay, record)
 			if err != nil {
 				return err
+			}
+			if record != "" {
+				if err := writeRecordingAudit(record, src.audit); err != nil {
+					return err
+				}
+				_, _ = fmt.Fprintf(opts.stderr, "recording to %s: it holds real tenant data; do not commit it unsanitized\n", record)
 			}
 			if err := src.loadFiles(exclusions, agents, replay); err != nil {
 				return withCode(exitUsage, err)
@@ -59,6 +77,7 @@ Exit code 3 means some collectors failed; the snapshot says which.`,
 	}
 	cmd.Flags().StringVar(&out, "out", "tenant.exm.db", "snapshot path (must end in .exm.db; never overwritten)")
 	cmd.Flags().StringVar(&replay, "replay", "", "collect from a fixture directory instead of the network")
+	cmd.Flags().StringVar(&record, "record", "", "also write every Graph response to this new directory, in the replay format")
 	cmd.Flags().StringVar(&exclusions, "maa-exclusions", "", "YAML file listing apps excluded from MAA access policies")
 	cmd.Flags().StringVar(&agents, "agents", "", "YAML file listing identities that are AI agents (EXM-R-007)")
 	return cmd
@@ -173,9 +192,12 @@ func (s *source) loadExclusions(path, replay string) error {
 	return nil
 }
 
-func openSource(ctx context.Context, opts *globalOptions, replay string) (*source, error) {
+// openSource opens the live tenant, or a replay directory. With record set,
+// responses are also recorded there. The recorder sits under the read-only
+// guard (graphhttp.New wraps Transport), so it only ever sees allowed reads.
+func openSource(ctx context.Context, opts *globalOptions, replay, record string) (*source, error) {
 	if replay != "" {
-		return openReplay(replay)
+		return openReplay(replay, record)
 	}
 	ts, err := opts.tokenSource(opts)
 	if err != nil {
@@ -192,7 +214,7 @@ func openSource(ctx context.Context, opts *globalOptions, replay string) (*sourc
 	if !audit.GraphToken {
 		return nil, withCode(exitUsage, errors.New("the token is not for Microsoft Graph"))
 	}
-	c, err := graphhttp.New(graphhttp.Options{Transport: graphhttp.LiveTransport(), Tokens: ts, Logger: opts.logger,
+	c, err := graphhttp.New(graphhttp.Options{Transport: recording(graphhttp.LiveTransport(), record), Tokens: ts, Logger: opts.logger,
 		UserAgent: "exmachina/" + version.Version})
 	if err != nil {
 		return nil, err
@@ -200,7 +222,7 @@ func openSource(ctx context.Context, opts *globalOptions, replay string) (*sourc
 	return &source{client: c, audit: audit, name: "live"}, nil
 }
 
-func openReplay(dir string) (*source, error) {
+func openReplay(dir, record string) (*source, error) {
 	graphDir := filepath.Join(dir, bluebook.GraphDir)
 	if _, err := os.Stat(graphDir); err != nil {
 		graphDir = dir // a plain directory of recorded entries
@@ -209,7 +231,7 @@ func openReplay(dir string) (*source, error) {
 	if err != nil {
 		return nil, withCode(exitUsage, fmt.Errorf("replay: %w", err))
 	}
-	c, err := graphhttp.New(graphhttp.Options{Transport: rt, Sleep: func(context.Context, time.Duration) error { return nil }})
+	c, err := graphhttp.New(graphhttp.Options{Transport: recording(rt, record), Sleep: func(context.Context, time.Duration) error { return nil }})
 	if err != nil {
 		return nil, err
 	}

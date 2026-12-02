@@ -54,7 +54,7 @@ func verifyFixture(ctx context.Context, opts *globalOptions, dir string) (proble
 	}
 	defer func() { _ = os.RemoveAll(tmp) }()
 
-	src, err := openReplay(dir)
+	src, err := openReplay(dir, "")
 	if err != nil {
 		return nil, 0, err
 	}

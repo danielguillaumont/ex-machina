@@ -96,6 +96,7 @@ The release workflow runs these same checks before it publishes a release.
 ```
 exmachina auth check                       # who am I, which permissions, warn on write perms
 exmachina collect --out tenant.exm.db      # read-only collection
+exmachina collect --record dir            # also keep the raw Graph responses, to replay offline
 exmachina analyze tenant.exm.db            # run Reach and Four Eyes
 exmachina report tenant.exm.db --format terminal|json|md|html|sarif
 exmachina export opengraph tenant.exm.db   # BloodHound OpenGraph
