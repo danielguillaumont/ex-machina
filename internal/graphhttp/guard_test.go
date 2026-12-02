@@ -27,6 +27,13 @@ var forbiddenHTTP = map[string]bool{
 	"Transport":             true,
 }
 
+// httpExceptions are the only files outside this package that may send
+// HTTP requests, and why. They are not Graph traffic. Each may use only
+// http.MethodGet, and never the default client or transport. ADR-016.
+var httpExceptions = map[string]string{
+	"internal/auth/github_oidc.go": "GitHub Actions OIDC token endpoint for --auth github-oidc (GET only, not Graph)",
+}
+
 // TestNoHTTPOutsideGraphhttp parses every non-test Go file in the module and
 // fails if code outside internal/graphhttp uses net/http to send requests.
 // All Graph traffic must go through graphhttp.Client, whose allowlist refuses
@@ -78,14 +85,26 @@ func TestNoHTTPOutsideGraphhttp(t *testing.T) {
 		if httpName == "" {
 			return nil
 		}
+		rel, _ := filepath.Rel(root, path)
+		_, excepted := httpExceptions[filepath.ToSlash(rel)]
 		ast.Inspect(f, func(n ast.Node) bool {
 			sel, ok := n.(*ast.SelectorExpr)
 			if !ok {
 				return true
 			}
-			if id, ok := sel.X.(*ast.Ident); ok && id.Name == httpName && forbiddenHTTP[sel.Sel.Name] {
+			id, ok := sel.X.(*ast.Ident)
+			if !ok || id.Name != httpName {
+				return true
+			}
+			name := sel.Sel.Name
+			switch {
+			case excepted && strings.HasPrefix(name, "Method") && name != "MethodGet":
+				t.Errorf("%s: uses http.%s; %s may send GET requests only", fset.Position(sel.Pos()), name, rel)
+			case excepted && (name == "DefaultClient" || name == "DefaultTransport" || name == "Post" || name == "PostForm" || name == "Head" || name == "Get"):
+				t.Errorf("%s: uses http.%s; %s must build its own client and send GET with a context", fset.Position(sel.Pos()), name, rel)
+			case !excepted && forbiddenHTTP[name]:
 				t.Errorf("%s: uses http.%s; send Graph requests through internal/graphhttp only",
-					fset.Position(sel.Pos()), sel.Sel.Name)
+					fset.Position(sel.Pos()), name)
 			}
 			return true
 		})
@@ -96,5 +115,15 @@ func TestNoHTTPOutsideGraphhttp(t *testing.T) {
 	}
 	if checked == 0 {
 		t.Fatal("guard checked no files; the walk is broken")
+	}
+}
+
+// TestHTTPExceptionsExist keeps the exception list honest: every excepted
+// file exists, so a renamed file cannot leave a stale hole.
+func TestHTTPExceptionsExist(t *testing.T) {
+	for rel := range httpExceptions {
+		if _, err := os.Stat(filepath.Join("..", "..", filepath.FromSlash(rel))); err != nil {
+			t.Errorf("HTTP exception %s: %v", rel, err)
+		}
 	}
 }

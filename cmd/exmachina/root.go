@@ -33,7 +33,7 @@ type globalOptions struct {
 	logger *slog.Logger
 }
 
-var validAuthModes = []string{"devicecode", "azcli", "cert"}
+var validAuthModes = []string{string(auth.ModeDeviceCode), string(auth.ModeAzureCLI), string(auth.ModeCert), string(auth.ModeGitHubOIDC)}
 
 // validate checks flag values that cobra cannot check on its own.
 func (o *globalOptions) validate() error {
@@ -114,11 +114,11 @@ Session 1 is read-only. It never writes to your tenant.`,
 
 	pf := root.PersistentFlags()
 	pf.StringVar(&opts.tenant, "tenant", "", "Entra tenant ID or primary domain")
-	pf.StringVar(&opts.auth, "auth", "devicecode", "authentication mode: devicecode|azcli|cert")
+	pf.StringVar(&opts.auth, "auth", "devicecode", "authentication mode: devicecode|azcli|cert|github-oidc")
 	pf.Float64Var(&opts.threshold, "threshold", 10, "fleet share in percent at which an unprotected destructive capability is reported (EXM-R-001)")
 	pf.BoolVar(&opts.noColor, "no-color", false, "disable colored terminal output")
 	pf.StringVar(&opts.logLevel, "log-level", "warn", "log level: debug|info|warn|error")
-	pf.StringVar(&opts.clientID, "client-id", "", "application (client) ID of your Ex Machina app registration (cert, optional for devicecode)")
+	pf.StringVar(&opts.clientID, "client-id", "", "application (client) ID of your Ex Machina app registration (cert and github-oidc; optional for devicecode)")
 	pf.StringVar(&opts.certPath, "cert", "", "certificate file (PEM or PKCS#12) for --auth cert; password via "+auth.CertPasswordEnv)
 
 	root.AddCommand(

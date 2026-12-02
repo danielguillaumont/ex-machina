@@ -2,8 +2,9 @@
 
 The Ex Machina Action runs `exmachina stryker-test` against your tenant from
 a GitHub workflow. It is read-only. It signs in with OpenID Connect (OIDC)
-workload identity federation, so no client secret or certificate is stored
-in GitHub.
+workload identity federation (`--auth github-oidc`), so no client secret or
+certificate is stored in GitHub, and it needs no login action or Azure
+CLI.
 
 It:
 
@@ -11,7 +12,8 @@ It:
 2. downloads the Ex Machina release for the runner, then checks its cosign
    signature and checksum (the README's "Verify a release" steps);
 3. signs in to Microsoft Entra with
-   [`azure/login`](https://github.com/Azure/login) and OIDC;
+   OIDC: for every token request, `exmachina` asks GitHub for a new OIDC
+   token and exchanges it with Entra (see "How sign-in works");
 4. collects, analyzes and writes the report files;
 5. optionally diffs against last week's snapshot;
 6. adds the Markdown report (and the diff) to the job summary;
@@ -69,7 +71,7 @@ fixture data (`replay`), as this repository's own CI does.
    ([`permissions.md`](permissions.md)) to the repository.
 
 The job needs `permissions: id-token: write`. Without it, GitHub does not
-issue the OIDC token and `azure/login` fails.
+issue the OIDC token, and `exmachina` stops with an error that says so.
 
 ## Weekly run with a diff
 
@@ -199,13 +201,31 @@ gh api repos/danielguillaumont/ex-machina/git/tags/<sha> --jq .object.sha
 
 Set `version` to the same tag, so the binary matches the Action.
 
+## How sign-in works
+
+`--auth github-oidc` uses the Azure SDK's client assertion credential
+(`azidentity.ClientAssertionCredential`). Its assertion is a GitHub OIDC
+token, which `exmachina` fetches the way the Actions toolkit does: a `GET`
+of `ACTIONS_ID_TOKEN_REQUEST_URL` with `&audience=api://AzureADTokenExchange`,
+using `ACTIONS_ID_TOKEN_REQUEST_TOKEN` as the bearer token. GitHub sets both
+variables only in jobs with `id-token: write`.
+
+The SDK asks for a new assertion every time it requests a token from Entra,
+including when the Graph token nears expiry. So a collection that runs past
+the first token's lifetime (about 1 hour) signs in again with a fresh GitHub
+token, instead of failing on an expired one. `TestGitHubOIDCFreshAssertionPerTokenRequest`
+checks this against fake GitHub and Entra endpoints (V-028, resolved).
+
+You can use `--auth github-oidc` in your own workflow steps too:
+
+```bash
+exmachina auth check --auth github-oidc --tenant "$TENANT_ID" --client-id "$CLIENT_ID"
+```
+
+On your own machine, use `--auth azcli`, `devicecode` or `cert` instead.
+
 ## Limits
 
-- **Long collections.** `azure/login` signs in once. The access token for
-  a service principal lasts about 1 hour by default (`azure/login` README,
-  v3.1.0, read 2026-12-01). Whether the Azure CLI can get a new Microsoft
-  Graph token after that, once GitHub's OIDC token has expired, is not yet
-  tested (V-028). A collection that takes longer may fail with exit code 3.
 - **Release download.** While the Ex Machina repository is private,
   workflows in other repositories cannot download its releases with
   `github.token`. Build the binary yourself and pass `exmachina-path`.

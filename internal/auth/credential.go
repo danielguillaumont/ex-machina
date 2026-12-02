@@ -31,6 +31,9 @@ const (
 	ModeDeviceCode Mode = "devicecode"
 	ModeAzureCLI   Mode = "azcli"
 	ModeCert       Mode = "cert"
+	// ModeGitHubOIDC signs in from a GitHub Actions job with workload
+	// identity federation: no secret, no certificate (github_oidc.go).
+	ModeGitHubOIDC Mode = "github-oidc"
 )
 
 // Config selects and configures a credential.
@@ -41,6 +44,9 @@ type Config struct {
 	CertPath string
 	// Prompt receives device-code instructions. Defaults to stderr.
 	Prompt io.Writer
+	// Getenv reads environment variables (github-oidc). Defaults to
+	// os.Getenv; tests replace it.
+	Getenv func(string) string
 }
 
 // NewCredential builds an azidentity credential for cfg.
@@ -88,6 +94,23 @@ func NewCredential(cfg Config) (azcore.TokenCredential, error) {
 		cred, err := azidentity.NewClientCertificateCredential(cfg.TenantID, cfg.ClientID, certs, key, nil)
 		if err != nil {
 			return nil, fmt.Errorf("auth: certificate credential: %w", err)
+		}
+		return cred, nil
+	case ModeGitHubOIDC:
+		if cfg.TenantID == "" || cfg.ClientID == "" {
+			return nil, errors.New("auth: --auth github-oidc needs --tenant and --client-id")
+		}
+		getenv := cfg.Getenv
+		if getenv == nil {
+			getenv = os.Getenv
+		}
+		gh, err := newGitHubOIDC(getenv, nil)
+		if err != nil {
+			return nil, err
+		}
+		cred, err := azidentity.NewClientAssertionCredential(cfg.TenantID, cfg.ClientID, gh.assertion, nil)
+		if err != nil {
+			return nil, fmt.Errorf("auth: github oidc credential: %w", err)
 		}
 		return cred, nil
 	default:

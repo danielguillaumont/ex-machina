@@ -35,8 +35,9 @@ func loadAction(t *testing.T) actionFile {
 }
 
 // TestActionSignsInWithOIDC: the Action authenticates with OIDC workload
-// identity federation only. It has no input for a client secret,
-// certificate or credentials JSON, and azure/login gets only IDs.
+// identity federation only (`--auth github-oidc`). It has no input for a
+// client secret, certificate or credentials JSON, reads no secrets, and
+// uses no login action or Azure CLI session.
 func TestActionSignsInWithOIDC(t *testing.T) {
 	a := loadAction(t)
 	for name := range a.Inputs {
@@ -47,32 +48,13 @@ func TestActionSignsInWithOIDC(t *testing.T) {
 		}
 	}
 	raw := read(t, "action.yml")
-	if strings.Contains(raw, "secrets.") {
-		t.Error("action.yml must not read secrets")
-	}
-	logins := 0
-	for _, s := range a.Runs.Steps {
-		if !strings.HasPrefix(s.Uses, "azure/login@") {
-			continue
-		}
-		logins++
-		for k := range s.With {
-			if k != "client-id" && k != "tenant-id" && k != "allow-no-subscriptions" {
-				t.Errorf("azure/login gets %q; it must get only client-id, tenant-id and allow-no-subscriptions", k)
-			}
-		}
-		if s.With["allow-no-subscriptions"] != "true" {
-			t.Error("azure/login needs allow-no-subscriptions: true (Entra-only tenants)")
-		}
-		if !strings.Contains(s.If, "inputs.replay == ''") {
-			t.Errorf("azure/login must be skipped in replay runs, if: %q", s.If)
+	for _, bad := range []string{"secrets.", "azure/login", "--auth azcli", "az login", "client-secret"} {
+		if strings.Contains(raw, bad) {
+			t.Errorf("action.yml contains %q; sign-in must be --auth github-oidc only", bad)
 		}
 	}
-	if logins != 1 {
-		t.Errorf("want one azure/login step, got %d", logins)
-	}
-	if !strings.Contains(raw, "--auth azcli") {
-		t.Error("the run step must use --auth azcli after azure/login")
+	if !strings.Contains(raw, `--auth github-oidc --tenant "$TENANT_ID" --client-id "$CLIENT_ID"`) {
+		t.Error("the run step must sign in with --auth github-oidc")
 	}
 }
 
