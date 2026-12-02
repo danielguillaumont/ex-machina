@@ -87,9 +87,5 @@ func anchor(id string) string {
 	return b.String()
 }
 
-func percent(n, of int) string {
-	if of == 0 {
-		return "0%"
-	}
-	return fmt.Sprintf("%.0f%%", 100*float64(n)/float64(of))
-}
+// percent uses the same share format as finding details.
+func percent(n, of int) string { return findings.Percent(n, of) }

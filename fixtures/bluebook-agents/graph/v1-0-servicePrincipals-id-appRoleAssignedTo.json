@@ -29,6 +29,16 @@
             "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
           },
           {
+            "appRoleId": "4094e961-935f-5413-95a6-8fe910ab615c",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "ecb227b9-b2c3-596e-8899-d9c12389a3dd",
+            "principalDisplayName": "BlueBook Patch Agent",
+            "principalId": "ba921e7d-9744-5e4f-8040-ef4ba0b9dd91",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "f79c0e1a-d7a6-5eae-9133-c9afe104c8af"
+          },
+          {
             "appRoleId": "a3b70fa7-6abd-5923-951b-e58c9e8bfbfd",
             "createdDateTime": "2026-01-01T00:00:00Z",
             "id": "5c93bb78-2b63-5db2-b512-8b1a26c98c34",

@@ -211,7 +211,7 @@ func (d *deriver) unprotected(p *reach.Principal) {
 				p.Name, verb(c), n, personal, policyList(excluded))
 		} else {
 			f.Detail = fmt.Sprintf("%s can %s %d of %d devices (%s), %d of them personal, and no Multi Admin Approval policy covers %s.",
-				p.Name, c, n, fleet, percent(n, fleet), personal, c)
+				p.Name, c, n, fleet, Percent(n, fleet), personal, c)
 		}
 		d.add(ReachUnprotected, f)
 	}
@@ -262,14 +262,23 @@ func (d *deriver) excludedFrom(p *reach.Principal, c model.Capability) []string 
 // policyList names MAA policies with the verb, for details: MAA policy
 // "A" lists it, or MAA policies "A" and "B" list it.
 func policyList(names []string) string {
+	if len(names) == 1 {
+		return maaPolicies(names) + " lists it"
+	}
+	return maaPolicies(names) + " list it"
+}
+
+// maaPolicies names MAA policies for details: MAA policy "A", or MAA
+// policies "A", "B" and "C".
+func maaPolicies(names []string) string {
 	q := make([]string, len(names))
 	for i, n := range names {
 		q[i] = fmt.Sprintf("%q", n)
 	}
 	if len(q) == 1 {
-		return "MAA policy " + q[0] + " lists it"
+		return "MAA policy " + q[0]
 	}
-	return "MAA policies " + strings.Join(q[:len(q)-1], ", ") + " and " + q[len(q)-1] + " list it"
+	return "MAA policies " + strings.Join(q[:len(q)-1], ", ") + " and " + q[len(q)-1]
 }
 
 // EXM-R-002: an app-only identity holds a destructive capability directly.
@@ -430,8 +439,15 @@ func hops(n int) string {
 	return fmt.Sprintf("%d steps", n)
 }
 
-func percent(n, of int) string {
-	return fmt.Sprintf("%.1f%%", float64(n)*100/float64(of))
+// Percent formats n of the total as a share for people to read: whole
+// numbers have no decimals ("100%"), others one decimal ("37.5%"). 0 of 0
+// is "0%". Format approved by the repo owner (2026-12-01); the reports use
+// it too, so a share reads the same everywhere.
+func Percent(n, of int) string {
+	if of == 0 {
+		return "0%"
+	}
+	return strings.TrimSuffix(fmt.Sprintf("%.1f", float64(n)*100/float64(of)), ".0") + "%"
 }
 
 // names maps node IDs in paths to readable names.

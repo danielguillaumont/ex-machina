@@ -76,15 +76,15 @@ Severity **critical**, 6 findings. [What it is and how to fix it](https://github
 
 Severity **critical**, 5 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md).
 
-- BlueBook Autopatch can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
+- BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
 - Excluded from approval: BlueBook Autopatch can wipe 100 devices (10 personal) with no second approver, because MAA policy "Wipe needs approval" lists it as an exclusion.
   - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-- hal@forged.bluebook.test can retire 40 of 100 devices (40.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.
+- hal@forged.bluebook.test can retire 40 of 100 devices (40%), 0 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe
-- nathan@forged.bluebook.test can delete 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete.
+- nathan@forged.bluebook.test can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.
   - Path: nathan@forged.bluebook.test → HasEntraRole → Global Administrator
-- nathan@forged.bluebook.test can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
+- nathan@forged.bluebook.test can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: nathan@forged.bluebook.test → HasEntraRole → Global Administrator
 
 ### EXM-F-001: No MAA policy covers device wipe / retire / delete

@@ -42,7 +42,7 @@
       "devices": 120,
       "personal": 20,
       "score": 100,
-      "detail": "exmachina-reader can retire 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
+      "detail": "exmachina-reader can retire 120 of 120 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.",
       "paths": [
         {
           "capability": "retire",
@@ -78,7 +78,7 @@
       "devices": 120,
       "personal": 20,
       "score": 100,
-      "detail": "exmachina-reader can wipe 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "detail": "exmachina-reader can wipe 120 of 120 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.",
       "paths": [
         {
           "capability": "wipe",
@@ -114,7 +114,7 @@
       "devices": 120,
       "personal": 20,
       "score": 87.5,
-      "detail": "gary@scoped.bluebook.test can delete 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.",
+      "detail": "gary@scoped.bluebook.test can delete 120 of 120 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers delete.",
       "paths": [
         {
           "capability": "delete",
@@ -157,7 +157,7 @@
       "devices": 12,
       "personal": 0,
       "score": 51.6,
-      "detail": "nina@scoped.bluebook.test can retire 12 of 120 devices (10.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
+      "detail": "nina@scoped.bluebook.test can retire 12 of 120 devices (10%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
       "paths": [
         {
           "capability": "retire",
@@ -200,7 +200,7 @@
       "devices": 12,
       "personal": 0,
       "score": 51.6,
-      "detail": "nina@scoped.bluebook.test can wipe 12 of 120 devices (10.0%), 0 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "detail": "nina@scoped.bluebook.test can wipe 12 of 120 devices (10%), 0 of them personal, and no Multi Admin Approval policy covers wipe.",
       "paths": [
         {
           "capability": "wipe",
@@ -415,7 +415,7 @@
       "devices": 30,
       "personal": 0,
       "score": 59.7,
-      "detail": "sven@scoped.bluebook.test can retire 30 of 120 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
+      "detail": "sven@scoped.bluebook.test can retire 30 of 120 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
       "paths": [
         {
           "capability": "retire",
@@ -458,7 +458,7 @@
       "devices": 30,
       "personal": 0,
       "score": 59.7,
-      "detail": "sven@scoped.bluebook.test can wipe 30 of 120 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "detail": "sven@scoped.bluebook.test can wipe 30 of 120 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers wipe.",
       "paths": [
         {
           "capability": "wipe",

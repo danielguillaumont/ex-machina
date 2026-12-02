@@ -1,8 +1,8 @@
 Ex Machina  When your defense turns on you.
-Snapshot 3fc52476646d  bluebook-agents.exm.db  2026-12-01T00:00:00Z
+Snapshot 93bd32a9cf79  bluebook-agents.exm.db  2026-12-01T00:00:00Z
 Fleet    40 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
 
-DOOMSDAY LIST  top 4 of 4 principals, by score
+DOOMSDAY LIST  top 5 of 5 principals, by score
     # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN
     1 100.0  BlueBook Copilot Connector              40       10  none      -        wipe, retire +1
              top path: retire 40 devices via BlueBook Copilot Connector -HasAppPermission
@@ -13,32 +13,35 @@ DOOMSDAY LIST  top 4 of 4 principals, by score
     3 100.0  BlueBook MCP Automation                 40       10  none      -        wipe, retire +1
              top path: wipe 40 devices via BlueBook MCP Automation -HasAppPermission
                (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph
-    4  56.6  ivy@agents.bluebook.test                10        0  none      -        retire
+    4 100.0  BlueBook Patch Agent                    40       10  none      -        wipe, retire +1
+             top path: retire 40 devices via BlueBook Patch Agent -HasAppPermission
+               (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph
+    5  56.6  ivy@agents.bluebook.test                10        0  none      -        retire
              top path: retire 10 devices via ivy@agents.bluebook.test -MemberOf-> Ops-Agents
                -HasIntuneRole-> BlueBook Kiosk Retire
   BRAKE: none = no MAA policy on the top path; forgeable = it can supply its own approval.
   2ND KEY: forge = can create an approver (EXM-F-012); add = can add approvers (EXM-F-010).
 
 FOUR EYES COVERAGE  (Multi Admin Approval access policies)
-  wipe                       covered     2 holders  Wipe needs approval; excluded: BlueBook MCP Automation
-  retire                     none        3 holders  no access policy
+  wipe                       covered     3 holders  Wipe needs approval; excluded: BlueBook MCP Automation
+  retire                     none        4 holders  no access policy
   delete                     none        1 holder   no access policy
   Windows platform scripts   none        0 holders  no access policy
-  Remediations               none        2 holders  no access policy
+  Remediations               none        3 holders  no access policy
   macOS shell scripts        none        0 holders  no access policy
   apps                       none        0 holders  no access policy
   Intune RBAC                none        0 holders  no access policy
 
-FINDINGS  23 (critical 5, high 14, medium 4, low 0)
-  CRITICAL EXM-R-001    5  Principal can wipe / retire / delete >= threshold % of fleet with no M...
+FINDINGS  29 (critical 6, high 17, medium 6, low 0)
+  CRITICAL EXM-R-001    6  Principal can wipe / retire / delete >= threshold % of fleet with no M...
   HIGH     EXM-F-001    2  No MAA policy covers device wipe / retire / delete
   HIGH     EXM-F-002    1  No MAA policy covers scripts
   HIGH     EXM-F-003    1  No MAA policy covers apps
   HIGH     EXM-F-004    1  No MAA policy covers Intune RBAC role changes
   HIGH     EXM-F-006    1  MAA policy has exclusions (list each excluded object and what it bypas...
-  HIGH     EXM-R-002    5  App-only identity holds a destructive capability (no human sign-in nee...
-  HIGH     EXM-R-004    3  Personal devices fall inside a destructive blast radius
-  MEDIUM   EXM-R-007    4  Agent-like identity holds a destructive capability (experimental, labe...
+  HIGH     EXM-R-002    7  App-only identity holds a destructive capability (no human sign-in nee...
+  HIGH     EXM-R-004    4  Personal devices fall inside a destructive blast radius
+  MEDIUM   EXM-R-007    6  Agent-like identity holds a destructive capability (experimental, labe...
 
 hint line
 Read-only. No changes were made to your tenant.

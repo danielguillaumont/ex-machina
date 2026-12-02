@@ -253,7 +253,7 @@
           "ruleId": "EXM-R-001",
           "level": "error",
           "message": {
-            "text": "BlueBook Copilot Connector can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire."
+            "text": "BlueBook Copilot Connector can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire."
           },
           "locations": [
             {
@@ -295,7 +295,7 @@
           "ruleId": "EXM-R-001",
           "level": "error",
           "message": {
-            "text": "BlueBook Fleet Agent can delete 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete."
+            "text": "BlueBook Fleet Agent can delete 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete."
           },
           "locations": [
             {
@@ -337,7 +337,7 @@
           "ruleId": "EXM-R-001",
           "level": "error",
           "message": {
-            "text": "BlueBook MCP Automation can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire."
+            "text": "BlueBook MCP Automation can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire."
           },
           "locations": [
             {
@@ -421,7 +421,49 @@
           "ruleId": "EXM-R-001",
           "level": "error",
           "message": {
-            "text": "ivy@agents.bluebook.test can retire 10 of 40 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers retire."
+            "text": "BlueBook Patch Agent can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Patch Agent",
+                  "fullyQualifiedName": "ba921e7d-9744-5e4f-8040-ef4ba0b9dd91",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6e337bb5935398c6c0a17dac6dae76b3"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 40,
+            "path": "BlueBook Patch Agent -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Patch Agent",
+            "principalKind": "AgentIdentity",
+            "score": 100,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "ivy@agents.bluebook.test can retire 10 of 40 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers retire."
           },
           "locations": [
             {
@@ -493,7 +535,7 @@
           "ruleId": "EXM-F-001",
           "level": "error",
           "message": {
-            "text": "No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval."
+            "text": "No Multi Admin Approval access policy covers retire. 4 principals can retire devices without a second administrator's approval."
           },
           "locations": [
             {
@@ -523,7 +565,7 @@
           "ruleId": "EXM-F-002",
           "level": "error",
           "message": {
-            "text": "No Multi Admin Approval access policy covers scripts. 2 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
+            "text": "No Multi Admin Approval access policy covers scripts. 3 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
           },
           "locations": [
             {
@@ -860,6 +902,90 @@
           }
         },
         {
+          "ruleId": "EXM-R-002",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Patch Agent is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Patch Agent",
+                  "fullyQualifiedName": "ba921e7d-9744-5e4f-8040-ef4ba0b9dd91",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0684b048bf3530064d73a1e2379e37cd"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 40,
+            "path": "BlueBook Patch Agent -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Patch Agent",
+            "principalKind": "AgentIdentity",
+            "score": 100,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-002",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Patch Agent is an app-only identity. Anyone holding its credentials can wipe 40 devices (10 personal) without signing in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Patch Agent",
+                  "fullyQualifiedName": "ba921e7d-9744-5e4f-8040-ef4ba0b9dd91",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3d08d9b4109ff5403de52848b2bf2605"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 40,
+            "path": "BlueBook Patch Agent -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Patch Agent",
+            "principalKind": "AgentIdentity",
+            "score": 85,
+            "severity": "high"
+          }
+        },
+        {
           "ruleId": "EXM-R-004",
           "level": "error",
           "message": {
@@ -983,10 +1109,51 @@
           }
         },
         {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Patch Agent can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Patch Agent",
+                  "fullyQualifiedName": "ba921e7d-9744-5e4f-8040-ef4ba0b9dd91",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "af9e87eddb34ee4a8f0b32ab7f074655"
+          },
+          "properties": {
+            "devices": 40,
+            "path": "BlueBook Patch Agent -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Patch Agent",
+            "principalKind": "AgentIdentity",
+            "score": 100,
+            "severity": "high"
+          }
+        },
+        {
           "ruleId": "EXM-R-007",
           "level": "warning",
           "message": {
-            "text": "BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers delete."
+            "text": "(Experimental) BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers delete."
           },
           "locations": [
             {
@@ -1028,7 +1195,7 @@
           "ruleId": "EXM-R-007",
           "level": "warning",
           "message": {
-            "text": "BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers retire."
+            "text": "(Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers retire."
           },
           "locations": [
             {
@@ -1070,7 +1237,7 @@
           "ruleId": "EXM-R-007",
           "level": "warning",
           "message": {
-            "text": "BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100.0%), 10 of them personal. No second approver is needed, because MAA policy \"Wipe needs approval\" lists it as an exclusion."
+            "text": "(Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100%), 10 of them personal. No second approver is needed, because MAA policy \"Wipe needs approval\" lists it as an exclusion."
           },
           "locations": [
             {
@@ -1112,7 +1279,91 @@
           "ruleId": "EXM-R-007",
           "level": "warning",
           "message": {
-            "text": "ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25.0%), 0 of them personal. No Multi Admin Approval policy covers retire."
+            "text": "(Experimental) BlueBook Patch Agent is a Microsoft Entra agent identity and can retire 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Patch Agent",
+                  "fullyQualifiedName": "ba921e7d-9744-5e4f-8040-ef4ba0b9dd91",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3cbc8170dd6b6c5a46874856fc2c8c20"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 40,
+            "path": "BlueBook Patch Agent -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Patch Agent",
+            "principalKind": "AgentIdentity",
+            "score": 100,
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "EXM-R-007",
+          "level": "warning",
+          "message": {
+            "text": "(Experimental) BlueBook Patch Agent is a Microsoft Entra agent identity and can wipe 40 of 40 devices (100%), 10 of them personal. This is covered by MAA policy \"Wipe needs approval\": a second admin must approve each wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Patch Agent",
+                  "fullyQualifiedName": "ba921e7d-9744-5e4f-8040-ef4ba0b9dd91",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c23c40cdc8dd34cbbff6c5b08331fc8d"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 40,
+            "path": "BlueBook Patch Agent -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 10,
+            "principal": "BlueBook Patch Agent",
+            "principalKind": "AgentIdentity",
+            "score": 85,
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "EXM-R-007",
+          "level": "warning",
+          "message": {
+            "text": "(Experimental) ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25%), 0 of them personal. No Multi Admin Approval policy covers retire."
           },
           "locations": [
             {
@@ -1158,7 +1409,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-agents.exm.db",
-        "snapshotHash": "3fc52476646d520c8bf42d2e6fc17abb8224e7c47de53b43e7fcb37924d88912",
+        "snapshotHash": "93bd32a9cf798e599e6761fbfbb3f1572d9cba84cd608036abd9c94c66079235",
         "threshold": 10
       }
     }

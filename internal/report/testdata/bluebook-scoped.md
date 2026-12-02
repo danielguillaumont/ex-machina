@@ -48,15 +48,15 @@ Multi Admin Approval access policies per capability. `unproven` gets no protecti
 
 Severity **critical**, 11 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md).
 
-- exmachina-reader can retire 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.
+- exmachina-reader can retire 120 of 120 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: exmachina-reader → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-- exmachina-reader can wipe 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
+- exmachina-reader can wipe 120 of 120 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: exmachina-reader → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-- gary@scoped.bluebook.test can delete 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.
+- gary@scoped.bluebook.test can delete 120 of 120 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers delete.
   - Path: gary@scoped.bluebook.test → MemberOf → Ops-Global → HasIntuneRole → BlueBook Device Delete
-- nina@scoped.bluebook.test can retire 12 of 120 devices (10.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.
+- nina@scoped.bluebook.test can retire 12 of 120 devices (10%), 0 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: nina@scoped.bluebook.test → MemberOf → Ops-Nested → HasIntuneRole → BlueBook Remote Wipe
-- nina@scoped.bluebook.test can wipe 12 of 120 devices (10.0%), 0 of them personal, and no Multi Admin Approval policy covers wipe.
+- nina@scoped.bluebook.test can wipe 12 of 120 devices (10%), 0 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: nina@scoped.bluebook.test → MemberOf → Ops-Nested → HasIntuneRole → BlueBook Remote Wipe
 - nora@scoped.bluebook.test can retire 40 of 120 devices (33.3%), 0 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: nora@scoped.bluebook.test → MemberOf → Ops-South-AllDevices → HasIntuneRole → BlueBook Remote Wipe
@@ -66,9 +66,9 @@ Severity **critical**, 11 findings. [What it is and how to fix it](https://githu
   - Path: olivia@scoped.bluebook.test → MemberOf → Ops-North → HasIntuneRole → BlueBook Remote Wipe
 - olivia@scoped.bluebook.test can wipe 45 of 120 devices (37.5%), 5 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: olivia@scoped.bluebook.test → MemberOf → Ops-North → HasIntuneRole → BlueBook Remote Wipe
-- sven@scoped.bluebook.test can retire 30 of 120 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.
+- sven@scoped.bluebook.test can retire 30 of 120 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: sven@scoped.bluebook.test → MemberOf → Ops-South → HasIntuneRole → BlueBook Remote Wipe
-- sven@scoped.bluebook.test can wipe 30 of 120 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers wipe.
+- sven@scoped.bluebook.test can wipe 30 of 120 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: sven@scoped.bluebook.test → MemberOf → Ops-South → HasIntuneRole → BlueBook Remote Wipe
 
 ### EXM-F-001: No MAA policy covers device wipe / retire / delete

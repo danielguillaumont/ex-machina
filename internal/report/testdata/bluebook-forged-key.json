@@ -213,7 +213,7 @@
       "devices": 100,
       "personal": 10,
       "score": 100,
-      "detail": "BlueBook Autopatch can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.",
+      "detail": "BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.",
       "paths": [
         {
           "capability": "retire",
@@ -285,7 +285,7 @@
       "devices": 40,
       "personal": 0,
       "score": 63.7,
-      "detail": "hal@forged.bluebook.test can retire 40 of 100 devices (40.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
+      "detail": "hal@forged.bluebook.test can retire 40 of 100 devices (40%), 0 of them personal, and no Multi Admin Approval policy covers retire.",
       "paths": [
         {
           "capability": "retire",
@@ -328,7 +328,7 @@
       "devices": 100,
       "personal": 10,
       "score": 90,
-      "detail": "nathan@forged.bluebook.test can delete 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete.",
+      "detail": "nathan@forged.bluebook.test can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.",
       "paths": [
         {
           "capability": "delete",
@@ -364,7 +364,7 @@
       "devices": 100,
       "personal": 10,
       "score": 90,
-      "detail": "nathan@forged.bluebook.test can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.",
+      "detail": "nathan@forged.bluebook.test can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.",
       "paths": [
         {
           "capability": "retire",

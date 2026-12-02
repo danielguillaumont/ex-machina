@@ -115,12 +115,12 @@ func TestFailOnExperimental(t *testing.T) {
 
 	// report counts the non-experimental findings and notes the rest.
 	code, _, stderr = runCLI(t, "report", after, "--format", "json", "--fail-on", "medium")
-	if code != exitFindings || !strings.Contains(stderr, "note: 4 experimental findings at or above medium not counted") ||
-		!strings.Contains(stderr, "19 findings at or above medium") {
+	if code != exitFindings || !strings.Contains(stderr, "note: 6 experimental findings at or above medium not counted") ||
+		!strings.Contains(stderr, "23 findings at or above medium") {
 		t.Errorf("report --fail-on medium: exit %d, stderr %q", code, stderr)
 	}
 	code, _, stderr = runCLI(t, "report", after, "--format", "json", "--fail-on", "medium", "--fail-on-experimental")
-	if code != exitFindings || strings.Contains(stderr, "note:") || !strings.Contains(stderr, "23 findings at or above medium") {
+	if code != exitFindings || strings.Contains(stderr, "note:") || !strings.Contains(stderr, "29 findings at or above medium") {
 		t.Errorf("report --fail-on-experimental: exit %d, stderr %q", code, stderr)
 	}
 }

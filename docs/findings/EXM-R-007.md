@@ -20,9 +20,13 @@ An AI agent can wipe, retire or delete devices itself. The agent is one of:
 
 The details say which one applies. For example:
 
-> BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe
-> 40 of 40 devices (100.0%), 10 of them personal. No second approver is
-> needed, because MAA policy "Wipe needs approval" lists it as an exclusion.
+> (Experimental) BlueBook MCP Automation is declared as an agent in
+> agents.yaml and can wipe 40 of 40 devices (100%), 10 of them personal. No
+> second approver is needed, because MAA policy "Wipe needs approval" lists
+> it as an exclusion.
+
+Every detail starts with "(Experimental)". The wording was approved by the
+repo owner on 2026-12-01, and the `bluebook-agents` answer key pins it.
 
 ## Why it matters
 
@@ -41,11 +45,13 @@ faster than a person can notice.
   role, an Intune role or a Graph app permission, and reach at least one
   device. There is no fleet threshold.
 - One finding per agent and capability.
-- The last sentence says whether Multi Admin Approval stands in the way:
-  - "A second admin must approve each wipe (MAA "…")";
+- The last sentence says whether Multi Admin Approval stands in the way.
+  It uses the capability's own verb (wipe, retire or delete):
+  - "This is covered by MAA policy "…": a second admin must approve each
+    <verb>.";
   - "No second approver is needed, because MAA policy "…" lists it as an
-    exclusion"; or
-  - "No Multi Admin Approval policy covers wipe".
+    exclusion."; or
+  - "No Multi Admin Approval policy covers <verb>."
 - The same principal usually also has EXM-R-001, EXM-R-002 or EXM-R-004.
   EXM-R-007 adds that it is an agent.
 

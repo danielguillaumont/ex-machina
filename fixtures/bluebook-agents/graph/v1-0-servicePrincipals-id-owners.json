@@ -38,6 +38,18 @@
   {
     "request": {
       "method": "GET",
+      "url": "/v1.0/servicePrincipals/ba921e7d-9744-5e4f-8040-ef4ba0b9dd91/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
       "url": "/v1.0/servicePrincipals/95f57784-fd61-5123-9bd7-c5d608d6ba68/owners?$select=id"
     },
     "response": {

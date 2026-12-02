@@ -51,6 +51,17 @@
           {
             "@odata.type": "#microsoft.graph.agentIdentity",
             "accountEnabled": true,
+            "appId": "2007cb6b-532c-50cd-a8b9-c901bed84a61",
+            "appOwnerOrganizationId": "3694622b-d5c1-5932-8bd5-c189f8d87e65",
+            "displayName": "BlueBook Patch Agent",
+            "id": "ba921e7d-9744-5e4f-8040-ef4ba0b9dd91",
+            "keyCredentials": [],
+            "passwordCredentials": [],
+            "servicePrincipalType": "ServiceIdentity"
+          },
+          {
+            "@odata.type": "#microsoft.graph.agentIdentity",
+            "accountEnabled": true,
             "appId": "e466dfab-4d31-5650-8e79-14a927996127",
             "appOwnerOrganizationId": "3694622b-d5c1-5932-8bd5-c189f8d87e65",
             "displayName": "BlueBook Docs Agent",

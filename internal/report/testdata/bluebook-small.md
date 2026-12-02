@@ -48,35 +48,35 @@ Multi Admin Approval access policies per capability. `unproven` gets no protecti
 
 Severity **critical**, 15 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md).
 
-- BlueBook Autopatch can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.
+- BlueBook Autopatch can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-- BlueBook Autopatch can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
+- BlueBook Autopatch can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-- ava@bluebook.test can delete 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.
+- ava@bluebook.test can delete 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers delete.
   - Path: ava@bluebook.test → EligibleForEntraRole → Intune Administrator
-- ava@bluebook.test can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.
+- ava@bluebook.test can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: ava@bluebook.test → EligibleForEntraRole → Intune Administrator
-- ava@bluebook.test can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
+- ava@bluebook.test can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: ava@bluebook.test → EligibleForEntraRole → Intune Administrator
 - jay@bluebook.test can retire 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: jay@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2
 - jay@bluebook.test can wipe 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: jay@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2
-- kyoko@bluebook.test can delete 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.
+- kyoko@bluebook.test can delete 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers delete.
   - Path: kyoko@bluebook.test → HasEntraRole → Intune Administrator
-- kyoko@bluebook.test can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.
+- kyoko@bluebook.test can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: kyoko@bluebook.test → HasEntraRole → Intune Administrator
-- kyoko@bluebook.test can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
+- kyoko@bluebook.test can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: kyoko@bluebook.test → HasEntraRole → Intune Administrator
 - lena@bluebook.test can retire 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: lena@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2
 - lena@bluebook.test can wipe 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: lena@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2
-- nathan@bluebook.test can delete 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers delete.
+- nathan@bluebook.test can delete 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers delete.
   - Path: nathan@bluebook.test → HasEntraRole → Global Administrator
-- nathan@bluebook.test can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.
+- nathan@bluebook.test can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: nathan@bluebook.test → HasEntraRole → Global Administrator
-- nathan@bluebook.test can wipe 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
+- nathan@bluebook.test can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: nathan@bluebook.test → HasEntraRole → Global Administrator
 
 ### EXM-F-001: No MAA policy covers device wipe / retire / delete

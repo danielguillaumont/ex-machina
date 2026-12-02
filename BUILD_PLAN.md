@@ -357,6 +357,7 @@ Each milestone is one branch and one PR. Don't start the next milestone until th
 - **Caleb:** approver analytics (latency, approval rate, justification quality, off-hours) plus a lab drill with a convincing fake request.
 - **Four Eyes proven:** lab probes upgrade EXM-F checks from `modelled` to `proven` or `disproven`, with evidence.
 - **Showcase:** a live demo where a forged approval trips a canary and the alert shows the actor's remaining blast radius.
+- **Agent heuristic (opt-in):** a `heuristic` mode for EXM-R-007 that also flags agents built before Microsoft Entra Agent ID, from name and app signals. It is off by default. Every finding it raises says "heuristic" in its details. v1.0 has no name-based classification: agents come only from documented Agent ID markers or `agents.yaml` (decided by the repo owner, 2026-12-01).
 
 ## 3. Session 3 (v3.0): Stop (outline)
 

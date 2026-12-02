@@ -65,18 +65,18 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <p class="tagline">When your defense turns on you.</p>
   <dl class="facts">
     <dt>Snapshot</dt><dd class="mono">bluebook-agents.exm.db</dd>
-    <dt>Content hash</dt><dd class="mono">3fc52476646d520c8bf42d2e6fc17abb8224e7c47de53b43e7fcb37924d88912</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd>
+    <dt>Content hash</dt><dd class="mono">93bd32a9cf798e599e6761fbfbb3f1572d9cba84cd608036abd9c94c66079235</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd>
     <dt>Fleet</dt><dd>40 devices, 10 personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
   </dl>
   <ul class="tiles" aria-label="Findings by severity">
-    <li><span class="n">23</span> findings</li>
-    <li><span class="n sev-critical">5</span> critical</li>
-    <li><span class="n sev-high">14</span> high</li>
-    <li><span class="n sev-medium">4</span> medium</li>
+    <li><span class="n">29</span> findings</li>
+    <li><span class="n sev-critical">6</span> critical</li>
+    <li><span class="n sev-high">17</span> high</li>
+    <li><span class="n sev-medium">6</span> medium</li>
     <li><span class="n sev-low">0</span> low</li>
-    <li><span class="n">4</span> principals can reach devices</li>
+    <li><span class="n">5</span> principals can reach devices</li>
   </ul>
   <nav aria-label="Sections">
     <ul>
@@ -128,6 +128,16 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </tr>
     <tr>
       <td class="num">4</td>
+      <td class="num">100.0</td>
+      <th scope="row"><a href="#p-ba921e7d-9744-5e4f-8040-ef4ba0b9dd91">BlueBook Patch Agent</a> <span class="muted">AgentIdentity</span></th>
+      <td class="num">40 <span class="muted">(100%)</span></td>
+      <td class="num">10</td>
+      <td><span class="bad">none</span></td>
+      <td>-</td>
+      <td class="mono">wipe, retire, run_remediation</td>
+    </tr>
+    <tr>
+      <td class="num">5</td>
       <td class="num">56.6</td>
       <th scope="row"><a href="#p-faa590e2-6823-532d-ae10-f7c5e950dbce">ivy@agents.bluebook.test</a> <span class="muted">User</span></th>
       <td class="num">10 <span class="muted">(25%)</span></td>
@@ -151,7 +161,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="mono">BlueBook Copilot Connector</span> <strong>HasAppPermission</strong> (DeviceManagementManagedDevices.PrivilegedOperations.All) <span class="mono">Microsoft Graph</span></li>
     </ol>
     <ul class="findings">
-      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook Copilot Connector can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook Copilot Connector can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Copilot Connector is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Copilot Connector is an app-only identity. Anyone holding its credentials can wipe 40 devices (10 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook Copilot Connector can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.</li>
@@ -164,10 +174,10 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="mono">BlueBook Fleet Agent</span> <strong>HasAppPermission</strong> (DeviceManagementManagedDevices.ReadWrite.All) <span class="mono">Microsoft Graph</span></li>
     </ol>
     <ul class="findings">
-      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook Fleet Agent can delete 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook Fleet Agent can delete 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Fleet Agent is an app-only identity. Anyone holding its credentials can delete 40 devices (10 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook Fleet Agent can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.</li>
-      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">EXM-R-007</a> BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers delete.</li>
+      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">EXM-R-007</a> (Experimental) BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers delete.</li>
     </ul>
   </details>
   <details id="p-cafb5a11-5710-5e99-9806-e9a8794321a9">
@@ -177,14 +187,29 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="mono">BlueBook MCP Automation</span> <strong>HasAppPermission</strong> (DeviceManagementManagedDevices.PrivilegedOperations.All) <span class="mono">Microsoft Graph</span></li>
     </ol>
     <ul class="findings">
-      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook MCP Automation can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook MCP Automation can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> Excluded from approval: BlueBook MCP Automation can wipe 40 devices (10 personal) with no second approver, because MAA policy &#34;Wipe needs approval&#34; lists it as an exclusion.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-006.md">EXM-F-006</a> BlueBook MCP Automation is excluded from the access policy Wipe needs approval, so its app-only calls bypass approval for wipe. It can wipe 40 devices (10 personal) app-only with no approval.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook MCP Automation is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook MCP Automation is an app-only identity. Anyone holding its credentials can wipe 40 devices (10 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook MCP Automation can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.</li>
-      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">EXM-R-007</a> BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers retire.</li>
-      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">EXM-R-007</a> BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100.0%), 10 of them personal. No second approver is needed, because MAA policy &#34;Wipe needs approval&#34; lists it as an exclusion.</li>
+      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">EXM-R-007</a> (Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">EXM-R-007</a> (Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100%), 10 of them personal. No second approver is needed, because MAA policy &#34;Wipe needs approval&#34; lists it as an exclusion.</li>
+    </ul>
+  </details>
+  <details id="p-ba921e7d-9744-5e4f-8040-ef4ba0b9dd91">
+    <summary><h3>BlueBook Patch Agent</h3> <span class="muted">score 100.0, 40 devices, 6 findings</span></summary>
+    <p>Top path: <strong>retire</strong> on 40 devices (10 personal), no MAA policy, app-only.</p>
+    <ol class="steps">
+      <li><span class="mono">BlueBook Patch Agent</span> <strong>HasAppPermission</strong> (DeviceManagementManagedDevices.PrivilegedOperations.All) <span class="mono">Microsoft Graph</span></li>
+    </ol>
+    <ul class="findings">
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook Patch Agent can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Patch Agent is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Patch Agent is an app-only identity. Anyone holding its credentials can wipe 40 devices (10 personal) without signing in.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook Patch Agent can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.</li>
+      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">EXM-R-007</a> (Experimental) BlueBook Patch Agent is a Microsoft Entra agent identity and can retire 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">EXM-R-007</a> (Experimental) BlueBook Patch Agent is a Microsoft Entra agent identity and can wipe 40 of 40 devices (100%), 10 of them personal. This is covered by MAA policy &#34;Wipe needs approval&#34;: a second admin must approve each wipe.</li>
     </ul>
   </details>
   <details id="p-faa590e2-6823-532d-ae10-f7c5e950dbce">
@@ -195,8 +220,8 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="mono">Ops-Agents</span> <strong>HasIntuneRole</strong> <span class="mono">BlueBook Kiosk Retire</span></li>
     </ol>
     <ul class="findings">
-      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> ivy@agents.bluebook.test can retire 10 of 40 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.</li>
-      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">EXM-R-007</a> ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25.0%), 0 of them personal. No Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> ivy@agents.bluebook.test can retire 10 of 40 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">EXM-R-007</a> (Experimental) ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25%), 0 of them personal. No Multi Admin Approval policy covers retire.</li>
     </ul>
   </details>
 </section>
@@ -211,7 +236,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <tr>
       <th scope="row">wipe</th>
       <td><span class="good">covered</span></td>
-      <td class="num">2</td>
+      <td class="num">3</td>
       <td>Wipe needs approval</td>
       <td>-</td>
       <td><span class="bad">BlueBook MCP Automation</span></td>
@@ -219,7 +244,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <tr>
       <th scope="row">retire</th>
       <td><span class="bad">none</span></td>
-      <td class="num">3</td>
+      <td class="num">4</td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -243,7 +268,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <tr>
       <th scope="row">Remediations</th>
       <td><span class="bad">none</span></td>
-      <td class="num">2</td>
+      <td class="num">3</td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -284,20 +309,22 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook Copilot Connector can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.</li>
     <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook Fleet Agent can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.</li>
     <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook MCP Automation can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.</li>
+    <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook Patch Agent can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.</li>
   </ul>
 </section>
 
 <section id="findings" aria-labelledby="findings-h">
   <h2 id="findings-h">All findings</h2>
   <details>
-    <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-001: Principal can wipe / retire / delete &gt;= threshold % of fleet with no MAA protection</h3> <span class="muted">(5)</span></summary>
+    <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-001: Principal can wipe / retire / delete &gt;= threshold % of fleet with no MAA protection</h3> <span class="muted">(6)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">What EXM-R-001 is and how to fix it</a></p>
     <ul class="findings">
-      <li>BlueBook Copilot Connector can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook Copilot Connector → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
-      <li>BlueBook Fleet Agent can delete 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers delete.<br><span class="muted">Path:</span> <span class="mono">BlueBook Fleet Agent → HasAppPermission (DeviceManagementManagedDevices.ReadWrite.All) → Microsoft Graph</span></li>
-      <li>BlueBook MCP Automation can retire 40 of 40 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Copilot Connector can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook Copilot Connector → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Fleet Agent can delete 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.<br><span class="muted">Path:</span> <span class="mono">BlueBook Fleet Agent → HasAppPermission (DeviceManagementManagedDevices.ReadWrite.All) → Microsoft Graph</span></li>
+      <li>BlueBook MCP Automation can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>Excluded from approval: BlueBook MCP Automation can wipe 40 devices (10 personal) with no second approver, because MAA policy &#34;Wipe needs approval&#34; lists it as an exclusion.<br><span class="muted">Path:</span> <span class="mono">BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
-      <li>ivy@agents.bluebook.test can retire 10 of 40 devices (25.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">ivy@agents.bluebook.test → MemberOf → Ops-Agents → HasIntuneRole → BlueBook Kiosk Retire</span></li>
+      <li>BlueBook Patch Agent can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>ivy@agents.bluebook.test can retire 10 of 40 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">ivy@agents.bluebook.test → MemberOf → Ops-Agents → HasIntuneRole → BlueBook Kiosk Retire</span></li>
     </ul>
   </details>
   <details>
@@ -305,14 +332,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator&#39;s approval.</li>
-      <li>No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator&#39;s approval.</li>
+      <li>No Multi Admin Approval access policy covers retire. 4 principals can retire devices without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-002: No MAA policy covers scripts</h3> <span class="muted">(1)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md">What EXM-F-002 is and how to fix it</a></p>
     <ul class="findings">
-      <li>No Multi Admin Approval access policy covers scripts. 2 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator&#39;s approval.</li>
+      <li>No Multi Admin Approval access policy covers scripts. 3 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
@@ -337,7 +364,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
-    <summary><span class="sev sev-high">high</span> <h3>EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)</h3> <span class="muted">(5)</span></summary>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)</h3> <span class="muted">(7)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">What EXM-R-002 is and how to fix it</a></p>
     <ul class="findings">
       <li>BlueBook Copilot Connector is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Copilot Connector → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
@@ -345,31 +372,36 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li>BlueBook Fleet Agent is an app-only identity. Anyone holding its credentials can delete 40 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Fleet Agent → HasAppPermission (DeviceManagementManagedDevices.ReadWrite.All) → Microsoft Graph</span></li>
       <li>BlueBook MCP Automation is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>BlueBook MCP Automation is an app-only identity. Anyone holding its credentials can wipe 40 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Patch Agent is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Patch Agent is an app-only identity. Anyone holding its credentials can wipe 40 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
     </ul>
   </details>
   <details>
-    <summary><span class="sev sev-high">high</span> <h3>EXM-R-004: Personal devices fall inside a destructive blast radius</h3> <span class="muted">(3)</span></summary>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-004: Personal devices fall inside a destructive blast radius</h3> <span class="muted">(4)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">What EXM-R-004 is and how to fix it</a></p>
     <ul class="findings">
       <li>BlueBook Copilot Connector can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">BlueBook Copilot Connector → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>BlueBook Fleet Agent can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">BlueBook Fleet Agent → HasAppPermission (DeviceManagementManagedDevices.ReadWrite.All) → Microsoft Graph</span></li>
       <li>BlueBook MCP Automation can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Patch Agent can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
     </ul>
   </details>
   <details>
-    <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-007: Agent-like identity holds a destructive capability (experimental, labelled)</h3> <span class="muted">(4)</span></summary>
+    <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-007: Agent-like identity holds a destructive capability (experimental, labelled)</h3> <span class="muted">(6)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-007.md">What EXM-R-007 is and how to fix it</a></p>
     <ul class="findings">
-      <li>BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers delete.<br><span class="muted">Path:</span> <span class="mono">BlueBook Fleet Agent → HasAppPermission (DeviceManagementManagedDevices.ReadWrite.All) → Microsoft Graph</span></li>
-      <li>BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100.0%), 10 of them personal. No Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
-      <li>BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100.0%), 10 of them personal. No second approver is needed, because MAA policy &#34;Wipe needs approval&#34; lists it as an exclusion.<br><span class="muted">Path:</span> <span class="mono">BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
-      <li>ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25.0%), 0 of them personal. No Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">ivy@agents.bluebook.test → MemberOf → Ops-Agents → HasIntuneRole → BlueBook Kiosk Retire</span></li>
+      <li>(Experimental) BlueBook Fleet Agent is a Microsoft Entra agent identity and can delete 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers delete.<br><span class="muted">Path:</span> <span class="mono">BlueBook Fleet Agent → HasAppPermission (DeviceManagementManagedDevices.ReadWrite.All) → Microsoft Graph</span></li>
+      <li>(Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can retire 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>(Experimental) BlueBook MCP Automation is declared as an agent in agents.yaml and can wipe 40 of 40 devices (100%), 10 of them personal. No second approver is needed, because MAA policy &#34;Wipe needs approval&#34; lists it as an exclusion.<br><span class="muted">Path:</span> <span class="mono">BlueBook MCP Automation → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>(Experimental) BlueBook Patch Agent is a Microsoft Entra agent identity and can retire 40 of 40 devices (100%), 10 of them personal. No Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>(Experimental) BlueBook Patch Agent is a Microsoft Entra agent identity and can wipe 40 of 40 devices (100%), 10 of them personal. This is covered by MAA policy &#34;Wipe needs approval&#34;: a second admin must approve each wipe.<br><span class="muted">Path:</span> <span class="mono">BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>(Experimental) ivy@agents.bluebook.test is a Microsoft Entra agent user and can retire 10 of 40 devices (25%), 0 of them personal. No Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">ivy@agents.bluebook.test → MemberOf → Ops-Agents → HasIntuneRole → BlueBook Kiosk Retire</span></li>
     </ul>
   </details>
 </section>
 
 <footer>
-  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">3fc52476646d520c8bf42d2e6fc17abb8224e7c47de53b43e7fcb37924d88912</span>.</p>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">93bd32a9cf798e599e6761fbfbb3f1572d9cba84cd608036abd9c94c66079235</span>.</p>
   <p><strong>Read-only. No changes were made to your tenant.</strong></p>
 </footer>
 </main>
