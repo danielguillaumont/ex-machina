@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -50,10 +51,14 @@ type Event struct {
 // Fields a rule may test. A "props.<name>" field reads Props[name].
 var fields = []string{"action", "actor", "target", "target_type", "result"}
 
+// propName limits prop names to identifier characters, so a name can go
+// into a KQL column or a Sigma field without quoting.
+var propName = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]{0,63}$`)
+
 // validField reports whether name is a field a rule may use.
 func validField(name string) bool {
 	if p, ok := strings.CutPrefix(name, "props."); ok {
-		return p != ""
+		return propName.MatchString(p)
 	}
 	return slices.Contains(fields, name)
 }
