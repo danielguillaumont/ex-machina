@@ -67,6 +67,21 @@ type Endpoint struct {
 	Value   string `json:"value"`
 }
 
-// ID returns the OpenGraph node ID for a model node ID. IDs are uppercase so
-// they match the same way whether or not BloodHound uppercases object IDs.
-func ID(modelID string) string { return IDPrefix + strings.ToUpper(modelID) }
+// ID returns the OpenGraph node ID for a model node ID in a tenant. IDs are
+// uppercase so they match the same way whether or not BloodHound uppercases
+// object IDs.
+//
+// Directory objects keep their globally unique object ID (EXM.<ID>), and so
+// does the tenant node. Every other node is scoped by tenant
+// (EXM.<TENANT>.<ID>): role definition IDs, built-in Intune roles and scope
+// tag "0" repeat across tenants, and one BloodHound may hold several
+// tenants (V-027).
+func ID(tenantID, modelID string) string {
+	if !strings.Contains(modelID, ".") || strings.HasPrefix(modelID, "tenant.") {
+		return IDPrefix + strings.ToUpper(modelID)
+	}
+	if tenantID == "" {
+		tenantID = "notenant"
+	}
+	return IDPrefix + strings.ToUpper(tenantID) + "." + strings.ToUpper(modelID)
+}

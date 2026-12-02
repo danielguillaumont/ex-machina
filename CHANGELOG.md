@@ -9,12 +9,18 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Changed
 
+- OpenGraph node IDs for roles, scope tags, device sets and placeholders now include the tenant ID (`EXM.<tenant>.<ID>`). Before, two tenants in one BloodHound shared the Global Administrator role, the Groups Administrator role and scope tag `0`. Users, groups, service principals, applications and the tenant keep `EXM.<object ID>`.
+- docs/bloodhound.md, query 1: the filter is now 100 or more devices, not more than 1,000, so it returns results on the BlueBook fixtures.
 - EXM-R-001 for an app that every covering MAA policy excludes now reads: "Excluded from approval: <app> can wipe <N> devices (<P> personal) with no second approver, because MAA policy "<name>" lists it as an exclusion." This wording was approved by the repo owner.
   - The verb follows the capability (wipe, retire, delete, run scripts on, deploy apps to).
   - docs/findings-wording.md always shows an example of this form.
 
 ### Added
 
+- V-027 resolved: the OpenGraph export was tested in BloodHound CE v9.10.1 (PostgreSQL) with all 3 BlueBook exports.
+  - docs/bloodhound.md now has the results, screenshots of all 7 queries, the clean-up steps and how the test was run.
+  - `docs/bloodhound-icons.json` gives every `EXM_` kind an icon. The guide has a tested loop that loads it through BloodHound's API.
+  - `TestIconsCoverEveryNodeKind` and `TestNoIDsSharedAcrossTenants` keep the icons and IDs right.
 - `exmachina diff old.exm.db new.exm.db` (replaces the M0 stub).
   - Formats: `terminal`, `json`, `md`.
   - The old snapshot is analyzed with the new one's threshold.

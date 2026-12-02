@@ -6,17 +6,22 @@ AzureHound data. The design is in [ADR-013](adr/013-opengraph-export.md).
 The format research, with sources, is in
 [research/opengraph.md](research/opengraph.md).
 
-**Status:** both files validate against the BloodHound v9.10.1 schemas.
-They also pass the ingest rules we found in BloodHound's code
-(`go test ./internal/opengraph`). They have not yet been uploaded to a live
-BloodHound, so the upload steps and queries below are untested (V-027).
+**Status:** tested in BloodHound CE v9.10.1 with PostgreSQL on
+2026-12-01. All 3 BlueBook exports and their links files ingest with no
+errors, and every query below runs (V-027). The AzureHound side of that test
+used synthetic `AZUser` objects in AzureHound's format, not a real
+AzureHound collection. In CI, both files are checked against the vendored
+v9.10.1 schemas and BloodHound's ingest rules (`go test ./internal/opengraph`).
 
 ## Requirements
 
 - BloodHound CE **v8.0.0 or later**, with the PostgreSQL graph backend.
-  Set `"graph_driver": "pg"` in `bloodhound.config.json`. OpenGraph arrived
-  in v8.0.0 (SpecterOps, 2025-07-29). The Neo4j backend has limits for
-  OpenGraph data.
+  OpenGraph arrived in v8.0.0 (SpecterOps, 2025-07-29). The Neo4j backend
+  has limits for OpenGraph data.
+  - With the official docker compose (`examples/docker-compose` in the
+    BloodHound repository), set `GRAPH_DRIVER=pg` in `.env`. That file
+    defaults to `neo4j`.
+  - Otherwise set `"graph_driver": "pg"` in `bloodhound.config.json`.
 - AzureHound data is optional. It is needed only for the `az-links` file.
 
 ## Export
@@ -29,7 +34,7 @@ The command reads the snapshot offline. It writes two files:
 
 | File | Contents |
 |---|---|
-| `exmachina.opengraph.json` | The Ex Machina graph. `metadata.source_kind` is `ExMachina`. Every node has an `EXM_` kind and an ID that starts with `EXM.`. |
+| `exmachina.opengraph.json` | The Ex Machina graph. `metadata.source_kind` is `ExMachina`. Every node has an `EXM_` kind and an ID that starts with `EXM.`. Users, groups, service principals and applications use `EXM.<object ID>`. Other nodes use `EXM.<tenant ID>.<ID>`, so several tenants can share one BloodHound. |
 | `exmachina.opengraph.az-links.json` | `EXM_SameAs` edges from AzureHound nodes to Ex Machina nodes. It has no metadata. Use `--az-links <path>` to rename it or `--no-az-links` to skip it. |
 
 The files are split because of how BloodHound tags data sources. It tags
@@ -44,8 +49,18 @@ deleting the `ExMachina` source removes only Ex Machina nodes.
 2. Upload `exmachina.opengraph.json` (Quick Upload or File Ingest).
 3. Upload `exmachina.opengraph.az-links.json`.
 
-To remove the data, delete the `ExMachina` source under Administration,
-Database Management.
+If a link points at an object that is not in your AzureHound data,
+BloodHound creates an empty stub node for it. The stub has an object ID and
+nothing else. If you upload the AzureHound data later, it merges into the
+stub.
+
+To remove the data, go to Administration, Database Management:
+
+- **ExMachina data** removes every Ex Machina node and every `EXM_SameAs`
+  link. AzureHound nodes stay.
+- **Sourceless data** removes the stubs. It also removes any other node that
+  has no source, so check first if other tools upload to the same
+  BloodHound.
 
 The graph is a generic OpenGraph graph. BloodHound's Pathfinding view does
 not traverse it. Use Cypher, as below.
@@ -114,16 +129,20 @@ and the largest count is kept.
 ## Queries
 
 These are written for BloodHound's Cypher on PostgreSQL. Name the edge kinds
-in variable-length patterns, and keep the bounds explicit. They have not
-been run against a live BloodHound yet (V-027).
+in variable-length patterns, and keep the bounds explicit. Each one was run
+in BloodHound CE v9.10.1 on the BlueBook forged-key tenant, with the icons
+below. The screenshots show the result.
 
-Shortest path from any user to wiping more than 1,000 devices:
+Shortest path from any user to wiping 100 or more devices. Set the number
+to the share of your fleet that matters:
 
 ```cypher
 MATCH p = shortestPath((u:EXM_User)-[:EXM_MemberOf|EXM_CanAddMember|EXM_CanBecome|EXM_CanResetCredentials|EXM_CanWipe*1..6]->(d:EXM_DeviceSet))
-WHERE d.devices > 1000
+WHERE d.devices >= 100
 RETURN p
 ```
+
+![nathan@forged.bluebook.test holds EXM_CanWipe to all 100 devices](img/bloodhound/01-shortest-path-to-wipe.png)
 
 Destructive capabilities with no MAA brake:
 
@@ -133,6 +152,8 @@ WHERE r.maaprotected = false
 RETURN p
 ```
 
+![Autopatch, nathan, the Ops-Wipe group and a self-grant placeholder hold wipe, retire or delete with no MAA brake](img/bloodhound/02-unprotected-destructive.png)
+
 Who can take over an approver of a wipe policy (EXM-F-017):
 
 ```cypher
@@ -141,12 +162,16 @@ WHERE m.policytype = 'deviceWipe'
 RETURN p
 ```
 
+![Five users can reset the credentials of ben or ana, who approve the Wipe needs approval policy](img/bloodhound/03-approver-takeover.png)
+
 Who can add members to an approver group (EXM-F-010, EXM-F-012):
 
 ```cypher
 MATCH p = (a)-[:EXM_CanAddMember]->(g:EXM_ApproverGroup)
 RETURN p
 ```
+
+![Users and the Group Sync app can add members to the MAA-Approvers and App-Approvers groups](img/bloodhound/04-approver-group-members.png)
 
 Wipe paths that reach personal devices:
 
@@ -156,12 +181,16 @@ WHERE d.personal > 0
 RETURN p
 ```
 
+![Autopatch and nathan can wipe the device set that includes personal devices](img/bloodhound/05-wipe-personal-devices.png)
+
 From AzureHound users to Ex Machina wipe paths (needs the links file):
 
 ```cypher
 MATCH p = (a:AZUser)-[:EXM_SameAs]->(:EXM_User)-[:EXM_MemberOf*0..1]->(h)-[:EXM_CanWipe]->(d:EXM_DeviceSet)
 RETURN p
 ```
+
+![AzureHound users nathan and hal linked to their Ex Machina wipe paths, hal through the Ops-Wipe group](img/bloodhound/06-azurehound-to-wipe.png)
 
 Principals with the combined forged-key finding (EXM-F-016):
 
@@ -171,9 +200,58 @@ WHERE 'EXM-F-016' IN n.exmfindings
 RETURN n
 ```
 
+![A results table with nathan and hal](img/bloodhound/07-forged-key-principals.png)
+
 ## Icons
 
-BloodHound draws unknown kinds with a default icon. You can set icons per
-kind through `POST /api/v2/custom-nodes`
-(<https://bloodhound.specterops.io/opengraph/custom-icons>). Ex Machina
-does not call BloodHound's API.
+BloodHound draws Ex Machina kinds with a question mark until you give them
+icons. [`bloodhound-icons.json`](bloodhound-icons.json) has one Font Awesome
+icon per `EXM_` kind, in the format of BloodHound's custom-nodes API
+(<https://bloodhound.specterops.io/opengraph/custom-icons>).
+
+BloodHound creates a default entry for each kind at ingest. After that,
+`POST /api/v2/custom-nodes` refuses the kind with 409 "duplicate kind name",
+and you update it with `PUT /api/v2/custom-nodes/<kind>`. This loop does
+either, one kind at a time. It needs `curl`, `jq` and a BloodHound API
+token:
+
+```bash
+BH=http://127.0.0.1:8080 TOKEN=<your BloodHound token>
+jq -c '.custom_types | to_entries[]' docs/bloodhound-icons.json | while read -r e; do
+  kind=$(jq -r .key <<<"$e")
+  code=$(curl -s -o /dev/null -w '%{http_code}' -X PUT "$BH/api/v2/custom-nodes/$kind" \
+    -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+    -d "$(jq -c '{config: .value}' <<<"$e")")
+  if [ "$code" = 404 ]; then
+    code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BH/api/v2/custom-nodes" \
+      -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+      -d "$(jq -c '{custom_types: {(.key): .value}}' <<<"$e")")
+  fi
+  echo "$kind $code"
+done
+```
+
+Each line should end in 200 (updated) or 201 (created). Ex Machina itself
+never calls BloodHound's API.
+
+## How this was tested (V-027)
+
+On 2026-12-01, with BloodHound CE v9.10.1 (`specterops/bloodhound:9.10.1`)
+from the official docker compose with `GRAPH_DRIVER=pg`:
+
+1. Exported the 3 BlueBook fixtures. For each one, uploaded the graph, a
+   synthetic AzureHound file of its users, and the links file. Every file
+   ingested with no errors.
+2. Ran every query on this page. All 7 return results.
+3. Checked that no node ID is shared between tenants. Before the fix, the
+   Global Administrator role, the Groups Administrator role and scope tag
+   `0` were each one node shared by 2 or 3 tenants.
+4. Uploaded two edges of one kind between the same nodes. BloodHound kept
+   only the second, with its properties. That is why the export merges
+   edges first.
+5. Repeated the upload with `use_raw_object_id` off. Links matched the same
+   way, because both sides use uppercase object IDs.
+6. Uploaded links before the AzureHound data, then deleted the `ExMachina`
+   source, then the sourceless data. The results are under Upload.
+7. Ran the icon loop above against kinds that existed (200) and one that
+   did not (201).

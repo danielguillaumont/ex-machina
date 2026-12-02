@@ -30,6 +30,13 @@ facts shaped the design:
    only `EXM_SameAs` edges from AzureHound nodes to Ex Machina nodes. This is
    the FAQ's workaround.
 2. **IDs.** Every node ID is `EXM.` plus the model ID in uppercase.
+   - Directory objects (users, groups, service principals, applications)
+     and the tenant node use `EXM.<object ID>`, which is unique across
+     tenants. Every other node uses `EXM.<tenant ID>.<model ID>`. Role
+     definition IDs, built-in Intune roles and scope tag `0` are the same
+     in every tenant, and one BloodHound can hold several tenants. Without
+     the tenant, the 3 BlueBook tenants shared 3 nodes. (Changed
+     2026-12-01, found in the V-027 lab.)
    - The `EXM.` prefix keeps Ex Machina nodes separate from AzureHound nodes
      with the same object ID. Otherwise kinds would merge into AzureHound
      nodes.
@@ -54,8 +61,9 @@ facts shaped the design:
    - `maapolicies` lists the covering policies.
 6. **One edge per kind and pair of nodes.** We merge duplicates: lists are
    joined, booleans are OR-ed (`maaprotected` and `pimrequired` are AND-ed)
-   and counts keep the maximum. We assume BloodHound would otherwise keep
-   only one of them (V-027).
+   and counts keep the maximum. BloodHound keeps only the last edge of a
+   kind between two nodes, with that edge's properties (V-027 lab,
+   BloodHound CE v9.10.1, 2026-12-01).
 7. **Placeholders.** A user that a service principal creates
    (`EXM_NewUser`) and a role a principal assigns itself (`EXM_SelfGrant`)
    become placeholder nodes. Each belongs to the principal that creates it,
@@ -96,7 +104,10 @@ facts shaped the design:
 ## Consequences
 
 - Users upload two files, in order (docs/bloodhound.md).
-- The queries in docs/bloodhound.md need a live check (V-027). So do the
-  merge assumption and the links when AzureHound data is missing.
+- The export, links and queries were checked in BloodHound CE v9.10.1 on
+  2026-12-01 (V-027, resolved). Links to objects that AzureHound has not
+  uploaded create sourceless stub nodes. They merge when the AzureHound
+  data arrives and can be removed with "Sourceless data"
+  (docs/bloodhound.md).
 - Moving to a newer BloodHound means re-vendoring the schemas (see the
   README in testdata/bloodhound).

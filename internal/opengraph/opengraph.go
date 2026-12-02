@@ -39,7 +39,7 @@ func Export(in Input) (*Result, error) {
 	m := model.Build(in.Snapshot, in.TenantID)
 	res := reach.Analyze(in.Snapshot, in.Catalog, reach.Options{})
 	fe := foureyes.Analyze(in.Snapshot, res, in.Catalog)
-	x := &exporter{nodes: map[string]*Node{}, edges: map[edgeKey]*Edge{}, names: map[string]string{}, fleet: res.Fleet}
+	x := &exporter{tenant: in.TenantID, nodes: map[string]*Node{}, edges: map[edgeKey]*Edge{}, names: map[string]string{}, fleet: res.Fleet}
 	x.policies = append(x.policies, in.Snapshot.MAAPolicies...)
 	for _, n := range m.Graph.Nodes() {
 		if err := x.modelNode(n); err != nil {
@@ -47,7 +47,7 @@ func Export(in Input) (*Result, error) {
 		}
 	}
 	for _, e := range m.Graph.Edges() {
-		x.edge(KindPrefix+string(e.Kind), ID(e.From), ID(e.To), baseEdgeProps(e))
+		x.edge(KindPrefix+string(e.Kind), x.id(e.From), x.id(e.To), baseEdgeProps(e))
 	}
 	x.capabilities(res)
 	x.escalations(res)
@@ -55,13 +55,13 @@ func Export(in Input) (*Result, error) {
 	if in.Analysis != nil {
 		x.summaries(in.Analysis)
 	}
-	tenant := ID(model.TenantID(in.TenantID))
+	tenant := x.id(model.TenantID(in.TenantID))
 	for id := range x.nodes {
 		if id != tenant {
 			x.edge(EdgeContains, tenant, id, nil)
 		}
 	}
-	out := &Result{Graph: x.payload(), Links: links(m.Graph), Warnings: x.warnings}
+	out := &Result{Graph: x.payload(), Links: x.links(m.Graph), Warnings: x.warnings}
 	sort.Strings(out.Warnings)
 	return out, nil
 }
@@ -69,6 +69,7 @@ func Export(in Input) (*Result, error) {
 type edgeKey struct{ kind, start, end string }
 
 type exporter struct {
+	tenant   string
 	nodes    map[string]*Node
 	edges    map[edgeKey]*Edge
 	names    map[string]string // OpenGraph ID -> display name
@@ -76,6 +77,9 @@ type exporter struct {
 	policies []store.MAAPolicy
 	warnings []string
 }
+
+// id is the OpenGraph ID of a model node in the exported tenant.
+func (x *exporter) id(modelID string) string { return ID(x.tenant, modelID) }
 
 func (x *exporter) warn(format string, args ...any) {
 	x.warnings = append(x.warnings, fmt.Sprintf(format, args...))
@@ -107,7 +111,7 @@ func (x *exporter) modelNode(n *model.Node) error {
 	for _, k := range n.Kinds {
 		kinds = append(kinds, KindPrefix+string(k))
 	}
-	x.node(ID(n.ID), kinds, n.Name, nodeProps(n))
+	x.node(x.id(n.ID), kinds, n.Name, nodeProps(n))
 	return nil
 }
 
@@ -178,7 +182,7 @@ func union(a, b []string) []string {
 func (x *exporter) deviceSet(s reach.Set) string {
 	h := sha256.New()
 	s.Each(func(i int) { fmt.Fprintf(h, "%d,", i) })
-	id := IDPrefix + "DEVICESET." + strings.ToUpper(hex.EncodeToString(h.Sum(nil))[:16])
+	id := x.id("deviceset." + hex.EncodeToString(h.Sum(nil))[:16])
 	devices, personal := x.fleet.Count(s)
 	name := fmt.Sprintf("%d devices", devices)
 	all := s.Equal(x.fleet.All())
@@ -221,7 +225,7 @@ func (x *exporter) capabilities(res *reach.Result) {
 			if gr.Capability.IsScript() {
 				props["channels"] = []string{string(gr.Capability)}
 			}
-			x.edge(KindPrefix+string(gr.Capability.EdgeKind()), ID(holder), ds, props)
+			x.edge(KindPrefix+string(gr.Capability.EdgeKind()), x.id(holder), ds, props)
 		}
 	}
 }
@@ -246,7 +250,7 @@ func (x *exporter) escalations(res *reach.Result) {
 					case isSelfGrant(id):
 						return x.selfGrant(id, actor)
 					}
-					return ID(id)
+					return x.id(id)
 				}
 				for i, s := range path.Steps {
 					if s.From == reach.NewUserID && creator == "" {
@@ -254,7 +258,7 @@ func (x *exporter) escalations(res *reach.Result) {
 						if i > 0 {
 							creator = path.Steps[i-1].From
 						}
-						x.edge(KindPrefix+string(model.EdgeCanBecome), ID(creator), x.newUser(creator),
+						x.edge(KindPrefix+string(model.EdgeCanBecome), x.id(creator), x.newUser(creator),
 							map[string]any{"via": []string{string(catalog.PowerCreateUser)}})
 					}
 					placeholder := s.From == reach.NewUserID || isSelfGrant(s.To)
@@ -281,17 +285,17 @@ func (x *exporter) escalations(res *reach.Result) {
 }
 
 func (x *exporter) newUser(creator string) string {
-	id := IDPrefix + "NEWUSER." + strings.ToUpper(creator)
-	x.node(id, []string{KindNewUser}, "New user created by "+x.names[ID(creator)], map[string]any{"placeholder": true})
+	id := x.id("newuser." + creator)
+	x.node(id, []string{KindNewUser}, "New user created by "+x.names[x.id(creator)], map[string]any{"placeholder": true})
 	return id
 }
 
 func (x *exporter) selfGrant(grant, actor string) string {
-	id := ID(grant) + "." + strings.ToUpper(actor)
+	id := x.id(grant + "." + actor)
 	what := map[string]string{
 		reach.GrantEntraRoleID: "Entra role", reach.GrantAppPermissionID: "app permission", reach.GrantIntuneRoleID: "Intune role",
 	}[grant]
-	x.node(id, []string{KindSelfGrant}, what+" assigned to itself by "+x.names[ID(actor)], map[string]any{"placeholder": true})
+	x.node(id, []string{KindSelfGrant}, what+" assigned to itself by "+x.names[x.id(actor)], map[string]any{"placeholder": true})
 	return id
 }
 
@@ -301,17 +305,17 @@ func (x *exporter) fourEyes(fe *foureyes.Result) {
 	for _, g := range fe.Groups {
 		for _, a := range g.Approvers {
 			for _, p := range g.Policies {
-				x.edge(KindPrefix+string(model.EdgeCanApprove), ID(a.ID), ID(model.MAAPolicyID(p.ID)),
+				x.edge(KindPrefix+string(model.EdgeCanApprove), x.id(a.ID), x.id(model.MAAPolicyID(p.ID)),
 					map[string]any{"enabled": a.Enabled, "via": []string{g.Name}})
 			}
 		}
 		for _, a := range g.Adders {
-			x.edge(KindPrefix+string(model.EdgeCanAddMember), ID(a.PrincipalID), ID(g.ID), map[string]any{"via": []string{a.Via()}})
+			x.edge(KindPrefix+string(model.EdgeCanAddMember), x.id(a.PrincipalID), x.id(g.ID), map[string]any{"via": []string{a.Via()}})
 		}
 	}
 	for _, t := range fe.Takeovers {
 		for _, ap := range t.Approvers {
-			x.edge(KindPrefix+string(model.EdgeCanResetCredentials), ID(t.PrincipalID), ID(ap),
+			x.edge(KindPrefix+string(model.EdgeCanResetCredentials), x.id(t.PrincipalID), x.id(ap),
 				map[string]any{"via": t.Vias, "methods": t.Methods, "pimrequired": t.Eligible})
 		}
 	}
@@ -320,7 +324,7 @@ func (x *exporter) fourEyes(fe *foureyes.Result) {
 // summaries adds each principal's doomsday rank and finding IDs.
 func (x *exporter) summaries(a *findings.Analysis) {
 	for _, r := range a.Doomsday {
-		n := x.nodes[ID(r.PrincipalID)]
+		n := x.nodes[x.id(r.PrincipalID)]
 		if n == nil {
 			continue
 		}
@@ -333,7 +337,7 @@ func (x *exporter) summaries(a *findings.Analysis) {
 		}
 	}
 	for _, f := range a.Findings {
-		n := x.nodes[ID(f.PrincipalID)]
+		n := x.nodes[x.id(f.PrincipalID)]
 		if f.PrincipalID == "" || n == nil {
 			continue
 		}
@@ -371,7 +375,7 @@ func sortEdges(es []Edge) {
 // links joins each directory object's AzureHound node to its EXM node.
 // AzureHound uses the object ID for users, groups and service principals,
 // and the appId for applications (docs/research/opengraph.md section 6.4).
-func links(g *model.Graph) *Payload {
+func (x *exporter) links(g *model.Graph) *Payload {
 	p := &Payload{Graph: Graph{Nodes: []Node{}, Edges: []Edge{}}}
 	for _, n := range g.Nodes() {
 		az := n.Props.ObjectID
@@ -382,7 +386,7 @@ func links(g *model.Graph) *Payload {
 			continue
 		}
 		p.Graph.Edges = append(p.Graph.Edges, Edge{Kind: EdgeSameAs, Start: Endpoint{"id", strings.ToUpper(az)},
-			End: Endpoint{"id", ID(n.ID)}, Properties: map[string]any{}})
+			End: Endpoint{"id", x.id(n.ID)}, Properties: map[string]any{}})
 	}
 	sortEdges(p.Graph.Edges)
 	return p
