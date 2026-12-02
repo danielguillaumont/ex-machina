@@ -285,6 +285,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- GitHub releases had empty release notes (v1.0.0-rc.1 and rc.2). `changelog.disable: true` in `.goreleaser.yaml` skipped goreleaser's changelog step, which is also the step that reads `--release-notes`. The setting is gone. The release workflow now refuses to publish a draft whose notes lack the CHANGELOG section, and `TestGoreleaserConfig` fails if the setting returns. The notes of rc.1 and rc.2 were filled in by hand.
 - The Action's checksum check failed on macOS runners (found by the v1.0.0-rc.1 smoke test). macOS 15 ships a BSD `sha256sum` without `--check`, so the run stopped before running anything; it never passed a bad file. The Action now compares the hashes itself (`shasum -a 256` on macOS). The README gives a separate macOS command, and `release-smoke` runs the README's steps as written on Linux and macOS.
 - `CHANGELOG.md` is UTF-8 again (one Latin-1 byte had slipped in).
 

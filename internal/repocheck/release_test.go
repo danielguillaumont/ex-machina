@@ -94,6 +94,9 @@ type goreleaserConfig struct {
 		Signature string   `yaml:"signature"`
 		Args      []string `yaml:"args"`
 	} `yaml:"signs"`
+	Changelog struct {
+		Disable any `yaml:"disable"`
+	} `yaml:"changelog"`
 }
 
 // TestGoreleaserConfig: Linux, macOS and Windows on amd64 and arm64, pure
@@ -107,6 +110,11 @@ func TestGoreleaserConfig(t *testing.T) {
 	}
 	if len(c.Builds) != 1 {
 		t.Fatalf("want one build, got %d", len(c.Builds))
+	}
+	// changelog.disable also skips reading --release-notes, so releases
+	// would ship with empty notes.
+	if c.Changelog.Disable != nil {
+		t.Errorf("changelog.disable is set (%v); it empties the release notes", c.Changelog.Disable)
 	}
 	b := c.Builds[0]
 	for _, os := range []string{"linux", "darwin", "windows"} {
@@ -162,7 +170,7 @@ func TestReleaseWorkflow(t *testing.T) {
 			t.Errorf("release.yml uses secrets.%s; releases must not need stored secrets", m[1])
 		}
 	}
-	for _, want := range []string{"--draft", "cosign verify-blob", "sha256sum --check", "--draft=false"} {
+	for _, want := range []string{"--draft", "--release-notes", "cosign verify-blob", "sha256sum --check", "Check the draft's release notes", "--draft=false"} {
 		if !strings.Contains(wf, want) {
 			t.Errorf("release.yml does not contain %q", want)
 		}
