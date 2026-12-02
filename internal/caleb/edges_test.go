@@ -162,3 +162,25 @@ func TestEmptyResultHasEmptyLists(t *testing.T) {
 		t.Error("an empty result must encode as [] and not null")
 	}
 }
+
+// Review findings: request IDs differing only in case were both counted,
+// and a decomposed name ("Jose" plus a combining accent) was a different
+// approver from the composed one, which let it past the self-approval
+// check.
+func TestParseRefusesCaseDuplicatesAndDecomposedNames(t *testing.T) {
+	line := func(id, approver string) string {
+		return `{"id":"` + id + `","policy":"P","action":"a","requester":"r","created":"2026-11-23T10:00:00Z","justification":"j",` +
+			`"decision":"approved","approver":"` + approver + `","decided":"2026-11-23T10:05:00Z"}` + "\n"
+	}
+	if _, err := ReadRecords(strings.NewReader(line("AB-1", "a@bluebook.test") + line("ab-1", "b@bluebook.test"))); err == nil {
+		t.Error("IDs that differ only in case were both accepted")
+	}
+	decomposed := "jose" + string(rune(0x0301)) + "@bluebook.test"
+	if _, err := ReadRecords(strings.NewReader(line("AB-2", decomposed))); err == nil || !strings.Contains(err.Error(), "NFC") {
+		t.Errorf("a decomposed name: %v", err)
+	}
+	composed := "jos" + string(rune(0x00e9)) + "@bluebook.test"
+	if _, err := ReadRecords(strings.NewReader(line("AB-3", composed))); err != nil {
+		t.Errorf("a composed name was refused: %v", err)
+	}
+}

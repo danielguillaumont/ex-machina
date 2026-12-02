@@ -31,7 +31,7 @@ picked.
 |---|---|---|
 | `min_decisions` | 5 | Approvers with fewer decisions are not judged. C-001 and C-004 are shares of approvals, so they need this many approvals |
 | `timezone`, `work_hours` | UTC, 07:00 to 19:00 | Outside these hours is off-hours. The start is inside; the end is outside. An end before the start is an overnight shift |
-| `weekend` | Saturday, Sunday | These days are off-hours all day |
+| `weekend` | Saturday, Sunday | These days are off-hours all day. The day is the calendar day of the decision, so with an overnight shift, the hours after midnight on Friday night fall on Saturday and count as off-hours |
 | `justification.min_length` | 20 | Shorter text is weak |
 | `justification.ticket_pattern` | `\b[A-Z]{2,}-?[0-9]{3,}\b` | Text with no ticket ID is weak. Set your own format. The default is loose: it also accepts `ISO27001` and `SHA256`, and refuses `inc0012345` and `INC 0012345` |
 | `justification.repeat_count` | 3 | Text used on 3 or more requests is weak |
@@ -57,7 +57,7 @@ One JSON object per line:
 - `decision` is `approved`, `rejected`, `expired` or `canceled`.
 - Approved and rejected records need an approver. The other two must not have one.
 - A record where the approver is the requester is refused. Intune does not allow self-approval, so such a record is corrupt or did not come from Intune.
-- IDs, policies, requesters and approvers with leading or trailing space, control characters or invisible characters (such as a zero-width space) are refused. They would let one person count as two, or slip past the self-approval check. Names compare without regard to case.
+- IDs, policies, requesters and approvers with leading or trailing space, control characters or invisible characters (such as a zero-width space) are refused. They would let one person count as two, or slip past the self-approval check. Names are also refused unless they are in Unicode NFC form, so an accent cannot be written two ways. Names and request IDs compare without regard to case.
 
 The Graph resource that holds MAA request history, and how long it keeps it,
 are not verified yet (verify list V2-005). Until they are, records come from
