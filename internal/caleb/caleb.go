@@ -26,6 +26,8 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/danielguillaumont/ex-machina/catalogs"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 // Decision outcomes.
@@ -60,6 +62,13 @@ func cleanText(name, v string) error {
 		if unicode.IsControl(r) || unicode.Is(unicode.Cf, r) {
 			return fmt.Errorf("%s %q contains an invisible character", name, v)
 		}
+	}
+	// "José" can be one code point for é or two (e and a combining
+	// accent). The two look the same but compare different, which would
+	// split one approver in two and slip past the self-approval check
+	// (review, 2026-12-02). Only the composed form (NFC) is accepted.
+	if !norm.NFC.IsNormalString(v) {
+		return fmt.Errorf("%s %q is not in Unicode NFC form; normalize the export", name, v)
 	}
 	return nil
 }
@@ -121,10 +130,12 @@ func ReadRecords(r io.Reader) ([]Record, error) {
 		if err := rec.check(); err != nil {
 			return nil, fmt.Errorf("line %d: %w", n, err)
 		}
-		if ids[rec.ID] {
+		// Request IDs are GUIDs, which compare case-insensitively.
+		key := strings.ToLower(rec.ID)
+		if ids[key] {
 			return nil, fmt.Errorf("line %d: duplicate id %s", n, rec.ID)
 		}
-		ids[rec.ID] = true
+		ids[key] = true
 		out = append(out, rec)
 	}
 	if err := sc.Err(); err != nil {
