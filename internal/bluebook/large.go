@@ -133,6 +133,11 @@ func LargeSpec(s Scale) (*Spec, error) {
 	)
 	sp.IntuneAssignments = append(sp.IntuneAssignments, IntuneAssignmentSpec{
 		Key: "fleet-ops", Name: "Fleet Ops - all devices", Role: "fleet-ops", Members: []string{"fleet-ops"}, ScopeType: "allDevices"})
+	// One assignment scoped to a user group, so the scale test also runs the
+	// primary-user path: a user group in scope reaches its members' devices.
+	sp.IntuneAssignments = append(sp.IntuneAssignments, IntuneAssignmentSpec{
+		Key: "staff-support-r01", Name: "Staff support - Region 01", Role: "helpdesk",
+		Members: []string{"helpdesk-r01"}, ScopeGroups: []string{"staff-r01"}, ScopeTags: []string{"tag-r01"}})
 
 	sp.EntraRoles = []EntraRoleSpec{
 		{Key: "global-admin", Name: "Global Administrator", TemplateID: "62e90394-69f5-4237-9190-012177145e10"},

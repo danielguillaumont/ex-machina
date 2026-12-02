@@ -43,6 +43,7 @@ type Store struct {
 	// created is set for a snapshot made by Create. Its writes skip the
 	// per-commit fsync, and Close syncs the file once (ADR-018).
 	created bool
+	closed  bool
 }
 
 // CheckPath verifies a snapshot path ends in .exm.db.
@@ -124,7 +125,14 @@ func open(path string, created bool) (*Store, error) {
 }
 
 // Close closes the file. A snapshot made by Create is synced to disk first.
+// Callers must check its error: for a new snapshot it is the only place a
+// failed write to disk shows up. Close is safe to call again; later calls
+// do nothing and return nil.
 func (s *Store) Close() error {
+	if s.closed {
+		return nil
+	}
+	s.closed = true
 	if err := s.db.Close(); err != nil {
 		return fmt.Errorf("store: close %s: %w", s.path, err)
 	}

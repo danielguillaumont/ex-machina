@@ -18,15 +18,15 @@ sync setting.
 ## Decision
 
 - A snapshot made by `store.Create` is opened with `synchronous=OFF`. Commits hand pages to the operating system without waiting for the disk.
-- `Store.Close` on such a snapshot syncs the file once (`fsync`) after closing the database. A failed sync is returned as an error, so `collect` fails instead of reporting success.
+- `Store.Close` on such a snapshot syncs the file once (`fsync`) after closing the database. A failed sync is returned as an error. `collect` and `stryker-test` close the snapshot, and check that error, before they print any success, so a failed sync fails the command. A test forces the failure.
 - A snapshot opened with `store.Open`, for analysis, reports or the analysis cache, keeps SQLite's default.
 
 ## Consequences
 
 - `collect` is 37% faster at 100,000 devices: 13.3 s, from 21.2 s.
-- If the operating system or the machine crashes during a collection, the new snapshot may be corrupt. It would be incomplete anyway: a collection that stops part way has no `collector_runs` for the collectors that did not finish, and the seal is written last. The fix is the same in both cases: collect again.
+- If the operating system or the machine crashes during a collection, the new snapshot may be corrupt. With `synchronous=OFF`, writing the seal last does not mean it reaches the disk last: after a crash, a file can carry its seal while earlier pages are missing. The real protection is that every analysis recomputes the content hash and refuses a snapshot whose hash does not match its seal. Either way the fix is the same: collect again.
 - Once `collect` returns, the snapshot is on disk, as before.
-- Writes to an existing snapshot (the stored analysis) are unchanged.
+- Writes to an existing snapshot (the stored analysis, after `store.Open`) are unchanged. `stryker-test` writes its analysis into the store it just created, so those writes also skip the per-commit sync, and they are covered by the same final sync.
 
 ## Alternatives considered
 

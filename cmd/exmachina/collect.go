@@ -253,6 +253,10 @@ func openReplay(dir, record string) (*source, error) {
 	return src, nil
 }
 
+// closeStore closes a snapshot and returns the error from its final sync.
+// Tests replace it to simulate a failed sync.
+var closeStore = func(st *store.Store) error { return st.Close() }
+
 func runCollect(ctx context.Context, opts *globalOptions, src *source, out string) error {
 	if src.audit.HasWrite() {
 		_, _ = fmt.Fprintf(opts.stderr, "warning: the collecting identity holds write permissions (EXM-R-008): %s\n"+
@@ -263,9 +267,15 @@ func runCollect(ctx context.Context, opts *globalOptions, src *source, out strin
 	if err != nil {
 		return withCode(exitUsage, err)
 	}
-	defer func() { _ = st.Close() }()
+	defer func() { _ = st.Close() }() // only on an early return; Close is idempotent
 	res, hash, err := collectInto(ctx, opts, src, st)
 	if err != nil {
+		return err
+	}
+	// Close syncs the new snapshot to disk (ADR-018). A failure there means
+	// the snapshot may not be on disk, so it fails the command before any
+	// success is printed.
+	if err := closeStore(st); err != nil {
 		return err
 	}
 	if err := printRuns(opts.stdout, res, out, hash); err != nil {

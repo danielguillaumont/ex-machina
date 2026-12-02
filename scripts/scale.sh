@@ -79,6 +79,18 @@ run_all "$exe" head
   fi
 } | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
 
+# The answers must not change by accident: compare both JSON reports without
+# the fields that differ on every run (snapshot name and hash, times, tool).
+if [ -n "$base" ]; then
+  strip='del(.snapshot, .analyzedAt, .tool)'
+  if command -v jq >/dev/null && ! diff -q <(jq -S "$strip" "$work/base.json") <(jq -S "$strip" "$work/head.json") >/dev/null; then
+    echo "::warning title=Scale test::the JSON report differs from main's on the same tenant. Check that the change in answers is intended."
+    diff <(jq -S "$strip" "$work/base.json") <(jq -S "$strip" "$work/head.json") | head -40 || true
+  elif command -v jq >/dev/null; then
+    echo "Answers: identical to main (JSON report, without run-specific fields)." | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  fi
+fi
+
 if [ -n "$base" ]; then
   paste -d' ' "$work/base.txt" "$work/head.txt" | while read -r stage bs bkb _ hs hkb; do
     # Stages under a second, or under 64 MB, are ignored: their ratio is noise.

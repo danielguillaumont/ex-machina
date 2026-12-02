@@ -37,6 +37,8 @@ is a Session (see `BUILD_PLAN.md`).
 - Scale test.
   - `exmachina fixtures large --out <dir>` generates a synthetic tenant of 100,000 devices and 20,000 users (`--users`, `--devices-per-user` and `--regions` change the size). It is never committed.
   - `scripts/scale.sh` measures wall time and peak memory for collect, analyze and report.
+  - Against main, it also compares the JSON reports (without run-specific fields) and warns if the answers changed. The large tenant includes an assignment scoped to a user group, so the primary-user path is measured too.
+  - A failed final sync of a new snapshot (ADR-018) now fails `collect` and `stryker-test` before any success is printed.
   - A new CI job compares each pull request with its base on the same runner. It warns, without failing, when a stage is more than 1.5 times slower or uses 1.3 times the memory.
   - Results are in docs/performance.md.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
