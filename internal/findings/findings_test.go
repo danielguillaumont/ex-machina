@@ -10,6 +10,7 @@ import (
 	"github.com/danielguillaumont/ex-machina/internal/auth"
 	"github.com/danielguillaumont/ex-machina/internal/bluebook"
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
+	"github.com/danielguillaumont/ex-machina/internal/model"
 	"github.com/danielguillaumont/ex-machina/internal/reach"
 	"github.com/danielguillaumont/ex-machina/internal/store"
 )
@@ -221,5 +222,22 @@ func TestNoDevicesNoFleetFindings(t *testing.T) {
 		if f.ID != ReachStandingAdmin {
 			t.Errorf("empty fleet produced %s for %s", f.ID, f.Principal)
 		}
+	}
+}
+
+func TestVerbAndPolicyList(t *testing.T) {
+	for c, want := range map[model.Capability]string{
+		model.CapWipe: "wipe", model.CapRetire: "retire", model.CapDelete: "delete",
+		model.CapRunRemediation: "run Remediations on", model.CapDeployApp: "deploy apps to",
+	} {
+		if got := verb(c); got != want {
+			t.Errorf("verb(%s) = %q, want %q", c, got, want)
+		}
+	}
+	if got := policyList([]string{"Wipe needs approval"}); got != `MAA policy "Wipe needs approval" lists it` {
+		t.Errorf("one policy: %s", got)
+	}
+	if got := policyList([]string{"A", "B", "C"}); got != `MAA policies "A", "B" and "C" list it` {
+		t.Errorf("three policies: %s", got)
 	}
 }

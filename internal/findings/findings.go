@@ -201,10 +201,71 @@ func (d *deriver) unprotected(p *reach.Principal) {
 		f := d.forPrincipal(p)
 		f.Capability, f.Devices, f.Personal = string(c), intp(n), intp(personal)
 		f.Paths, f.Score = d.paths(p, c, direct)
-		f.Detail = fmt.Sprintf("%s can %s %d of %d devices (%s), %d of them personal, and no Multi Admin Approval policy covers %s.",
-			p.Name, c, n, fleet, percent(n, fleet), personal, c)
+		if excluded := d.excludedFrom(p, c); len(excluded) > 0 {
+			// Wording approved by the repo owner (2026-12-01).
+			f.Detail = fmt.Sprintf("Excluded from approval: %s can %s %d devices (%d personal) with no second approver, because %s as an exclusion.",
+				p.Name, verb(c), n, personal, policyList(excluded))
+		} else {
+			f.Detail = fmt.Sprintf("%s can %s %d of %d devices (%s), %d of them personal, and no Multi Admin Approval policy covers %s.",
+				p.Name, c, n, fleet, percent(n, fleet), personal, c)
+		}
 		d.add(ReachUnprotected, f)
 	}
+}
+
+// verb is what a principal does to devices with capability c, for details:
+// "wipe", "run Remediations on", "deploy apps to".
+func verb(c model.Capability) string {
+	switch {
+	case c.IsScript():
+		return "run " + c.Label() + " on"
+	case c == model.CapDeployApp:
+		return "deploy apps to"
+	case c == model.CapChangeRBAC:
+		return "change Intune RBAC for"
+	}
+	return string(c)
+}
+
+// excludedFrom returns the names of the MAA policies that cover c but list
+// app-only principal p as an exclusion. Exclusions apply only to app-only
+// calls (docs/methodology.md section 4), so it is empty for users.
+func (d *deriver) excludedFrom(p *reach.Principal, c model.Capability) []string {
+	if p.User {
+		return nil
+	}
+	appID := ""
+	for _, sp := range d.snap.ServicePrincipals {
+		if sp.ID == p.ID {
+			appID = sp.AppID
+		}
+	}
+	types := d.cat.Protection(c)
+	var out []string
+	for _, pol := range d.snap.MAAPolicies {
+		if !slices.Contains(types, pol.PolicyType) {
+			continue
+		}
+		for _, x := range d.snap.MAAExclusions {
+			if x.PolicyID == pol.ID && x.AppID == appID && appID != "" {
+				out = append(out, pol.DisplayName)
+			}
+		}
+	}
+	return out
+}
+
+// policyList names MAA policies with the verb, for details: MAA policy
+// "A" lists it, or MAA policies "A" and "B" list it.
+func policyList(names []string) string {
+	q := make([]string, len(names))
+	for i, n := range names {
+		q[i] = fmt.Sprintf("%q", n)
+	}
+	if len(q) == 1 {
+		return "MAA policy " + q[0] + " lists it"
+	}
+	return "MAA policies " + strings.Join(q[:len(q)-1], ", ") + " and " + q[len(q)-1] + " list it"
 }
 
 // EXM-R-002: an app-only identity holds a destructive capability directly.

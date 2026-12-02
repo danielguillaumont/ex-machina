@@ -249,7 +249,7 @@
       "devices": 100,
       "personal": 10,
       "score": 100,
-      "detail": "BlueBook Autopatch can wipe 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "detail": "Excluded from approval: BlueBook Autopatch can wipe 100 devices (10 personal) with no second approver, because MAA policy \"Wipe needs approval\" lists it as an exclusion.",
       "paths": [
         {
           "capability": "wipe",
