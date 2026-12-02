@@ -13,13 +13,13 @@ The image above is a real run on a synthetic tenant. `go test ./internal/report 
 ## Why
 
 On 11 March 2026, attackers reportedly used Intune's own remote wipe to erase
-Stryker devices
-([BleepingComputer](https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/),
-March 2026). Security Affairs reported that the devices were wiped without
-malware
-([Security Affairs](https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html),
-March 2026). Reports differ on the details, including the number of devices;
-see the [threat model](docs/threat-model.md).
+tens of thousands of Stryker devices. Stryker said it had "no indication of
+ransomware or malware" (as quoted by
+[BleepingComputer](https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/),
+11 March 2026, and
+[Security Affairs](https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html),
+17 March 2026). Reports differ on the details, including the number of
+devices; see the [threat model](docs/threat-model.md).
 
 Ex Machina answers two questions for your tenant:
 
