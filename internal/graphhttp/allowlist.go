@@ -67,6 +67,10 @@ func CheckRequest(req *http.Request) error {
 	if !strings.EqualFold(req.URL.Host, GraphHost) {
 		return fmt.Errorf("%w: host %q is not %s", ErrWriteRefused, req.URL.Host, GraphHost)
 	}
+	// req.Host overrides the Host header the server sees; it must match.
+	if req.Host != "" && !strings.EqualFold(req.Host, GraphHost) {
+		return fmt.Errorf("%w: Host header %q is not %s", ErrWriteRefused, req.Host, GraphHost)
+	}
 	if req.URL.User != nil {
 		return fmt.Errorf("%w: URL must not carry user info", ErrWriteRefused)
 	}
@@ -82,7 +86,9 @@ func CheckRequest(req *http.Request) error {
 
 	switch req.Method {
 	case http.MethodGet:
-		if req.Body != nil && req.Body != http.NoBody && req.ContentLength != 0 {
+		// Any body other than none is refused, including one of unknown
+		// length (ContentLength 0), which the transport would send chunked.
+		if req.Body != nil && req.Body != http.NoBody {
 			return fmt.Errorf("%w: GET with a body", ErrWriteRefused)
 		}
 		return nil
@@ -105,7 +111,11 @@ func versionOf(path string) (string, bool) {
 	return "", false
 }
 
-// checkBatchBody verifies every inner request of a $batch is a GET.
+// checkBatchBody verifies every inner request of a $batch is a GET, then
+// replaces the body with its own re-encoding of what it checked. JSON
+// parsers differ on duplicate keys and key case ("method":"POST" followed
+// by "METHOD":"GET"); sending the checked structure, not the caller's bytes,
+// means the server can only ever see what the allowlist inspected.
 func checkBatchBody(req *http.Request) error {
 	if req.Body == nil || req.Body == http.NoBody {
 		return fmt.Errorf("%w: empty $batch body", ErrWriteRefused)
@@ -127,17 +137,25 @@ func checkBatchBody(req *http.Request) error {
 	if err != nil {
 		return err
 	}
-	for _, r := range inner {
+	for i, r := range inner {
 		if err := checkInner(r); err != nil {
 			return err
 		}
+		inner[i].Body = nil // checkInner allows only an absent or null body
 	}
+	canonical, err := json.Marshal(batchEnvelope{Requests: inner})
+	if err != nil {
+		return fmt.Errorf("%w: re-encode $batch body: %w", ErrWriteRefused, err)
+	}
+	req.Body = io.NopCloser(bytes.NewReader(canonical))
+	req.ContentLength = int64(len(canonical))
+	req.GetBody = func() (io.ReadCloser, error) { return io.NopCloser(bytes.NewReader(canonical)), nil }
 	return nil
 }
 
 // parseBatchBody strictly decodes a batch envelope: unknown fields and
-// trailing data are refused so that nothing the allowlist did not inspect can
-// reach the server.
+// trailing data are refused. checkBatchBody then sends a re-encoding, so
+// nothing the allowlist did not inspect can reach the server.
 func parseBatchBody(raw []byte) ([]batchInner, error) {
 	dec := json.NewDecoder(bytes.NewReader(raw))
 	dec.DisallowUnknownFields()

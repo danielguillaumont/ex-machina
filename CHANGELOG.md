@@ -285,6 +285,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Read-only guard hardening (independent review, 2026-12-02):
+  - A `$batch` is now sent as the guard's own re-encoding of what it checked, not the caller's bytes. JSON parsers differ on duplicate keys and key case (`"method":"POST","METHOD":"GET"`). No caller could build such a body, but the guard no longer depends on that.
+  - A GET with a body of unknown length (sent chunked) is refused.
+  - A `Host` override that is not the Graph host is refused.
 - GitHub releases had empty release notes (v1.0.0-rc.1 and rc.2). `changelog.disable: true` in `.goreleaser.yaml` skipped goreleaser's changelog step, which is also the step that reads `--release-notes`. The setting is gone. The release workflow now refuses to publish a draft whose notes lack the CHANGELOG section, and `TestGoreleaserConfig` fails if the setting returns. The notes of rc.1 and rc.2 were filled in by hand.
 - The Action's checksum check failed on macOS runners (found by the v1.0.0-rc.1 smoke test). macOS 15 ships a BSD `sha256sum` without `--check`, so the run stopped before running anything; it never passed a bad file. The Action now compares the hashes itself (`shasum -a 256` on macOS). The README gives a separate macOS command, and `release-smoke` runs the README's steps as written on Linux and macOS.
 - `CHANGELOG.md` is UTF-8 again (one Latin-1 byte had slipped in).
