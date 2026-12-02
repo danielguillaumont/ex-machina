@@ -172,6 +172,41 @@ jobs:
           OUTCOME: ${{ steps.noinputs.outcome }}
         run: test "$OUTCOME" = failure
 
+  site:
+    name: site (build, test, accessibility, preview)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      # The demo data is the CLI's own report on bluebook-forged-key.
+      - run: npm run data
+      - run: npm test
+      - run: npm run build
+      # M10 gate: Lighthouse accessibility >= 0.90 on every page, light and dark.
+      - name: Accessibility (Lighthouse)
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          npm run a11y
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-preview
+          path: site/dist
+          retention-days: 14
+          if-no-files-found: error
+
   secrets:
     name: secret scan (full history)
     runs-on: ubuntu-latest
