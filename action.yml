@@ -1,9 +1,11 @@
 # Ex Machina GitHub Action. Usage and setup: docs/github-action.md.
 #
 # Read-only: it runs `exmachina stryker-test`, which never writes to the
-# tenant. It signs in with OIDC workload identity federation through
-# azure/login: no client secret or certificate is stored anywhere. The
-# calling job needs `permissions: id-token: write`.
+# tenant. It signs in with OIDC workload identity federation
+# (`--auth github-oidc`): exmachina fetches a fresh GitHub OIDC token for
+# every Entra token request, so no client secret or certificate is stored
+# anywhere and long runs keep working. The calling job needs
+# `permissions: id-token: write`.
 #
 # Every third-party action is pinned to a full commit SHA, with its tag in a
 # comment (internal/repocheck checks this). Inputs reach scripts through
@@ -209,22 +211,13 @@ runs:
         "$exe" --version
         echo "exmachina=$exe" >> "$GITHUB_OUTPUT"
 
-    # TODO(verify): V-028. Whether the Azure CLI can get a new Graph token
-    # after about 1 hour, once GitHub's OIDC token has expired.
-    - name: Sign in to Entra with OIDC (no secret)
-      if: inputs.replay == ''
-      uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
-      with:
-        client-id: ${{ inputs.client-id }}
-        tenant-id: ${{ inputs.tenant-id }}
-        allow-no-subscriptions: true
-
     - name: Run exmachina stryker-test
       id: run
       shell: bash
       env:
         EXM: ${{ steps.install.outputs.exmachina }}
         TENANT_ID: ${{ inputs.tenant-id }}
+        CLIENT_ID: ${{ inputs.client-id }}
         REPLAY: ${{ inputs.replay }}
         FAIL_ON: ${{ inputs.fail-on }}
         FAIL_ON_EXPERIMENTAL: ${{ inputs.fail-on-experimental }}
@@ -249,7 +242,8 @@ runs:
         if [ -n "$REPLAY" ]; then
           args+=(--replay "$REPLAY")
         else
-          args+=(--auth azcli --tenant "$TENANT_ID")
+          # Workload identity federation: needs id-token: write on the job.
+          args+=(--auth github-oidc --tenant "$TENANT_ID" --client-id "$CLIENT_ID")
         fi
         [ "$FAIL_ON_EXPERIMENTAL" = true ] && args+=(--fail-on-experimental)
         [ -n "$THRESHOLD" ] && args+=(--threshold "$THRESHOLD")
@@ -284,11 +278,6 @@ runs:
             fi
           fi
         fi
-
-    - name: Sign out of Azure CLI
-      if: always() && inputs.replay == ''
-      shell: bash
-      run: az logout || true
 
     - name: Upload the report
       if: always() && steps.run.outputs.report-dir != ''

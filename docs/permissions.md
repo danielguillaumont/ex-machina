@@ -137,3 +137,7 @@ counted in its hash. Ex Machina never guesses agents from names.
 Alternatively, use `--auth devicecode` or `--auth azcli` with a user who
 holds a read-only role, such as Global Reader. Delegated tokens see only what
 that user can see.
+
+In GitHub Actions, use `--auth github-oidc --tenant <tenant-id> --client-id
+<app-id>` with a federated credential on the app instead of a certificate
+(docs/github-action.md). Nothing secret is stored.

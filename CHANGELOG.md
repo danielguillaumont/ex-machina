@@ -31,8 +31,9 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `--auth github-oidc`: sign in from a GitHub Actions job with workload identity federation. It uses `azidentity.ClientAssertionCredential` with a callback that fetches a fresh GitHub OIDC token (audience `api://AzureADTokenExchange`) for every Entra token request, so runs longer than an hour keep working (V-028 resolved). The Action now uses it instead of `azure/login` and the Azure CLI.
 - GitHub Action (`action.yml`, M9 part 2 of 2). Guide in docs/github-action.md.
-  - Signs in with OIDC workload identity federation through `azure/login`. No client secret or certificate is stored.
+  - Signs in with OIDC workload identity federation (`--auth github-oidc`). No client secret or certificate is stored.
   - Downloads the release for the runner and checks its cosign signature and checksum before running it.
   - Runs `stryker-test`, adds the Markdown report and an optional diff against last week's snapshot to the job summary, and uploads the reports (and, if asked, the snapshot) as artifacts.
   - Exits with exmachina's exit code.
