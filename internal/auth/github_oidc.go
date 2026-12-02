@@ -66,7 +66,12 @@ func newGitHubOIDC(getenv func(string) string, client *http.Client) (*githubOIDC
 	q.Set("audience", GitHubOIDCAudience)
 	u.RawQuery = q.Encode()
 	if client == nil {
-		client = &http.Client{Timeout: 30 * time.Second}
+		client = &http.Client{
+			Timeout: 30 * time.Second,
+			// The runner gives the exact URL; a redirect is never expected,
+			// so the request token is never sent anywhere else.
+			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+		}
 	}
 	return &githubOIDC{url: u.String(), token: tok, client: client, log: slog.New(slog.DiscardHandler)}, nil
 }

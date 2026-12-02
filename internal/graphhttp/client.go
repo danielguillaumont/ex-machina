@@ -298,9 +298,17 @@ func redactQuery(raw string) string {
 }
 
 // LiveTransport returns the transport for real Graph calls: a clone of
-// http.DefaultTransport. It is the only place Ex Machina reaches the network,
-// and New always wraps it in the read-only allowlist.
+// http.DefaultTransport behind the read-only allowlist. It is the only
+// network transport for Graph traffic. (Sign-in goes through azidentity and
+// the GitHub OIDC fetch in internal/auth, which never carry Graph calls.)
+//
+// The allowlist is applied here as well as in New, so even code that uses
+// LiveTransport directly cannot send a write (egress review, 2026-12-02).
 func LiveTransport() http.RoundTripper {
+	return readOnlyTransport{next: liveHTTP()}
+}
+
+func liveHTTP() *http.Transport {
 	t := http.DefaultTransport.(*http.Transport).Clone()
 	t.ResponseHeaderTimeout = 2 * time.Minute
 	return t

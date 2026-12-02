@@ -66,7 +66,7 @@ func TestRequestsHaveTimeouts(t *testing.T) {
 	if c.http.Timeout != RequestTimeout || RequestTimeout <= 0 {
 		t.Errorf("client timeout %s, want %s", c.http.Timeout, RequestTimeout)
 	}
-	if tr, ok := LiveTransport().(*http.Transport); !ok || tr.ResponseHeaderTimeout <= 0 {
+	if tr := liveHTTP(); tr.ResponseHeaderTimeout <= 0 {
 		t.Errorf("live transport has no response header timeout")
 	}
 }
@@ -110,3 +110,36 @@ func TestOversizedResponseIsNotRecorded(t *testing.T) {
 		t.Errorf("recorded %v", files)
 	}
 }
+
+// Egress review: LiveTransport was exported and unguarded, so code calling
+// it directly could send a write. It now refuses one itself (hard rule 1).
+//
+// The test never dials: it checks that LiveTransport is the guard, then
+// swaps the guard's network transport for one that fails the test if
+// reached. A regression must not turn this test into a real request.
+func TestLiveTransportRefusesWrites(t *testing.T) {
+	rt, ok := LiveTransport().(readOnlyTransport)
+	if !ok {
+		t.Fatalf("LiveTransport is %T, want the read-only guard", LiveTransport())
+	}
+	if _, ok := rt.next.(*http.Transport); !ok {
+		t.Fatalf("the guard wraps %T, want the live *http.Transport", rt.next)
+	}
+	rt.next = transportFunc(func(r *http.Request) (*http.Response, error) {
+		t.Fatalf("%s %s reached the network transport", r.Method, r.URL)
+		return nil, nil
+	})
+	for _, m := range []string{http.MethodDelete, http.MethodPatch, http.MethodPut, http.MethodPost} {
+		req, err := http.NewRequest(m, BaseURL+"/v1.0/deviceManagement/managedDevices/x/wipe", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := rt.RoundTrip(req); !errors.Is(err, ErrWriteRefused) {
+			t.Errorf("%s: err = %v, want ErrWriteRefused", m, err)
+		}
+	}
+}
+
+type transportFunc func(*http.Request) (*http.Response, error)
+
+func (f transportFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
