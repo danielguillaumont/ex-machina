@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"os"
 	"sync"
 	"time"
@@ -47,6 +48,8 @@ type Config struct {
 	// Getenv reads environment variables (github-oidc). Defaults to
 	// os.Getenv; tests replace it.
 	Getenv func(string) string
+	// Logger receives debug events, never tokens. Defaults to discard.
+	Logger *slog.Logger
 }
 
 // NewCredential builds an azidentity credential for cfg.
@@ -107,6 +110,9 @@ func NewCredential(cfg Config) (azcore.TokenCredential, error) {
 		gh, err := newGitHubOIDC(getenv, nil)
 		if err != nil {
 			return nil, err
+		}
+		if cfg.Logger != nil {
+			gh.log = cfg.Logger
 		}
 		cred, err := azidentity.NewClientAssertionCredential(cfg.TenantID, cfg.ClientID, gh.assertion, nil)
 		if err != nil {

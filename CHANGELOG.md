@@ -31,6 +31,9 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- CI secret scan: gitleaks v8.30.1 (checksum checked) over every commit and the working tree. The first full-history scan on 2026-12-01 found 2 hits, both false positives: the Authentication Administrator role template ID in a test. They are listed in `.gitleaksignore` with the reason.
+- `release-smoke` workflow (run by hand): checks a published release's assets, then runs the Action's download, cosign verify and run on Linux, Windows and macOS. It also checks that `--auth github-oidc` gets a real GitHub OIDC token to Entra. `--auth github-oidc` logs a debug line (no token) on each fetch.
+- docs/release-checklist.md: the v1.0 checklist. It covers the history secret scan, the fixture real-data check, making the repo public, the Pages deploy (moved from the M10 gate) and V-023.
 - `--auth github-oidc`: sign in from a GitHub Actions job with workload identity federation. It uses `azidentity.ClientAssertionCredential` with a callback that fetches a fresh GitHub OIDC token (audience `api://AzureADTokenExchange`) for every Entra token request, so runs longer than an hour keep working (V-028 resolved). The Action now uses it instead of `azure/login` and the Azure CLI.
 - GitHub Action (`action.yml`, M9 part 2 of 2). Guide in docs/github-action.md.
   - Signs in with OIDC workload identity federation (`--auth github-oidc`). No client secret or certificate is stored.
@@ -275,3 +278,10 @@ is a Session (see `BUILD_PLAN.md`).
 ### Fixed
 
 - `CHANGELOG.md` is UTF-8 again (one Latin-1 byte had slipped in).
+
+## [1.0.0-rc.1] - 2026-12-01
+
+Pre-release to test the release pipeline end to end: build, SBOMs, keyless
+signing, the draft-verify-publish workflow, and the GitHub Action's download
+and verify path. It contains everything listed under Unreleased above as of
+this tag. Not for production use.

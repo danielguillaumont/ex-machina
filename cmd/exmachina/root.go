@@ -74,6 +74,7 @@ func newTokenSource(o *globalOptions) (graphhttp.TokenSource, error) {
 		ClientID: o.clientID,
 		CertPath: o.certPath,
 		Prompt:   o.stderr,
+		Logger:   o.logger,
 	})
 	if err != nil {
 		return nil, err

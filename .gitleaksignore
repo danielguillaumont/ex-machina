@@ -1,0 +1,6 @@
+# gitleaks false positives, reviewed by hand (2026-12-01).
+# tmplAuthAdmin is the Authentication Administrator built-in role template ID
+# (c4e39bd9-1100-46d3-8c65-fb160da0071f), a public Microsoft constant from Learn's
+# Entra permissions reference. The variable name made it look like an API key.
+437bbf6292944e664c5f9c4945be009c471d9420:internal/foureyes/takeover_test.go:generic-api-key:14
+aa7823026653174190d23b79da3df678f4f11b0e:internal/foureyes/takeover_test.go:generic-api-key:14
