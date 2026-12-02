@@ -1,6 +1,6 @@
 # Ex Machina
 
-> **When your defense turns on you.** Ex Machina finds every identity that can wipe your fleet through Microsoft Intune, counts the devices it would destroy, and shows every way it could supply the Multi Admin Approval second key itself. Read-only, one command, offline report.
+> **When your defense turns on you.** Ex Machina finds the identities that can wipe your fleet through Microsoft Intune, counts the devices each one could destroy, and shows the ways it models for such an identity to supply the Multi Admin Approval second key itself. Read-only, one command, offline report.
 
 ![exmachina stryker-test on a synthetic tenant: two identities can wipe devices and forge the MAA second key](docs/img/stryker-test.svg)
 
@@ -13,10 +13,13 @@ The image above is a real run on a synthetic tenant. `go test ./internal/report 
 ## Why
 
 On 11 March 2026, attackers reportedly used Intune's own remote wipe to erase
-tens of thousands of Stryker devices, with no malware involved (as reported by
-[BleepingComputer](https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/)
-and [Security Affairs](https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html),
-March 2026). One identity with Intune power was enough.
+Stryker devices
+([BleepingComputer](https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/),
+March 2026). Security Affairs reported that the devices were wiped without
+malware
+([Security Affairs](https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html),
+March 2026). Reports differ on the details, including the number of devices;
+see the [threat model](docs/threat-model.md).
 
 Ex Machina answers two questions for your tenant:
 
@@ -92,18 +95,19 @@ Ex Machina does one narrow job: device reach, and whether the MAA second key hol
 | Exact Intune RBAC per admin | Yes, as used for reach | MT.1103 checks that RBAC groups are protected | Yes, compared with audit activity | No | Not applicable |
 | Entra admin roles | Yes | Yes, many tests | Out of scope | Yes; `AZExecuteCommand` models Intune Administrator running scripts | Not applicable |
 | Is MAA configured? | Per action and script channel | MT.1096: at least one policy, optionally of given types | No | No | It is the control |
-| Can the second key be forged? | Yes: group adders, new approver accounts, credential resets, excluded apps, PIM-eligible roles | No | No | Not modelled | Blocks self-approval; excluded apps bypass it |
-| Licence | MIT | MIT | MIT | Open source (AzureHound: GPL-3.0) | Built into Intune; participating admins need an Intune licence by default |
+| Can the second key be forged? | Yes: group adders, new approver accounts, credential resets, excluded apps (from an exclusions file you supply: Graph does not expose MAA exclusions), PIM-eligible roles | No | No | Not modelled | Blocks self-approval; excluded apps bypass it |
+| Licence | MIT | MIT | MIT | BloodHound CE: Apache-2.0; AzureHound: GPL-3.0 | Built into Intune; participating admins need an Intune licence by default |
 
 To see device reach next to the rest of your Entra attack paths,
-`exmachina export opengraph` loads Ex Machina's nodes and edges into
-BloodHound CE v8.0.0 or later ([`docs/bloodhound.md`](docs/bloodhound.md)).
+`exmachina export opengraph` writes Ex Machina's nodes and edges as an
+OpenGraph JSON file that you upload to BloodHound CE v8.0.0 or later ([`docs/bloodhound.md`](docs/bloodhound.md)).
 Ex Machina does not replace MAA. It checks whether MAA still holds when an
 identity can supply the second approval.
 
 Sources, read 2026-12-02:
-- Maester: [repository](https://github.com/maester365/maester) (v3.0.0, 2026-11-30); [MT.1096](https://maester.dev/docs/tests/MT.1096). MT.1103 is in `tests/maester/intune`.
+- Maester: [repository](https://github.com/maester365/maester) (v3.0.0, 2026-11-30); [MT.1096](https://maester.dev/docs/tests/MT.1096). [MT.1103](https://github.com/maester365/maester/blob/main/tests/maester/intune/Test.MT.1103.md).
 - IntuneAccess: [README](https://github.com/ControlAltDeleteTechBits/intune-access) (v5.0.0, 2026-10-04).
+- Licences: [Ex Machina](LICENSE), [Maester](https://github.com/maester365/maester/blob/main/LICENSE), [IntuneAccess](https://github.com/ControlAltDeleteTechBits/intune-access/blob/main/LICENSE), [BloodHound CE](https://github.com/SpecterOps/BloodHound/blob/main/LICENSE), [AzureHound](https://github.com/SpecterOps/AzureHound/blob/main/LICENSE.md).
 - BloodHound: [AzureHound permissions](https://bloodhound.specterops.io/collect-data/azurehound-data-permissions); [AZExecuteCommand](https://bloodhound.specterops.io/resources/edges/az-execute-command); [OpenGraph in v8.0.0](https://bloodhound.specterops.io/resources/release-notes/v8-0-0) (2025-07-29).
 - Microsoft Learn: [Multi Admin Approval](https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval) (updated 2026-11-16). Two quotes from it: "An administrator can't approve their own requests, even if they're a member of the approver group." "Excluding an application bypasses MAA protection for the affected resource type."
 
@@ -118,7 +122,7 @@ If a row here is wrong or out of date, please open an issue.
 - **Least privilege.** It needs only `*.Read*` Graph permissions ([`docs/permissions.md`](docs/permissions.md)). `auth check` warns, and finding EXM-R-008 reports, if its own token can write.
 - **No secrets on disk.**
   - Tokens are never logged or recorded.
-  - `collect --record` stores response bodies only, never request headers.
+  - `collect --record` stores each response (method, URL, status, `Retry-After` and body), never request headers.
   - Snapshots are written `0600`, and outputs never overwrite a snapshot.
 - **Honest about evidence.** Four Eyes checks are modelled from Microsoft's documentation and marked `modelled`. Unverified assumptions are listed in [`docs/verify-list.md`](docs/verify-list.md).
 - **Authorized use only.** Run it on tenants you own or administer. See [`SECURITY.md`](SECURITY.md) and the [threat model](docs/threat-model.md).
