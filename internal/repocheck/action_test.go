@@ -115,3 +115,26 @@ func TestActionDefaults(t *testing.T) {
 		}
 	}
 }
+
+// TestActionStopsWorkflowCommandsAroundTheRun: the terminal report prints
+// tenant-controlled names, so the runner must not read workflow commands
+// ("::error::", "::add-mask::") in it.
+func TestActionStopsWorkflowCommandsAroundTheRun(t *testing.T) {
+	a := loadAction(t)
+	for _, s := range a.Runs.Steps {
+		i := strings.Index(s.Run, `"$EXM" "${args[@]}"`)
+		if i < 0 {
+			continue
+		}
+		stop := strings.Index(s.Run, `echo "::stop-commands::$stop"`)
+		resume := strings.Index(s.Run, `echo "::$stop::"`)
+		if stop < 0 || resume < 0 || stop > i || resume < i {
+			t.Errorf("step %q runs exmachina without ::stop-commands:: before and the resume token after", s.Name)
+		}
+		if !strings.Contains(s.Run, "/dev/urandom") {
+			t.Errorf("step %q: the stop token must be random, so the output cannot resume commands", s.Name)
+		}
+		return
+	}
+	t.Fatal("no step runs exmachina stryker-test")
+}

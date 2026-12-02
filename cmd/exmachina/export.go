@@ -12,6 +12,7 @@ import (
 
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
 	"github.com/danielguillaumont/ex-machina/internal/opengraph"
+	"github.com/danielguillaumont/ex-machina/internal/report"
 	"github.com/danielguillaumont/ex-machina/internal/store"
 )
 
@@ -55,7 +56,7 @@ See docs/bloodhound.md for kinds, upload steps and Cypher queries.`,
 				return err
 			}
 			for _, w := range res.Warnings {
-				_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", w)
+				_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", report.TerminalSafe(w))
 			}
 			if err := writeJSON(out, res.Graph); err != nil {
 				return err
