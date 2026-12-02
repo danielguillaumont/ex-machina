@@ -41,7 +41,8 @@ the source, and move the item to **Resolved** with the date.
 ## Session 2 (proposed)
 
 Facts the Session 2 plan (BUILD_PLAN.md §2) depends on. IDs start with `V2-`
-so they cannot collide with Session 1 items. Nothing here is used by code yet.
+so they cannot collide with Session 1 items. Where code depends on one, it
+fails closed or says so in its docs (for example V2-007 in Watch).
 
 | # | What | Where | How to check |
 |---|---|---|---|
