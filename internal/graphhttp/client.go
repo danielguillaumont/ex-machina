@@ -169,7 +169,9 @@ func (c *Client) do(ctx context.Context, method, rawURL string, body []byte) ([]
 		var nr noRetry
 		switch {
 		case err != nil:
-			if errors.Is(err, ErrWriteRefused) || ctx.Err() != nil {
+			// A refused write, a cancelled run and a request missing from a
+			// recording give the same answer on every attempt.
+			if errors.Is(err, ErrWriteRefused) || errors.Is(err, ErrNoReplay) || ctx.Err() != nil {
 				return nil, err
 			}
 			if errors.As(err, &nr) {

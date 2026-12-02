@@ -59,6 +59,9 @@ func (t *RecordingTransport) RoundTrip(req *http.Request) (*http.Response, error
 	if retryableStatus(resp.StatusCode) {
 		return resp, nil // retries are not part of the recording
 	}
+	if len(body) > maxResponseBody {
+		return resp, nil // the client refuses it; don't write it to disk first
+	}
 	if err := t.save(req, reqBody, resp, body); err != nil {
 		// Sending the request again would not help a full disk.
 		return nil, noRetry{err}

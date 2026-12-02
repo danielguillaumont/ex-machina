@@ -70,3 +70,43 @@ func TestRequestsHaveTimeouts(t *testing.T) {
 		t.Errorf("live transport has no response header timeout")
 	}
 }
+
+// Review finding: a request missing from a recording was retried seven
+// times and reported as "giving up after 7 attempts". The answer cannot
+// change, so it is returned at once.
+func TestReplayMissIsNotRetried(t *testing.T) {
+	rt, err := NewReplayTransport([]Entry{{
+		Request:  EntryRequest{Method: http.MethodGet, URL: "/v1.0/groups"},
+		Response: EntryResponse{Status: 200, Body: []byte(`{"value":[]}`)},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := New(Options{Transport: rt, Sleep: noSleep})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = c.Get(context.Background(), "/v1.0/users")
+	if !errors.Is(err, ErrNoReplay) || strings.Contains(err.Error(), "giving up") {
+		t.Errorf("err = %v, want ErrNoReplay without retries", err)
+	}
+}
+
+// Review finding: the recorder wrote a response larger than the client
+// accepts to disk before the client refused it.
+func TestOversizedResponseIsNotRecorded(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "graph")
+	big := `{"value":"` + strings.Repeat("a", maxResponseBody) + `"}`
+	ft := &fakeTransport{handlers: []func(*http.Request) *http.Response{respond(200, big)}}
+	c, err := New(Options{Transport: &RecordingTransport{Next: ft, Dir: dir}, Sleep: noSleep})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Get(context.Background(), "/v1.0/users"); err == nil || !strings.Contains(err.Error(), "larger than") {
+		t.Errorf("err = %v, want the size refusal", err)
+	}
+	files, _ := filepath.Glob(filepath.Join(dir, "*"))
+	if len(files) != 0 {
+		t.Errorf("recorded %v", files)
+	}
+}
