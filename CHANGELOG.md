@@ -288,6 +288,11 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Stored analysis reuse (independent review, 2026-12-02):
+  - `report`, `diff` and `export` reused the analysis stored in a snapshot without checking it. Editing its findings made `report --fail-on` pass, and data edited after collection went unnoticed. A stored analysis now carries a SHA-256 and is analyzed again if it does not match. The collected data is checked against its seal before any reuse.
+  - Development builds (version `dev`, or `+dirty`) no longer reuse a stored analysis. A build without ldflags reports the module version from the Go build info.
+  - A database error while reading the stored analysis's hash is now reported as itself, not as an edited analysis. A missing hash still counts as edited.
+  - ADR-007 has an amendment, and the threat model gains T10.
 - Output files (independent review, 2026-12-02):
   - `report`, `diff` and `export` could overwrite a snapshot named in another letter case (`--out SNAP.EXM.DB` on Windows or macOS) or with a trailing dot. They now refuse any snapshot name in any case, and any existing SQLite file under any name.
   - `export` compares `--out` and `--az-links` as paths, not as strings.
@@ -304,6 +309,11 @@ is a Session (see `BUILD_PLAN.md`).
   - A principal with a standing role over a few devices and an eligible role over the whole fleet got one "standing" path over the whole fleet. Paths are now split by what the grants need (standing, PIM-activated, eligible), and each path reports only what its grants reach.
 
   An app permission granted through escalation now keeps the granting app's exclusions. `bluebook-forged-key`'s Autopatch also holds Intune Administrator to keep this covered.
+- Graph client (independent review, 2026-12-02):
+  - Local failures were retried up to 7 times with backoff, resending the request each time: a token error, a response over 64 MiB, a recording that could not be written. Now only network and server failures are retried.
+  - Requests had no timeout, so a stalled connection could hang `collect`. A response must start within 2 minutes, and a request ends after 5 minutes and is then retried.
+  - Follow-up review: a request missing from a replay recording is no longer retried. A response over 64 MiB is no longer written to the recording before the client refuses it. Because token errors are not retried any more, the GitHub OIDC token request (`--auth github-oidc`) now retries a network error, a 429 or a 5xx itself, at most 3 attempts; a 403 still fails at once.
+  - Egress review: `graphhttp.LiveTransport` now returns the read-only guard itself, so even code that uses it directly cannot send a write. Sign-in is pinned to the public cloud, so `AZURE_AUTHORITY_HOST` in the environment can no longer send the certificate or OIDC assertion to another host. The GitHub OIDC token request no longer follows redirects.
 - EXM-F-017 got roles held through a group wrong whenever that group was not an MAA approver group (independent review, 2026-12-02). A snapshot stores direct members only for approver groups, so the group itself was reported as the actor and its members were never named. Approvers who held a role through such a group also lost the protection it gives them. Takeover analysis now reads transitive membership, which is the same as direct membership for role-assignable groups. `bluebook-forged-key` gains Helpdesk-Team (Helpdesk Administrator, held as a group) to keep this covered.
 - Read-only guard hardening (independent review, 2026-12-02):
   - A `$batch` is now sent as the guard's own re-encoding of what it checked, not the caller's bytes. JSON parsers differ on duplicate keys and key case (`"method":"POST","METHOD":"GET"`). No caller could build such a body, but the guard no longer depends on that.
