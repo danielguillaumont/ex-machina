@@ -44,7 +44,9 @@
 #   Administrator), carl (member of role-assignable App-Approvers).
 #   nathan (Global Admin) resets all of them. hal (User Admin, standing),
 #   uma (User Admin, eligible: counted after activation) and pia (Helpdesk
-#   Admin) can reset ana but not ben or carl. ben (Authentication Admin)
+#   Admin) can reset ana but not ben or carl. hana (Helpdesk Admin through
+#   the role-assignable group Helpdesk-Team) can reset ana too; the group
+#   itself is not an actor. ben (Authentication Admin)
 #   can reset ana. gina (Groups Admin) resets nobody.
 
 fixture: bluebook-forged-key
@@ -119,6 +121,7 @@ must_find:
   - { id: EXM-F-017, principal: hal@forged.bluebook.test, target: MAA-Approvers }
   - { id: EXM-F-017, principal: uma@forged.bluebook.test, target: MAA-Approvers }
   - { id: EXM-F-017, principal: pia@forged.bluebook.test, target: MAA-Approvers }
+  - { id: EXM-F-017, principal: hana@forged.bluebook.test, target: MAA-Approvers }
   - { id: EXM-F-017, principal: ben@forged.bluebook.test, target: MAA-Approvers }
 
 must_not_find:
@@ -126,6 +129,8 @@ must_not_find:
   # Global Administrators can reset him. Groups Administrators reset nobody.
   - { id: EXM-F-017, principal: hal@forged.bluebook.test, target: App-Approvers }
   - { id: EXM-F-017, principal: pia@forged.bluebook.test, target: App-Approvers }
+  - { id: EXM-F-017, principal: hana@forged.bluebook.test, target: App-Approvers }
+  - { id: EXM-F-017, principal: Helpdesk-Team, target: MAA-Approvers }
   - { id: EXM-F-017, principal: gina@forged.bluebook.test, target: MAA-Approvers }
   - { id: EXM-F-017, principal: ana@forged.bluebook.test, target: MAA-Approvers }
   # Wipe is covered by MAA for users (exclusions apply only to app-only calls).

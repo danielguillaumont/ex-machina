@@ -9,7 +9,7 @@
   },
   "old": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "9bca47f32e3c040ccb70a2a0c1722cd63c30966afa4e991b99e48fb69efd2471",
+    "hash": "1404079c6e593a564389441d2654ed7c866a37e285fa32b0d6ec26192429099c",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -72,7 +72,7 @@
   },
   "new": {
     "name": "bluebook-forged-key-next.exm.db",
-    "hash": "1a7f116a703c67a48dffeb176e861004747096c2ec57e323bace671a33f1ba54",
+    "hash": "3303023fe6065ac7d939682af48493bd7f9b8d4a6b91ce4ea6904c31300fe135",
     "collectedAt": "2026-12-08T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -152,13 +152,13 @@
       "new": 104
     },
     "findings": {
-      "old": 36,
-      "new": 32
+      "old": 37,
+      "new": 33
     },
     "bySeverity": {
       "critical": {
-        "old": 16,
-        "new": 13
+        "old": 17,
+        "new": 14
       },
       "high": {
         "old": 17,
