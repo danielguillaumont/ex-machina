@@ -47,6 +47,10 @@ is a Session (see `BUILD_PLAN.md`).
   - `exmachina watch test` checks that every rule fires on its replays, stays quiet on the others, and matches each replay's answer key. It fails on any `benign-` replay that raises an alert. It runs in CI.
   - `exmachina watch run` runs the rules on a file of events, with text or JSON output.
   - Three synthetic replays in `fixtures/watch`, each with an answer key.
+- Watch KQL export (Session 2, offline; proposed). `exmachina watch export --format kql`.
+  - The log mapping with a source per column is in `catalogs/watch/logs.yaml`.
+  - The generator checks its own output, and CI compares it with a golden file.
+  - Unknown names become `TODO_VERIFY_` tokens, so incomplete queries fail instead of over-matching.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:

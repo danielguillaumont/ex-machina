@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 
@@ -47,7 +48,22 @@ func newWatchCmd(opts *globalOptions) *cobra.Command {
 	_ = run.MarkFlagRequired("events")
 	_ = run.MarkFlagRequired("params")
 
-	w.AddCommand(test, run)
+	var exFormat, exParams, exOut string
+	export := &cobra.Command{
+		Use:   "export",
+		Short: "Write every rule as KQL",
+		Args:  cobra.NoArgs,
+		RunE: func(_ *cobra.Command, _ []string) error {
+			return runWatchExport(exFormat, exParams, exOut)
+		},
+	}
+	export.Flags().StringVar(&exFormat, "format", "kql", "output format: kql")
+	export.Flags().StringVar(&exParams, "params", "", "params file with the lists rules use (required)")
+	export.Flags().StringVar(&exOut, "out", "", "output file (required)")
+	_ = export.MarkFlagRequired("params")
+	_ = export.MarkFlagRequired("out")
+
+	w.AddCommand(test, run, export)
 	return w
 }
 
@@ -154,4 +170,41 @@ func runWatchRun(opts *globalOptions, eventsPath, paramsPath, format string) err
 	}
 	ew.printf("%d alerts from %d events\n", len(alerts), len(events))
 	return ew.err
+}
+
+func runWatchExport(format, paramsPath, out string) error {
+	if format != "kql" {
+		return withCode(exitUsage, fmt.Errorf("unknown --format %q (want kql)", format))
+	}
+	if err := checkOutputPath("watch export", out); err != nil {
+		return err
+	}
+	c, err := loadWatchCatalog()
+	if err != nil {
+		return err
+	}
+	sub, err := fs.Sub(catalogs.WatchFS, "watch")
+	if err != nil {
+		return err
+	}
+	logs, err := watch.LoadLogMaps(sub)
+	if err != nil {
+		return err
+	}
+	raw, err := os.ReadFile(paramsPath)
+	if err != nil {
+		return fmt.Errorf("read params: %w", err)
+	}
+	params, err := watch.ParseParams(raw)
+	if err != nil {
+		return err
+	}
+	text, err := watch.KQL(c, logs, params)
+	if err != nil {
+		return err
+	}
+	return writeOutput(out, func(w io.Writer) error {
+		_, err := io.WriteString(w, text)
+		return err
+	})
 }

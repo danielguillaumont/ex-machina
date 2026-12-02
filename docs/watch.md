@@ -95,11 +95,38 @@ Fixtures live in `fixtures/watch/`:
 | `app-credential-abuse` | Oscar adds a secret to an app he owns. The app changes one MAA policy and deletes another, then retires four phones (below the burst threshold) | W-002 once; W-004 twice |
 | `benign-week` | Ordinary admin work, with near misses for every rule: four wipes in nine minutes, five over 10 min 1 s, `MAA-Approvers-Archive`, a failed approver add, `CANARY-010` | none |
 
+## Export: KQL (and Sigma, in Watch 5/5)
+
+`exmachina watch export --format kql|sigma --params params.yaml --out FILE`
+writes every rule in one file. Where each log lives, and its columns and
+fields, is data in `catalogs/watch/logs.yaml`, with a source per column.
+
+- **KQL** (Microsoft Sentinel / Log Analytics):
+  - one query per rule, with `let` statements for the lists;
+  - an `extend` that maps the log's columns to normalized names, then one `where` per condition.
+  - Threshold rules count in fixed bins, so a burst split across two bins can be missed. The engine's sliding window is the reference, and the query says so.
+- **Sigma 2** (Watch 5/5):
+  - one multi-document stream with stable UUIDv5 IDs;
+  - a threshold rule becomes an `event_count` correlation plus a named base rule (Sigma correlation spec v2.1.0);
+  - only the correlation carries `status` and `level`.
+  - The Sigma taxonomy has no Intune service, so Intune rules are listed in the header and not exported.
+- **Fails closed:**
+  - A column that is mapped but not yet verified gets a `// TODO(verify)` line.
+  - A field or raw name that is not known at all becomes a `TODO_VERIFY_` token, which does not parse. An incomplete query fails to run instead of matching more than the rule means.
+  - Today that covers the Intune operation names (V2-007), the PIM role field, and the Sigma target and actor fields.
+- **CI checks:**
+  - each generator runs a structural check before returning (quotes, brackets, known tables and Sigma required keys, condition terms and correlation references);
+  - the output must match the reviewed golden files in `internal/watch/testdata`;
+  - list values are escaped, and a control character in a value is refused.
+
+Regenerate the golden files with `go test ./internal/watch -run Export -update`, then review the diff.
+
 ## Commands
 
 ```bash
 exmachina watch test [--dir fixtures/watch]      # the harness
 exmachina watch run --events events.jsonl --params params.yaml [--format text|json]
+exmachina watch export --format kql --params params.yaml --out FILE
 ```
 
 Both commands are offline. They read files and never connect to a tenant.
@@ -107,5 +134,5 @@ Both commands are offline. They read files and never connect to a tenant.
 ## Not yet
 
 - **Adapters** from real log records (Log Analytics rows or Graph audit events) into the normalized model. They wait on V2-004 and V2-007.
-- **KQL and Sigma export**: the next PR.
+- **Equivalence**: an exported query is not yet proven to match what the engine matches. That needs lab logs (M18).
 - **Lab replays** that prove each rule fires on a real attack (M18).
