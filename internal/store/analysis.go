@@ -61,9 +61,14 @@ func (s *Store) Analysis(ctx context.Context, key string) ([]byte, error) {
 	if err != nil {
 		return nil, fmt.Errorf("store: read analysis %s: %w", key, err)
 	}
+	// A missing hash row means the analysis was edited outside the tool,
+	// the same as a wrong hash. Any other error is a real failure to read.
 	want, err := s.Meta(ctx, analysisHashKey(key))
-	if err != nil || want != sha256Hex(v) {
+	if errors.Is(err, sql.ErrNoRows) || (err == nil && want != sha256Hex(v)) {
 		return nil, ErrAnalysisChanged
+	}
+	if err != nil {
+		return nil, err
 	}
 	return v, nil
 }
