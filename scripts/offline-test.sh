@@ -18,20 +18,21 @@ fi
 
 go mod download
 
+# The environment inside the namespace is passed explicitly: some sudo
+# builds (sudo-rs) reset it and ignore --preserve-env. The Go caches stay
+# the calling user's, and Go cannot fetch modules or toolchains.
+envs=(
+  "PATH=$PATH" "HOME=$HOME" "USER=$(id -un)"
+  "GOCACHE=$(go env GOCACHE)" "GOMODCACHE=$(go env GOMODCACHE)" "GOPATH=$(go env GOPATH)"
+  "GOPROXY=off" "GOTOOLCHAIN=local" "GOFLAGS=-mod=readonly"
+  "OFFLINE_UID=$(id -u)" "OFFLINE_GID=$(id -g)"
+)
 sudo_cmd=()
 if [ "$(id -u)" -ne 0 ]; then
-  sudo_cmd=(sudo --preserve-env "PATH=$PATH" "HOME=$HOME")
+  sudo_cmd=(sudo)
 fi
 
-export OFFLINE_UID OFFLINE_GID
-OFFLINE_UID=$(id -u)
-OFFLINE_GID=$(id -g)
-export GOPROXY=off GOTOOLCHAIN=local GOFLAGS=-mod=readonly
-# sudo may reset HOME; pin the Go caches to the calling user's.
-GOCACHE=$(go env GOCACHE) GOMODCACHE=$(go env GOMODCACHE) GOPATH=$(go env GOPATH)
-export GOCACHE GOMODCACHE GOPATH
-
-exec "${sudo_cmd[@]}" unshare --net -- bash -euo pipefail -c '
+exec "${sudo_cmd[@]}" env -i "${envs[@]}" unshare --net -- bash -euo pipefail -c '
   ip link set lo up
   # Prove the namespace is sealed before trusting it: only loopback is up
   # (some kernels add tunnel devices such as tunl0, which stay down), and
