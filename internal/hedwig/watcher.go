@@ -88,16 +88,30 @@ type Alert struct {
 
 // Evaluate replays polls in time order and returns the alerts, as of now.
 // Each remote action (by device, name and start time) alerts once, on the
-// first poll that shows it. An action that is already finished, and last
-// changed before cfg.Started, is history. A silent
-// canary alerts once per silence, at the moment the heartbeat ran out.
+// first poll that shows it. An action is history, and does not alert, only
+// when it is in a documented finished state and both its start and its
+// last update are known and before cfg.Started. Anything less certain
+// alerts. A canary that answers 404 alerts each time it disappears. A
+// silent canary alerts once per silence, at the moment the heartbeat ran
+// out. Device IDs compare case-insensitively.
 func Evaluate(cfg Config, polls []Poll, now time.Time) ([]Alert, error) {
-	if cfg.Heartbeat <= 0 {
+	switch {
+	case cfg.Heartbeat <= 0:
 		return nil, fmt.Errorf("heartbeat must be positive")
+	case cfg.Started.IsZero():
+		return nil, fmt.Errorf("the watch start time is required")
+	case now.Before(cfg.Started):
+		return nil, fmt.Errorf("now (%s) is before the watch started (%s)", now.UTC().Format(time.RFC3339), cfg.Started.UTC().Format(time.RFC3339))
 	}
 	known := map[string]Canary{}
+	ids := make([]string, 0, len(cfg.Canaries))
 	for _, c := range cfg.Canaries {
-		known[c.ID] = c
+		id := strings.ToLower(c.ID)
+		if _, dup := known[id]; dup {
+			return nil, fmt.Errorf("canary %q is listed twice", c.ID)
+		}
+		known[id] = c
+		ids = append(ids, id)
 	}
 	sorted := slices.Clone(polls)
 	slices.SortStableFunc(sorted, func(a, b Poll) int { return a.Time.Compare(b.Time) })
@@ -106,8 +120,8 @@ func Evaluate(cfg Config, polls []Poll, now time.Time) ([]Alert, error) {
 	seen := map[string]bool{}
 	gone := map[string]bool{}
 	last := map[string]time.Time{}
-	for _, c := range cfg.Canaries {
-		last[c.ID] = cfg.Started
+	for _, id := range ids {
+		last[id] = cfg.Started
 	}
 	silent := func(id string, upTo time.Time) {
 		// Every heartbeat that ran out between the last good read and upTo.
@@ -118,40 +132,54 @@ func Evaluate(cfg Config, polls []Poll, now time.Time) ([]Alert, error) {
 		}
 	}
 	for _, p := range sorted {
-		c, ok := known[p.Device]
-		if !ok {
+		id := strings.ToLower(p.Device)
+		c, ok := known[id]
+		switch {
+		case !ok:
 			return nil, fmt.Errorf("poll for %q, which is not a canary", p.Device)
+		case p.Time.Before(cfg.Started) || p.Time.After(now):
+			return nil, fmt.Errorf("poll of %s at %s is outside the watch (%s to %s)", c.Name, p.Time.UTC().Format(time.RFC3339),
+				cfg.Started.UTC().Format(time.RFC3339), now.UTC().Format(time.RFC3339))
 		}
 		if p.Error != "" {
 			continue // a failed read is not a heartbeat
 		}
-		silent(p.Device, p.Time)
-		last[p.Device] = p.Time
+		silent(id, p.Time)
+		last[id] = p.Time
 		if p.Gone {
-			if !gone[p.Device] {
-				gone[p.Device] = true
+			if !gone[id] {
+				gone[id] = true
 				out = append(out, Alert{ID: AlertCanaryGone, Time: p.Time, Device: c.Name, Details: "the device record no longer exists (404)"})
 			}
 			continue
 		}
+		gone[id] = false // back again: a later 404 alerts again
 		for _, a := range p.Actions {
-			key := p.Device + "|" + strings.ToLower(a.Name) + "|" + a.Started.UTC().Format(time.RFC3339Nano)
+			key := id + "|" + strings.ToLower(a.Name) + "|" + a.Started.UTC().Format(time.RFC3339Nano)
 			if seen[key] {
 				continue
 			}
 			seen[key] = true
-			if slices.Contains(finishedStates, a.State) && a.Updated.Before(cfg.Started) {
-				continue // finished before we started watching: history
+			if history(a, cfg.Started) {
+				continue
 			}
 			out = append(out, Alert{ID: AlertCanaryAction, Time: p.Time, Device: c.Name,
 				Details: fmt.Sprintf("remote action %q %s, started %s", a.Name, a.State, a.Started.UTC().Format(time.RFC3339))})
 		}
 	}
-	for _, c := range cfg.Canaries {
-		if !gone[c.ID] {
-			silent(c.ID, now)
+	for _, id := range ids {
+		if !gone[id] {
+			silent(id, now)
 		}
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].Time.Before(out[j].Time) })
 	return out, nil
+}
+
+// history reports whether an action finished before watching began. Every
+// condition must be certain; a missing time or an unknown state is not.
+func history(a ActionResult, started time.Time) bool {
+	return slices.Contains(finishedStates, a.State) &&
+		!a.Started.IsZero() && a.Started.Before(started) &&
+		!a.Updated.IsZero() && a.Updated.Before(started)
 }
