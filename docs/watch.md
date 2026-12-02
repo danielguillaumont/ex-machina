@@ -95,7 +95,7 @@ Fixtures live in `fixtures/watch/`:
 | `app-credential-abuse` | Oscar adds a secret to an app he owns. The app changes one MAA policy and deletes another, then retires four phones (below the burst threshold) | W-002 once; W-004 twice |
 | `benign-week` | Ordinary admin work, with near misses for every rule: four wipes in nine minutes, five over 10 min 1 s, `MAA-Approvers-Archive`, a failed approver add, `CANARY-010` | none |
 
-## Export: KQL (and Sigma, in Watch 5/5)
+## Export: KQL and Sigma
 
 `exmachina watch export --format kql|sigma --params params.yaml --out FILE`
 writes every rule in one file. Where each log lives, and its columns and
@@ -105,7 +105,7 @@ fields, is data in `catalogs/watch/logs.yaml`, with a source per column.
   - one query per rule, with `let` statements for the lists;
   - an `extend` that maps the log's columns to normalized names, then one `where` per condition.
   - Threshold rules count in fixed bins, so a burst split across two bins can be missed. The engine's sliding window is the reference, and the query says so.
-- **Sigma 2** (Watch 5/5):
+- **Sigma 2:**
   - one multi-document stream with stable UUIDv5 IDs;
   - a threshold rule becomes an `event_count` correlation plus a named base rule (Sigma correlation spec v2.1.0);
   - only the correlation carries `status` and `level`.
@@ -126,7 +126,7 @@ Regenerate the golden files with `go test ./internal/watch -run Export -update`,
 ```bash
 exmachina watch test [--dir fixtures/watch]      # the harness
 exmachina watch run --events events.jsonl --params params.yaml [--format text|json]
-exmachina watch export --format kql --params params.yaml --out FILE
+exmachina watch export --format kql|sigma --params params.yaml --out FILE
 ```
 
 Both commands are offline. They read files and never connect to a tenant.

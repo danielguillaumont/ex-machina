@@ -51,6 +51,11 @@ is a Session (see `BUILD_PLAN.md`).
   - The log mapping with a source per column is in `catalogs/watch/logs.yaml`.
   - The generator checks its own output, and CI compares it with a golden file.
   - Unknown names become `TODO_VERIFY_` tokens, so incomplete queries fail instead of over-matching.
+- Watch Sigma export (Session 2, offline; proposed). `exmachina watch export --format sigma`.
+  - It writes Sigma 2 rules in one multi-document stream with stable UUIDv5 IDs.
+  - Threshold rules become `event_count` correlations, per Sigma correlation spec v2.1.0.
+  - Intune rules are listed but not exported, because the Sigma taxonomy has no Intune service.
+  - Output is self-checked and compared with a golden file in CI.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:
