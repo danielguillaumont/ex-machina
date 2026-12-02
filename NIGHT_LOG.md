@@ -5,12 +5,23 @@ bottom of "Log". The summary is kept current.
 
 ## Summary
 
-1. A1 done: **v1.0.0-rc.2** is a published pre-release. The Action at that tag downloads it, verifies the signature and checksum, and runs on ubuntu, windows, macOS arm64 and macOS x64 (release-smoke run 46819850854).
-2. Found and fixed during A1: every release so far had **empty release notes**. The cause was goreleaser's `changelog.disable`; fixed in #52. rc.1 and rc.2 notes were filled in by hand, and rc.1 is marked superseded.
-3. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it at its original commit and stopped using that flag.
+1. **CI is blocked by GitHub billing since 06:52 UTC.** Every job fails before it starts, with "The job was not started because recent account payments have failed or your spending limit needs to be increased". So nothing has merged since #57. Every later PR passed the full gate locally and waits open for CI (see "Needs Daniel").
+2. A1 done: **v1.0.0-rc.2** is a published pre-release, and the Action runs on ubuntu, windows and both macOS architectures. Every earlier release had empty notes; #52 fixed the cause.
+3. B2 done: an independent review in 4 parts found 9 issues worth fixing. #54, #55, #56, #57 and #58 are merged. #59, #60, #61 and #62 are open, gated locally, and waiting for CI.
+4. B3 done: 11 fuzz targets cover every parser of untrusted input. They found one hang: a fixture range ending at the largest integer looped forever. Fixed in #63 (open).
+5. B4 in progress: a generator for a 100,000-device tenant, with time and memory measured per stage. The worst hotspot was a per-commit fsync, about 70% of collect time; fixed.
+6. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
 
+- **GitHub Actions billing.** Fix the payment or spending limit (Settings → Billing and plans). Then land the queue, oldest first: #59, #60, #61, #62, #63, then later PRs.
+  - Each PR conflicts on CHANGELOG.md once the one before it merges. Keep both sides; the entries are independent.
+  - Re-run CI on each PR, then squash-merge.
+  - Every PR passed the full gate on my machine: build, vet, gofmt, tidy, golangci-lint, `go test ./...` and `fixtures verify --all`. CI's `-race`, the Action replay, the release dry run, the site and the secret scan have not run on them yet.
+- **Four Eyes ignores escalation for MAA adders and forgers** (review finding, design gap). The Four Eyes checks look at who can approve, add approvers or forge a second key directly. They do not follow a path where someone first gains such a role, for example a Groups Administrator who adds themselves to the approver group. Reach already models this kind of escalation. Should Four Eyes reuse it? That changes counts and wording, so I left it for you.
+- **Catalog: an app-only route into role-assignable groups.** `RoleManagement.ReadWrite.Directory` combined with `GroupMember.ReadWrite.All` may let an app add members to a role-assignable group. The catalog cannot express "needs both" (`all_of`), and I could not confirm the semantics on Microsoft Learn tonight. Not changed; worth a verify-list entry.
+- **Disabled principals are handled inconsistently.** Some findings skip disabled users and service principals, and some count them. Pick one rule (my suggestion: report them, marked "disabled", never count them toward device reach). This is a methodology decision.
+- **Per-object 404 in collectors.** An object deleted between a list call and its per-object call (members, owners) fails the whole collector. It could be skipped and noted instead. That changes `collector_runs` semantics, so I left it.
 - **The release-smoke `github-oidc` check calls Entra.** It sends a GitHub OIDC token to `login.microsoftonline.com/common` for a made-up app ID, and Entra answers `AADSTS70025`. No tenant and no Graph are involved, but it is a call to Microsoft's sign-in service. It ran twice tonight as part of A1 ("confirm the Action works end to end"). I will not run it again tonight. Keep it, or make it opt-in?
 - **Merged branches piled up on GitHub.** I no longer delete branches after merging. Delete them when you like, or turn on "Automatically delete head branches" in the repo settings.
 
@@ -30,3 +41,53 @@ bottom of "Log". The summary is kept current.
   - **#52** (CI green, merged) drops the setting. The workflow now refuses to publish a draft whose notes lack the CHANGELOG section, and `TestGoreleaserConfig` guards the setting (mutation-checked).
 - **Release notes edited by hand:** rc.2 now has its CHANGELOG section. rc.1 has its section plus a "Superseded by rc.2" notice explaining the macOS bug. The next tag gets its notes from the workflow.
 - **Open:** the `v1.0.0-rc.2` tag predates #52, so its notes were filled in by hand. The automatic path is first used at the next tag.
+
+### B2. Independent review (done; 4 PRs wait for CI)
+
+Four subagents reviewed the code cold, with no access to my notes:
+1. graphhttp, auth and collect;
+2. reach and Four Eyes;
+3. reports and export;
+4. the CLI, the Action, the workflows and the store.
+
+I checked each finding against the code before acting on it.
+
+Fixed:
+
+- **#54 (merged): read-only guard.** Three gaps, none of them a write that reached Graph. Each is now refused and has a test:
+  - A request whose `Host` header names another server.
+  - A GET with a body.
+  - A `$batch` whose bytes on the wire could differ from what was checked. The guard now sends its own re-encoding of the checked envelope.
+- **#55 (merged): EXM-F-017 missed roles held through groups.** Takeover analysis read direct membership only. It now uses transitive membership, and a role held by a group goes to its members. New BlueBook data: Hana, through Helpdesk-Team.
+- **#56 (merged): output injection.** Tenant-controlled names could carry terminal escape codes, bidi overrides, Markdown links or GitHub workflow commands. They are now neutralized in terminal output, Markdown and stderr warnings. The Action stops workflow-command processing around the run, using a random token.
+- **#57 (merged): file safety.**
+  - `report`, `diff` and `export` had no overwrite check: `--out tenant.exm.db` would destroy the snapshot. They now refuse a snapshot path or any SQLite file, and write through a temp file plus rename.
+  - `collect` and `stryker-test` refuse an existing snapshot path up front.
+- **#58 (merged): reach paths.** A principal with two grants (for example an MAA-excluded app that also holds an Entra role) was shown only through its best-protected grant. Protection and standing now come from every grant on a path. Forged-key gains 3 findings (41 total).
+- **#59 (open): seal consistency.** A stored analysis could be edited after collection and reused by `report`. It is now keyed to the snapshot hash and is reused only by release builds; a mismatch means re-analyze.
+- **#60 (open): graphhttp.**
+  - Errors that can never succeed (a bad request, a token failure, an oversize body) were retried. They now fail at once.
+  - Requests could hang forever. There is now a 5-minute request timeout and a 2-minute header timeout.
+- **#61 (open): release workflow.** Tests ran in the same job as keyless signing, with `id-token: write`. They now run in a separate read-only `gate` job, and the signing job needs it and uses no cache.
+- **#62 (open): docs and the weekly workflow.**
+  - The weekly diff's baseline could come from any branch. It now comes from the default branch, and a failed download fails the job.
+  - The README gains a PowerShell verify block, tested on PS 5.1 against the rc.2 assets: "Verified OK", archive OK, and a tampered copy fails.
+
+Rejected:
+
+- **Hash the snapshot's meta table into the seal.** Both hashes are unkeyed. Anyone able to edit the file can recompute them, so this adds no protection. #59 instead closes the real gap: a stale analysis being reused.
+- **Escape bare URLs in Markdown reports (GFM autolinks).** A tenant name that looks like a URL becomes a link, but the link text is the visible URL, so nothing is hidden. Low risk; escaping would make reports harder to read.
+
+Left open: see the four review items under "Needs Daniel". Also not confirmed: whether the Action's artifact upload excludes the snapshot on Windows runners. The pattern is tested on Linux only.
+
+### B3. Fuzz tests (done; #63 waits for CI)
+
+- 11 targets, run in CI by a new `fuzz (short)` job (10s each). Run them locally with `scripts/fuzz.sh [time]`:
+  - graphhttp: `$batch` guard, paging, `$batch` responses, error bodies, replay files;
+  - catalog: each catalog file;
+  - bluebook: `tenant.yaml`, `answer-key.yaml`;
+  - collect: agents, MAA exclusions, and a whole collection with one Graph response replaced.
+- The `$batch` target checks the hard-rule-1 property itself. Whatever bytes the caller sends, if the guard allows them, the body that reaches Graph is the guard's own encoding: GET only, no inner bodies, only checked keys, relative URLs.
+- Each target ran for 60s locally: 219k to 729k executions per target, 0 failures.
+- One bug found while writing them: `Expand("D-{0..9223372036854775807}")` looped forever, because the counter overflowed, and huge ranges exhausted memory. Ranges are now capped at 1,000,000 values, with a test.
+- Gate (local): build, vet, gofmt, tidy, golangci-lint 0 issues, tests pass, fixtures 4/4 PASS, `scripts/fuzz.sh 2s` 11/11.
