@@ -429,7 +429,9 @@ func (c *Catalog) loadScoring(raw []byte) error {
 	all := []float64{w.BlastShare, w.Personal, w.NoBrake, w.Standing, w.AppOnly, w.Closeness}
 	sum := 0.0
 	for _, x := range all {
-		if x < 0 || x > 1 {
+		// Written as a positive range check so NaN, for which every
+		// comparison is false, is refused too.
+		if !(x >= 0 && x <= 1) {
 			return fmt.Errorf("weight %v outside [0,1]", x)
 		}
 		sum += x

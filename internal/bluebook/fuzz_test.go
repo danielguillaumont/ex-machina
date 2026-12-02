@@ -3,7 +3,6 @@ package bluebook
 import (
 	"os"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"testing"
 )
@@ -32,8 +31,8 @@ func FuzzSpec(f *testing.F) {
 		if err != nil {
 			return
 		}
-		if expansionTooLarge(s) {
-			t.Skip() // a valid spec for a huge tenant: not a parser bug
+		if specNames(s) > 5000 {
+			t.Skip() // a valid spec for a big tenant: slow, and Resolve's limit is tested directly
 		}
 		tn, err := Resolve(s)
 		if err != nil {
@@ -53,34 +52,6 @@ func FuzzSpec(f *testing.F) {
 			}
 		}
 	})
-}
-
-// expansionTooLarge bounds what one fuzz input may ask the generator to
-// build, so the fuzzer explores parsing rather than allocating. It reads the
-// ranges without expanding them.
-func expansionTooLarge(s *Spec) bool {
-	var patterns []string
-	for _, d := range s.Devices {
-		patterns = append(patterns, d.Names)
-	}
-	for _, u := range s.Users {
-		patterns = append(patterns, u.Key)
-	}
-	n := 0
-	for _, p := range patterns {
-		m := rangeRe.FindStringSubmatch(p)
-		if m == nil {
-			n++
-			continue
-		}
-		lo, err1 := strconv.Atoi(m[1])
-		hi, err2 := strconv.Atoi(m[2])
-		if err1 != nil || err2 != nil || hi-lo > 5000 || hi-lo < 0 {
-			return true
-		}
-		n += hi - lo + 1
-	}
-	return n > 5000
 }
 
 // FuzzAnswerKey: answer-key.yaml of any shape.

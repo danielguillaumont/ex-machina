@@ -41,6 +41,8 @@ is a Session (see `BUILD_PLAN.md`).
   - a whole collection with one Graph response replaced.
 
   `scripts/fuzz.sh` runs them all; CI runs each for 10 seconds.
+  - The targets check properties, not only that nothing panics: an accepted request is a GET or a checked `$batch` with no method-override header, nested batch or more than 20 requests; batch responses keep request order; every collector is reported, and a failed one carries its error; loaded scoring weights are in [0,1] and sum to 1. A new target fuzzes the outer method, URL and headers.
+  - `scripts/fuzz.sh` stops if a package does not build, instead of skipping its targets.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:
@@ -295,7 +297,8 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
-- Fixture specs: a `{a..b}` range ending at the largest integer never finished expanding (the loop counter overflowed), and a huge one exhausted memory. Ranges are now limited to 1,000,000 values. Found while writing the fuzz tests.
+- Fixture specs: a `{a..b}` range ending at the largest integer never finished expanding (the loop counter overflowed), and a huge one exhausted memory. Ranges are now limited to 1,000,000 values. Found while writing the fuzz tests. A review then showed the cap still allowed `{MaxInt-1..MaxInt}`; the loop now counts values instead of comparing with the end. A whole spec may expand to at most 2,000,000 names, checked before anything is expanded, so many large ranges cannot exhaust memory either.
+- Scoring catalog: a NaN weight was accepted, because every comparison with NaN is false. It is now refused.
 - Output files (independent review, 2026-12-02):
   - `report`, `diff` and `export` could overwrite a snapshot named in another letter case (`--out SNAP.EXM.DB` on Windows or macOS) or with a trailing dot. They now refuse any snapshot name in any case, and any existing SQLite file under any name.
   - `export` compares `--out` and `--az-links` as paths, not as strings.

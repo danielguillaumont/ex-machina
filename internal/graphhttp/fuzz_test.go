@@ -7,6 +7,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -64,7 +65,23 @@ func FuzzCheckBatchBody(f *testing.F) {
 		if err := json.Unmarshal(env["requests"], &inner); err != nil || len(inner) == 0 {
 			t.Fatalf("sent requests: %v %q", err, sent)
 		}
+		if len(inner) > MaxBatchRequests {
+			t.Fatalf("sent %d inner requests, max %d", len(inner), MaxBatchRequests)
+		}
 		for _, r := range inner {
+			if h, ok := r["headers"]; ok {
+				var hs map[string]string
+				if err := json.Unmarshal(h, &hs); err != nil {
+					t.Fatalf("sent headers %s: %v", h, err)
+				}
+				for k := range hs {
+					for _, o := range methodOverrideHeaders {
+						if strings.EqualFold(k, o) {
+							t.Fatalf("sent method-override header %q: %q", k, sent)
+						}
+					}
+				}
+			}
 			for k, v := range r {
 				switch k {
 				case "id", "url", "headers":
@@ -80,6 +97,53 @@ func FuzzCheckBatchBody(f *testing.F) {
 			_ = json.Unmarshal(r["url"], &u)
 			if strings.Contains(u, "://") || strings.HasPrefix(u, "//") {
 				t.Fatalf("sent absolute inner URL %q", u)
+			}
+			if l := strings.ToLower(u); strings.Contains(l, "$batch") || strings.Contains(l, "%24batch") {
+				t.Fatalf("sent nested $batch %q", u)
+			}
+		}
+	})
+}
+
+// FuzzCheckRequest: any method, URL and headers on the outer request. What
+// the allowlist accepts is a GET, or a POST to /{version}/$batch, over https
+// to Graph, with no method-override header (hard rule 1).
+func FuzzCheckRequest(f *testing.F) {
+	f.Add("GET", BaseURL+"/v1.0/users", "", "")
+	f.Add("POST", BaseURL+"/v1.0/users", "", "")
+	f.Add("DELETE", BaseURL+"/v1.0/users/x", "", "")
+	f.Add("GET", BaseURL+"/v1.0/users/x", "X-HTTP-Method-Override", "DELETE")
+	f.Add("get", BaseURL+"/beta/users", "", "")
+	f.Add("GET", "https://evil.example/v1.0/users", "", "")
+	f.Add("GET", "http://graph.microsoft.com/v1.0/users", "", "")
+	f.Add("POST", BaseURL+"/beta/$batch?x=1", "", "")
+	f.Fuzz(func(t *testing.T, method, rawURL, header, value string) {
+		req, err := http.NewRequest(method, rawURL, nil)
+		if err != nil {
+			t.Skip()
+		}
+		if header != "" {
+			req.Header.Set(header, value)
+		}
+		if err := CheckRequest(req); err != nil {
+			if !errors.Is(err, ErrWriteRefused) {
+				t.Fatalf("refusal does not wrap ErrWriteRefused: %v", err)
+			}
+			return
+		}
+		switch {
+		case req.Method != http.MethodGet && req.Method != http.MethodPost:
+			t.Fatalf("accepted method %q", req.Method)
+		case req.Method == http.MethodPost:
+			t.Fatalf("accepted a POST with no body to %s", rawURL) // a batch needs a body
+		case req.URL.Scheme != "https" || !strings.EqualFold(req.URL.Host, GraphHost):
+			t.Fatalf("accepted %s", req.URL)
+		case !strings.HasPrefix(req.URL.Path, "/v1.0/") && !strings.HasPrefix(req.URL.Path, "/beta/"):
+			t.Fatalf("accepted path %q", req.URL.Path)
+		}
+		for _, o := range methodOverrideHeaders {
+			if req.Header.Get(o) != "" {
+				t.Fatalf("accepted header %s", o)
 			}
 		}
 	})
@@ -137,6 +201,15 @@ func FuzzBatchResponse(f *testing.F) {
 		if err == nil && len(resps) != len(reqs) {
 			t.Fatalf("%d responses for %d requests", len(resps), len(reqs))
 		}
+		if err == nil {
+			// Batch fills in IDs "0", "1"... and returns responses in
+			// request order, whatever order the server used.
+			for i, r := range resps {
+				if r.ID != strconv.Itoa(i) {
+					t.Fatalf("response %d has id %q: order not kept", i, r.ID)
+				}
+			}
+		}
 		for _, r := range resps {
 			_ = r.Err()
 		}
@@ -156,7 +229,13 @@ func FuzzErrorBody(f *testing.F) {
 		if e == nil {
 			t.Fatal("nil error")
 		}
-		_ = e.Error()
+		if e.Status != status {
+			t.Fatalf("status %d, want %d", e.Status, status)
+		}
+		// The status always leads the message, whatever the body says.
+		if want := "graph: HTTP " + strconv.Itoa(status); !strings.HasPrefix(e.Error(), want) {
+			t.Fatalf("message %q does not start with %q", e.Error(), want)
+		}
 	})
 }
 

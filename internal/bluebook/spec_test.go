@@ -1,6 +1,8 @@
 package bluebook
 
 import (
+	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -167,5 +169,35 @@ func TestExpandRefusesHugeRanges(t *testing.T) {
 	}
 	if names, _, err := Expand("D-{1..1000000}"); err != nil || len(names) != 1_000_000 {
 		t.Errorf("Expand of the largest allowed range: %d names, %v", len(names), err)
+	}
+}
+
+// Review finding: the size cap did not stop the overflow. A two-value range
+// ending at the largest int passed the cap and then looped forever.
+func TestExpandRangeEndingAtMaxInt(t *testing.T) {
+	p := fmt.Sprintf("D-{%d..%d}", math.MaxInt-1, math.MaxInt)
+	names, _, err := Expand(p)
+	if err != nil || len(names) != 2 || names[1] != fmt.Sprintf("D-%d", math.MaxInt) {
+		t.Fatalf("Expand(%q) = %v, %v", p, names, err)
+	}
+}
+
+// Review finding: the cap was per range, so many ranges in one spec could
+// still ask for billions of names. Resolve counts before expanding.
+func TestResolveRefusesHugeSpecs(t *testing.T) {
+	s := &Spec{Name: "huge", Domain: "huge.test"}
+	for range 3 {
+		s.Devices = append(s.Devices, DeviceSpec{Names: "A{0..999999}"})
+	}
+	if _, err := Resolve(s); err == nil || !strings.Contains(err.Error(), "more than") {
+		t.Fatalf("Resolve of a 3,000,000-name spec: %v", err)
+	}
+	// Group members count too, not only devices and users.
+	s = &Spec{Name: "huge", Domain: "huge.test"}
+	for range 3 {
+		s.Groups = append(s.Groups, GroupSpec{Key: "g", Members: []string{"u{0..999999}"}})
+	}
+	if n := specNames(s); n <= MaxNames {
+		t.Fatalf("specNames counted %d for 3,000,000 group members", n)
 	}
 }

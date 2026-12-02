@@ -9,6 +9,7 @@ import (
 
 	"github.com/danielguillaumont/ex-machina/internal/bluebook"
 	"github.com/danielguillaumont/ex-machina/internal/graphhttp"
+	"github.com/danielguillaumont/ex-machina/internal/store"
 )
 
 func seedFile(f *testing.F, fixture, file string) {
@@ -74,6 +75,26 @@ func FuzzCollectResponse(f *testing.F) {
 	if err != nil {
 		f.Fatal(err)
 	}
+	// The collectors a clean run reports. A fuzzed run must report each of
+	// them exactly once: none may vanish because its response was broken.
+	want := map[string]bool{}
+	{
+		rt, err := graphhttp.NewReplayTransport(entries)
+		if err != nil {
+			f.Fatal(err)
+		}
+		c, err := graphhttp.New(graphhttp.Options{Transport: rt, Sleep: noSleep, MaxRetries: 1})
+		if err != nil {
+			f.Fatal(err)
+		}
+		res, err := Run(context.Background(), Options{Client: c, Sink: discard{}})
+		if err != nil {
+			f.Fatal(err)
+		}
+		for _, r := range res.Runs {
+			want[r.Name] = true
+		}
+	}
 	f.Add(uint16(0), []byte(`{"value":[{"id":null,"displayName":7}]}`))
 	f.Add(uint16(3), []byte(`{"value":[],"@odata.nextLink":"https://graph.microsoft.com/v1.0/users?$skiptoken=x"}`))
 	f.Add(uint16(5), []byte(`{"value":[{"@odata.type":"#microsoft.graph.group"}]}`))
@@ -99,8 +120,26 @@ func FuzzCollectResponse(f *testing.F) {
 		if err != nil {
 			return
 		}
-		if len(res.Runs) == 0 {
-			t.Fatal("a run with no collector results")
+		got := map[string]bool{}
+		for _, r := range res.Runs {
+			if got[r.Name] {
+				t.Fatalf("collector %s reported twice", r.Name)
+			}
+			got[r.Name] = true
+			switch r.Status {
+			case store.CollectorOK, store.CollectorSkipped:
+			case store.CollectorFailed:
+				if r.Error == "" {
+					t.Fatalf("collector %s failed with no error", r.Name)
+				}
+			default:
+				t.Fatalf("collector %s has status %q", r.Name, r.Status)
+			}
+		}
+		for name := range want {
+			if !got[name] {
+				t.Fatalf("collector %s is missing from the run", name)
+			}
 		}
 	})
 }

@@ -10,7 +10,10 @@
 set -euo pipefail
 fuzztime="${1:-15s}"
 for pkg in $(go list ./...); do
-  for target in $(go test -list '^Fuzz' "$pkg" | grep '^Fuzz' || true); do
+  # A plain assignment, so a package that does not build stops the script
+  # (set -e) instead of silently running none of its targets.
+  list=$(go test -list '^Fuzz' "$pkg")
+  for target in $(grep '^Fuzz' <<<"$list" || true); do
     echo "== $pkg $target ($fuzztime)"
     go test "$pkg" -run '^$' -fuzz "^${target}\$" -fuzztime "$fuzztime"
   done

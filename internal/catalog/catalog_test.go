@@ -195,6 +195,7 @@ func TestLoadRejects(t *testing.T) {
 		"grants nothing":   {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, source: x, verified: null}\n"},
 		"unknown key":      {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [wipe], source: x, verified: null, verifed: null}\n"},
 		"bad version":      {perm, "version: 2\npermissions: []\n"},
+		"weight NaN":       {"scoring.yaml", "version: 1\nweights: {blast_share: .nan, personal: 0.5, no_brake: 0.5, standing: 0, app_only: 0, closeness: 0}\n"},
 		"weights sum":      {"scoring.yaml", "version: 1\nweights: {blast_share: 0.5, personal: 0.5, no_brake: 0.5, standing: 0, app_only: 0, closeness: 0}\n"},
 		"bad severity":     {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-001, title: t, severity: apocalyptic}\n"},
 		"unknown role":     {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-005, title: t, severity: high, roles: [00000000-0000-0000-0000-000000000000]}\n"},
