@@ -71,7 +71,7 @@ func runStrykerTest(ctx context.Context, opts *globalOptions, f strykerFlags) er
 	if err := store.CheckPath(f.out); err != nil {
 		return withCode(exitUsage, err)
 	}
-	src, err := openSource(ctx, opts, f.replay)
+	src, err := openSource(ctx, opts, f.replay, "")
 	if err != nil {
 		return err
 	}
