@@ -27,6 +27,10 @@ coverage.*
 /report.md
 /report.sarif
 /exmachina.opengraph.json
+/exmachina.opengraph.az-links.json
+# stryker-test and the Action write these; they describe attack paths.
+exmachina-report.*
+exmachina-diff.*
 
 # Site
 site/node_modules/
