@@ -42,10 +42,32 @@ type Store struct {
 	path string
 }
 
-// CheckPath verifies a snapshot path ends in .exm.db.
+// CheckPath verifies a snapshot path ends in .exm.db and has none of the
+// characters SQLite reads specially in a "file:" URI. With "#" or "?" the
+// rest of the path is cut off, and "%" starts an escape, so the data
+// would go to a different file, without the pragma that keeps it out of
+// side files.
 func CheckPath(path string) error {
 	if !strings.HasSuffix(path, Extension) {
 		return fmt.Errorf("store: snapshot %q must end in %s", path, Extension)
+	}
+	if strings.ContainsAny(path, "#?%") {
+		return fmt.Errorf("store: snapshot path %q contains #, ? or %%, which SQLite would misread; choose another name", path)
+	}
+	return nil
+}
+
+// CheckNew is CheckPath for a snapshot that is about to be created: it also
+// fails if the file exists. Commands call it before they sign in, so a
+// name clash shows up before any work is done.
+func CheckNew(path string) error {
+	if err := CheckPath(path); err != nil {
+		return err
+	}
+	if _, err := os.Lstat(path); err == nil {
+		return fmt.Errorf("store: snapshot %s already exists; snapshots are never overwritten", path)
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("store: %s: %w", path, err)
 	}
 	return nil
 }

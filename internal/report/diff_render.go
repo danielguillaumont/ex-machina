@@ -125,6 +125,7 @@ func changeText(c FindingChange) string {
 
 // DiffTerminal writes d for a terminal, 100 columns wide.
 func DiffTerminal(w io.Writer, d *Diff, color bool) error {
+	d = terminalCopy(d)
 	t := &termWriter{w: w, color: color}
 	t.printf("%s  %s\n", t.paint("EX MACHINA DIFF", ansiBold), "When your defense turns on you.")
 	for _, s := range []struct {

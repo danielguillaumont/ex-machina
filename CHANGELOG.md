@@ -285,6 +285,32 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Stored analysis reuse (independent review, 2026-12-02):
+  - `report`, `diff` and `export` reused the analysis stored in a snapshot without checking it. Editing its findings made `report --fail-on` pass, and data edited after collection went unnoticed. A stored analysis now carries a SHA-256 and is analyzed again if it does not match. The collected data is checked against its seal before any reuse.
+  - Development builds (version `dev`, or `+dirty`) no longer reuse a stored analysis. A build without ldflags reports the module version from the Go build info.
+  - A database error while reading the stored analysis's hash is now reported as itself, not as an edited analysis. A missing hash still counts as edited.
+  - ADR-007 has an amendment, and the threat model gains T10.
+- Output files (independent review, 2026-12-02):
+  - `report`, `diff` and `export` could overwrite a snapshot named in another letter case (`--out SNAP.EXM.DB` on Windows or macOS) or with a trailing dot. They now refuse any snapshot name in any case, and any existing SQLite file under any name.
+  - `export` compares `--out` and `--az-links` as paths, not as strings.
+  - Reports and exports are written 0600, like snapshots, through a temporary file that is renamed into place. A failed render no longer leaves half a file.
+  - `exmachina-report.*` and `exmachina-diff.*` are git-ignored.
+  - A snapshot path containing `#`, `?` or `%` is refused. SQLite reads these specially in its `file:` URI, so the data went to a different file (`a#.exm.db` wrote to `a`).
+  - `collect` and `stryker-test` check that `--out` does not exist, and that `--report-dir` exists, before signing in or creating the recording directory, not after the collection.
+- Tenant names could inject into terminal output, CI logs and Markdown (independent review, 2026-12-02). Anyone who can name a group, user or app controls these strings.
+  - The terminal report and diff, and warnings on stderr, now print newlines as spaces, and control characters (ANSI and OSC escapes) and Unicode bidi controls as U+FFFD. The report's own colors are kept, and the JSON, HTML and SARIF reports keep the data as it is.
+  - Markdown escapes the backslash, so `\<img>` can no longer turn back into live HTML in a job summary.
+  - The GitHub Action stops workflow commands (`::stop-commands::` with a random token) while exmachina runs, so a name such as `::error::…` in the log is not an annotation.
+- Reach: a principal's protection and standing access were taken from one "best" grant (independent review, 2026-12-02). Two consequences:
+  - An app excluded from an MAA policy that also held an Entra role the policy covers was counted as protected, which hid its EXM-R-001. Protection is now the policies that cover every grant on a path.
+  - A principal with a standing role over a few devices and an eligible role over the whole fleet got one "standing" path over the whole fleet. Paths are now split by what the grants need (standing, PIM-activated, eligible), and each path reports only what its grants reach.
+
+  An app permission granted through escalation now keeps the granting app's exclusions. `bluebook-forged-key`'s Autopatch also holds Intune Administrator to keep this covered.
+- Graph client (independent review, 2026-12-02):
+  - Local failures were retried up to 7 times with backoff, resending the request each time: a token error, a response over 64 MiB, a recording that could not be written. Now only network and server failures are retried.
+  - Requests had no timeout, so a stalled connection could hang `collect`. A response must start within 2 minutes, and a request ends after 5 minutes and is then retried.
+  - Follow-up review: a request missing from a replay recording is no longer retried. A response over 64 MiB is no longer written to the recording before the client refuses it. Because token errors are not retried any more, the GitHub OIDC token request (`--auth github-oidc`) now retries a network error, a 429 or a 5xx itself, at most 3 attempts; a 403 still fails at once.
+  - Egress review: `graphhttp.LiveTransport` now returns the read-only guard itself, so even code that uses it directly cannot send a write. Sign-in is pinned to the public cloud, so `AZURE_AUTHORITY_HOST` in the environment can no longer send the certificate or OIDC assertion to another host. The GitHub OIDC token request no longer follows redirects.
 - Release workflow (independent review, 2026-12-02):
   - The gate ran `go test` in the job that holds `id-token: write`, so any test or dependency could mint the signing token. The gate is now its own job with read-only permissions, and the signing job needs it.
   - The release build used `setup-go`'s cache, which other workflows on main write (the site job runs `npm ci`). Both release jobs now build with no cache.

@@ -3,7 +3,11 @@ package auth
 import (
 	"context"
 	"errors"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -73,5 +77,60 @@ func TestNewCredentialOfflineModes(t *testing.T) {
 		if _, err := NewCredential(Config{Mode: m}); err != nil {
 			t.Errorf("%s: %v", m, err)
 		}
+	}
+}
+
+// hostRecorder records where azidentity sends requests, and fails them.
+type hostRecorder struct{ hosts []string }
+
+func (h *hostRecorder) Do(req *http.Request) (*http.Response, error) {
+	h.hosts = append(h.hosts, req.URL.Host)
+	// A 400 is not retried, so the test stays fast.
+	return &http.Response{StatusCode: http.StatusBadRequest, Header: http.Header{}, Request: req,
+		Body: io.NopCloser(strings.NewReader(`{"error":"invalid_request"}`))}, nil
+}
+
+// Egress review: without a pinned cloud, AZURE_AUTHORITY_HOST redirected
+// sign-in, and with it the GitHub OIDC assertion, to any https host.
+func TestSignInIgnoresAuthorityHostFromEnvironment(t *testing.T) {
+	// .invalid never resolves (RFC 2606), so even if this regresses and
+	// azidentity ignores the test transport, nothing leaves the machine.
+	t.Setenv("AZURE_AUTHORITY_HOST", "https://attacker.invalid/")
+	rec := &hostRecorder{}
+	azTransport = rec
+	t.Cleanup(func() { azTransport = nil })
+	cred, err := NewCredential(Config{Mode: ModeGitHubOIDC, TenantID: "00000000-0000-0000-0000-000000000001", ClientID: "00000000-0000-0000-0000-000000000002",
+		Getenv: env(map[string]string{githubTokenURLEnv: "https://token.invalid/x", githubTokenEnv: "t"})})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, _ = cred.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{"https://graph.microsoft.com/.default"}})
+	if len(rec.hosts) == 0 {
+		t.Fatal("no sign-in request was made")
+	}
+	for _, h := range rec.hosts {
+		if h != "login.microsoftonline.com" {
+			t.Errorf("sign-in request to %s", h)
+		}
+	}
+}
+
+func TestGitHubOIDCDoesNotFollowRedirects(t *testing.T) {
+	var calls atomic.Int32
+	srv := fakeGitHub(t, &calls)
+	redir := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, srv.URL+"/token?api-version=2.0", http.StatusFound)
+	}))
+	defer redir.Close()
+	gh, err := newGitHubOIDC(env(map[string]string{githubTokenURLEnv: redir.URL, githubTokenEnv: "request-token"}), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	gh.client.Transport = redir.Client().Transport // trust the test certificate, keep our redirect policy
+	if _, err := gh.assertion(context.Background()); err == nil {
+		t.Error("a redirected token request succeeded")
+	}
+	if calls.Load() != 0 {
+		t.Errorf("the redirect was followed (%d requests to its target)", calls.Load())
 	}
 }
