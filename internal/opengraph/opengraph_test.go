@@ -195,10 +195,10 @@ func TestNewUserPlaceholder(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := map[string]bool{
-		"EXM_CanBecome EXM.MAKER EXM.NEWUSER.MAKER":    false,
-		"EXM_MemberOf EXM.NEWUSER.MAKER EXM.WIPERS":    false,
-		"EXM_CanAddMember EXM.MAKER EXM.WIPERS":        false,
-		"EXM_Contains EXM.TENANT.T1 EXM.NEWUSER.MAKER": false,
+		"EXM_CanBecome EXM.MAKER EXM.T1.NEWUSER.MAKER":    false,
+		"EXM_MemberOf EXM.T1.NEWUSER.MAKER EXM.WIPERS":    false,
+		"EXM_CanAddMember EXM.MAKER EXM.WIPERS":           false,
+		"EXM_Contains EXM.TENANT.T1 EXM.T1.NEWUSER.MAKER": false,
 	}
 	wipe := false
 	for _, e := range res.Graph.Graph.Edges {
@@ -227,5 +227,39 @@ func TestMergeProps(t *testing.T) {
 	want := map[string]any{"via": []string{"a", "b"}, "maaprotected": false, "standing": true, "devices": 5}
 	if !reflect.DeepEqual(p, want) {
 		t.Errorf("got %v, want %v", p, want)
+	}
+}
+
+// TestNoIDsSharedAcrossTenants: several tenants can live in one
+// BloodHound, so no node ID may repeat across the BlueBook tenants. Role
+// definition IDs and scope tag "0" are the same in every tenant, so they
+// are scoped by tenant (found in the V-027 lab).
+func TestNoIDsSharedAcrossTenants(t *testing.T) {
+	dirs, err := bluebook.Dirs(fixturesRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	owner := map[string]string{}
+	for _, dir := range dirs {
+		for _, n := range exportFixture(t, dir).Graph.Graph.Nodes {
+			if prev, ok := owner[n.ID]; ok {
+				t.Errorf("%s is in both %s and %s", n.ID, prev, filepath.Base(dir))
+			}
+			owner[n.ID] = filepath.Base(dir)
+		}
+	}
+}
+
+func TestID(t *testing.T) {
+	for _, tt := range []struct{ tenant, model, want string }{
+		{"t1", "4c1d9c0e-0000-4000-8000-00000000a2ed", "EXM.4C1D9C0E-0000-4000-8000-00000000A2ED"},
+		{"t1", "tenant.t1", "EXM.TENANT.T1"},
+		{"t1", "entrarole.62e90394-69f5-4237-9190-012177145e10", "EXM.T1.ENTRAROLE.62E90394-69F5-4237-9190-012177145E10"},
+		{"t1", "scopetag.0", "EXM.T1.SCOPETAG.0"},
+		{"", "scopetag.0", "EXM.NOTENANT.SCOPETAG.0"},
+	} {
+		if got := ID(tt.tenant, tt.model); got != tt.want {
+			t.Errorf("ID(%q, %q) = %s, want %s", tt.tenant, tt.model, got, tt.want)
+		}
 	}
 }

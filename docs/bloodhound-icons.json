@@ -1,0 +1,19 @@
+{
+  "custom_types": {
+    "EXM_User": { "icon": { "type": "font-awesome", "name": "user", "color": "#17BEBB" } },
+    "EXM_Group": { "icon": { "type": "font-awesome", "name": "users", "color": "#DBE617" } },
+    "EXM_ApproverGroup": { "icon": { "type": "font-awesome", "name": "user-check", "color": "#F4A259" } },
+    "EXM_ServicePrincipal": { "icon": { "type": "font-awesome", "name": "gears", "color": "#C1D6FE" } },
+    "EXM_ManagedIdentity": { "icon": { "type": "font-awesome", "name": "id-card", "color": "#C1D6FE" } },
+    "EXM_AgentIdentity": { "icon": { "type": "font-awesome", "name": "robot", "color": "#C1D6FE" } },
+    "EXM_Application": { "icon": { "type": "font-awesome", "name": "cube", "color": "#B8B8FF" } },
+    "EXM_EntraRole": { "icon": { "type": "font-awesome", "name": "user-shield", "color": "#FFB3C6" } },
+    "EXM_IntuneRole": { "icon": { "type": "font-awesome", "name": "user-gear", "color": "#FFB3C6" } },
+    "EXM_ScopeTag": { "icon": { "type": "font-awesome", "name": "tag", "color": "#E0E0E0" } },
+    "EXM_MAAPolicy": { "icon": { "type": "font-awesome", "name": "key", "color": "#F4A259" } },
+    "EXM_DeviceSet": { "icon": { "type": "font-awesome", "name": "laptop", "color": "#F25F5C" } },
+    "EXM_NewUser": { "icon": { "type": "font-awesome", "name": "user-plus", "color": "#E0E0E0" } },
+    "EXM_SelfGrant": { "icon": { "type": "font-awesome", "name": "arrow-up", "color": "#E0E0E0" } },
+    "EXM_Tenant": { "icon": { "type": "font-awesome", "name": "building", "color": "#E0E0E0" } }
+  }
+}

@@ -582,7 +582,7 @@ DOC: https://bloodhound.specterops.io/opengraph/custom-icons (also at /opengraph
     - "First payload (isolated subgraph): Upload only your OpenGraph nodes and edges and set `source_kind` in `metadata`. Ensure that every node has at least one edge within this payload (for example, connect nodes to each other or to a root node and add a containment edge, such as `(:OGRoot)-[:OGContains]->(:YourNode)`). Do not link to AD/AZ objects in this payload."
     - "Second payload (linking AD/AZ nodes): Link the isolated subgraph's nodes to the AD/AZ nodes that connect your subgraph to existing AD/AZ entities." "Do **not** define `source_kind` in the second payload."
   - ⇒ Exporter design: emit `exm-graph.json` (with `source_kind`) and `exm-links-az.json` (no `metadata`). Optionally zip both.
-- **Missing targets:** if an id-matched edge references a node that does not exist (for example, AzureHound data not ingested yet), CODE suggests the relationship upsert creates a stub node with only `objectid`, `lastseen` and the merged kinds. UNVERIFIED; test in a lab. Recommendation: tell users to upload AzureHound data first.
+- **Missing targets:** if an id-matched edge references a node that does not exist (for example, AzureHound data not ingested yet), CODE suggests the relationship upsert creates a stub node with only `objectid`, `lastseen` and the merged kinds. LAB (V-027, BloodHound CE v9.10.1, 2026-12-01): confirmed. Each missing target becomes a stub with no kinds and no source kind. A later AzureHound upload merges into the stub by object ID. Deleting the `ExMachina` source leaves stubs; "Sourceless data" (`deleteSourceKinds: [0]`) removes them. Recommendation stands: upload AzureHound data first.
 
 ### 6.5 Cypher examples (DOC)
 

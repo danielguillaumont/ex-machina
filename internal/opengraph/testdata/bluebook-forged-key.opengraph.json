@@ -105,6 +105,169 @@
         }
       },
       {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71",
+        "kinds": [
+          "EXM_DeviceSet"
+        ],
+        "properties": {
+          "alldevices": true,
+          "devices": 100,
+          "displayname": "All 100 devices",
+          "name": "ALL 100 DEVICES",
+          "personal": 10
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2A733D7838D5DCA5",
+        "kinds": [
+          "EXM_DeviceSet"
+        ],
+        "properties": {
+          "alldevices": false,
+          "devices": 40,
+          "displayname": "40 devices",
+          "name": "40 DEVICES",
+          "personal": 0
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.62E90394-69F5-4237-9190-012177145E10",
+        "kinds": [
+          "EXM_EntraRole"
+        ],
+        "properties": {
+          "builtin": true,
+          "displayname": "Global Administrator",
+          "name": "GLOBAL ADMINISTRATOR",
+          "templateid": "62e90394-69f5-4237-9190-012177145e10"
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.729827E3-9C14-49F7-BB1B-9608F156BBB8",
+        "kinds": [
+          "EXM_EntraRole"
+        ],
+        "properties": {
+          "builtin": true,
+          "displayname": "Helpdesk Administrator",
+          "name": "HELPDESK ADMINISTRATOR",
+          "templateid": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.C4E39BD9-1100-46D3-8C65-FB160DA0071F",
+        "kinds": [
+          "EXM_EntraRole"
+        ],
+        "properties": {
+          "builtin": true,
+          "displayname": "Authentication Administrator",
+          "name": "AUTHENTICATION ADMINISTRATOR",
+          "templateid": "c4e39bd9-1100-46d3-8c65-fb160da0071f"
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.FDD7A751-B60B-444A-984C-02652FE8FA1C",
+        "kinds": [
+          "EXM_EntraRole"
+        ],
+        "properties": {
+          "builtin": true,
+          "displayname": "Groups Administrator",
+          "name": "GROUPS ADMINISTRATOR",
+          "templateid": "fdd7a751-b60b-444a-984c-02652fe8fa1c"
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.FE930BE7-5E62-47DB-91AF-98C3A49A38B1",
+        "kinds": [
+          "EXM_EntraRole"
+        ],
+        "properties": {
+          "builtin": true,
+          "displayname": "User Administrator",
+          "name": "USER ADMINISTRATOR",
+          "templateid": "fe930be7-5e62-47db-91af-98c3a49a38b1"
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36",
+        "kinds": [
+          "EXM_SelfGrant"
+        ],
+        "properties": {
+          "displayname": "Entra role assigned to itself by nathan@forged.bluebook.test",
+          "name": "ENTRA ROLE ASSIGNED TO ITSELF BY NATHAN@FORGED.BLUEBOOK.TEST",
+          "placeholder": true
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.INTUNEROLE.7A4AF47A-8538-54B2-8DEE-62942EBAFEDC",
+        "kinds": [
+          "EXM_IntuneRole"
+        ],
+        "properties": {
+          "builtin": false,
+          "displayname": "BlueBook Remote Wipe",
+          "name": "BLUEBOOK REMOTE WIPE"
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.INTUNEROLE.A3BA02D2-DF60-5005-840C-F5DFECAFD078",
+        "kinds": [
+          "EXM_IntuneRole"
+        ],
+        "properties": {
+          "builtin": false,
+          "displayname": "BlueBook MAA Approver",
+          "name": "BLUEBOOK MAA APPROVER"
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.0A2619A8-0901-59EC-8DE7-E2C04D20C8B3",
+        "kinds": [
+          "EXM_MAAPolicy"
+        ],
+        "properties": {
+          "displayname": "Wipe needs approval",
+          "name": "WIPE NEEDS APPROVAL",
+          "policytype": "deviceWipe"
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.1EE8042D-8425-58E6-95CD-E8E2F1F5C7D3",
+        "kinds": [
+          "EXM_MAAPolicy"
+        ],
+        "properties": {
+          "displayname": "Scripts need approval",
+          "name": "SCRIPTS NEED APPROVAL",
+          "policytype": "script"
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.836D9429-BC9E-5033-89D9-B74127DFC8EE",
+        "kinds": [
+          "EXM_MAAPolicy"
+        ],
+        "properties": {
+          "displayname": "Apps need approval",
+          "name": "APPS NEED APPROVAL",
+          "policytype": "app"
+        }
+      },
+      {
+        "id": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.SCOPETAG.0",
+        "kinds": [
+          "EXM_ScopeTag"
+        ],
+        "properties": {
+          "builtin": true,
+          "displayname": "Default",
+          "name": "DEFAULT"
+        }
+      },
+      {
         "id": "EXM.87C6B46B-7E07-544D-AD29-ADA1B47E962F",
         "kinds": [
           "EXM_User"
@@ -232,32 +395,6 @@
         }
       },
       {
-        "id": "EXM.DEVICESET.2813BBFFA77D8B71",
-        "kinds": [
-          "EXM_DeviceSet"
-        ],
-        "properties": {
-          "alldevices": true,
-          "devices": 100,
-          "displayname": "All 100 devices",
-          "name": "ALL 100 DEVICES",
-          "personal": 10
-        }
-      },
-      {
-        "id": "EXM.DEVICESET.2A733D7838D5DCA5",
-        "kinds": [
-          "EXM_DeviceSet"
-        ],
-        "properties": {
-          "alldevices": false,
-          "devices": 40,
-          "displayname": "40 devices",
-          "name": "40 DEVICES",
-          "personal": 0
-        }
-      },
-      {
         "id": "EXM.E2FF5C50-0FF8-564A-A5C5-17B42DA4C752",
         "kinds": [
           "EXM_ServicePrincipal"
@@ -349,66 +486,6 @@
         }
       },
       {
-        "id": "EXM.ENTRAROLE.62E90394-69F5-4237-9190-012177145E10",
-        "kinds": [
-          "EXM_EntraRole"
-        ],
-        "properties": {
-          "builtin": true,
-          "displayname": "Global Administrator",
-          "name": "GLOBAL ADMINISTRATOR",
-          "templateid": "62e90394-69f5-4237-9190-012177145e10"
-        }
-      },
-      {
-        "id": "EXM.ENTRAROLE.729827E3-9C14-49F7-BB1B-9608F156BBB8",
-        "kinds": [
-          "EXM_EntraRole"
-        ],
-        "properties": {
-          "builtin": true,
-          "displayname": "Helpdesk Administrator",
-          "name": "HELPDESK ADMINISTRATOR",
-          "templateid": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
-        }
-      },
-      {
-        "id": "EXM.ENTRAROLE.C4E39BD9-1100-46D3-8C65-FB160DA0071F",
-        "kinds": [
-          "EXM_EntraRole"
-        ],
-        "properties": {
-          "builtin": true,
-          "displayname": "Authentication Administrator",
-          "name": "AUTHENTICATION ADMINISTRATOR",
-          "templateid": "c4e39bd9-1100-46d3-8c65-fb160da0071f"
-        }
-      },
-      {
-        "id": "EXM.ENTRAROLE.FDD7A751-B60B-444A-984C-02652FE8FA1C",
-        "kinds": [
-          "EXM_EntraRole"
-        ],
-        "properties": {
-          "builtin": true,
-          "displayname": "Groups Administrator",
-          "name": "GROUPS ADMINISTRATOR",
-          "templateid": "fdd7a751-b60b-444a-984c-02652fe8fa1c"
-        }
-      },
-      {
-        "id": "EXM.ENTRAROLE.FE930BE7-5E62-47DB-91AF-98C3A49A38B1",
-        "kinds": [
-          "EXM_EntraRole"
-        ],
-        "properties": {
-          "builtin": true,
-          "displayname": "User Administrator",
-          "name": "USER ADMINISTRATOR",
-          "templateid": "fe930be7-5e62-47db-91af-98c3a49a38b1"
-        }
-      },
-      {
         "id": "EXM.FB873824-73D7-5EA7-BF2A-E0E50CB8EFD3",
         "kinds": [
           "EXM_Application"
@@ -430,83 +507,6 @@
           "displayname": "exmachina-reader",
           "entraid": "FBD872D6-57A1-5C7D-81AC-555B854B6FE1",
           "name": "EXMACHINA-READER"
-        }
-      },
-      {
-        "id": "EXM.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36",
-        "kinds": [
-          "EXM_SelfGrant"
-        ],
-        "properties": {
-          "displayname": "Entra role assigned to itself by nathan@forged.bluebook.test",
-          "name": "ENTRA ROLE ASSIGNED TO ITSELF BY NATHAN@FORGED.BLUEBOOK.TEST",
-          "placeholder": true
-        }
-      },
-      {
-        "id": "EXM.INTUNEROLE.7A4AF47A-8538-54B2-8DEE-62942EBAFEDC",
-        "kinds": [
-          "EXM_IntuneRole"
-        ],
-        "properties": {
-          "builtin": false,
-          "displayname": "BlueBook Remote Wipe",
-          "name": "BLUEBOOK REMOTE WIPE"
-        }
-      },
-      {
-        "id": "EXM.INTUNEROLE.A3BA02D2-DF60-5005-840C-F5DFECAFD078",
-        "kinds": [
-          "EXM_IntuneRole"
-        ],
-        "properties": {
-          "builtin": false,
-          "displayname": "BlueBook MAA Approver",
-          "name": "BLUEBOOK MAA APPROVER"
-        }
-      },
-      {
-        "id": "EXM.MAA.0A2619A8-0901-59EC-8DE7-E2C04D20C8B3",
-        "kinds": [
-          "EXM_MAAPolicy"
-        ],
-        "properties": {
-          "displayname": "Wipe needs approval",
-          "name": "WIPE NEEDS APPROVAL",
-          "policytype": "deviceWipe"
-        }
-      },
-      {
-        "id": "EXM.MAA.1EE8042D-8425-58E6-95CD-E8E2F1F5C7D3",
-        "kinds": [
-          "EXM_MAAPolicy"
-        ],
-        "properties": {
-          "displayname": "Scripts need approval",
-          "name": "SCRIPTS NEED APPROVAL",
-          "policytype": "script"
-        }
-      },
-      {
-        "id": "EXM.MAA.836D9429-BC9E-5033-89D9-B74127DFC8EE",
-        "kinds": [
-          "EXM_MAAPolicy"
-        ],
-        "properties": {
-          "displayname": "Apps need approval",
-          "name": "APPS NEED APPROVAL",
-          "policytype": "app"
-        }
-      },
-      {
-        "id": "EXM.SCOPETAG.0",
-        "kinds": [
-          "EXM_ScopeTag"
-        ],
-        "properties": {
-          "builtin": true,
-          "displayname": "Default",
-          "name": "DEFAULT"
         }
       },
       {
@@ -657,7 +657,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.MAA.0A2619A8-0901-59EC-8DE7-E2C04D20C8B3"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.0A2619A8-0901-59EC-8DE7-E2C04D20C8B3"
         },
         "properties": {
           "enabled": true,
@@ -674,7 +674,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.MAA.1EE8042D-8425-58E6-95CD-E8E2F1F5C7D3"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.1EE8042D-8425-58E6-95CD-E8E2F1F5C7D3"
         },
         "properties": {
           "enabled": true,
@@ -691,7 +691,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.MAA.836D9429-BC9E-5033-89D9-B74127DFC8EE"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.836D9429-BC9E-5033-89D9-B74127DFC8EE"
         },
         "properties": {
           "enabled": true,
@@ -708,7 +708,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.MAA.836D9429-BC9E-5033-89D9-B74127DFC8EE"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.836D9429-BC9E-5033-89D9-B74127DFC8EE"
         },
         "properties": {
           "enabled": false,
@@ -725,7 +725,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.MAA.0A2619A8-0901-59EC-8DE7-E2C04D20C8B3"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.0A2619A8-0901-59EC-8DE7-E2C04D20C8B3"
         },
         "properties": {
           "enabled": true,
@@ -742,7 +742,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.MAA.1EE8042D-8425-58E6-95CD-E8E2F1F5C7D3"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.1EE8042D-8425-58E6-95CD-E8E2F1F5C7D3"
         },
         "properties": {
           "enabled": true,
@@ -787,23 +787,18 @@
         "kind": "EXM_CanChangeRBAC",
         "start": {
           "match_by": "id",
-          "value": "EXM.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "devices": 100,
           "maaprotected": false,
-          "origins": [
-            "entra_role"
-          ],
           "personal": 10,
-          "pimrequired": false,
-          "standing": true,
           "via": [
-            "Global Administrator"
+            "grant_entra_role (Global Administrator)"
           ]
         }
       },
@@ -811,30 +806,11 @@
         "kind": "EXM_CanChangeRBAC",
         "start": {
           "match_by": "id",
-          "value": "EXM.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
-        },
-        "properties": {
-          "devices": 100,
-          "maaprotected": false,
-          "personal": 10,
-          "via": [
-            "grant_entra_role (Global Administrator)"
-          ]
-        }
-      },
-      {
-        "kind": "EXM_CanDelete",
-        "start": {
-          "match_by": "id",
           "value": "EXM.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "devices": 100,
@@ -854,11 +830,11 @@
         "kind": "EXM_CanDelete",
         "start": {
           "match_by": "id",
-          "value": "EXM.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "devices": 100,
@@ -870,21 +846,18 @@
         }
       },
       {
-        "kind": "EXM_CanDeployApp",
+        "kind": "EXM_CanDelete",
         "start": {
           "match_by": "id",
           "value": "EXM.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "devices": 100,
-          "maapolicies": [
-            "Apps need approval"
-          ],
-          "maaprotected": true,
+          "maaprotected": false,
           "origins": [
             "entra_role"
           ],
@@ -900,11 +873,11 @@
         "kind": "EXM_CanDeployApp",
         "start": {
           "match_by": "id",
-          "value": "EXM.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "devices": 100,
@@ -915,6 +888,33 @@
           "personal": 10,
           "via": [
             "grant_entra_role (Global Administrator)"
+          ]
+        }
+      },
+      {
+        "kind": "EXM_CanDeployApp",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
+        },
+        "properties": {
+          "devices": 100,
+          "maapolicies": [
+            "Apps need approval"
+          ],
+          "maaprotected": true,
+          "origins": [
+            "entra_role"
+          ],
+          "personal": 10,
+          "pimrequired": false,
+          "standing": true,
+          "via": [
+            "Global Administrator"
           ]
         }
       },
@@ -926,7 +926,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
         },
         "properties": {
           "via": [
@@ -1068,7 +1068,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2A733D7838D5DCA5"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2A733D7838D5DCA5"
         },
         "properties": {
           "devices": 40,
@@ -1092,7 +1092,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "devices": 100,
@@ -1116,7 +1116,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "devices": 100,
@@ -1140,7 +1140,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "channels": [
@@ -1163,11 +1163,38 @@
         "kind": "EXM_CanRunScript",
         "start": {
           "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
+        },
+        "properties": {
+          "channels": [
+            "run_platform_script",
+            "run_remediation",
+            "run_shell_script"
+          ],
+          "devices": 100,
+          "maapolicies": [
+            "Scripts need approval"
+          ],
+          "maaprotected": false,
+          "personal": 10,
+          "via": [
+            "grant_entra_role (Global Administrator)"
+          ]
+        }
+      },
+      {
+        "kind": "EXM_CanRunScript",
+        "start": {
+          "match_by": "id",
           "value": "EXM.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "channels": [
@@ -1192,33 +1219,6 @@
         }
       },
       {
-        "kind": "EXM_CanRunScript",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
-        },
-        "properties": {
-          "channels": [
-            "run_platform_script",
-            "run_remediation",
-            "run_shell_script"
-          ],
-          "devices": 100,
-          "maapolicies": [
-            "Scripts need approval"
-          ],
-          "maaprotected": false,
-          "personal": 10,
-          "via": [
-            "grant_entra_role (Global Administrator)"
-          ]
-        }
-      },
-      {
         "kind": "EXM_CanWipe",
         "start": {
           "match_by": "id",
@@ -1226,7 +1226,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2A733D7838D5DCA5"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2A733D7838D5DCA5"
         },
         "properties": {
           "devices": 40,
@@ -1253,7 +1253,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "devices": 100,
@@ -1277,7 +1277,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
         },
         "properties": {
           "devices": 100,
@@ -1365,6 +1365,174 @@
         "end": {
           "match_by": "id",
           "value": "EXM.633FA82F-35F7-5E79-8926-9CF2C0F21678"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2813BBFFA77D8B71"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.DEVICESET.2A733D7838D5DCA5"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.62E90394-69F5-4237-9190-012177145E10"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.729827E3-9C14-49F7-BB1B-9608F156BBB8"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.C4E39BD9-1100-46D3-8C65-FB160DA0071F"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.FDD7A751-B60B-444A-984C-02652FE8FA1C"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.FE930BE7-5E62-47DB-91AF-98C3A49A38B1"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.INTUNEROLE.7A4AF47A-8538-54B2-8DEE-62942EBAFEDC"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.INTUNEROLE.A3BA02D2-DF60-5005-840C-F5DFECAFD078"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.0A2619A8-0901-59EC-8DE7-E2C04D20C8B3"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.1EE8042D-8425-58E6-95CD-E8E2F1F5C7D3"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.MAA.836D9429-BC9E-5033-89D9-B74127DFC8EE"
+        },
+        "properties": {}
+      },
+      {
+        "kind": "EXM_Contains",
+        "start": {
+          "match_by": "id",
+          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
+        },
+        "end": {
+          "match_by": "id",
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.SCOPETAG.0"
         },
         "properties": {}
       },
@@ -1472,30 +1640,6 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.DEVICESET.2813BBFFA77D8B71"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.DEVICESET.2A733D7838D5DCA5"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
           "value": "EXM.E2FF5C50-0FF8-564A-A5C5-17B42DA4C752"
         },
         "properties": {}
@@ -1556,66 +1700,6 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.ENTRAROLE.62E90394-69F5-4237-9190-012177145E10"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.ENTRAROLE.729827E3-9C14-49F7-BB1B-9608F156BBB8"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.ENTRAROLE.C4E39BD9-1100-46D3-8C65-FB160DA0071F"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.ENTRAROLE.FDD7A751-B60B-444A-984C-02652FE8FA1C"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.ENTRAROLE.FE930BE7-5E62-47DB-91AF-98C3A49A38B1"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
           "value": "EXM.FB873824-73D7-5EA7-BF2A-E0E50CB8EFD3"
         },
         "properties": {}
@@ -1633,90 +1717,6 @@
         "properties": {}
       },
       {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.GRANT.ENTRA-ROLE.E812FCCF-59D0-53F6-9CBB-6D6506247E36"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.INTUNEROLE.7A4AF47A-8538-54B2-8DEE-62942EBAFEDC"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.INTUNEROLE.A3BA02D2-DF60-5005-840C-F5DFECAFD078"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.MAA.0A2619A8-0901-59EC-8DE7-E2C04D20C8B3"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.MAA.1EE8042D-8425-58E6-95CD-E8E2F1F5C7D3"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.MAA.836D9429-BC9E-5033-89D9-B74127DFC8EE"
-        },
-        "properties": {}
-      },
-      {
-        "kind": "EXM_Contains",
-        "start": {
-          "match_by": "id",
-          "value": "EXM.TENANT.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2"
-        },
-        "end": {
-          "match_by": "id",
-          "value": "EXM.SCOPETAG.0"
-        },
-        "properties": {}
-      },
-      {
         "kind": "EXM_EligibleForEntraRole",
         "start": {
           "match_by": "id",
@@ -1724,7 +1724,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.ENTRAROLE.FE930BE7-5E62-47DB-91AF-98C3A49A38B1"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.FE930BE7-5E62-47DB-91AF-98C3A49A38B1"
         },
         "properties": {
           "assignmentids": [
@@ -1810,7 +1810,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.ENTRAROLE.C4E39BD9-1100-46D3-8C65-FB160DA0071F"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.C4E39BD9-1100-46D3-8C65-FB160DA0071F"
         },
         "properties": {
           "assignmentids": [
@@ -1832,7 +1832,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.ENTRAROLE.FDD7A751-B60B-444A-984C-02652FE8FA1C"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.FDD7A751-B60B-444A-984C-02652FE8FA1C"
         },
         "properties": {
           "assignmentids": [
@@ -1854,7 +1854,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.ENTRAROLE.729827E3-9C14-49F7-BB1B-9608F156BBB8"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.729827E3-9C14-49F7-BB1B-9608F156BBB8"
         },
         "properties": {
           "assignmentids": [
@@ -1876,7 +1876,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.ENTRAROLE.FE930BE7-5E62-47DB-91AF-98C3A49A38B1"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.FE930BE7-5E62-47DB-91AF-98C3A49A38B1"
         },
         "properties": {
           "assignmentids": [
@@ -1898,7 +1898,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.ENTRAROLE.62E90394-69F5-4237-9190-012177145E10"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.ENTRAROLE.62E90394-69F5-4237-9190-012177145E10"
         },
         "properties": {
           "assignmentids": [
@@ -1920,7 +1920,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.INTUNEROLE.7A4AF47A-8538-54B2-8DEE-62942EBAFEDC"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.INTUNEROLE.7A4AF47A-8538-54B2-8DEE-62942EBAFEDC"
         },
         "properties": {
           "assignmentids": [
@@ -1942,7 +1942,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.INTUNEROLE.A3BA02D2-DF60-5005-840C-F5DFECAFD078"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.INTUNEROLE.A3BA02D2-DF60-5005-840C-F5DFECAFD078"
         },
         "properties": {
           "assignmentids": [
@@ -1961,7 +1961,7 @@
         },
         "end": {
           "match_by": "id",
-          "value": "EXM.INTUNEROLE.A3BA02D2-DF60-5005-840C-F5DFECAFD078"
+          "value": "EXM.7628079B-5FDA-5E29-B9F6-F2B4188D2BA2.INTUNEROLE.A3BA02D2-DF60-5005-840C-F5DFECAFD078"
         },
         "properties": {
           "assignmentids": [
