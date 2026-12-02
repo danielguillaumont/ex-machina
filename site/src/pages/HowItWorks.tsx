@@ -82,7 +82,7 @@ export function HowItWorks() {
           <p>
             Collectors read users, groups and membership, Entra roles and PIM, apps and their Graph
             permissions, Intune roles and scope tags, managed devices, MAA access policies and
-            authentication methods. They run in a bounded worker pool and respect Graph's{" "}
+            authentication methods. They run one after another, batch their reads through a small worker pool, and respect Graph's{" "}
             <code>Retry-After</code>. A collector that fails is recorded, and the report says the
             collection is partial.
           </p>
@@ -101,8 +101,9 @@ export function HowItWorks() {
             <strong>Reach</strong> turns roles and permissions into capabilities (wipe, retire, delete,
             run scripts, deploy apps), counts the devices each identity reaches through scope groups and
             scope tags, and follows escalation paths such as joining a group or adding a secret to an
-            app. <strong>Four Eyes</strong> checks which actions MAA covers, then every way the second key
-            can be forged: adding approvers, creating one, resetting one, or using an excluded app.
+            app. <strong>Four Eyes</strong> checks which actions MAA covers, then the ways it models for the
+            second key to be forged: adding approvers, creating one, resetting one, or using an excluded
+            app (from an exclusions file you supply, because Graph does not expose them).
           </p>
           <p>
             Which permission grants which capability is data, not code: YAML catalogs with a source for
@@ -114,7 +115,7 @@ export function HowItWorks() {
           <p>
             <code>exmachina report</code> writes the terminal view, a self-contained HTML page, JSON (a
             versioned schema), Markdown and SARIF for GitHub code scanning.{" "}
-            <code>exmachina export opengraph</code> loads the graph into BloodHound CE, and{" "}
+            <code>exmachina export opengraph</code> writes the graph as OpenGraph JSON to upload to BloodHound CE, and{" "}
             <code>exmachina diff</code> shows what moved between two snapshots. Every finding has a stable
             ID and a page (<a href="#/docs/findings">Findings</a>).
           </p>

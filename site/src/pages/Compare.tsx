@@ -39,8 +39,8 @@ export function Compare() {
       <h2>Use them together</h2>
       <p>
         To see device reach next to the rest of your Entra attack paths,{" "}
-        <code>exmachina export opengraph</code> loads Ex Machina's nodes and edges into BloodHound CE
-        v8.0.0 or later (<a href="#/docs/bloodhound">BloodHound guide</a>). Ex Machina does not replace
+        <code>exmachina export opengraph</code> writes Ex Machina's nodes and edges as OpenGraph JSON
+        that you upload to BloodHound CE v8.0.0 or later (<a href="#/docs/bloodhound">BloodHound guide</a>). Ex Machina does not replace
         Multi Admin Approval. It checks whether the approval still holds when an identity can supply the
         second approval itself.
       </p>

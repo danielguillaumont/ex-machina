@@ -76,7 +76,7 @@ export const rows: Row[] = [
   {
     question: "Can the second key be forged?",
     cells: [
-      "Yes: group adders, new approver accounts, credential resets, excluded apps, PIM-eligible roles",
+      "Yes: group adders, new approver accounts, credential resets, excluded apps (from an exclusions file you supply: Graph does not expose MAA exclusions), PIM-eligible roles",
       "No",
       "No",
       "Not modelled",
@@ -85,7 +85,7 @@ export const rows: Row[] = [
   },
   {
     question: "Licence",
-    cells: ["MIT", "MIT", "MIT", "Open source (AzureHound: GPL-3.0)", "Built into Intune; participating admins need an Intune licence by default"],
+    cells: ["MIT", "MIT", "MIT", "BloodHound CE: Apache-2.0; AzureHound: GPL-3.0", "Built into Intune; participating admins need an Intune licence by default"],
   },
 ];
 
@@ -97,10 +97,12 @@ export interface Source {
 
 export const sources: Source[] = [
   { label: "Maester repository", url: "https://github.com/maester365/maester", note: "v3.0.0, 2026-11-30; tests in tests/maester/intune" },
+  { label: "Maester MT.1103", url: "https://github.com/maester365/maester/blob/main/tests/maester/intune/Test.MT.1103.md", note: "Intune RBAC groups are protected" },
   { label: "Maester MT.1096", url: "https://maester.dev/docs/tests/MT.1096", note: "Intune Multi Admin Approval policy configured" },
   { label: "IntuneAccess README", url: "https://github.com/ControlAltDeleteTechBits/intune-access", note: "v5.0.0, 2026-10-04" },
   { label: "AzureHound data permissions", url: "https://bloodhound.specterops.io/collect-data/azurehound-data-permissions", note: "no Intune or deviceManagement data" },
   { label: "BloodHound edge AZExecuteCommand", url: "https://bloodhound.specterops.io/resources/edges/az-execute-command", note: "Intune Administrator runs scripts on Windows devices" },
   { label: "BloodHound v8.0.0 release notes", url: "https://bloodhound.specterops.io/resources/release-notes/v8-0-0", note: "OpenGraph, 2025-07-29" },
+  { label: "Licences", url: "https://github.com/maester365/maester/blob/main/LICENSE", note: "Maester MIT; IntuneAccess MIT (intune-access/LICENSE); BloodHound CE Apache-2.0 (BloodHound/LICENSE); AzureHound GPL-3.0 (AzureHound/LICENSE.md)" },
   { label: "Microsoft Learn: Multi Admin Approval", url: "https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval", note: "updated 2026-11-16" },
 ];
