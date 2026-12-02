@@ -31,6 +31,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Hedwig replay scenarios and CLI (Session 2, offline; proposed). Three scenarios: a wipe that fires, a quiet run and a silent watcher. Each has its expected alerts. The recorded Graph bodies go through the live parser. New commands: `exmachina hedwig verify` (a CI step) and `hedwig run`. Docs: `docs/hedwig.md`.
 - Hedwig agent parser (Session 2, offline; proposed). It parses Windows event XML exports strictly: no DTD, at most 64 KiB per event. `catalogs/hedwig/events.yaml` maps events to EXM-H-004. The only documented wipe event today is the failure event 400 for `./Vendor/MSFT/RemoteWipe/doWipe`. Fuzz tests cover the event and device parsers. Sources are in `docs/research/hedwig-sources.md`.
 - Hedwig cloud watcher, read-only (Session 2, offline; proposed). `internal/hedwig` reads canary devices with the read-only Graph client (`GET /v1.0/deviceManagement/managedDevices/{id}`) and replays the polls. It raises:
   - EXM-H-001 for any new remote action on a canary. The values of `actionName` are not documented, so every action alerts and quotes the name;
