@@ -13,6 +13,11 @@
 #         wipe (covered) and retire (not covered), 40 devices, 0 personal.
 # Autopatch  PrivilegedOperations.All = wipe and retire on all 100 devices.
 #         Excluded from the wipe policy, so neither is covered for it.
+#         It also holds Intune Administrator (standing), which the wipe
+#         policy covers. It calls with the excluded app permission, so its
+#         wipe stays unprotected. The role adds delete on all 100 devices
+#         (not covered), EXM-R-005, and adding members to MAA-Approvers
+#         (EXM-F-010).
 # No escalation finding: the only groups that hold a capability (Ops-Wipe)
 #         are role-assignable, so gina, hal, uma and Group Sync cannot join
 #         them, and nobody else holds a hop power.
@@ -59,6 +64,7 @@ must_find:
   # EXM-R-001: destructive reach >= 10% of the fleet with no MAA policy.
   - { id: EXM-R-001, principal: nathan@forged.bluebook.test, capability: retire, devices: 100, personal: 10 }
   - { id: EXM-R-001, principal: nathan@forged.bluebook.test, capability: delete, devices: 100, personal: 10 }
+  - { id: EXM-R-001, principal: BlueBook Autopatch, capability: delete, devices: 100, personal: 10 }
   - { id: EXM-R-001, principal: hal@forged.bluebook.test, capability: retire, devices: 40, personal: 0 }
   # The exclusion removes the wipe policy for Autopatch's app-only calls.
   - { id: EXM-R-001, principal: BlueBook Autopatch, capability: wipe, devices: 100, personal: 10 }
@@ -67,6 +73,7 @@ must_find:
   # EXM-R-002: app-only identity holds a destructive capability.
   - { id: EXM-R-002, principal: BlueBook Autopatch, capability: wipe, devices: 100, personal: 10 }
   - { id: EXM-R-002, principal: BlueBook Autopatch, capability: retire, devices: 100, personal: 10 }
+  - { id: EXM-R-002, principal: BlueBook Autopatch, capability: delete, devices: 100, personal: 10 }
 
   # EXM-R-004: personal devices in destructive reach.
   - { id: EXM-R-004, principal: nathan@forged.bluebook.test, devices: 100, personal: 10 }
@@ -74,6 +81,7 @@ must_find:
 
   # EXM-R-005: standing Global Administrator.
   - { id: EXM-R-005, principal: nathan@forged.bluebook.test, role: Global Administrator }
+  - { id: EXM-R-005, principal: BlueBook Autopatch, role: Intune Administrator }
 
   # EXM-F-001, -004: actions with no access policy.
   - { id: EXM-F-001, capability: retire }
@@ -92,6 +100,7 @@ must_find:
   - { id: EXM-F-010, principal: hal@forged.bluebook.test, target: MAA-Approvers }
   - { id: EXM-F-010, principal: gina@forged.bluebook.test, target: MAA-Approvers }
   - { id: EXM-F-010, principal: BlueBook Group Sync, target: MAA-Approvers }
+  - { id: EXM-F-010, principal: BlueBook Autopatch, target: MAA-Approvers }
   - { id: EXM-F-010, principal: nathan@forged.bluebook.test, target: App-Approvers }
 
   # EXM-F-011: approver group that is not role-assignable.

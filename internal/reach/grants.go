@@ -189,6 +189,8 @@ type Reach struct {
 	Devices  Set
 	Standing bool // at least one grant needs no PIM activation
 	Origins  []Origin
+	// OriginDevices[i] is the devices Origins[i] reaches.
+	OriginDevices []Set
 }
 
 // ByCapability groups grants by capability.
@@ -206,6 +208,7 @@ func ByCapability(grants []Grant) map[model.Capability]*Reach {
 		r.Devices = r.Devices.Union(gr.Devices)
 		r.Standing = r.Standing || gr.Origin.Standing()
 		r.Origins = append(r.Origins, gr.Origin)
+		r.OriginDevices = append(r.OriginDevices, gr.Devices)
 	}
 	return out
 }

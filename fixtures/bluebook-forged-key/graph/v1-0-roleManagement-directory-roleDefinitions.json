@@ -37,6 +37,12 @@
             "id": "c4e39bd9-1100-46d3-8c65-fb160da0071f",
             "isBuiltIn": true,
             "templateId": "c4e39bd9-1100-46d3-8c65-fb160da0071f"
+          },
+          {
+            "displayName": "Intune Administrator",
+            "id": "3a2c62db-5318-420d-8d74-23affee5d9d5",
+            "isBuiltIn": true,
+            "templateId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
           }
         ]
       }
