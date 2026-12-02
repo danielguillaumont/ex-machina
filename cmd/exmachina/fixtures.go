@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"os"
 	"path/filepath"
 
 	"github.com/spf13/cobra"
@@ -69,7 +70,43 @@ Generated files are committed; CI fails if they are out of date.`,
 	}
 	generate.Flags().BoolVar(&genAll, "all", false, "regenerate every fixture under --root")
 
-	fx.AddCommand(verify, generate)
+	scale := bluebook.DefaultScale
+	var largeOut string
+	large := &cobra.Command{
+		Use:   "large",
+		Short: "Generate the synthetic bluebook-large tenant for the scale test",
+		Long: `Large writes a synthetic tenant of about 100,000 devices and 20,000 users
+(by default) to --out, in the fixture format, for performance measurement
+(docs/performance.md). It is generated on demand and never committed; --out
+must be a new or empty directory.`,
+		Args: cobra.NoArgs,
+		RunE: func(_ *cobra.Command, _ []string) error {
+			if err := checkEmptyDir(largeOut); err != nil {
+				return withCode(exitUsage, err)
+			}
+			spec, err := bluebook.LargeSpec(scale)
+			if err != nil {
+				return withCode(exitUsage, err)
+			}
+			t, err := bluebook.Resolve(spec)
+			if err != nil {
+				return err
+			}
+			if err := t.Write(largeOut); err != nil {
+				return err
+			}
+			_, err = fmt.Fprintf(opts.stdout, "generated %s (%d users, %d groups, %d devices)\n",
+				largeOut, len(t.Users), len(t.Groups), len(t.Devices))
+			return err
+		},
+	}
+	large.Flags().StringVar(&largeOut, "out", "", "new or empty directory to write the tenant to (required)")
+	large.Flags().IntVar(&scale.Users, "users", scale.Users, "staff users")
+	large.Flags().IntVar(&scale.DevicesPerUser, "devices-per-user", scale.DevicesPerUser, "managed devices per staff user")
+	large.Flags().IntVar(&scale.Regions, "regions", scale.Regions, "regions (each with staff, devices, helpdesk and a scope tag)")
+	_ = large.MarkFlagRequired("out")
+
+	fx.AddCommand(verify, generate, large)
 	return fx
 }
 
@@ -92,4 +129,18 @@ func fixtureDirs(root string, args []string, all bool) ([]string, error) {
 	default:
 		return nil, errors.New("give a fixture name or --all")
 	}
+}
+
+// checkEmptyDir accepts a directory that does not exist yet or is empty.
+func checkEmptyDir(dir string) error {
+	entries, err := os.ReadDir(dir)
+	switch {
+	case errors.Is(err, os.ErrNotExist):
+		return nil
+	case err != nil:
+		return err
+	case len(entries) > 0:
+		return fmt.Errorf("%s is not empty; use a new directory", dir)
+	}
+	return nil
 }

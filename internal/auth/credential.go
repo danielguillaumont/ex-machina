@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/cloud"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 )
@@ -52,6 +53,18 @@ type Config struct {
 	Logger *slog.Logger
 }
 
+// azTransport replaces azidentity's HTTP transport in tests. Nil in use.
+var azTransport policy.Transporter
+
+// clientOptions pins sign-in to the public cloud's authority host. Without
+// a cloud, azidentity reads AZURE_AUTHORITY_HOST from the environment, so a
+// step earlier in a workflow could send the certificate or OIDC assertion
+// to another host (egress review, 2026-12-02). Graph is only ever
+// graph.microsoft.com, so the public cloud is the only one Ex Machina uses.
+func clientOptions() azcore.ClientOptions {
+	return azcore.ClientOptions{Cloud: cloud.AzurePublic, Transport: azTransport}
+}
+
 // NewCredential builds an azidentity credential for cfg.
 func NewCredential(cfg Config) (azcore.TokenCredential, error) {
 	switch cfg.Mode {
@@ -61,8 +74,9 @@ func NewCredential(cfg Config) (azcore.TokenCredential, error) {
 			prompt = os.Stderr
 		}
 		cred, err := azidentity.NewDeviceCodeCredential(&azidentity.DeviceCodeCredentialOptions{
-			TenantID: cfg.TenantID,
-			ClientID: cfg.ClientID,
+			ClientOptions: clientOptions(),
+			TenantID:      cfg.TenantID,
+			ClientID:      cfg.ClientID,
 			UserPrompt: func(_ context.Context, m azidentity.DeviceCodeMessage) error {
 				_, err := fmt.Fprintln(prompt, m.Message)
 				return err
@@ -94,7 +108,8 @@ func NewCredential(cfg Config) (azcore.TokenCredential, error) {
 		if err != nil {
 			return nil, fmt.Errorf("auth: parse certificate: %w", err)
 		}
-		cred, err := azidentity.NewClientCertificateCredential(cfg.TenantID, cfg.ClientID, certs, key, nil)
+		cred, err := azidentity.NewClientCertificateCredential(cfg.TenantID, cfg.ClientID, certs, key,
+			&azidentity.ClientCertificateCredentialOptions{ClientOptions: clientOptions()})
 		if err != nil {
 			return nil, fmt.Errorf("auth: certificate credential: %w", err)
 		}
@@ -114,7 +129,8 @@ func NewCredential(cfg Config) (azcore.TokenCredential, error) {
 		if cfg.Logger != nil {
 			gh.log = cfg.Logger
 		}
-		cred, err := azidentity.NewClientAssertionCredential(cfg.TenantID, cfg.ClientID, gh.assertion, nil)
+		cred, err := azidentity.NewClientAssertionCredential(cfg.TenantID, cfg.ClientID, gh.assertion,
+			&azidentity.ClientAssertionCredentialOptions{ClientOptions: clientOptions()})
 		if err != nil {
 			return nil, fmt.Errorf("auth: github oidc credential: %w", err)
 		}

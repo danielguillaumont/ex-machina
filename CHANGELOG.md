@@ -9,6 +9,9 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Changed
 
+- Performance at 100,000 devices (docs/performance.md):
+  - `collect` is 37% faster. A new snapshot is synced once, when it is closed, instead of after every 1,000 records.
+  - `analyze` peak memory is down 62%, from 765 MB to 292 MB. Devices per user are stored as index lists, not fleet-sized bitsets, and Intune scopes are built in place.
 - README rewritten.
   - A one-line hook, a quick start, and a table of every finding ID.
   - A sourced comparison with Maester, IntuneAccess, BloodHound CE/AzureHound and native Intune MAA (read 2026-12-02).
@@ -32,10 +35,41 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Removed
 
+- Two unused Reach accessors, `Grants.MemberOf` and `Fleet.Device`.
 - `--beta-ok`. It was never read: collection always used beta where Intune needs it. Reports now show which collectors used beta instead (owner decision, 2026-12-01).
 
 ### Added
 
+- Fuzz tests (Go native fuzzing) for every parser of untrusted input:
+  - the read-only guard's `$batch` check (whatever it allows reaches Graph as GET only);
+  - Graph pages, `$batch` responses and error bodies;
+  - replay files;
+  - each catalog file;
+  - `tenant.yaml` and `answer-key.yaml`;
+  - `agents.yaml` and the MAA exclusions file;
+  - a whole collection with one Graph response replaced.
+
+  `scripts/fuzz.sh` runs them all; CI runs each for 10 seconds.
+  - The targets check properties, not only that nothing panics: an accepted request is a GET or a checked `$batch` with no method-override header, nested batch or more than 20 requests; batch responses keep request order; every collector is reported, and a failed one carries its error; loaded scoring weights are in [0,1] and sum to 1. A new target fuzzes the outer method, URL and headers.
+  - `scripts/fuzz.sh` stops if a package does not build, instead of skipping its targets.
+- Scale test.
+  - `exmachina fixtures large --out <dir>` generates a synthetic tenant of 100,000 devices and 20,000 users (`--users`, `--devices-per-user` and `--regions` change the size). It is never committed.
+  - `scripts/scale.sh` measures wall time and peak memory for collect, analyze and report.
+  - Against main, it also compares the JSON reports (without run-specific fields) and warns if the answers changed. The large tenant includes an assignment scoped to a user group, so the primary-user path is measured too.
+  - A failed final sync of a new snapshot (ADR-018) now fails `collect` and `stryker-test` before any success is printed.
+  - A new CI job compares each pull request with its base on the same runner. It warns, without failing, when a stage is more than 1.5 times slower or uses 1.3 times the memory.
+  - Results are in docs/performance.md.
+- Tests for behaviour that had none. Coverage is now 90.5% of statements, from 89.8%. CI writes coverage per package to the job summary.
+  - Reach: a power held both standing and PIM-eligible is used through the standing grant, whatever order Graph lists them in. Mutation-checked: no earlier test failed when this rule was removed.
+  - Reach: service principal kinds, direct holders, principal lookup.
+  - Four Eyes: approver flags (disabled, agent user, no registration details), the per-approver warnings, and how an adder's route is described.
+  - graphhttp:
+    - cancellation during a retry wait;
+    - `$batch` envelope failures;
+    - `IsStatus` through wrapping;
+    - a recorded 404 replays as the same 404;
+    - a failed recording write is an error.
+  - Reports: every listed `--format` renders, and the diff's change lines.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:
@@ -290,6 +324,13 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Fixed
 
+- Stored analysis reuse (independent review, 2026-12-02):
+  - `report`, `diff` and `export` reused the analysis stored in a snapshot without checking it. Editing its findings made `report --fail-on` pass, and data edited after collection went unnoticed. A stored analysis now carries a SHA-256 and is analyzed again if it does not match. The collected data is checked against its seal before any reuse.
+  - Development builds (version `dev`, or `+dirty`) no longer reuse a stored analysis. A build without ldflags reports the module version from the Go build info.
+  - A database error while reading the stored analysis's hash is now reported as itself, not as an edited analysis. A missing hash still counts as edited.
+  - ADR-007 has an amendment, and the threat model gains T10.
+- Fixture specs: a `{a..b}` range ending at the largest integer never finished expanding (the loop counter overflowed), and a huge one exhausted memory. Ranges are now limited to 1,000,000 values. Found while writing the fuzz tests. A review then showed the cap still allowed `{MaxInt-1..MaxInt}`; the loop now counts values instead of comparing with the end. A whole spec may expand to at most 2,000,000 names, checked before anything is expanded, so many large ranges cannot exhaust memory either.
+- Scoring catalog: a NaN weight was accepted, because every comparison with NaN is false. It is now refused.
 - Terminal output stays within its 100 columns. The "Graph" API-version line and Four Eyes coverage details now wrap. `TestTerminalFitsWidth` checks the report and the diff on every fixture.
 - Output files (independent review, 2026-12-02):
   - `report`, `diff` and `export` could overwrite a snapshot named in another letter case (`--out SNAP.EXM.DB` on Windows or macOS) or with a trailing dot. They now refuse any snapshot name in any case, and any existing SQLite file under any name.
@@ -307,6 +348,18 @@ is a Session (see `BUILD_PLAN.md`).
   - A principal with a standing role over a few devices and an eligible role over the whole fleet got one "standing" path over the whole fleet. Paths are now split by what the grants need (standing, PIM-activated, eligible), and each path reports only what its grants reach.
 
   An app permission granted through escalation now keeps the granting app's exclusions. `bluebook-forged-key`'s Autopatch also holds Intune Administrator to keep this covered.
+- Graph client (independent review, 2026-12-02):
+  - Local failures were retried up to 7 times with backoff, resending the request each time: a token error, a response over 64 MiB, a recording that could not be written. Now only network and server failures are retried.
+  - Requests had no timeout, so a stalled connection could hang `collect`. A response must start within 2 minutes, and a request ends after 5 minutes and is then retried.
+  - Follow-up review: a request missing from a replay recording is no longer retried. A response over 64 MiB is no longer written to the recording before the client refuses it. Because token errors are not retried any more, the GitHub OIDC token request (`--auth github-oidc`) now retries a network error, a 429 or a 5xx itself, at most 3 attempts; a 403 still fails at once.
+  - Egress review: `graphhttp.LiveTransport` now returns the read-only guard itself, so even code that uses it directly cannot send a write. Sign-in is pinned to the public cloud, so `AZURE_AUTHORITY_HOST` in the environment can no longer send the certificate or OIDC assertion to another host. The GitHub OIDC token request no longer follows redirects.
+- Release workflow (independent review, 2026-12-02):
+  - The gate ran `go test` in the job that holds `id-token: write`, so any test or dependency could mint the signing token. The gate is now its own job with read-only permissions, and the signing job needs it.
+  - The release build used `setup-go`'s cache, which other workflows on main write (the site job runs `npm ci`). Both release jobs now build with no cache.
+- Docs (independent review, 2026-12-02):
+  - The weekly workflow in `docs/github-action.md` took the last completed run of any branch as its baseline. If that run had failed before uploading a snapshot, the "fail on new findings" step was skipped, and the job still passed. It now uses the last successful run on the default branch, and fails if that run's snapshot cannot be downloaded.
+  - Follow-up review: requiring a successful run meant one failed comparison made every later run compare against an older baseline, and once that expired (30 days) the download failed every week. The baseline is now the newest unexpired snapshot from a default-branch run of this repository, whatever the run's result; an expired baseline is treated like the first run. The doc explains how a new finding, an expired baseline and a partial collection behave.
+  - README: the Windows verification steps are now a PowerShell block, checked against v1.0.0-rc.2 in Windows PowerShell 5.1. The old note said to run the bash steps "the same way".
 - EXM-F-017 got roles held through a group wrong whenever that group was not an MAA approver group (independent review, 2026-12-02). A snapshot stores direct members only for approver groups, so the group itself was reported as the actor and its members were never named. Approvers who held a role through such a group also lost the protection it gives them. Takeover analysis now reads transitive membership, which is the same as direct membership for role-assignable groups. `bluebook-forged-key` gains Helpdesk-Team (Helpdesk Administrator, held as a group) to keep this covered.
 - Read-only guard hardening (independent review, 2026-12-02):
   - A `$batch` is now sent as the guard's own re-encoding of what it checked, not the caller's bytes. JSON parsers differ on duplicate keys and key case (`"method":"POST","METHOD":"GET"`). No caller could build such a body, but the guard no longer depends on that.
