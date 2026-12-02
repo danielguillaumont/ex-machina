@@ -6,6 +6,8 @@ export default defineConfig({
   base: "/ex-machina/",
   plugins: [react()],
   build: { sourcemap: false },
+  // The docs pages import ../docs/*.md, outside site/.
+  server: { fs: { allow: [".."] } },
   test: {
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],

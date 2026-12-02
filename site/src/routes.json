@@ -1,4 +1,12 @@
 [
   { "path": "", "label": "Home" },
-  { "path": "explorer", "label": "BlueBook explorer" }
+  { "path": "explorer", "label": "BlueBook explorer" },
+  { "path": "four-eyes", "label": "Four Eyes" },
+  { "path": "docs", "label": "Docs" },
+  { "path": "roadmap", "label": "Roadmap" },
+  { "path": "docs/methodology", "label": "Methodology", "nav": false },
+  { "path": "docs/threat-model", "label": "Threat model", "nav": false },
+  { "path": "docs/permissions", "label": "Permissions", "nav": false },
+  { "path": "docs/bloodhound", "label": "BloodHound guide", "nav": false },
+  { "path": "docs/findings", "label": "Findings", "nav": false }
 ]

@@ -2,27 +2,33 @@ import { useEffect, useRef, useState } from "react";
 import { loadReport, type Report } from "./report";
 import { Home } from "./pages/Home";
 import { Explorer } from "./pages/Explorer";
+import { FourEyes } from "./pages/FourEyes";
+import { DocPage, DocsIndex } from "./pages/Docs";
+import { Roadmap } from "./pages/Roadmap";
 import { repoURL } from "./site";
 
 import routeList from "./routes.json";
 
 // Hash routes work on GitHub Pages without a 404 fallback. The list is JSON
-// so that scripts/a11y.mjs audits every page.
-export const routes: { path: string; label: string }[] = routeList;
+// so that scripts/a11y.mjs audits every page. "nav": false pages are not in
+// the header.
+export const routes: { path: string; label: string; nav?: boolean }[] = routeList;
 
-function currentRoute(): string {
-  return window.location.hash.replace(/^#\/?/, "").split("?")[0] ?? "";
+/** Route and in-page anchor from a hash such as "#/docs/methodology?a=6-four-eyes". */
+export function parseHash(hash: string): { route: string; anchor: string | null } {
+  const [route = "", query = ""] = hash.replace(/^#\/?/, "").split("?");
+  return { route, anchor: new URLSearchParams(query).get("a") };
 }
 
 export function App() {
-  const [route, setRoute] = useState(currentRoute);
+  const [{ route, anchor }, setLocation] = useState(() => parseHash(window.location.hash));
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState<string | null>(null);
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
 
   useEffect(() => {
-    const onHash = () => setRoute(currentRoute());
+    const onHash = () => setLocation(parseHash(window.location.hash));
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
@@ -32,13 +38,14 @@ export function App() {
   }, []);
 
   // After navigation, move focus to the page so screen readers announce it.
+  // A link to a section scrolls there instead (DocPage), not to the top.
   useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
     }
-    main.current?.focus();
-    window.scrollTo(0, 0);
+    main.current?.focus({ preventScroll: true });
+    if (!anchor) window.scrollTo(0, 0);
   }, [route]);
 
   const known = routes.some((r) => r.path === route);
@@ -52,9 +59,9 @@ export function App() {
         <a className="brand" href="#/">Ex Machina</a>
         <nav aria-label="Site">
           <ul>
-            {routes.map((r) => (
+            {routes.filter((r) => r.nav !== false).map((r) => (
               <li key={r.path}>
-                <a href={`#/${r.path}`} aria-current={route === r.path ? "page" : undefined}>{r.label}</a>
+                <a href={`#/${r.path}`} aria-current={route === r.path ? "page" : route.startsWith(`${r.path}/`) && r.path !== "" ? "location" : undefined}>{r.label}</a>
               </li>
             ))}
             <li><a href={repoURL}>GitHub</a></li>
@@ -66,6 +73,10 @@ export function App() {
         {!known && <NotFound />}
         {known && route === "" && <Home report={report} />}
         {known && route === "explorer" && (report ? <Explorer report={report} /> : <Loading />)}
+        {known && route === "four-eyes" && (report ? <FourEyes report={report} /> : <Loading />)}
+        {known && route === "docs" && <DocsIndex />}
+        {known && route.startsWith("docs/") && <DocPage slug={route.slice("docs/".length)} anchor={anchor} />}
+        {known && route === "roadmap" && <Roadmap />}
       </main>
       <footer className="site-footer">
         <p>
