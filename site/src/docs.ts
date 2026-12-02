@@ -51,9 +51,17 @@ function resolvePath(href: string, file: string): string {
   return new URL(href, `https://repo.invalid/docs/${file}`).pathname.replace(/^\//, "");
 }
 
+const hasScheme = /^[a-z][a-z0-9+.-]*:/i;
+
+/** Only https: and mailto: links leave the site; any other scheme
+ * (javascript:, data:, vbscript:) becomes a dead "#" link. */
+function safeAbsolute(href: string, schemes: RegExp): string {
+  return schemes.test(href) ? href : "#";
+}
+
 /** Site or GitHub URL for a link in docs/<file>. */
 export function rewriteLink(href: string, file: string, docList: Doc[] = docs): string {
-  if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return href; // https:, mailto:
+  if (hasScheme.test(href)) return safeAbsolute(href, /^(https|mailto):/i);
   const self = docList.find((d) => d.file === file);
   if (href.startsWith("#")) return self ? `#/docs/${self.slug}?a=${encodeURIComponent(href.slice(1))}` : href;
   const [path = "", anchor] = href.split("#");
@@ -66,7 +74,7 @@ export function rewriteLink(href: string, file: string, docList: Doc[] = docs): 
 
 /** Bundled URL for an image in docs/<file>, or the GitHub URL if it is not bundled. */
 function rewriteImage(href: string, file: string): string {
-  if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return href;
+  if (hasScheme.test(href)) return safeAbsolute(href, /^https:/i);
   const target = resolvePath(href, file);
   return images[`../../${target}`] ?? `${repoURL}/raw/main/${target}`;
 }
@@ -81,6 +89,11 @@ export function renderMarkdown(md: string, file: string): string {
     const id = n === 0 ? base : `${base}-${n}`;
     return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
   };
+  // Raw HTML in a doc is shown as text, never parsed: the output goes into
+  // innerHTML, so an <img onerror> or <script> would otherwise run.
+  renderer.html = function ({ text }: Tokens.HTML | Tokens.Tag) {
+    return escapeHTML(text);
+  };
   // Wide tables scroll inside a focusable region, so keyboard users can scroll.
   renderer.table = function (token: Tokens.Table) {
     return `<div class="table-wrap" tabindex="0" role="region" aria-label="Table">${Renderer.prototype.table.call(this, token)}</div>\n`;
@@ -94,6 +107,10 @@ export function renderMarkdown(md: string, file: string): string {
     },
   });
   return marked.parse(md, { async: false });
+}
+
+function escapeHTML(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 export function docSource(d: Doc): string | undefined {

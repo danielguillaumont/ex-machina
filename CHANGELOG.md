@@ -31,6 +31,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Site hardening (security review, 2026-12-02): the Docs renderer shows raw HTML as text and turns any link scheme other than https: and mailto: into a dead link; a Content-Security-Policy allows only the site's own scripts, styles and data; a page that fails to render shows a message and keeps the navigation; report.json is checked for its top-level shape; finding links are made only for real finding IDs; the graph layout no longer spreads large arrays into Math.max.
 - Site pages.
   - `#/how-it-works`: a pipeline diagram (Graph, collect, snapshot, analyze, report) with a text alternative and one section per step.
   - `#/compare`: a sourced comparison with Maester, IntuneAccess, BloodHound CE + AzureHound and native Intune MAA (`site/src/compare.ts`, read 2026-12-02).

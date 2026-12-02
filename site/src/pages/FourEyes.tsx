@@ -1,4 +1,4 @@
-import type { Coverage, Finding, Report } from "../report";
+import { findingID, type Coverage, type Finding, type Report } from "../report";
 import { repoURL } from "../site";
 
 /** Forgery techniques, one column each in the matrix. */
@@ -53,6 +53,7 @@ function Status({ c }: { c: Coverage }) {
 }
 
 function findingLink(id: string) {
+  if (!findingID.test(id)) return <>{id}</>;
   return <a href={`${repoURL}/blob/main/docs/findings/${id}.md`}>{id}</a>;
 }
 
