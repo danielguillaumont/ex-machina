@@ -1,31 +1,131 @@
 # Ex Machina
 
-> **When your defense turns on you.**
+> **When your defense turns on you.** Ex Machina finds the identities that can wipe your fleet through Microsoft Intune, counts the devices each one could destroy, and shows the ways it models for such an identity to supply the Multi Admin Approval second key itself. Read-only, one command, offline report.
 
-Ex Machina shows who can turn your Microsoft Intune and Entra management plane
-into a weapon: who can wipe, retire, delete, run scripts on or deploy apps to
-your devices, how many devices each identity can reach, and every way the
-Multi Admin Approval (MAA) second key can be forged.
+![exmachina stryker-test on a synthetic tenant: two identities can wipe devices and forge the MAA second key](docs/img/stryker-test.svg)
 
-It is read-only. It never writes to your tenant.
+The image above is a real run on a synthetic tenant. `go test ./internal/report -run TestDemoSVG -update` regenerates it, and the test fails if it goes stale.
 
-> **Status:** under active development towards v1.0 ("Session 1: Know").
-> See [`BUILD_PLAN.md`](BUILD_PLAN.md) for scope and milestones and
-> [`CHANGELOG.md`](CHANGELOG.md) for what has shipped.
+> **Status:** release candidate. `v1.0.0-rc.2` is a signed pre-release. See
+> [`CHANGELOG.md`](CHANGELOG.md) for what has shipped and
+> [`BUILD_PLAN.md`](BUILD_PLAN.md) for scope.
 
 ## Why
 
-On 11 March 2026 attackers reportedly used Intune's own remote wipe to erase
-tens of thousands of Stryker devices, with no malware involved (as reported by
-[BleepingComputer](https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/)
-and [Security Affairs](https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html),
-March 2026). One identity with Intune power was enough.
+On 11 March 2026, attackers reportedly used Intune's own remote wipe to erase
+tens of thousands of Stryker devices. Stryker said it had "no indication of
+ransomware or malware" (as quoted by
+[BleepingComputer](https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/),
+11 March 2026, and
+[Security Affairs](https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html),
+17 March 2026). Reports differ on the details, including the number of
+devices; see the [threat model](docs/threat-model.md).
 
 Ex Machina answers two questions for your tenant:
 
-1. **Reach:** which identities can destroy devices, how many, and by which path?
-2. **Four Eyes:** if MAA protects those actions, can an attacker supply the
-   second approval themselves?
+1. **Reach:** which identities can wipe, retire, delete, run scripts on or deploy apps to your devices? How many devices, by which path?
+2. **Four Eyes:** if Multi Admin Approval (MAA) protects those actions, can an attacker supply the second approval themselves?
+
+## Quick start
+
+Try it without a tenant. It runs on a synthetic BlueBook fixture, entirely offline:
+
+```bash
+git clone https://github.com/danielguillaumont/ex-machina && cd ex-machina
+go run ./cmd/exmachina stryker-test --replay fixtures/bluebook-forged-key
+```
+
+On your own tenant, with a [release binary](#install):
+
+1. Grant the read-only permissions in [`docs/permissions.md`](docs/permissions.md).
+2. Run:
+
+   ```bash
+   exmachina auth check      # sign in; lists your token's permissions and warns on any write permission
+   exmachina stryker-test    # collect, analyze, print the doomsday list; writes exmachina-report.html
+   ```
+
+`stryker-test` keeps the snapshot (`exmachina-<UTC time>.exm.db`). It holds
+your tenant's directory data, so keep it private. To run weekly in GitHub
+Actions with OIDC sign-in and no stored secret, use the
+[GitHub Action](docs/github-action.md).
+
+## What it finds
+
+Each finding has a stable ID and a page in [`docs/findings/`](docs/findings/README.md):
+what it is, why it matters, how it is derived, and how to fix it.
+
+| ID | Severity | Finding |
+|---|---|---|
+| [EXM-R-001](docs/findings/EXM-R-001.md) | critical | An identity can wipe, retire or delete at least the threshold share of the fleet (default 10%) with no MAA protection |
+| [EXM-R-002](docs/findings/EXM-R-002.md) | high | An app-only identity holds a destructive capability: no human sign-in needed |
+| [EXM-R-003](docs/findings/EXM-R-003.md) | high | Self-grant escalation: an identity can give itself a destructive capability |
+| [EXM-R-004](docs/findings/EXM-R-004.md) | high | Personal devices fall inside a destructive blast radius |
+| [EXM-R-005](docs/findings/EXM-R-005.md) | high | Standing (non-PIM) Global Administrator or Intune Administrator assignments |
+| [EXM-R-006](docs/findings/EXM-R-006.md) | medium | An Intune role assignment is scoped to all devices or all users |
+| [EXM-R-007](docs/findings/EXM-R-007.md) | medium | An AI agent identity holds a destructive capability (experimental) |
+| [EXM-R-008](docs/findings/EXM-R-008.md) | medium | Ex Machina's own token holds write permissions |
+| [EXM-F-001](docs/findings/EXM-F-001.md) | high | No MAA policy covers device wipe, retire or delete |
+| [EXM-F-002](docs/findings/EXM-F-002.md) | high | No MAA policy covers scripts |
+| [EXM-F-003](docs/findings/EXM-F-003.md) | high | No MAA policy covers apps |
+| [EXM-F-004](docs/findings/EXM-F-004.md) | high | No MAA policy covers Intune RBAC changes |
+| [EXM-F-005](docs/findings/EXM-F-005.md) | medium | No MAA policy protects changes to MAA itself |
+| [EXM-F-006](docs/findings/EXM-F-006.md) | high | An MAA policy has excluded apps, which bypass it |
+| [EXM-F-007](docs/findings/EXM-F-007.md) | high | Some script channels are not documented as covered by the script policy |
+| [EXM-F-010](docs/findings/EXM-F-010.md) | high | Someone outside the approver group can add members to it |
+| [EXM-F-011](docs/findings/EXM-F-011.md) | medium | The approver group is not role-assignable |
+| [EXM-F-012](docs/findings/EXM-F-012.md) | critical | Someone can create a new account and make it an approver |
+| [EXM-F-013](docs/findings/EXM-F-013.md) | medium | Someone is PIM-eligible for a role that controls approvers or MAA policies |
+| [EXM-F-014](docs/findings/EXM-F-014.md) | high | Approvers without phishing-resistant MFA registered |
+| [EXM-F-015](docs/findings/EXM-F-015.md) | medium | The approver group has fewer than 2 enabled human members |
+| [EXM-F-016](docs/findings/EXM-F-016.md) | critical | One identity can both destroy devices and forge its own approval |
+| [EXM-F-017](docs/findings/EXM-F-017.md) | critical | Approver takeover: someone can reset an approver's credentials |
+
+Four Eyes findings are `modelled`: they follow Microsoft's documentation, not
+lab evidence. Gaps are tracked in [`docs/verify-list.md`](docs/verify-list.md).
+
+## How it compares
+
+Ex Machina does one narrow job: device reach, and whether the MAA second key holds. The tools below do other jobs well, and most fit alongside it.
+
+| | Ex Machina | [Maester](https://maester.dev) | [IntuneAccess](https://github.com/ControlAltDeleteTechBits/intune-access) | [BloodHound CE](https://bloodhound.specterops.io) + AzureHound | Intune MAA (native) |
+|---|---|---|---|---|---|
+| What it is | Read-only CLI (Go) | Microsoft 365 security test framework (PowerShell) | Read-only Intune RBAC access analysis (PowerShell) | Attack-path graph for AD, Entra ID and Azure | Microsoft's control: a second admin approves protected changes |
+| Devices each identity can wipe, retire or delete | Yes, per path, scope group and scope tag | No | No; device-changing remote actions are "not part of the roadmap" | No; AzureHound does not collect Intune roles or managed devices | Not applicable |
+| Exact Intune RBAC per admin | Yes, as used for reach | MT.1103 checks that RBAC groups are protected | Yes, compared with audit activity | No | Not applicable |
+| Entra admin roles | Yes | Yes, many tests | Out of scope | Yes; `AZExecuteCommand` models Intune Administrator running scripts | Not applicable |
+| Is MAA configured? | Per action and script channel | MT.1096: at least one policy, optionally of given types | No | No | It is the control |
+| Can the second key be forged? | Yes: group adders, new approver accounts, credential resets, excluded apps (from an exclusions file you supply: Graph does not expose MAA exclusions), PIM-eligible roles | No | No | Not modelled | Blocks self-approval; excluded apps bypass it |
+| Licence | MIT | MIT | MIT | BloodHound CE: Apache-2.0; AzureHound: GPL-3.0 | Built into Intune; participating admins need an Intune licence by default |
+
+To see device reach next to the rest of your Entra attack paths,
+`exmachina export opengraph` writes Ex Machina's nodes and edges as an
+OpenGraph JSON file that you upload to BloodHound CE v8.0.0 or later ([`docs/bloodhound.md`](docs/bloodhound.md)).
+Ex Machina does not replace MAA. It checks whether MAA still holds when an
+identity can supply the second approval.
+
+Sources, read 2026-12-02:
+- Maester: [repository](https://github.com/maester365/maester) (v3.0.0, 2026-11-30); [MT.1096](https://maester.dev/docs/tests/MT.1096). [MT.1103](https://github.com/maester365/maester/blob/main/tests/maester/intune/Test.MT.1103.md).
+- IntuneAccess: [README](https://github.com/ControlAltDeleteTechBits/intune-access) (v5.0.0, 2026-10-04).
+- Licences: [Ex Machina](LICENSE), [Maester](https://github.com/maester365/maester/blob/main/LICENSE), [IntuneAccess](https://github.com/ControlAltDeleteTechBits/intune-access/blob/main/LICENSE), [BloodHound CE](https://github.com/SpecterOps/BloodHound/blob/main/LICENSE), [AzureHound](https://github.com/SpecterOps/AzureHound/blob/main/LICENSE.md).
+- BloodHound: [AzureHound permissions](https://bloodhound.specterops.io/collect-data/azurehound-data-permissions); [AZExecuteCommand](https://bloodhound.specterops.io/resources/edges/az-execute-command); [OpenGraph in v8.0.0](https://bloodhound.specterops.io/resources/release-notes/v8-0-0) (2025-07-29).
+- Microsoft Learn: [Multi Admin Approval](https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval) (updated 2026-11-16). Two quotes from it: "An administrator can't approve their own requests, even if they're a member of the approver group." "Excluding an application bypasses MAA protection for the affected resource type."
+
+If a row here is wrong or out of date, please open an issue.
+
+## Safety
+
+- **Read-only by construction.**
+  - The Graph client refuses every request except `GET`, and `POST /$batch` whose inner requests are all `GET`. It then sends its own re-encoding of the checked batch, so nothing unchecked reaches Graph.
+  - Tests and fuzzing check this (`internal/graphhttp`).
+  - Ex Machina has no code that writes to a tenant.
+- **Least privilege.** It needs only `*.Read*` Graph permissions ([`docs/permissions.md`](docs/permissions.md)). `auth check` warns, and finding EXM-R-008 reports, if its own token can write.
+- **No secrets on disk.**
+  - Tokens are never logged or recorded.
+  - `collect --record` stores each response (method, URL, status, `Retry-After` and body), never request headers.
+  - Snapshots are written `0600`, and outputs never overwrite a snapshot.
+- **Honest about evidence.** Four Eyes checks are modelled from Microsoft's documentation and marked `modelled`. Unverified assumptions are listed in [`docs/verify-list.md`](docs/verify-list.md).
+- **Authorized use only.** Run it on tenants you own or administer. See [`SECURITY.md`](SECURITY.md) and the [threat model](docs/threat-model.md).
 
 ## Install
 
@@ -122,16 +222,10 @@ exmachina stryker-test                     # collect + analyze + report in one s
 exmachina fixtures verify --all            # check the BlueBook answer keys
 ```
 
-Try it without a tenant, against the synthetic BlueBook fixture:
-
-```bash
-go run ./cmd/exmachina stryker-test --replay fixtures/bluebook-forged-key
-```
-
-This collects a snapshot from replayed Graph responses, analyzes it and
-prints the doomsday list: who can destroy how many devices, by which path,
-and who can forge the MAA second key. The snapshot is kept, so you can
-report it again with `exmachina report <snapshot>.exm.db`.
+`stryker-test` collects a snapshot, analyzes it and prints the doomsday list:
+who can destroy how many devices, by which path, and who can forge the MAA
+second key. The snapshot is kept, so `exmachina report <snapshot>.exm.db`
+reports it again without collecting.
 
 `stryker-test` also writes `exmachina-report.html`, a self-contained page
 that opens offline. `exmachina report <snapshot> --format md|json|html|sarif`
@@ -200,6 +294,20 @@ Test tenants live in [`fixtures/`](fixtures/README.md). Tests never touch the
 network; they replay generated Graph JSON. CI writes statement coverage per
 package to the job summary (`go test ./... -coverprofile=coverage.out`
 locally).
+
+## Roadmap
+
+Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Only Session 1 is built.
+
+| Version | Theme | What it adds |
+|---|---|---|
+| **v1.0** | **Know** | Reach and Four Eyes: who can destroy what, and whether the second key holds (this release) |
+| v2.0 | Trap | Canary devices that detect a forged approval, detections, approver analytics, a lab range |
+| v3.0 | Stop | Pre-armed brakes, measuring how fast a wipe can be stopped |
+| v4.0 | Recover | Snapshots, drift and rebuild drills |
+| v5.0 | Beyond Intune | SCCM, Jamf and Kandji collectors, posture over time |
+
+Session 2 is the first to touch a tenant on purpose: lab tenants and canary devices only, and every write path is reviewed before it ships.
 
 ## Security
 

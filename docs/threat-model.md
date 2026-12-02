@@ -28,8 +28,8 @@ reported that personal phones enrolled in Intune were affected.
 
 Sources (all accessed 2026-12-01):
 
-- BleepingComputer, March 2026: <https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/>
-- Security Affairs, March 2026: <https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html>
+- BleepingComputer, 11 March 2026 (Stryker: "no indication of ransomware or malware"): <https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/>
+- Security Affairs, 17 March 2026 (cites a later BleepingComputer report for the 80,000 figure, and the attackers' claim of 200,000): <https://securityaffairs.com/189535/hacking/attack-on-stryker-s-microsoft-environment-wiped-employee-devices-without-malware.html>
 - TechTarget, March 2026: <https://www.techtarget.com/searchsecurity/news/366640592/News-brief-Stryker-recovering-after-large-scale-cyberattack>
 - MedTech Dive, March 2026: <https://www.medtechdive.com/news/stryker-attack-device-management-microsoft-iran/814844/>
 

@@ -12,6 +12,11 @@ is a Session (see `BUILD_PLAN.md`).
 - Performance at 100,000 devices (docs/performance.md):
   - `collect` is 37% faster. A new snapshot is synced once, when it is closed, instead of after every 1,000 records.
   - `analyze` peak memory is down 62%, from 765 MB to 292 MB. Devices per user are stored as index lists, not fleet-sized bitsets, and Intune scopes are built in place.
+- README rewritten.
+  - A one-line hook, a quick start, and a table of every finding ID.
+  - A sourced comparison with Maester, IntuneAccess, BloodHound CE/AzureHound and native Intune MAA (read 2026-12-02).
+  - A safety section and the roadmap.
+  - The demo image (`docs/img/stryker-test.svg`) is rendered from the golden report by `TestDemoSVG`, which fails when the image is stale. `TestReadmeListsEveryFinding` keeps the finding table in step with the catalog.
 - Every report lists the Microsoft Graph API version each collector used: a "Graph API versions" line in the terminal, Markdown and HTML headers, and `snapshot.apiVersions` in the JSON report and diff (an optional field added to both v1 schemas). A collector can no longer call an endpoint of another API version, so the list is exact.
 - The Action input `allow-public-repository` is now `allow-public-repo` (default `false`). docs/github-action.md explains why: anyone signed in to GitHub can download a public repository's artifacts.
 
@@ -326,6 +331,7 @@ is a Session (see `BUILD_PLAN.md`).
   - ADR-007 has an amendment, and the threat model gains T10.
 - Fixture specs: a `{a..b}` range ending at the largest integer never finished expanding (the loop counter overflowed), and a huge one exhausted memory. Ranges are now limited to 1,000,000 values. Found while writing the fuzz tests. A review then showed the cap still allowed `{MaxInt-1..MaxInt}`; the loop now counts values instead of comparing with the end. A whole spec may expand to at most 2,000,000 names, checked before anything is expanded, so many large ranges cannot exhaust memory either.
 - Scoring catalog: a NaN weight was accepted, because every comparison with NaN is false. It is now refused.
+- Terminal output stays within its 100 columns. The "Graph" API-version line and Four Eyes coverage details now wrap. `TestTerminalFitsWidth` checks the report and the diff on every fixture.
 - Output files (independent review, 2026-12-02):
   - `report`, `diff` and `export` could overwrite a snapshot named in another letter case (`--out SNAP.EXM.DB` on Windows or macOS) or with a trailing dot. They now refuse any snapshot name in any case, and any existing SQLite file under any name.
   - `export` compares `--out` and `--az-links` as paths, not as strings.
