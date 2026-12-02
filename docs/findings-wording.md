@@ -10,8 +10,9 @@ go test ./internal/findings -run TestFindingsWording -update
 ```
 
 CI fails when this file is out of date. Each finding shows up to
-3 example details from different fixtures. Tenant-wide findings have
-no principal.
+3 example details from different fixtures, plus one example of
+each special wording, such as the excluded-app form of EXM-R-001.
+Tenant-wide findings have no principal.
 
 ## Reach
 
@@ -23,6 +24,7 @@ no principal.
   - (bluebook-forged-key) BlueBook Autopatch can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
   - (bluebook-scoped) exmachina-reader can retire 120 of 120 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.
   - (bluebook-small) BlueBook Autopatch can retire 300 of 300 devices (100.0%), 20 of them personal, and no Multi Admin Approval policy covers retire.
+  - (bluebook-forged-key) Excluded from approval: BlueBook Autopatch can wipe 100 devices (10 personal) with no second approver, because MAA policy "Wipe needs approval" lists it as an exclusion.
 
 ### EXM-R-002
 

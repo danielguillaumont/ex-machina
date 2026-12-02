@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -18,6 +19,12 @@ const wordingFile = "../../docs/findings-wording.md"
 
 // maxExamples is how many example details the wording file shows per ID.
 const maxExamples = 3
+
+// variants are detail forms that must each have an example, beyond the
+// first maxExamples, so every wording the owner approved is reviewable.
+var variants = map[string][]string{
+	"EXM-R-001": {"Excluded from approval:"},
+}
 
 // TestFindingsWording keeps docs/findings-wording.md, the review copy of
 // every finding's title, severity and details, in step with the catalog
@@ -84,6 +91,22 @@ func wording(t *testing.T) string {
 				break
 			}
 		}
+		for _, marker := range variants[id] {
+			has := func(ex example) bool { return strings.Contains(ex.detail, marker) }
+			if slices.ContainsFunc(out, has) {
+				continue
+			}
+			found := false
+			for _, exs := range byID[id] {
+				if i := slices.IndexFunc(exs, has); i >= 0 {
+					out, found = append(out, exs[i]), true
+					break
+				}
+			}
+			if !found {
+				t.Errorf("%s: no fixture raises the %q wording", id, marker)
+			}
+		}
 		return out
 	}
 
@@ -110,8 +133,9 @@ Do not edit it by hand. Change the catalog or ` + "`internal/findings`" + `, the
 ` + "```sh\ngo test ./internal/findings -run TestFindingsWording -update\n```" + `
 
 CI fails when this file is out of date. Each finding shows up to
-` + fmt.Sprint(maxExamples) + ` example details from different fixtures. Tenant-wide findings have
-no principal.
+` + fmt.Sprint(maxExamples) + ` example details from different fixtures, plus one example of
+each special wording, such as the excluded-app form of EXM-R-001.
+Tenant-wide findings have no principal.
 `)
 	section := ""
 	for _, id := range ids {

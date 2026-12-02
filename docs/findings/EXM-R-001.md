@@ -27,8 +27,17 @@ Stryker's devices. Reported scale ranges from about 80,000 to 200,000 devices
   through admin groups, and Graph app permissions. Escalation is EXM-R-003.
 - Device count: the union of devices across those grants
   (`docs/methodology.md` sections 2 and 3).
-- Reported when `devices × 100 ≥ threshold × fleet` and no MAA policy exists
-  of a type that covers the action (`catalogs/maa_policy_types.yaml`).
+- Reported when `devices × 100 ≥ threshold × fleet` and no MAA policy covers
+  the action for this principal. That means one of two things:
+  - no policy of a type that covers the action exists
+    (`catalogs/maa_policy_types.yaml`); or
+  - the principal is an app-only identity that every covering policy lists
+    as an exclusion (`docs/methodology.md` section 4).
+- The excluded case has its own wording, for example: "Excluded from
+  approval: BlueBook Autopatch can wipe 100 devices (10 personal) with no
+  second approver, because MAA policy "Wipe needs approval" lists it as an
+  exclusion." The verb follows the capability (wipe, retire, delete, run
+  scripts on, deploy apps to).
 - One finding per principal and action.
 
 ## How to fix it

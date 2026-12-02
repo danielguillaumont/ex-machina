@@ -78,7 +78,7 @@ Severity **critical**, 5 findings. [What it is and how to fix it](https://github
 
 - BlueBook Autopatch can retire 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
-- BlueBook Autopatch can wipe 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers wipe.
+- Excluded from approval: BlueBook Autopatch can wipe 100 devices (10 personal) with no second approver, because MAA policy "Wipe needs approval" lists it as an exclusion.
   - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
 - hal@forged.bluebook.test can retire 40 of 100 devices (40.0%), 0 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe

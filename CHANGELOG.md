@@ -7,6 +7,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Changed
+
+- EXM-R-001 for an app that every covering MAA policy excludes now reads: "Excluded from approval: <app> can wipe <N> devices (<P> personal) with no second approver, because MAA policy "<name>" lists it as an exclusion." This wording was approved by the repo owner.
+  - The verb follows the capability (wipe, retire, delete, run scripts on, deploy apps to).
+  - docs/findings-wording.md always shows an example of this form.
+
 ### Added
 
 - `exmachina diff old.exm.db new.exm.db` (replaces the M0 stub).

@@ -900,7 +900,7 @@
           "ruleId": "EXM-R-001",
           "level": "error",
           "message": {
-            "text": "BlueBook Autopatch can wipe 100 of 100 devices (100.0%), 10 of them personal, and no Multi Admin Approval policy covers wipe."
+            "text": "Excluded from approval: BlueBook Autopatch can wipe 100 devices (10 personal) with no second approver, because MAA policy \"Wipe needs approval\" lists it as an exclusion."
           },
           "locations": [
             {
