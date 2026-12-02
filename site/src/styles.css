@@ -14,6 +14,7 @@
   --high: #b34000;
   --med: #7a5c00;
   --low: #1f5f8b;
+  --ok: #1d6b33;
   --identity: #257de0;
   --approver: #c4511a;
   --other: #6b6b6b;
@@ -39,6 +40,7 @@
     --high: #ffab70;
     --med: #f2cc60;
     --low: #8cc8ff;
+    --ok: #7ee2a0;
     --identity: #338ced;
     --approver: #e76624;
     --other: #9c9c9c;
@@ -85,3 +87,31 @@ code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
 
 .sev { font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.04em; }
 .sev-critical { color: var(--crit); } .sev-high { color: var(--high); } .sev-medium { color: var(--med); } .sev-low { color: var(--low); }
+
+/* Tables (Four Eyes, docs) */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+caption { text-align: left; color: var(--muted); padding-bottom: 0.5rem; caption-side: top; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+thead th { border-bottom: 2px solid var(--fg); }
+td.num { font-variant-numeric: tabular-nums; text-align: right; }
+.status { font-weight: 600; white-space: nowrap; }
+.status.good { color: var(--ok); } .status.warn { color: var(--med); } .status.bad { color: var(--crit); }
+
+/* Docs */
+.doc article { max-width: 50rem; overflow-wrap: break-word; }
+.doc article img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+.doc article pre { background: var(--panel); padding: 0.75rem 1rem; overflow-x: auto; border-radius: 6px; }
+.doc article :not(pre) > code { background: var(--panel); padding: 0.1em 0.3em; border-radius: 4px; }
+.breadcrumb { color: var(--muted); }
+.doc-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.doc-list a { font-weight: 600; font-size: 1.1rem; }
+.doc-list p { margin: 0.15rem 0 0; }
+
+/* Roadmap */
+.sessions { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+.sessions li { border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: 6px; padding: 0.5rem 1.25rem; }
+.sessions li:first-child { border-left-color: var(--identity); }
+.sessions li.shipped { border-left-color: var(--ok); }
+.sessions h2 { font-size: 1.2rem; margin: 0.5rem 0 0.25rem; }
+.session-status { font-weight: 600; margin: 0; }

@@ -38,6 +38,7 @@ be done and checked in a pull request.
 
 - [ ] M11 (real lab tenant) is done, or its checklist is accepted as open.
 - [ ] `CHANGELOG.md` has `## [1.0.0] - <date>` (docs/releasing.md).
+- [ ] The site's roadmap marks Session 1 as shipped (`site/src/roadmap.ts`).
 - [ ] The release workflow published `v1.0.0`, after verifying its own
       signature and checksums.
 - [ ] `release-smoke` passes for `v1.0.0` on every runner: assets, the

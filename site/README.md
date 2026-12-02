@@ -1,9 +1,16 @@
 # Ex Machina site
 
-The project site: a home page with the CLI's own output on the BlueBook
-"forged key" tenant, and the BlueBook explorer (`#/explorer`), a graph of who
-can reach the devices and who can forge the MAA second key. The next pull
-request in M10 adds the Four Eyes matrix, docs pages and the roadmap. It is built with Vite, React,
+The project site. Its pages:
+
+| Route | Page |
+|---|---|
+| `#/` | Home: the tagline, headline numbers and the CLI's own `stryker-test` output |
+| `#/explorer` | BlueBook explorer: a graph of who can reach the devices and who can forge the MAA second key |
+| `#/four-eyes` | Four Eyes: MAA coverage per capability and the forgery matrix |
+| `#/docs/...` | The repository's `docs/` Markdown, rendered at build time |
+| `#/roadmap` | Sessions 1 to 5 (`src/roadmap.ts`) |
+
+It is built with Vite, React,
 TypeScript and D3, and served from GitHub Pages at `/ex-machina/`.
 
 ## Data
@@ -40,3 +47,6 @@ Run these from `site/`:
   schemes are both checked.
 - **Hash routes** (`#/explorer`), so GitHub Pages needs no 404 fallback.
 - **New pages** go in `src/routes.json`, so the accessibility check covers them.
+- **Docs pages** come from `docs/` at build time (`src/docs.ts`). Links to
+  other site docs stay on the site, and any other repo link opens on GitHub.
+  Images are bundled. A test checks every link in every doc page.
