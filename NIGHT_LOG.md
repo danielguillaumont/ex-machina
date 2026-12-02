@@ -9,12 +9,13 @@ bottom of "Log". The summary is kept current.
 2. A1 done: **v1.0.0-rc.2** is a published pre-release, and the Action runs on ubuntu, windows and both macOS architectures. Every earlier release had empty notes; #52 fixed the cause.
 3. B2 done: an independent review in 4 parts found 9 issues worth fixing. #54, #55, #56, #57 and #58 are merged. #59, #60, #61 and #62 are open, gated locally, and waiting for CI.
 4. B3 done: 11 fuzz targets cover every parser of untrusted input. They found one hang: a fixture range ending at the largest integer looped forever. Fixed in #63 (open).
-5. B4 in progress: a generator for a 100,000-device tenant, with time and memory measured per stage. The worst hotspot was a per-commit fsync, about 70% of collect time; fixed.
-6. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
+5. B4 done (#65): a generated 100,000-device tenant, measured per stage, and two hotspots fixed. `collect` is 37% faster (an fsync per commit), and `analyze` peak memory fell from 765 MB to 292 MB (a fleet-sized bitset per user). A new CI job compares every PR with main and warns on a regression.
+6. B5 done (#66): new tests for behaviour that had none, raising coverage from 89.8% to 90.5%. One of them catches a mutation in PIM origin ranking that no earlier test caught. CI now writes coverage per package to the job summary.
+7. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
 
-- **GitHub Actions billing.** Fix the payment or spending limit (Settings → Billing and plans). Then land the queue, oldest first: #59, #60, #61, #62, #63, then later PRs.
+- **GitHub Actions billing.** Fix the payment or spending limit (Settings → Billing and plans). Then land the queue, oldest first: #59, #60, #61, #62, #63, #65, #66, then later PRs. #64 is this log.
   - Each PR conflicts on CHANGELOG.md once the one before it merges. Keep both sides; the entries are independent.
   - Re-run CI on each PR, then squash-merge.
   - Every PR passed the full gate on my machine: build, vet, gofmt, tidy, golangci-lint, `go test ./...` and `fixtures verify --all`. CI's `-race`, the Action replay, the release dry run, the site and the secret scan have not run on them yet.
@@ -91,3 +92,38 @@ Left open: see the four review items under "Needs Daniel". Also not confirmed: w
 - Each target ran for 60s locally: 219k to 729k executions per target, 0 failures.
 - One bug found while writing them: `Expand("D-{0..9223372036854775807}")` looped forever, because the counter overflowed, and huge ranges exhausted memory. Ranges are now capped at 1,000,000 values, with a test.
 - Gate (local): build, vet, gofmt, tidy, golangci-lint 0 issues, tests pass, fixtures 4/4 PASS, `scripts/fuzz.sh 2s` 11/11.
+
+### B4. Scale test (done; #65 waits for CI)
+
+- `exmachina fixtures large --out <dir>` generates bluebook-large:
+  - 20,248 users and 100,000 devices;
+  - 153 groups across 50 regions, each with a scope tag and a region-scoped helpdesk wipe role;
+  - 35 Entra role assignments, 301 apps and 3 MAA policies.
+
+  It takes 19 s, makes 109 MB of Graph JSON, and is never committed.
+- Measured on Windows 11 (i7-11370H), median of 3 runs:
+
+  | Stage | Before | After |
+  |---|---|---|
+  | collect | 21.2 s, 332 MB | 13.3 s, 340 MB |
+  | analyze | 4.5 s, 765 MB | 4.0 s, 292 MB |
+
+  Report takes 0.2–0.4 s, using the stored analysis.
+- Hotspot 1: SQLite synced after every 1,000-record transaction, 70% of collect CPU. A new snapshot is now synced once, on close.
+- Hotspot 2: each of 20,000 users had a fleet-sized bitset of 12.5 KB, and Intune scoping copied a full set per member user. Users now have index lists, and scopes are built in place.
+- Same results: the 321-finding JSON report is byte-identical apart from timestamps and the file name, and the fixtures pass 4/4.
+- `scripts/scale.sh` measures each stage. A new CI job, `scale test (100,000 devices)`, builds the PR and its base on the same runner and warns (never fails) past 1.5x time or 1.3x memory. It has never run in CI, because of billing. docs/performance.md has the method and the numbers.
+
+### B5. Coverage (done; #66 waits for CI)
+
+- Coverage before: reach 95.4%, foureyes 96.1%, graphhttp 88.9%, report 93.7%, total 89.8%. After: 98.0%, 98.5%, 91.9%, 95.1%, total 90.5%.
+- The tests check behaviour, not lines:
+  - PIM origin ranking in escalation. Mutation-checked: removing the rule failed only the new tests.
+  - Approver flags and warnings.
+  - Cancellation during `$batch` retry waits.
+  - Recorded errors replay the same way.
+  - A failed recording write is an error.
+  - Every listed `--format` renders.
+- Removed two unused accessors (`Grants.MemberOf`, `Fleet.Device`).
+- The linux CI job now writes a per-package coverage table to the job summary. `shell: bash` keeps `pipefail` on, so `tee` cannot hide a failure.
+- Lowest coverage left: `internal/version` at 0% (#59 adds its tests), then `internal/auth` at 77% and `catalog`/`store` at 82%. These are mostly error branches for files that cannot be read.
