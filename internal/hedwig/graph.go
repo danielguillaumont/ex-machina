@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"strings"
 	"time"
 
 	"github.com/danielguillaumont/ex-machina/internal/graphhttp"
@@ -45,7 +46,7 @@ func ParseDevice(raw []byte, want string) ([]ActionResult, error) {
 	if err := json.Unmarshal(raw, &d); err != nil {
 		return nil, fmt.Errorf("managedDevice: %w", err)
 	}
-	if d.ID != want {
+	if !strings.EqualFold(d.ID, want) {
 		return nil, fmt.Errorf("managedDevice: asked for %s, got %q", want, d.ID)
 	}
 	out := make([]ActionResult, 0, len(d.Results))

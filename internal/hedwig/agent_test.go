@@ -1,6 +1,7 @@
 package hedwig
 
 import (
+	"strconv"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -10,6 +11,7 @@ const event = `<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/eve
   <System>
     <Provider Name="P" Guid="{00000000-0000-0000-0000-000000000000}"/>
     <EventID>%d</EventID>
+    <EventRecordID>%r</EventRecordID>
     <TimeCreated SystemTime="2026-11-30T10:05:00.1234567Z"/>
     <Channel>C/Admin</Channel>
     <Computer>CANARY-01</Computer>
@@ -17,7 +19,13 @@ const event = `<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/eve
   <EventData><Data Name="Message">hello &amp; bye</Data></EventData>
 </Event>`
 
-func ev(id string) string { return strings.Replace(event, "%d", id, 1) }
+var record = 0
+
+// ev returns one event with the given ID and a fresh record ID.
+func ev(id string) string {
+	record++
+	return strings.Replace(strings.Replace(event, "%d", id, 1), "%r", strconv.Itoa(record), 1)
+}
 
 func TestParseEvents(t *testing.T) {
 	in := `<?xml version="1.0"?>` + "\n<!-- export -->\n" + ev("100") + "\n" + ev("200") + "\n"
@@ -33,7 +41,10 @@ func TestParseEvents(t *testing.T) {
 
 func TestParseEventsRejects(t *testing.T) {
 	for name, in := range map[string]string{
-		"other element": "<Events>" + ev("1") + "</Events>",
+		"other element": "<Other>" + ev("1") + "</Other>",
+		"two wrappers":  "<Events>" + ev("1") + "</Events><Events></Events>",
+		"open wrapper":  "<Events>" + ev("1"),
+		"after wrapper": "<Events></Events>" + ev("1"),
 		"stray text":    ev("1") + "junk",
 		"bad time":      strings.Replace(ev("1"), "2026-11-30T10:05:00.1234567Z", "yesterday", 1),
 		"zero time":     strings.Replace(ev("1"), "2026-11-30T10:05:00.1234567Z", "0001-01-01T00:00:00Z", 1),
@@ -93,5 +104,68 @@ func TestLoadEventCatalogRejects(t *testing.T) {
 		if _, err := LoadEventCatalog(fstest.MapFS{"events.yaml": {Data: []byte(bad)}}); err == nil {
 			t.Errorf("%s: want an error", name)
 		}
+	}
+}
+
+// Review findings: shapes the parser used to drop, and the size cap.
+func TestParseEventsShapes(t *testing.T) {
+	got, err := ParseEvents(strings.NewReader("<Events>\n" + ev("1") + ev("2") + "</Events>\n"))
+	if err != nil || len(got) != 2 {
+		t.Fatalf("wrapper: %v %v", got, err)
+	}
+	unnamed := strings.Replace(ev("300"), `<Data Name="Message">hello &amp; bye</Data>`, `<Data>x</Data><Data>./Vendor/MSFT/RemoteWipe/doWipe</Data>`, 1)
+	user := strings.Replace(ev("300"), `<EventData><Data Name="Message">hello &amp; bye</Data></EventData>`,
+		`<UserData><Payload xmlns="urn:x"><Uri>./Vendor/MSFT/RemoteWipe/doWipe</Uri></Payload></UserData>`, 1)
+	c, err := LoadEventCatalog(fstest.MapFS{"events.yaml": {Data: []byte(catalog)}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, in := range map[string]string{"unnamed Data": unnamed, "UserData": user} {
+		evs, err := ParseEvents(strings.NewReader(in))
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		if a := AgentAlerts(c, "CANARY-01", evs); len(a) != 1 || !strings.Contains(a[0].Details, "wipe_failed") {
+			t.Errorf("%s: got %+v", name, a)
+		}
+	}
+}
+
+func TestAgentAlertsDedupOverlappingExports(t *testing.T) {
+	c, err := LoadEventCatalog(fstest.MapFS{"events.yaml": {Data: []byte(catalog)}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	one := ev("100")
+	evs, err := ParseEvents(strings.NewReader(one + one + ev("100")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The same record twice alerts once; a second record with the same ID and time is a second event.
+	if a := AgentAlerts(c, "CANARY-01", evs); len(a) != 2 {
+		t.Fatalf("got %d alerts", len(a))
+	}
+}
+
+// capCounter counts how many bytes the parser pulled from its input.
+type capCounter struct {
+	r *strings.Reader
+	n int
+}
+
+func (c *capCounter) Read(p []byte) (int, error) { n, err := c.r.Read(p); c.n += n; return n, err }
+
+func TestParseEventsStopsReadingAnOversizedEvent(t *testing.T) {
+	huge := strings.Replace(ev("1"), "hello", strings.Repeat("x", 10<<20), 1)
+	in := &capCounter{r: strings.NewReader(huge)}
+	if _, err := ParseEvents(in); err == nil || !strings.Contains(err.Error(), "larger than") {
+		t.Fatalf("err = %v", err)
+	}
+	if in.n > 2*maxEventSize+8192 {
+		t.Errorf("read %d bytes of a 10 MiB event before refusing it", in.n)
+	}
+	comment := "<!--" + strings.Repeat("x", 1<<20) + "-->" + ev("1")
+	if _, err := ParseEvents(strings.NewReader(comment)); err == nil {
+		t.Error("a 1 MiB top-level comment must be refused")
 	}
 }

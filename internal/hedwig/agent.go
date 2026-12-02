@@ -1,6 +1,7 @@
 package hedwig
 
 import (
+	"bufio"
 	"bytes"
 	"encoding/xml"
 	"errors"
@@ -22,6 +23,7 @@ import (
 type WinEvent struct {
 	Provider string
 	EventID  int
+	RecordID uint64 // EventRecordID: unique per channel on one computer
 	Time     time.Time
 	Channel  string
 	Computer string
@@ -33,7 +35,8 @@ type xmlEvent struct {
 		Provider struct {
 			Name string `xml:"Name,attr"`
 		} `xml:"Provider"`
-		EventID     int `xml:"EventID"`
+		EventID     int    `xml:"EventID"`
+		RecordID    uint64 `xml:"EventRecordID"`
 		TimeCreated struct {
 			SystemTime string `xml:"SystemTime,attr"`
 		} `xml:"TimeCreated"`
@@ -46,24 +49,66 @@ type xmlEvent struct {
 			Value string `xml:",chardata"`
 		} `xml:"Data"`
 	} `xml:"EventData"`
+	// Some providers log their payload in <UserData> instead. It is kept as
+	// raw XML text so that a rule can still search it.
+	UserData struct {
+		Inner string `xml:",innerxml"`
+	} `xml:"UserData"`
 }
 
 // Limits for an untrusted export.
 const (
 	maxEvents    = 100_000
-	maxEventSize = 1 << 16
+	maxEventSize = 1 << 16 // also the cap on any one top-level token
 )
 
-// ParseEvents reads a stream of <Event> elements. Anything else at the top
-// level, other than whitespace, comments and an XML declaration, is an
-// error. Every event needs a provider, a channel and a valid time.
+var errTooBig = fmt.Errorf("larger than %d bytes", maxEventSize)
+
+// capReader counts bytes since the last reset and fails past the cap, so an
+// oversized event is refused while it is read, before it is held in memory.
+// It is an io.ByteReader, so the XML decoder reads through it byte by byte
+// and the count is exact.
+type capReader struct {
+	r *bufio.Reader
+	n int
+}
+
+func (c *capReader) ReadByte() (byte, error) {
+	if c.n >= maxEventSize {
+		return 0, errTooBig
+	}
+	c.n++
+	return c.r.ReadByte()
+}
+
+func (c *capReader) Read(p []byte) (int, error) {
+	if c.n >= maxEventSize {
+		return 0, errTooBig
+	}
+	p = p[:min(len(p), maxEventSize-c.n)]
+	n, err := c.r.Read(p)
+	c.n += n
+	return n, err
+}
+
+// ParseEvents reads a stream of <Event> elements, optionally inside one
+// <Events> element. Anything else at the top level, other than whitespace,
+// comments and an XML declaration, is an error, and so is a top-level DTD.
+// (Go's decoder never expands custom entities in any case.) Input must be
+// UTF-8. Every event needs a provider, a channel and a valid time.
 func ParseEvents(r io.Reader) ([]WinEvent, error) {
-	dec := xml.NewDecoder(r)
+	cr := &capReader{r: bufio.NewReader(r)}
+	dec := xml.NewDecoder(cr)
 	dec.Strict = true
 	var out []WinEvent
+	wrapper := 0 // 0 none yet, 1 inside <Events>, 2 after </Events>
 	for {
+		cr.n = 0
 		tok, err := dec.Token()
 		if errors.Is(err, io.EOF) {
+			if wrapper == 1 {
+				return nil, errors.New("events: <Events> is not closed")
+			}
 			return out, nil
 		}
 		if err != nil {
@@ -71,25 +116,31 @@ func ParseEvents(r io.Reader) ([]WinEvent, error) {
 		}
 		switch t := tok.(type) {
 		case xml.StartElement:
-			if t.Name.Local != "Event" {
+			if t.Name.Local == "Events" && wrapper == 0 && len(out) == 0 {
+				wrapper = 1
+				continue
+			}
+			if t.Name.Local != "Event" || wrapper == 2 {
 				return nil, fmt.Errorf("events: unexpected <%s> at the top level", t.Name.Local)
 			}
 			if len(out) >= maxEvents {
 				return nil, fmt.Errorf("events: more than %d events", maxEvents)
 			}
-			start := dec.InputOffset()
+			cr.n = 0
 			var x xmlEvent
 			if err := dec.DecodeElement(&x, &t); err != nil {
 				return nil, fmt.Errorf("event %d: %w", len(out)+1, err)
-			}
-			if dec.InputOffset()-start > maxEventSize {
-				return nil, fmt.Errorf("event %d: larger than %d bytes", len(out)+1, maxEventSize)
 			}
 			e, err := x.event()
 			if err != nil {
 				return nil, fmt.Errorf("event %d: %w", len(out)+1, err)
 			}
 			out = append(out, e)
+		case xml.EndElement:
+			if t.Name.Local != "Events" || wrapper != 1 {
+				return nil, fmt.Errorf("events: unexpected </%s>", t.Name.Local)
+			}
+			wrapper = 2
 		case xml.CharData:
 			if len(bytes.TrimSpace(t)) > 0 {
 				return nil, errors.New("events: text outside an <Event>")
@@ -110,11 +161,16 @@ func (x xmlEvent) event() (WinEvent, error) {
 	if err != nil || tm.IsZero() {
 		return WinEvent{}, fmt.Errorf("TimeCreated %q: not a valid time", s.TimeCreated.SystemTime)
 	}
-	e := WinEvent{Provider: s.Provider.Name, EventID: s.EventID, Time: tm, Channel: s.Channel, Computer: s.Computer, Data: map[string]string{}}
-	for _, d := range x.EventData.Data {
-		if d.Name != "" {
-			e.Data[d.Name] = d.Value
+	e := WinEvent{Provider: s.Provider.Name, EventID: s.EventID, RecordID: s.RecordID, Time: tm, Channel: s.Channel, Computer: s.Computer, Data: map[string]string{}}
+	for i, d := range x.EventData.Data {
+		name := d.Name
+		if name == "" {
+			name = fmt.Sprintf("#%d", i+1) // unnamed <Data>: keep it by position
 		}
+		e.Data[name] = d.Value
+	}
+	if strings.TrimSpace(x.UserData.Inner) != "" {
+		e.Data["#UserData"] = x.UserData.Inner
 	}
 	return e, nil
 }
@@ -176,11 +232,22 @@ func LoadEventCatalog(fsys fs.FS) (*EventCatalog, error) {
 }
 
 // AgentAlerts returns one EXM-H-004 alert per event that a catalog rule
-// matches. Rules not yet verified still alert, and say so: a canary has no
+// matches. The same event read twice, from overlapping exports, alerts
+// once: events are keyed by channel and record ID, or by time when there is
+// no record ID. Rules not yet verified still alert, and say so: a canary has no
 // legitimate activity, so the weaker reading is to report.
 func AgentAlerts(c *EventCatalog, device string, events []WinEvent) []Alert {
 	var out []Alert
+	seen := map[string]bool{}
 	for _, e := range events {
+		key := fmt.Sprintf("%s|%d|%d", strings.ToLower(e.Channel), e.EventID, e.RecordID)
+		if e.RecordID == 0 {
+			key += "|" + e.Time.UTC().Format(time.RFC3339Nano)
+		}
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
 		for _, r := range c.Events {
 			if e.EventID != r.EventID || !strings.EqualFold(e.Channel, r.Channel) ||
 				(r.Provider != "" && !strings.EqualFold(e.Provider, r.Provider)) || !e.dataContains(r.DataContains) {

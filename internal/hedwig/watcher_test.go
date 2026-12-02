@@ -108,3 +108,68 @@ func TestEvaluateRejects(t *testing.T) {
 		t.Error("a zero heartbeat must be an error")
 	}
 }
+
+// Review findings: each case alerted wrongly, or not at all, before the fix.
+func TestHistoryNeedsCertainty(t *testing.T) {
+	for name, a := range map[string]ActionResult{
+		"no last update":         {Name: "wipe", State: "done", Started: start.Add(-time.Hour)},
+		"started after watching": {Name: "wipe", State: "done", Started: at(1), Updated: start.Add(-time.Hour)}, // skewed clock
+		"no start time":          {Name: "wipe", State: "done", Updated: start.Add(-time.Hour)},
+		"unknown state":          {Name: "wipe", State: "somethingNew", Started: start.Add(-2 * time.Hour), Updated: start.Add(-time.Hour)},
+	} {
+		got, err := Evaluate(cfg(), []Poll{{Time: at(2), Device: "c1", Actions: []ActionResult{a}}, {Time: at(2), Device: "c2"}}, at(3))
+		if err != nil || ids(got) != "EXM-H-001@CANARY-01" {
+			t.Errorf("%s: got %s %v", name, ids(got), err)
+		}
+	}
+}
+
+func TestCanaryGoneTwiceAlertsTwice(t *testing.T) {
+	polls := []Poll{
+		{Time: at(1), Device: "c1", Gone: true},
+		{Time: at(3), Device: "c1"}, // back
+		{Time: at(5), Device: "c1", Gone: true},
+		{Time: at(5), Device: "c2"},
+	}
+	got, err := Evaluate(cfg(), polls, at(6))
+	if err != nil || ids(got) != "EXM-H-002@CANARY-01,EXM-H-002@CANARY-01" {
+		t.Fatalf("got %s %v", ids(got), err)
+	}
+	// Back, then silent: the silence alerts, because it is no longer gone.
+	got, err = Evaluate(cfg(), []Poll{{Time: at(1), Device: "c1", Gone: true}, {Time: at(2), Device: "c1"}, {Time: at(9), Device: "c2"}}, at(13))
+	if err != nil || ids(got) != "EXM-H-002@CANARY-01,EXM-H-003@CANARY-01" {
+		t.Fatalf("back then silent: got %s %v", ids(got), err)
+	}
+}
+
+func TestDeviceIDsIgnoreCase(t *testing.T) {
+	c := Config{Canaries: []Canary{{ID: "AB-CD", Name: "CANARY-01"}}, Heartbeat: 10 * time.Minute, Started: start}
+	got, err := Evaluate(c, []Poll{{Time: at(1), Device: "ab-cd", Actions: []ActionResult{{Name: "wipe", State: "pending", Started: at(1)}}}}, at(2))
+	if err != nil || ids(got) != "EXM-H-001@CANARY-01" {
+		t.Fatalf("got %s %v", ids(got), err)
+	}
+	if _, err := ParseDevice([]byte(`{"id":"`+strings.ToUpper(id1)+`"}`), id1); err != nil {
+		t.Errorf("ParseDevice: %v", err)
+	}
+	c.Canaries = append(c.Canaries, Canary{ID: "ab-cd"})
+	if _, err := Evaluate(c, nil, at(2)); err == nil {
+		t.Error("a canary listed twice must be an error")
+	}
+}
+
+func TestEvaluateRejectsTimesOutsideTheWatch(t *testing.T) {
+	for name, tc := range map[string]struct {
+		c    Config
+		poll time.Time
+		now  time.Time
+	}{
+		"zero start":        {Config{Canaries: cfg().Canaries, Heartbeat: time.Minute}, at(1), at(2)},
+		"now before start":  {cfg(), at(-2), at(-1)},
+		"poll before start": {cfg(), at(-120), at(5)},
+		"poll after now":    {cfg(), at(9), at(5)},
+	} {
+		if _, err := Evaluate(tc.c, []Poll{{Time: tc.poll, Device: "c1"}}, tc.now); err == nil {
+			t.Errorf("%s: want an error", name)
+		}
+	}
+}
