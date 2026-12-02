@@ -23,7 +23,7 @@ Tenant-wide findings have no principal.
 - **Severity:** critical
 - **Details:**
   - (bluebook-agents) BlueBook Copilot Connector can retire 40 of 40 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
-  - (bluebook-forged-key) BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
+  - (bluebook-forged-key) BlueBook Autopatch can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.
   - (bluebook-scoped) exmachina-reader can retire 120 of 120 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.
   - (bluebook-agents) Excluded from approval: BlueBook MCP Automation can wipe 40 devices (10 personal) with no second approver, because MAA policy "Wipe needs approval" lists it as an exclusion.
 
@@ -33,7 +33,7 @@ Tenant-wide findings have no principal.
 - **Severity:** high
 - **Details:**
   - (bluebook-agents) BlueBook Copilot Connector is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.
-  - (bluebook-forged-key) BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 100 devices (10 personal) without signing in.
+  - (bluebook-forged-key) BlueBook Autopatch is an app-only identity. Anyone holding its credentials can delete 100 devices (10 personal) without signing in.
   - (bluebook-scoped) exmachina-reader is an app-only identity. Anyone holding its credentials can retire 120 devices (20 personal) without signing in.
 
 ### EXM-R-003
@@ -59,9 +59,9 @@ Tenant-wide findings have no principal.
 - **Title:** Standing (non-PIM) Global Admin / Intune Admin assignments
 - **Severity:** high
 - **Details:**
-  - (bluebook-forged-key) nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.
+  - (bluebook-forged-key) BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
   - (bluebook-small) kyoko@bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
-  - (bluebook-small) nathan@bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.
+  - (bluebook-forged-key) nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.
 
 ### EXM-R-006
 
@@ -99,8 +99,8 @@ Tenant-wide findings have no principal.
 - **Severity:** high
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval.
+  - (bluebook-forged-key) No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator's approval.
   - (bluebook-small) No Multi Admin Approval access policy covers delete. 3 principals can delete devices without a second administrator's approval.
-  - (bluebook-agents) No Multi Admin Approval access policy covers retire. 4 principals can retire devices without a second administrator's approval.
 
 ### EXM-F-002
 
@@ -125,7 +125,7 @@ Tenant-wide findings have no principal.
 - **Severity:** high
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers change_rbac. 0 principals can change Intune roles and role assignments without a second administrator's approval.
-  - (bluebook-forged-key) No Multi Admin Approval access policy covers change_rbac. 1 principal can change Intune roles and role assignments without a second administrator's approval.
+  - (bluebook-forged-key) No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator's approval.
   - (bluebook-small) No Multi Admin Approval access policy covers change_rbac. 3 principals can change Intune roles and role assignments without a second administrator's approval.
 
 ### EXM-F-005
@@ -155,16 +155,16 @@ Tenant-wide findings have no principal.
 - **Title:** A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`
 - **Severity:** high
 - **Details:**
+  - (bluebook-forged-key) BlueBook Autopatch is not an approver but can add members to the approver group MAA-Approvers (add_security_group_member through Intune Administrator). The group approves: Scripts need approval, Wipe needs approval.
   - (bluebook-forged-key) BlueBook Group Sync is not an approver but can add members to the approver group MAA-Approvers (add_group_member through GroupMember.ReadWrite.All). The group approves: Scripts need approval, Wipe needs approval.
   - (bluebook-forged-key) gina@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through Groups Administrator). The group approves: Scripts need approval, Wipe needs approval.
-  - (bluebook-forged-key) hal@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through User Administrator). The group approves: Scripts need approval, Wipe needs approval.
 
 ### EXM-F-011
 
 - **Title:** Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership
 - **Severity:** medium
 - **Details:**
-  - (bluebook-forged-key) The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 6 principals can add members today.
+  - (bluebook-forged-key) The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 7 principals can add members today.
 
 ### EXM-F-012
 

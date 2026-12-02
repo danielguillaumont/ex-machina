@@ -36,12 +36,16 @@ func TestDoomsday(t *testing.T) {
 			t.Errorf("not sorted by score: %v", a.Doomsday)
 		}
 	}
+	// Autopatch also holds Intune Administrator: every capability, and it
+	// can add members to MAA-Approvers. Its top path is still the excluded
+	// app permission, with no brake.
 	ap := a.Doomsday[0]
-	if ap.Score != 100 || ap.Devices != 100 || ap.Personal != 10 || ap.Brake != BrakeNone || ap.SecondKey != "" ||
-		ap.Best.Capability != "wipe" || ap.PrincipalKind != "ServicePrincipal" {
+	if ap.Score != 100 || ap.Devices != 100 || ap.Personal != 10 || ap.Brake != BrakeNone || ap.SecondKey != SecondKeyAdd ||
+		ap.Best.Capability != "wipe" || ap.PrincipalKind != "ServicePrincipal" ||
+		len(ap.Best.Steps) != 1 || ap.Best.Steps[0].Kind != "HasAppPermission" {
 		t.Errorf("Autopatch = %+v", ap)
 	}
-	if !reflect.DeepEqual(ap.Capabilities, []string{"wipe", "retire", "run_remediation"}) {
+	if len(ap.Capabilities) != 8 {
 		t.Errorf("Autopatch capabilities = %v", ap.Capabilities)
 	}
 	nathan := rank(a, "nathan@forged.bluebook.test")

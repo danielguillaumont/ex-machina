@@ -181,9 +181,21 @@ func (d *deriver) path(rp reach.Path) Path {
 func direct(rp reach.Path) bool    { return !rp.Escalation }
 func escalated(rp reach.Path) bool { return rp.Escalation }
 
+// protected reports whether every direct path to c is covered by an MAA
+// policy. The principal uses whichever origin is least protected, so one
+// uncovered direct path (an excluded app permission, say) is enough.
 func (d *deriver) protected(p *reach.Principal, c model.Capability) bool {
-	ps := p.Paths[c]
-	return len(ps) > 0 && len(ps[0].ProtectedBy) > 0
+	n := 0
+	for _, rp := range p.Paths[c] {
+		if !direct(rp) {
+			continue
+		}
+		if len(rp.ProtectedBy) == 0 {
+			return false
+		}
+		n++
+	}
+	return n > 0
 }
 
 // EXM-R-001: holds wipe, retire or delete directly over at least the
