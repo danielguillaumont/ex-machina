@@ -60,14 +60,18 @@ func (r *Result) takeovers(snap *store.Snapshot, cat *catalog.Catalog) {
 		enabled[sp.ID] = sp.AccountEnabled
 	}
 	roleAssignable := map[string]bool{}
+	isGroup := map[string]bool{}
 	for _, g := range snap.Groups {
 		roleAssignable[g.ID] = g.IsAssignableToRole
+		isGroup[g.ID] = true
 	}
-	// Direct members of each group (role-assignable groups cannot nest).
+	// Members of each group, from the transitive rows: the collector stores
+	// those for every group, but direct rows only for MAA approver groups.
+	// Role-assignable groups cannot nest, so for them the two are the same.
 	members := map[string][]string{}
 	inRoleAssignable := map[string]bool{}
 	for _, m := range snap.GroupMembers {
-		if m.Transitive {
+		if !m.Transitive {
 			continue
 		}
 		members[m.GroupID] = append(members[m.GroupID], m.MemberID)
@@ -95,9 +99,11 @@ func (r *Result) takeovers(snap *store.Snapshot, cat *catalog.Catalog) {
 		if !ok {
 			continue
 		}
+		// A role held by a group is held by each of its members; a group
+		// with no members gives the role to nobody.
 		holders := []string{a.PrincipalID}
-		if ms, isGroup := members[a.PrincipalID]; isGroup {
-			holders = ms
+		if isGroup[a.PrincipalID] {
+			holders = members[a.PrincipalID]
 		}
 		eligible := a.Kind == store.AssignmentEligible
 		for _, h := range holders {

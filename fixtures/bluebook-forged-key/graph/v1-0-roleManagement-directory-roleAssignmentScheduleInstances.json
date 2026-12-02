@@ -49,8 +49,17 @@
             "directoryScopeId": "/",
             "endDateTime": null,
             "id": "3ab28c29-a1ec-5941-ad04-80e79de804c1",
-            "principalId": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
+            "principalId": "36b8d480-3598-5b9a-96ab-2f4a953115e8",
             "roleAssignmentOriginId": "3ab28c29-a1ec-5941-ad04-80e79de804c1",
+            "roleDefinitionId": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
+          },
+          {
+            "assignmentType": "Assigned",
+            "directoryScopeId": "/",
+            "endDateTime": null,
+            "id": "a1d16b61-875c-5a60-a63d-3d75c4dfd728",
+            "principalId": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
+            "roleAssignmentOriginId": "a1d16b61-875c-5a60-a63d-3d75c4dfd728",
             "roleDefinitionId": "c4e39bd9-1100-46d3-8c65-fb160da0071f"
           }
         ]

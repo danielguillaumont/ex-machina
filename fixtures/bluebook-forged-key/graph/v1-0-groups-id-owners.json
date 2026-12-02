@@ -47,6 +47,18 @@
   {
     "request": {
       "method": "GET",
+      "url": "/v1.0/groups/36b8d480-3598-5b9a-96ab-2f4a953115e8/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
       "url": "/v1.0/groups/acaddcc1-0afe-5d06-b7e6-c25e64467732/owners?$select=id"
     },
     "response": {

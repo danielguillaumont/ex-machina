@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-forged-key.exm.db` |
-| Content hash | `9bca47f32e3c040ccb70a2a0c1722cd63c30966afa4e991b99e48fb69efd2471` |
+| Content hash | `1404079c6e593a564389441d2654ed7c866a37e285fa32b0d6ec26192429099c` |
 | Collected | 2026-12-01T00:00:00Z |
 | Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users |
 | Fleet | 100 devices, 10 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 36 (critical 16, high 17, medium 3, low 0) |
+| Findings | 37 (critical 17, high 17, medium 3, low 0) |
 
 ## The second key can be forged
 
@@ -64,10 +64,11 @@ Severity **critical**, 3 findings. [What it is and how to fix it](https://github
 
 ### EXM-F-017: Approver takeover: a principal can reset an approver's credentials
 
-Severity **critical**, 6 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md).
+Severity **critical**, 7 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md).
 
 - ben@forged.bluebook.test can reset the password or authentication methods of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Authentication Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval.
 - hal@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as User Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025).
+- hana@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025).
 - nathan@forged.bluebook.test can reset the password or authentication methods of 1 of 1 enabled approvers in App-Approvers (carl@forged.bluebook.test), as Global Administrator. Signed in as one of them, it can approve requests for: Apps need approval.
 - nathan@forged.bluebook.test can reset the password or authentication methods of 2 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test, ben@forged.bluebook.test), as Global Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval.
 - pia@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025).
