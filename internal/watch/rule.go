@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"slices"
 	"sort"
+	"strings"
 	"time"
 
 	"go.yaml.in/yaml/v3"
@@ -231,12 +232,21 @@ func (v *Vocabulary) validate() error {
 		if a.Verified != nil && !dateRe.MatchString(*a.Verified) {
 			return fmt.Errorf("%s: verified must be a date or null", a.Action)
 		}
+		for j, r := range a.Raw {
+			if strings.TrimSpace(r) == "" || slices.Contains(a.Raw[:j], r) {
+				return fmt.Errorf("%s: raw name %q is empty or listed twice", a.Action, r)
+			}
+		}
 		if a.Verified != nil && len(a.Raw) == 0 {
 			return fmt.Errorf("%s: verified with no raw names", a.Action)
 		}
 	}
 	return nil
 }
+
+// groupFields are the fields a threshold may group by: ReadEvents requires
+// both on every event.
+var groupFields = []string{"actor", "action"}
 
 func (r *Rule) validate(v *Vocabulary) error {
 	switch {
@@ -285,8 +295,10 @@ func (r *Rule) validate(v *Vocabulary) error {
 			return errors.New("threshold count must be at least 2")
 		case t.Window <= 0:
 			return errors.New("threshold window must be positive")
-		case !validField(t.By):
-			return fmt.Errorf("threshold by: unknown field %q", t.By)
+		case !slices.Contains(groupFields, t.By):
+			// Grouping on a field an event may lack would count unrelated
+			// events together under "".
+			return fmt.Errorf("threshold by: %q must be one of %v, which every event has", t.By, groupFields)
 		}
 	}
 	if len(r.References) == 0 {
