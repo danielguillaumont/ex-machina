@@ -42,7 +42,12 @@ bottom of "Log". The summary is kept current.
    - Hedwig had another false negative. One malformed action entry made the whole device read fail, which hid a real wipe listed next to it. Fixed, along with 4 smaller gaps.
    - Watch: an empty `canary_devices` list silently turned off the wipe-on-canary rule. Such lists are now refused.
    - Caleb: two small identity fixes. #66: two weak tests strengthened.
-10. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
+
+   Round 5 audited every outbound network path and the site's security.
+   - **No code path can write to a tenant.** Hardening was added to #60: the exported live transport is now the read-only guard itself, sign-in is pinned to the public cloud, and the OIDC fetch refuses redirects.
+   - Site (#69): tenant names cannot inject script. The docs renderer, CSP and error handling were hardened.
+10. **A second rule slip, round 5.** While checking that a new test fails without its fix, the reverted code sent about 4 unauthenticated HTTP requests to graph.microsoft.com (DELETE, PATCH, PUT, POST to a made-up device path, with no token). No tenant was reached: Graph refuses requests without a token. But it broke the no-network rule for tests. The test is now structural and cannot dial even if the fix is reverted, and I saved the lesson to memory.
+11. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
 
@@ -109,6 +114,8 @@ bottom of "Log". The summary is kept current.
 - **Merged branches piled up on GitHub.** I no longer delete branches after merging. Delete them when you like, or turn on "Automatically delete head branches" in the repo settings.
 
 ## Ideas for Daniel
+
+- **Harden the source guard test.** `TestNoHTTPOutsideGraphhttp` could also flag `http.Request{...}` literals, non-GET `http.Method*` constants, and `net` or `crypto/tls` imports outside graphhttp and auth. `LiveTransport` is guarded now, but the test is the second line of defence.
 
 These are ideas only. Nothing here is built.
 
@@ -436,3 +443,31 @@ Three reviewers each read one Session 2 stack cold, with the code but not my rea
   - The survivor showed that `TestSleepContextStopsOnCancel` canceled only *before* the call. It now also cancels during the wait, and kills that mutant (checked with a test overlay).
   - `TestAdderVia` could pass while checking nothing. It now fails if either expected adder is missing.
 - The gate script caught a lint issue before commit this round, as intended.
+
+### E13. Fresh-eyes reviews, round 5 (done; fixes pushed to #60 and #69)
+
+- **Egress audit across all four trees (Session 1 and Session 2): clean.**
+  - Every Graph request goes through the client from `graphhttp.New`, behind `readOnlyTransport`, with redirects off.
+  - A tenant can steer `@odata.nextLink`, but the host, scheme and method checks hold.
+  - No non-test code imports `os/exec`, `net` or `crypto/tls`.
+  - Hedwig, Watch and Caleb read only local files and the GET-only Getter.
+  - The workflows have no step that writes to a tenant.
+  - Three latent items were fixed in #60, each with a test that fails without it:
+    - `graphhttp.LiveTransport()` was exported and returned a raw transport. A future caller could have sent a DELETE directly. It now returns the guard itself.
+    - azidentity reads `AZURE_AUTHORITY_HOST` when no cloud is set (I confirmed this in its source), so an earlier workflow step could send the certificate or OIDC assertion to another host. Sign-in is now pinned to `cloud.AzurePublic`. The test sets the variable to an `.invalid` host and records where requests go.
+    - The GitHub OIDC fetch no longer follows redirects.
+- **The rule slip** is described in the summary, item 10. Graph saw unauthenticated requests only, and no tenant was touched.
+- **Site security (#69).**
+  - Tenant names cannot inject script: they reach the DOM only as React text, SVG text or `aria-label`.
+  - The docs renderer passed raw HTML and `javascript:` links into `innerHTML`. Only merged repo docs could reach it, but it is fixed: raw HTML now shows as text, and only `https:` and `mailto:` links survive.
+  - Also added:
+    - a Content-Security-Policy (`default-src 'self'`). I checked that pages still render with data under it, using headless Chrome against the built site.
+    - a page error boundary, so bad data no longer blanks the whole site;
+    - a top-level shape check on `report.json`;
+    - finding links only for real `EXM-[RF]-###` IDs;
+    - no more `Math.max(...spread)` on large graphs.
+  - Results: 45 site tests pass, and accessibility is still 1.00 on every page.
+- **Left as ideas:**
+  - the source guard test (`TestNoHTTPOutsideGraphhttp`) could also flag `http.Request` literals, non-GET method constants and `net`/`crypto/tls` imports;
+  - `AZURE_REGIONAL_AUTHORITY_NAME` can make MSAL call IMDS;
+  - site node IDs can collide (a principal named `fleet`, two approver groups with one name).
