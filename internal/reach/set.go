@@ -39,6 +39,15 @@ func (s Set) Union(o Set) Set {
 	return out
 }
 
+// UnionWith adds every device of o to s, in place. s never shares memory
+// with o afterwards.
+func (s *Set) UnionWith(o Set) {
+	s.grow(len(o.w))
+	for i, x := range o.w {
+		s.w[i] |= x
+	}
+}
+
 // Intersect returns s ∩ o.
 func (s Set) Intersect(o Set) Set {
 	n := min(len(s.w), len(o.w))

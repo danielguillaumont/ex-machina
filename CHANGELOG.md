@@ -9,6 +9,9 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Changed
 
+- Performance at 100,000 devices (docs/performance.md):
+  - `collect` is 37% faster. A new snapshot is synced once, when it is closed, instead of after every 1,000 records.
+  - `analyze` peak memory is down 62%, from 765 MB to 292 MB. Devices per user are stored as index lists, not fleet-sized bitsets, and Intune scopes are built in place.
 - Every report lists the Microsoft Graph API version each collector used: a "Graph API versions" line in the terminal, Markdown and HTML headers, and `snapshot.apiVersions` in the JSON report and diff (an optional field added to both v1 schemas). A collector can no longer call an endpoint of another API version, so the list is exact.
 - The Action input `allow-public-repository` is now `allow-public-repo` (default `false`). docs/github-action.md explains why: anyone signed in to GitHub can download a public repository's artifacts.
 
@@ -43,6 +46,13 @@ is a Session (see `BUILD_PLAN.md`).
   `scripts/fuzz.sh` runs them all; CI runs each for 10 seconds.
   - The targets check properties, not only that nothing panics: an accepted request is a GET or a checked `$batch` with no method-override header, nested batch or more than 20 requests; batch responses keep request order; every collector is reported, and a failed one carries its error; loaded scoring weights are in [0,1] and sum to 1. A new target fuzzes the outer method, URL and headers.
   - `scripts/fuzz.sh` stops if a package does not build, instead of skipping its targets.
+- Scale test.
+  - `exmachina fixtures large --out <dir>` generates a synthetic tenant of 100,000 devices and 20,000 users (`--users`, `--devices-per-user` and `--regions` change the size). It is never committed.
+  - `scripts/scale.sh` measures wall time and peak memory for collect, analyze and report.
+  - Against main, it also compares the JSON reports (without run-specific fields) and warns if the answers changed. The large tenant includes an assignment scoped to a user group, so the primary-user path is measured too.
+  - A failed final sync of a new snapshot (ADR-018) now fails `collect` and `stryker-test` before any success is printed.
+  - A new CI job compares each pull request with its base on the same runner. It warns, without failing, when a stage is more than 1.5 times slower or uses 1.3 times the memory.
+  - Results are in docs/performance.md.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:
