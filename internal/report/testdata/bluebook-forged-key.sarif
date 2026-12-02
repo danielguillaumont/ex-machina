@@ -896,6 +896,48 @@
           "ruleId": "EXM-R-001",
           "level": "error",
           "message": {
+            "text": "BlueBook Autopatch can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "69df04f7146cf1ec135c0145ff2e40a3"
+          },
+          "properties": {
+            "capability": "delete",
+            "devices": 100,
+            "path": "BlueBook Autopatch -HasEntraRole-> Intune Administrator",
+            "personal": 10,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
             "text": "BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire."
           },
           "locations": [
@@ -926,7 +968,7 @@
           "properties": {
             "capability": "retire",
             "devices": 100,
-            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "path": "BlueBook Autopatch -HasEntraRole-> Intune Administrator",
             "personal": 10,
             "principal": "BlueBook Autopatch",
             "principalKind": "ServicePrincipal",
@@ -1106,7 +1148,7 @@
           "ruleId": "EXM-F-001",
           "level": "error",
           "message": {
-            "text": "No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval."
+            "text": "No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator's approval."
           },
           "locations": [
             {
@@ -1166,7 +1208,7 @@
           "ruleId": "EXM-F-004",
           "level": "error",
           "message": {
-            "text": "No Multi Admin Approval access policy covers change_rbac. 1 principal can change Intune roles and role assignments without a second administrator's approval."
+            "text": "No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator's approval."
           },
           "locations": [
             {
@@ -1260,6 +1302,44 @@
           "properties": {
             "principalKind": "Tenant",
             "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-010",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch is not an approver but can add members to the approver group MAA-Approvers (add_security_group_member through Intune Administrator). The group approves: Scripts need approval, Wipe needs approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4c2f7de15c125bbe6cdbb3c1700a1ba4"
+          },
+          "properties": {
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "severity": "high",
+            "target": "MAA-Approvers"
           }
         },
         {
@@ -1532,6 +1612,48 @@
           "ruleId": "EXM-R-002",
           "level": "error",
           "message": {
+            "text": "BlueBook Autopatch is an app-only identity. Anyone holding its credentials can delete 100 devices (10 personal) without signing in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "faecabe2cb351b1092f0b15df543f79b"
+          },
+          "properties": {
+            "capability": "delete",
+            "devices": 100,
+            "path": "BlueBook Autopatch -HasEntraRole-> Intune Administrator",
+            "personal": 10,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-002",
+          "level": "error",
+          "message": {
             "text": "BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 100 devices (10 personal) without signing in."
           },
           "locations": [
@@ -1562,7 +1684,7 @@
           "properties": {
             "capability": "retire",
             "devices": 100,
-            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "path": "BlueBook Autopatch -HasEntraRole-> Intune Administrator",
             "personal": 10,
             "principal": "BlueBook Autopatch",
             "principalKind": "ServicePrincipal",
@@ -1698,6 +1820,44 @@
           "ruleId": "EXM-R-005",
           "level": "error",
           "message": {
+            "text": "BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bb2083cabde575ea71275687ec7a7af3"
+          },
+          "properties": {
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "role": "Intune Administrator",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-005",
+          "level": "error",
+          "message": {
             "text": "nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit."
           },
           "locations": [
@@ -1736,7 +1896,7 @@
           "ruleId": "EXM-F-011",
           "level": "warning",
           "message": {
-            "text": "The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 6 principals can add members today."
+            "text": "The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 7 principals can add members today."
           },
           "locations": [
             {
@@ -1838,7 +1998,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-forged-key.exm.db",
-        "snapshotHash": "1404079c6e593a564389441d2654ed7c866a37e285fa32b0d6ec26192429099c",
+        "snapshotHash": "86922ae869440f1b2e02668e05d5b40cbd70f804cb76efdbefee513c6eb7bf7f",
         "threshold": 10
       }
     }

@@ -1,6 +1,6 @@
 EX MACHINA DIFF  When your defense turns on you.
-  old  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z  1404079c6e59
-  new  bluebook-forged-key-next.exm.db  2026-12-08T00:00:00Z  3303023fe606
+  old  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z  86922ae86944
+  new  bluebook-forged-key-next.exm.db  2026-12-08T00:00:00Z  9e2deec295ad
   EXM-R-001 threshold 10% of the fleet
 
 BLAST RADIUS                            old      new   change
@@ -8,9 +8,9 @@ BLAST RADIUS                            old      new   change
   personal devices                       10       10        0
   principals that reach a device          3        4       +1
   widest reach (devices)                100      104       +4
-  findings                               37       33       -4
-    critical                             17       14       -3
-    high                                 17       16       -1
+  findings                               41       37       -4
+    critical                             18       15       -3
+    high                                 20       19       -1
     medium                                3        3        0
     low                                   0        0        0
 
@@ -20,7 +20,7 @@ PRINCIPALS  4 changed
   ~ nathan@forged.bluebook.test          changed  100 -> 104 devices
   ~ hal@forged.bluebook.test             changed  40 -> 40 devices, brake none -> forgeable
 
-FINDINGS  1 new, 5 resolved, 8 changed
+FINDINGS  1 new, 5 resolved, 10 changed
   NEW
   CRITICAL EXM-F-017 zed@forged.bluebook.test / MAA-Approvers
                      zed@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in
@@ -36,9 +36,11 @@ FINDINGS  1 new, 5 resolved, 8 changed
   HIGH     EXM-F-001 retire
   CHANGED
   CRITICAL EXM-F-016 nathan@forged.bluebook.test: devices 100 -> 104
+  CRITICAL EXM-R-001 BlueBook Autopatch / delete: devices 100 -> 104
   CRITICAL EXM-R-001 BlueBook Autopatch / wipe: devices 100 -> 104
   CRITICAL EXM-R-001 nathan@forged.bluebook.test / delete: devices 100 -> 104
   HIGH     EXM-F-006 BlueBook Autopatch / wipe / Wipe needs approval: devices 100 -> 104
+  HIGH     EXM-R-002 BlueBook Autopatch / delete: devices 100 -> 104
   HIGH     EXM-R-002 BlueBook Autopatch / retire: devices 100 -> 104
   HIGH     EXM-R-002 BlueBook Autopatch / wipe: devices 100 -> 104
   HIGH     EXM-R-004 BlueBook Autopatch: devices 100 -> 104
