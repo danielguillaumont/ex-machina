@@ -41,6 +41,11 @@ Exit codes: 0 no findings at or above --fail-on; 1 findings at or above it;
 			if err := checkReportFlags([]string{format}, failOn); err != nil {
 				return err
 			}
+			if out != "" {
+				if err := checkOutputPath("--out", out); err != nil {
+					return err
+				}
+			}
 			r, err := loadReport(cmd.Context(), opts, args[0], cmd.Flags().Changed("threshold"))
 			if err != nil {
 				return err
@@ -114,7 +119,7 @@ func currentAnalysis(ctx context.Context, opts *globalOptions, st *store.Store, 
 			return nil, err
 		}
 		for _, w := range a.Warnings {
-			_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", w)
+			_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", report.TerminalSafe(w))
 		}
 	}
 	return a, nil
@@ -184,18 +189,10 @@ func writeReport(opts *globalOptions, r *report.Report, format, out, hint string
 		}
 		return report.Render(opts.stdout, r, format, false)
 	}
-	if strings.HasSuffix(out, store.Extension) {
-		return withCode(exitUsage, fmt.Errorf("--out %s: refusing to write a report over a snapshot", out))
-	}
-	f, err := os.Create(out)
-	if err != nil {
-		return withCode(exitUsage, fmt.Errorf("report: %w", err))
-	}
-	if err := report.Render(f, r, format, false); err != nil {
-		_ = f.Close()
+	if err := checkOutputPath("--out", out); err != nil {
 		return err
 	}
-	return f.Close()
+	return writeOutput(out, func(w io.Writer) error { return report.Render(w, r, format, false) })
 }
 
 // reportExit maps a rendered report to the exit code: 3 for a partial

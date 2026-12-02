@@ -10,6 +10,7 @@ import (
 
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
 	"github.com/danielguillaumont/ex-machina/internal/findings"
+	"github.com/danielguillaumont/ex-machina/internal/report"
 	"github.com/danielguillaumont/ex-machina/internal/store"
 	"github.com/danielguillaumont/ex-machina/internal/version"
 )
@@ -44,7 +45,7 @@ func runAnalyze(ctx context.Context, opts *globalOptions, path string) error {
 		return err
 	}
 	for _, w := range a.Warnings {
-		_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", w)
+		_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", report.TerminalSafe(w))
 	}
 	return printAnalysis(opts, path, a)
 }

@@ -77,6 +77,7 @@ func (t *termWriter) severity(s string) string {
 // doomsday list, the Four Eyes coverage, the findings by ID and the
 // read-only footer.
 func Terminal(w io.Writer, r *Report, o TerminalOptions) error {
+	r = terminalCopy(r)
 	t := &termWriter{w: w, color: o.Color}
 	a := r.Analysis
 	top := o.Top

@@ -258,10 +258,16 @@ runs:
         [ -n "$MAA_EXCLUSIONS" ] && args+=(--maa-exclusions "$MAA_EXCLUSIONS")
         [ -n "$AGENTS" ] && args+=(--agents "$AGENTS")
 
+        # The terminal report prints tenant-controlled names (groups, users,
+        # apps). Stop the runner from reading workflow commands
+        # ("::error::", "::add-mask::") in that output, then resume.
+        stop="exm-$(od -An -N16 -tx1 /dev/urandom | tr -dc '0-9a-f')"
+        echo "::stop-commands::$stop"
         set +e
         "$EXM" "${args[@]}"
         code=$?
         set -e
+        echo "::$stop::"
         {
           echo "exit-code=$code"
           echo "report-dir=$out"

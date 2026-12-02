@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"strings"
 
@@ -40,8 +41,10 @@ above it; 2 usage error; 3 a snapshot is from a partial collection.`,
 			if err := report.CheckFailOn(failOn); err != nil {
 				return withCode(exitUsage, err)
 			}
-			if strings.HasSuffix(out, store.Extension) {
-				return withCode(exitUsage, fmt.Errorf("--out %s: refusing to write a diff over a snapshot", out))
+			if out != "" {
+				if err := checkOutputPath("--out", out); err != nil {
+					return err
+				}
 			}
 			ctx := cmd.Context()
 			after, err := diffSide(ctx, opts, args[1], cmd.Flags().Changed("threshold"))
@@ -103,13 +106,8 @@ func writeDiff(opts *globalOptions, d *report.Diff, format, out string) error {
 	if out == "" {
 		return report.RenderDiff(opts.stdout, d, format, format == "terminal" && useColor(opts, opts.stdout))
 	}
-	f, err := os.Create(out)
-	if err != nil {
-		return withCode(exitUsage, fmt.Errorf("diff: %w", err))
-	}
-	if err := report.RenderDiff(f, d, format, false); err != nil {
-		_ = f.Close()
+	if err := checkOutputPath("--out", out); err != nil {
 		return err
 	}
-	return f.Close()
+	return writeOutput(out, func(w io.Writer) error { return report.RenderDiff(w, d, format, false) })
 }
