@@ -57,7 +57,7 @@ thermal limits). Compare runs on the same machine, as the CI job does.
 1. **`collect`: one fsync per transaction.**
    - What happened: the collectors write in transactions of 1,000 records, and SQLite synced the file after each one. Syncing took 70% of the collection's CPU profile.
    - Fix: a new snapshot is now written with `synchronous=OFF` and synced once, when it is closed (`internal/store/store.go`).
-   - Why it is safe: a collection that stops part way leaves an incomplete snapshot whether or not its pages reached the disk. An existing snapshot opened later keeps SQLite's default.
+   - Why it is safe: a collection that stops part way leaves an incomplete snapshot whether or not its pages reached the disk. An existing snapshot opened later keeps SQLite's default. The trade-off is recorded in [ADR-018](adr/018-snapshot-sync.md).
 2. **`analyze`: a fleet-sized bitset per user.**
    - What happened: the device index kept a bitset per primary user. Device indexes are spread across the fleet, so each set grew to about 12.5 KB, and 20,000 users needed about 250 MB. Scoping an Intune role assignment then built a new full-size set for every member user.
    - Fix: each user now has a short list of device indexes, and the scope is built in place (`internal/reach/fleet.go`, `Set.UnionWith`).
