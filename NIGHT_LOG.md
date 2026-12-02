@@ -21,6 +21,7 @@ bottom of "Log". The summary is kept current.
    - #70: the Session 2 plan, plus ADR-019 to ADR-021 for the write boundary. Writes go only in a separate `exmachina-lab` binary, every write must target an object in `scope.yaml`, runs are dry by default, a lab-size guard applies, and a ledger records every write. The ADRs need your review.
    - #71 to #75 (stacked): Watch. A rule format; 6 rules; an engine; a harness that fires each rule on its attack replay and keeps it quiet on a benign week; and KQL and Sigma export.
    - The Entra operation names are verified on Learn. The Intune names are not documented anywhere official, so they stay TODO(verify).
+   - #76 and #77 (stacked): Caleb. Approver analytics with 6 findings (rubber-stamping, weak justifications, off-hours, fixed pairs, never rejects, unanswered queues), fixtures with answer keys, and CLI commands. **The thresholds are proposed and need your decision.**
 9. One rule slip, already undone: merging #51 with `--delete-branch` deleted `night-rc2`. I restored it and stopped using that flag.
 
 ## Needs Daniel
@@ -35,6 +36,17 @@ bottom of "Log". The summary is kept current.
   - whether `scope.yaml` is signed;
   - Watch as a service or as scheduled runs;
   - Caleb's data source.
+
+  Then merge #76 and #77 in order.
+- **Caleb thresholds (#76) are scoring decisions.** All the numbers live in `catalogs/caleb/caleb.yaml`, each with a reason, marked `status: proposed`:
+  - 2-minute "fast" approvals, with half of all approvals that fast;
+  - 3 weak or off-hours approvals;
+  - a 60% requester share;
+  - 10 decisions with no rejection;
+  - 25% of requests expired;
+  - work hours 07:00 to 19:00, in UTC by default.
+
+  Every output says "proposed" until you change the status.
 - **Watch: Intune audit operation names (V2-007).** Microsoft Learn does not list the IntuneAuditLogs `OperationName` values for wipe, retire, delete or MAA policy changes. A community post shows "wipe ManagedDevice". Until a lab confirms them with `IntuneAuditLogs | distinct OperationName`, the KQL for W-004 to W-006 holds `TODO_VERIFY_` tokens and will not run. That is deliberate: fail closed.
 - **Four Eyes ignores escalation for MAA adders and forgers** (review finding, design gap). The Four Eyes checks look at who can approve, add approvers or forge a second key directly. They do not follow a path where someone first gains such a role, for example a Groups Administrator who adds themselves to the approver group. Reach already models this kind of escalation. Should Four Eyes reuse it? That changes counts and wording, so I left it for you.
 - **Catalog: an app-only route into role-assignable groups.** `RoleManagement.ReadWrite.Directory` combined with `GroupMember.ReadWrite.All` may let an app add members to a role-assignable group. The catalog cannot express "needs both" (`all_of`), and I could not confirm the semantics on Microsoft Learn tonight. Not changed; worth a verify-list entry.
@@ -233,3 +245,16 @@ Left open: see the four review items under "Needs Daniel". Also not confirmed: w
   - the first gate chain hid a gofmt failure, so I re-ran each step separately;
   - an invented Sigma tag namespace, which I removed;
   - a `panic` in library code, which I removed.
+
+### D11. Caleb, offline (done; #76 and #77 stacked into `session-2`, wait for CI)
+
+- Normalized MAA approval records. A self-approval record is refused, because Intune does not allow it.
+- Per-approver statistics and 6 findings, EXM-C-001 to 006. All thresholds are data with reasons, `status: proposed`.
+- Fixtures:
+  - `rubber-stamp`: Ana raises C-001 to C-005, and the scripts policy raises C-006;
+  - `healthy`: near misses on every threshold, with no findings.
+
+  The edge tests check exact boundaries and time zones.
+- `exmachina caleb verify` (CI) and `caleb analyze`.
+- Split into two PRs to stay under about 800 lines.
+- Things I caught: a fixture that sat exactly on the C-006 threshold, an unsourced Stryker remark in a catalog comment, and a test string that defeated the ticket regex.
