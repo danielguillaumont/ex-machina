@@ -93,3 +93,81 @@ jobs:
           sha256sum --check --strict checksums.txt
           ./exmachina_linux_amd64_v1/exmachina --version
           ./exmachina_linux_amd64_v1/exmachina stryker-test --replay ../fixtures/bluebook-forged-key --out "$RUNNER_TEMP/s.exm.db" --report-dir "$RUNNER_TEMP" >/dev/null
+
+  action:
+    name: action (replay, ${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Build exmachina
+        shell: bash
+        run: go build -o "$RUNNER_TEMP/bin/exmachina$(go env GOEXE)" ./cmd/exmachina && echo "EXM=$RUNNER_TEMP/bin/exmachina$(go env GOEXE)" >> "$GITHUB_ENV"
+
+      # 1. A clean run: no findings counted, reports and snapshot uploaded.
+      #    allow-public-repository: fixture data only, so the CI test keeps
+      #    working if this repository becomes public.
+      - id: before
+        uses: ./
+        with:
+          replay: fixtures/bluebook-forged-key
+          exmachina-path: ${{ env.EXM }}
+          formats: sarif,html,json
+          upload-snapshot: "true"
+          artifact-name: before-${{ matrix.os }}
+          retention-days: "1"
+          allow-public-repository: "true"
+      - name: Check the clean run
+        shell: bash
+        env:
+          CODE: ${{ steps.before.outputs.exit-code }}
+          DIR: ${{ steps.before.outputs.report-dir }}
+          SARIF: ${{ steps.before.outputs.sarif }}
+          SNAPSHOT: ${{ steps.before.outputs.snapshot }}
+        run: |
+          test "$CODE" = 0
+          ls "$DIR"/exmachina-report.html "$DIR"/exmachina-report.json "$DIR"/exmachina-report.md "$SARIF" "$SNAPSHOT"
+          cp "$SNAPSHOT" "$RUNNER_TEMP/previous.exm.db"
+
+      # 2. --fail-on critical with a diff against run 1: the action must fail
+      #    with exmachina's exit code 1.
+      - id: gated
+        continue-on-error: true
+        uses: ./
+        with:
+          replay: fixtures/bluebook-forged-key
+          exmachina-path: ${{ env.EXM }}
+          fail-on: critical
+          previous-snapshot: ${{ runner.temp }}/previous.exm.db
+          artifact-name: gated-${{ matrix.os }}
+          retention-days: "1"
+          allow-public-repository: "true"
+      - name: Check the gated run failed
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.gated.outcome }}
+        run: |
+          test "$OUTCOME" = failure
+          grep -q "Ex Machina diff" "$RUNNER_TEMP/exmachina-report/exmachina-diff.md"
+
+      # 3. Without replay, tenant-id and client-id are required: usage error
+      #    before any download or sign-in.
+      - id: noinputs
+        continue-on-error: true
+        uses: ./
+        with:
+          exmachina-path: ${{ env.EXM }}
+          allow-public-repository: "true"
+      - name: Check the missing-inputs run failed
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.noinputs.outcome }}
+        run: test "$OUTCOME" = failure

@@ -1,0 +1,321 @@
+# Ex Machina GitHub Action. Usage and setup: docs/github-action.md.
+#
+# Read-only: it runs `exmachina stryker-test`, which never writes to the
+# tenant. It signs in with OIDC workload identity federation through
+# azure/login: no client secret or certificate is stored anywhere. The
+# calling job needs `permissions: id-token: write`.
+#
+# Every third-party action is pinned to a full commit SHA, with its tag in a
+# comment (internal/repocheck checks this). Inputs reach scripts through
+# environment variables only, never `${{ }}` inside `run:`, so an input
+# cannot inject shell commands.
+name: Ex Machina
+description: Who can wipe your Intune fleet, and can they forge the second key? Read-only Intune and Entra blast-radius analysis.
+author: danielguillaumont
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  tenant-id:
+    description: Entra tenant ID. Required unless replay is set.
+    required: false
+    default: ""
+  client-id:
+    description: Application (client) ID of your Ex Machina app registration, with a federated credential for this repository. Required unless replay is set.
+    required: false
+    default: ""
+  version:
+    description: Ex Machina release to download, for example v1.0.0, or "latest".
+    required: false
+    default: latest
+  fail-on:
+    description: "Fail when a finding is at or above this severity: none, critical, high, medium or low."
+    required: false
+    default: none
+  fail-on-experimental:
+    description: Let experimental findings (EXM-R-007) count towards fail-on.
+    required: false
+    default: "false"
+  threshold:
+    description: Fleet share in percent at which an unprotected destructive capability is reported (EXM-R-001). Empty means the CLI default (10).
+    required: false
+    default: ""
+  maa-exclusions:
+    description: Path to a maa-exclusions.yaml in your repository (docs/permissions.md).
+    required: false
+    default: ""
+  agents:
+    description: Path to an agents.yaml in your repository (EXM-R-007).
+    required: false
+    default: ""
+  formats:
+    description: Report files to write (comma-separated json,md,html,sarif). md is added when step-summary is true.
+    required: false
+    default: sarif,html
+  previous-snapshot:
+    description: Path to an earlier snapshot of the same tenant. When set, `exmachina diff` against it is added to the job summary.
+    required: false
+    default: ""
+  step-summary:
+    description: Add the Markdown report (and the diff) to the job summary.
+    required: false
+    default: "true"
+  artifact-name:
+    description: Name prefix of the uploaded artifacts (<name>-report, <name>-snapshot).
+    required: false
+    default: exmachina
+  upload-snapshot:
+    description: Also upload the snapshot (.exm.db) as an artifact, for a later diff. It holds tenant data.
+    required: false
+    default: "false"
+  retention-days:
+    description: Days to keep the uploaded artifacts.
+    required: false
+    default: "30"
+  allow-public-repository:
+    description: Run in a public repository. Reports and snapshots describe how to attack your tenant, and anyone who can read the repository can download its artifacts and see its job summaries. Leave this false for real tenants.
+    required: false
+    default: "false"
+  replay:
+    description: Collect from a BlueBook fixture directory instead of a tenant (demo and testing). No sign-in happens.
+    required: false
+    default: ""
+  exmachina-path:
+    description: Use this exmachina binary instead of downloading a release (for self-built binaries and testing).
+    required: false
+    default: ""
+  token:
+    description: GitHub token, used to check repository visibility and download the release.
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  exit-code:
+    description: "exmachina's exit code: 0 nothing at or above fail-on, 1 findings at or above it, 2 usage or auth error, 3 partial collection."
+    value: ${{ steps.run.outputs.exit-code }}
+  report-dir:
+    description: Directory holding the report files.
+    value: ${{ steps.run.outputs.report-dir }}
+  sarif:
+    description: Path of the SARIF report, when sarif is in formats.
+    value: ${{ steps.run.outputs.sarif }}
+  snapshot:
+    description: Path of the snapshot (.exm.db).
+    value: ${{ steps.run.outputs.snapshot }}
+  exmachina:
+    description: Path of the exmachina binary, for later steps (for example a custom diff).
+    value: ${{ steps.install.outputs.exmachina }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check repository visibility
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        ALLOW_PUBLIC: ${{ inputs.allow-public-repository }}
+        REPLAY: ${{ inputs.replay }}
+        TENANT_ID: ${{ inputs.tenant-id }}
+        CLIENT_ID: ${{ inputs.client-id }}
+      run: |
+        if [ -z "$REPLAY" ] && { [ -z "$TENANT_ID" ] || [ -z "$CLIENT_ID" ]; }; then
+          echo "::error::tenant-id and client-id are required (or set replay for a fixture run)."
+          exit 2
+        fi
+        private=$(gh api "repos/${GITHUB_REPOSITORY}" --jq .private)
+        if [ "$private" != "true" ] && [ "$ALLOW_PUBLIC" != "true" ]; then
+          echo "::error::${GITHUB_REPOSITORY} is public. Ex Machina reports describe how to attack your tenant, and anyone can read this repository's artifacts and job summaries. Run it in a private repository, or set allow-public-repository: true if you accept that."
+          exit 2
+        fi
+
+    - name: Download the release
+      id: download
+      if: inputs.exmachina-path == ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        VERSION: ${{ inputs.version }}
+        REPO: danielguillaumont/ex-machina
+      run: |
+        case "$RUNNER_OS" in
+          Linux) os=linux; ext=tar.gz ;;
+          macOS) os=darwin; ext=tar.gz ;;
+          Windows) os=windows; ext=zip ;;
+          *) echo "::error::unsupported runner OS $RUNNER_OS"; exit 2 ;;
+        esac
+        case "$RUNNER_ARCH" in
+          X64) arch=amd64 ;;
+          ARM64) arch=arm64 ;;
+          *) echo "::error::unsupported runner architecture $RUNNER_ARCH"; exit 2 ;;
+        esac
+        if [ "$VERSION" = latest ]; then
+          tag=$(gh release view --repo "$REPO" --json tagName --jq .tagName)
+        else
+          tag="$VERSION"
+        fi
+        case "$tag" in
+          v[0-9]*) ;;
+          *) echo "::error::version must look like v1.2.3 or be latest, got '$tag'"; exit 2 ;;
+        esac
+        dir="$RUNNER_TEMP/exmachina-release"
+        rm -rf "$dir" && mkdir -p "$dir"
+        archive="exmachina_${tag#v}_${os}_${arch}.${ext}"
+        gh release download "$tag" --repo "$REPO" --dir "$dir" \
+          --pattern "$archive" --pattern checksums.txt --pattern checksums.txt.sigstore.json
+        {
+          echo "dir=$dir"
+          echo "tag=$tag"
+          echo "archive=$archive"
+        } >> "$GITHUB_OUTPUT"
+
+    - name: Install cosign
+      if: inputs.exmachina-path == ''
+      uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+    - name: Verify and unpack the release
+      id: install
+      shell: bash
+      env:
+        EXMACHINA_PATH: ${{ inputs.exmachina-path }}
+        DIR: ${{ steps.download.outputs.dir }}
+        TAG: ${{ steps.download.outputs.tag }}
+        ARCHIVE: ${{ steps.download.outputs.archive }}
+      run: |
+        if [ -n "$EXMACHINA_PATH" ]; then
+          echo "Using $EXMACHINA_PATH (no download, no signature check)."
+          echo "exmachina=$EXMACHINA_PATH" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        cd "$DIR"
+        # The same checks as README.md, "Verify a release".
+        cosign verify-blob \
+          --certificate-identity "https://github.com/danielguillaumont/ex-machina/.github/workflows/release.yml@refs/tags/${TAG}" \
+          --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+          --bundle checksums.txt.sigstore.json \
+          checksums.txt
+        if command -v sha256sum >/dev/null; then
+          grep "  ${ARCHIVE}\$" checksums.txt | sha256sum --check
+        else
+          grep "  ${ARCHIVE}\$" checksums.txt | shasum -a 256 --check
+        fi
+        mkdir -p bin
+        case "$ARCHIVE" in
+          *.zip) pwsh -NoProfile -Command 'Expand-Archive -LiteralPath $env:ARCHIVE -DestinationPath bin -Force'
+                 exe="$DIR/bin/exmachina.exe" ;;
+          *) tar -xzf "$ARCHIVE" -C bin
+             exe="$DIR/bin/exmachina" ;;
+        esac
+        "$exe" --version
+        echo "exmachina=$exe" >> "$GITHUB_OUTPUT"
+
+    # TODO(verify): V-028. Whether the Azure CLI can get a new Graph token
+    # after about 1 hour, once GitHub's OIDC token has expired.
+    - name: Sign in to Entra with OIDC (no secret)
+      if: inputs.replay == ''
+      uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+      with:
+        client-id: ${{ inputs.client-id }}
+        tenant-id: ${{ inputs.tenant-id }}
+        allow-no-subscriptions: true
+
+    - name: Run exmachina stryker-test
+      id: run
+      shell: bash
+      env:
+        EXM: ${{ steps.install.outputs.exmachina }}
+        TENANT_ID: ${{ inputs.tenant-id }}
+        REPLAY: ${{ inputs.replay }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        FAIL_ON_EXPERIMENTAL: ${{ inputs.fail-on-experimental }}
+        THRESHOLD: ${{ inputs.threshold }}
+        MAA_EXCLUSIONS: ${{ inputs.maa-exclusions }}
+        AGENTS: ${{ inputs.agents }}
+        FORMATS: ${{ inputs.formats }}
+        STEP_SUMMARY: ${{ inputs.step-summary }}
+        PREVIOUS: ${{ inputs.previous-snapshot }}
+      run: |
+        out="$RUNNER_TEMP/exmachina-report"
+        rm -rf "$out" && mkdir -p "$out"
+        snapshot="$out/exmachina.exm.db"
+        formats="$FORMATS"
+        if [ "$STEP_SUMMARY" = true ]; then
+          case ",$formats," in
+            *,md,*) ;;
+            *) formats="$formats,md" ;;
+          esac
+        fi
+        args=(stryker-test --out "$snapshot" --report-dir "$out" --format "$formats" --fail-on "$FAIL_ON" --no-color)
+        if [ -n "$REPLAY" ]; then
+          args+=(--replay "$REPLAY")
+        else
+          args+=(--auth azcli --tenant "$TENANT_ID" --beta-ok)
+        fi
+        [ "$FAIL_ON_EXPERIMENTAL" = true ] && args+=(--fail-on-experimental)
+        [ -n "$THRESHOLD" ] && args+=(--threshold "$THRESHOLD")
+        [ -n "$MAA_EXCLUSIONS" ] && args+=(--maa-exclusions "$MAA_EXCLUSIONS")
+        [ -n "$AGENTS" ] && args+=(--agents "$AGENTS")
+
+        set +e
+        "$EXM" "${args[@]}"
+        code=$?
+        set -e
+        {
+          echo "exit-code=$code"
+          echo "report-dir=$out"
+          [ -f "$snapshot" ] && echo "snapshot=$snapshot"
+          [ -f "$out/exmachina-report.sarif" ] && echo "sarif=$out/exmachina-report.sarif"
+        } >> "$GITHUB_OUTPUT"
+
+        if [ "$STEP_SUMMARY" = true ]; then
+          # GitHub limits a step's summary to 1 MiB.
+          limit=1000000
+          if [ -n "$PREVIOUS" ] && [ -f "$snapshot" ]; then
+            "$EXM" diff "$PREVIOUS" "$snapshot" --format md --no-color > "$out/exmachina-diff.md" || true
+            if [ -s "$out/exmachina-diff.md" ] && [ "$(wc -c < "$out/exmachina-diff.md")" -lt "$limit" ]; then
+              cat "$out/exmachina-diff.md" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          if [ -f "$out/exmachina-report.md" ]; then
+            if [ "$(wc -c < "$out/exmachina-report.md")" -lt "$limit" ]; then
+              cat "$out/exmachina-report.md" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "The report is too large for the job summary. Download the report artifact." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+        fi
+
+    - name: Sign out of Azure CLI
+      if: always() && inputs.replay == ''
+      shell: bash
+      run: az logout || true
+
+    - name: Upload the report
+      if: always() && steps.run.outputs.report-dir != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}-report
+        path: |
+          ${{ steps.run.outputs.report-dir }}
+          !${{ steps.run.outputs.report-dir }}/*.exm.db*
+        retention-days: ${{ inputs.retention-days }}
+        if-no-files-found: warn
+
+    - name: Upload the snapshot
+      if: always() && inputs.upload-snapshot == 'true' && steps.run.outputs.snapshot != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}-snapshot
+        path: ${{ steps.run.outputs.snapshot }}
+        retention-days: ${{ inputs.retention-days }}
+        if-no-files-found: error
+
+    - name: Exit with exmachina's code
+      shell: bash
+      env:
+        CODE: ${{ steps.run.outputs.exit-code }}
+      run: |
+        if [ "$CODE" != 0 ]; then
+          echo "::error::exmachina exited $CODE (1 findings at or above fail-on, 2 usage or auth error, 3 partial collection)."
+          exit "$CODE"
+        fi
