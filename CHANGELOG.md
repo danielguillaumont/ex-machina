@@ -9,6 +9,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Changed
 
+- `--fail-on` no longer counts experimental findings (EXM-R-007) in `report`, `stryker-test` and `diff`. Add `--fail-on-experimental` to count them. A note on stderr says how many were skipped.
 - OpenGraph node IDs for roles, scope tags, device sets and placeholders now include the tenant ID (`EXM.<tenant>.<ID>`). Before, two tenants in one BloodHound shared the Global Administrator role, the Groups Administrator role and scope tag `0`. Users, groups, service principals, applications and the tenant keep `EXM.<object ID>`.
 - docs/bloodhound.md, query 1: the filter is now 100 or more devices, not more than 1,000, so it returns results on the BlueBook fixtures.
 - EXM-R-001 for an app that every covering MAA policy excludes now reads: "Excluded from approval: <app> can wipe <N> devices (<P> personal) with no second approver, because MAA policy "<name>" lists it as an exclusion." This wording was approved by the repo owner.

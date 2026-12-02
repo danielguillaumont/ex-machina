@@ -159,7 +159,7 @@ func TestFailOn(t *testing.T) {
 		if err := CheckFailOn(sev); err != nil {
 			t.Errorf("CheckFailOn(%s): %v", sev, err)
 		}
-		if got := r.AtOrAbove(sev); got != want {
+		if got, _ := r.AtOrAbove(FailPolicy{Severity: sev}); got != want {
 			t.Errorf("AtOrAbove(%s) = %d, want %d", sev, got, want)
 		}
 	}
@@ -229,5 +229,30 @@ func TestWrapAndClip(t *testing.T) {
 	}
 	if got := capList([]string{"a", "b", "c", "d"}, 2); got != "a, b +2" {
 		t.Errorf("capList = %q", got)
+	}
+}
+
+// TestFailOnSkipsExperimental: experimental findings (EXM-R-007) do not
+// count towards --fail-on unless --fail-on-experimental is set.
+func TestFailOnSkipsExperimental(t *testing.T) {
+	r := &Report{Analysis: &findings.Analysis{Findings: []findings.Finding{
+		{ID: "EXM-R-001", Severity: "critical"},
+		{ID: "EXM-R-007", Severity: "medium", Experimental: true},
+		{ID: "EXM-R-007", Severity: "medium", Experimental: true},
+		{ID: "EXM-F-011", Severity: "medium"},
+	}}}
+	for _, tt := range []struct {
+		p             FailPolicy
+		want, skipped int
+	}{
+		{FailPolicy{Severity: "critical"}, 1, 0},
+		{FailPolicy{Severity: "medium"}, 2, 2},
+		{FailPolicy{Severity: "medium", Experimental: true}, 4, 0},
+		{FailPolicy{Severity: "low", Experimental: true}, 4, 0},
+		{FailPolicy{Severity: FailOnNone, Experimental: true}, 0, 0},
+	} {
+		if n, skipped := r.AtOrAbove(tt.p); n != tt.want || skipped != tt.skipped {
+			t.Errorf("%+v: %d counted, %d skipped; want %d, %d", tt.p, n, skipped, tt.want, tt.skipped)
+		}
 	}
 }
