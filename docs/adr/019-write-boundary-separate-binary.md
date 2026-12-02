@@ -44,3 +44,19 @@ for everyone who runs `exmachina` against production.
 ## Open for review
 
 - Is a separate binary the right trade-off, or is a build tag with a visible version marker enough? (BUILD_PLAN.md §2.13, question 1.)
+
+## Review notes (2026-12-02): proposed additions
+
+An independent review of this ADR found the gaps below. Each rule is
+stricter than the decision above, and none is accepted yet. Accept, change or
+drop each one when this ADR is reviewed.
+
+- **The dependency check is narrower than it looks.** `go list -deps` proves only that `exmachina` does not link `exmachina-lab`'s packages. It does not catch:
+  - write code placed in a shared `internal/` package;
+  - an HTTP request built outside `graphhttp`. Session 1 already uses `net/http` directly in `cmd/exmachina/record.go`, `internal/auth`, `internal/collect` and `internal/bluebook`;
+  - a build tag or GOOS that differs from the release build;
+  - `os/exec` starting `exmachina-lab`;
+  - `plugin`.
+
+  Reflection is not a way around it: it cannot call code that is not linked. *Proposed rule:* run the check with each release target's flags against an exact golden package list. A lint rule refuses `plugin` and any `http.Request` built outside `graphhttp` and the lab transport, with a reviewed allowlist for the existing uses.
+- **Write credentials stay out of CI.** If CI ever runs `exmachina-lab --execute`, its credentials live in a protected environment that needs a manual approval.

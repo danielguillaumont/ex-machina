@@ -57,3 +57,22 @@ The tests use an in-memory transport and send nothing.
 
 - Is 25 the right default for the lab-size guard? (BUILD_PLAN.md §2.13, question 2.)
 - Are one destructive action and 10 writes per run the right default limits?
+
+## Review notes (2026-12-02): proposed additions
+
+An independent review of this ADR found the gaps below. Each rule is
+stricter than the decision above, and none is accepted yet. Accept, change or
+drop each one when this ADR is reviewed.
+
+- **Never retry a write.** Session 1's client retries transport errors and 502, 503 and 504 responses (`internal/graphhttp/client.go`). Copying that pattern would send a wipe twice after a timeout. *Proposed rule:* writes are never retried automatically. An unknown outcome is ledgered as `unknown` and still uses up the budget. The next run reads the target's action state before sending again.
+- **Limits and the ledger work per run, so a shell loop gets around them.** `--ledger` takes any path, so a new file resets the history. A hash chain with no key does not show truncation or a full rewrite. Yet the ledger is what "proven" results cite. *Proposed rule:*
+  - the ledger is mandatory, at a fixed path tied to the scope file;
+  - each entry is fsynced before the write is sent, and the write is refused if the append fails;
+  - budgets count per scope per day, read from the ledger;
+  - "proven" also needs a matching record in the tenant's own audit log.
+- **The lab-size guard rests on an unsourced assumption.** An identity whose Intune role is limited by scope tags may see only some devices (related to V-011 and V-012), so the count could be too low. The guard is also the one check that does not come from `scope.yaml`. *Proposed rule:* add a V2 verify-list item. Until it is settled, refuse when the identity's Intune role is scoped.
+- **Typing the tenant ID can be scripted.** The ID is in `scope.yaml`, and `--confirm-tenant` takes it as a flag. So it is not a separate mistake, as Consequences claims. *Proposed rule:* confirm the target's name and the action instead, and do not count confirmation as a control.
+- **STOP file timing and place.** *Proposed rule:* check before every write, not only at start. Also check a fixed per-user location, so copying `scope.yaml` elsewhere does not skip it.
+- **Secrets that come back.** Adding an app password returns a secret. *Proposed rule:* the secret is never printed or ledgered. It is held in memory only as long as the probe needs it, then the credential is removed.
+- **Dry run and the tenant.** It is not stated whether a dry run reads the tenant (for the tenant and size checks). *Proposed rule:* yes, read-only, through the Session 1 client, so that a dry run shows every refusal a real run would hit.
+- New refusal tests, if accepted: a write is not retried; a ledger append failure blocks the write; an out-of-scope ID in a body is refused; a redirect is not followed; a token for another tenant mid-run is refused; STOP created mid-run stops the next write.

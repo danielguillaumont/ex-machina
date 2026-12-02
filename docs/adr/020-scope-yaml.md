@@ -73,3 +73,16 @@ Learn before it is added (V2-006). Requests that match no template are refused.
 
 - Is a reviewed, uncommitted file enough, or should `scope.yaml` be signed? (BUILD_PLAN.md §2.13, question 3.)
 - Is a 90-day maximum expiry right?
+
+## Review notes (2026-12-02): proposed additions
+
+An independent review of this ADR found the gaps below. Each rule is
+stricter than the decision above, and none is accepted yet. Accept, change or
+drop each one when this ADR is reviewed.
+
+- **Check every object in the body, not only the path.** Path templates see only path IDs. Adding a member puts the member in the `@odata.id` body. Assigning a script puts the groups in the body. An approval request names its device and action in the body, and it may run later, once approved, outside the run's limits. *Proposed rule:* each template parses its body, scope-checks every object ID in the path and the body, and refuses any body field it does not know. An approval request counts as a destructive action.
+- **Creates need their own entry.** Creating canaries (M17), the decoy PIM admin (§2.1) and the bootstrap script (M16) make objects that have no ID yet. The bootstrap script, as planned, writes outside `exmachina-lab` and outside the ledger. *Proposed rule:* `scope.yaml` lists allowed creates by type, name and count. The bootstrap either runs through `exmachina-lab` or is documented as outside the guarantee.
+- **Say which ID.** A device could be named by its Intune managed device ID, its Entra object ID or its `azureADDeviceId`. Re-enrolling a device gives it a new ID. *Proposed rule:* define the ID type for each object kind. Before each write, read the target and refuse unless its name and serial (or appId) match the scope entry.
+- **Check the tenant on every token.** With Azure CLI or device code sign-in and no tenant pinned, a token refresh follows the CLI's default tenant, so `az account set` mid-run would switch tenants. *Proposed rule:* pin the credential to `tenant_id`. Check `tid` and `aud` on every token. The lab-size guard and the writes use the same token.
+- **Expiry needs a time.** A date with no zone, and no creation time, cannot enforce "at most 90 days", and a long run can cross the expiry. *Proposed rule:* `issued` and `expires` as RFC 3339 UTC timestamps, checked before every write.
+- **Pin the host and the path shape, and never follow redirects.** Go resends a POST body on a 307 or 308 redirect. *Proposed rule:* https and `graph.microsoft.com` only. Accept a canonical path only: lowercase GUIDs, no percent-escapes, no `('id')` key syntax, no query string. Never follow a redirect. (Session 1's client already refuses redirects.)

@@ -384,6 +384,9 @@ Session 1's guarantee stays as it is: the `exmachina` binary cannot write. Sessi
 | A lab-size guard: the tenant must have no more managed devices than `scope.yaml` allows (default 25). A tenant that looks like production is refused. | before the first write | ADR-021 |
 | Rate limits: one destructive action per run by default, and every write is logged before it is sent. | write transport | ADR-021 |
 | An append-only ledger (JSON lines, hash-chained) of every write attempt and its result. | `--ledger` | ADR-021 |
+| A `STOP` file next to `scope.yaml` halts every write. | write transport | ADR-021 |
+
+Each ADR ends with review notes from 2026-12-02. They propose stricter rules: no automatic retry of writes, scope checks on request bodies, per-token tenant checks, and a mandatory ledger. Those notes are not accepted yet.
 
 The read-only allowlist tests in `internal/graphhttp` stay. A new test proves
 the lab transport refuses out-of-scope writes, as rule 1 requires for any
@@ -481,7 +484,7 @@ details, and the signals are listed in the catalog with their rationale.
 | M12 | Watch offline: rule format, engine, harness, KQL and Sigma export | No | Every rule fires on its replays and is quiet on benign ones; exports match their golden files |
 | M13 | Caleb offline: approval model, metrics, findings, fixtures with answer keys | No | Answer keys pass in CI |
 | M14 | Hedwig read-only: cloud watcher over replayed pending actions; Windows event parsing | No | Replays fire, benign data stays quiet, the heartbeat alarms on silence |
-| M15 | ADR-019 to ADR-021 accepted; `exmachina-lab` skeleton with scope enforcement, dry run, ledger; **no real write calls yet** | Guarded stub | Refusal tests: out-of-scope target, tenant mismatch, expired scope, missing `--execute`, lab-size guard |
+| M15 | ADR-019 to ADR-021 accepted; `exmachina-lab` skeleton with scope enforcement, dry run, ledger; **no real write calls yet** | Guarded stub | Every refusal test listed in ADR-021 (10 today, more if its review notes are accepted) |
 | M16 | Range v1 bootstrap; `scope.yaml` from the lab | Lab only | The lab is rebuilt from scratch by the script |
 | M17 | Hedwig canaries created in the lab; live watcher and agent | Lab only | A manual wipe on a canary raises an alert within the measured time |
 | M18 | Watch on live lab logs; Maestro and Graphpython as test attackers | Lab only | Each rule fires on a recorded lab attack |
