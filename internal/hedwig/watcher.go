@@ -103,21 +103,34 @@ func Evaluate(cfg Config, polls []Poll, now time.Time) ([]Alert, error) {
 	case now.Before(cfg.Started):
 		return nil, fmt.Errorf("now (%s) is before the watch started (%s)", now.UTC().Format(time.RFC3339), cfg.Started.UTC().Format(time.RFC3339))
 	}
+	if len(cfg.Canaries) == 0 {
+		return nil, fmt.Errorf("no canaries to watch")
+	}
 	known := map[string]Canary{}
+	names := map[string]bool{}
 	ids := make([]string, 0, len(cfg.Canaries))
 	for _, c := range cfg.Canaries {
 		id := strings.ToLower(c.ID)
 		if _, dup := known[id]; dup {
 			return nil, fmt.Errorf("canary %q is listed twice", c.ID)
 		}
+		// Alerts name the canary, so two canaries with one name would be
+		// indistinguishable in them.
+		if n := strings.ToLower(c.Name); c.Name == "" || names[n] {
+			return nil, fmt.Errorf("canary %q needs a name of its own", c.ID)
+		}
 		known[id] = c
+		names[strings.ToLower(c.Name)] = true
 		ids = append(ids, id)
 	}
 	sorted := slices.Clone(polls)
 	slices.SortStableFunc(sorted, func(a, b Poll) int { return a.Time.Compare(b.Time) })
 
 	var out []Alert
-	seen := map[string]bool{}
+	// seen records what an action key last was: history (finished before
+	// the watch) or alerted. History that comes back live alerts.
+	const wasHistory, wasAlerted = 1, 2
+	seen := map[string]int{}
 	gone := map[string]bool{}
 	last := map[string]time.Time{}
 	for _, id := range ids {
@@ -156,15 +169,15 @@ func Evaluate(cfg Config, polls []Poll, now time.Time) ([]Alert, error) {
 		gone[id] = false // back again: a later 404 alerts again
 		for _, a := range p.Actions {
 			key := id + "|" + strings.ToLower(a.Name) + "|" + a.Started.UTC().Format(time.RFC3339Nano)
-			if seen[key] {
+			if seen[key] == wasAlerted {
 				continue
 			}
-			seen[key] = true
 			if history(a, cfg.Started) {
+				seen[key] = wasHistory
 				continue
 			}
-			out = append(out, Alert{ID: AlertCanaryAction, Time: p.Time, Device: c.Name,
-				Details: fmt.Sprintf("remote action %q %s, started %s", a.Name, a.State, a.Started.UTC().Format(time.RFC3339))})
+			seen[key] = wasAlerted
+			out = append(out, Alert{ID: AlertCanaryAction, Time: p.Time, Device: c.Name, Details: actionDetails(a)})
 		}
 	}
 	for _, id := range ids {
@@ -174,6 +187,17 @@ func Evaluate(cfg Config, polls []Poll, now time.Time) ([]Alert, error) {
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].Time.Before(out[j].Time) })
 	return out, nil
+}
+
+func actionDetails(a ActionResult) string {
+	name, started := a.Name, "at an unknown time"
+	if name == "" {
+		name = "(no name)"
+	}
+	if !a.Started.IsZero() {
+		started = a.Started.UTC().Format(time.RFC3339)
+	}
+	return fmt.Sprintf("remote action %q %s, started %s", name, a.State, started)
 }
 
 // history reports whether an action finished before watching began. Every

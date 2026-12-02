@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
 )
 
 const event = `<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
@@ -167,5 +168,44 @@ func TestParseEventsStopsReadingAnOversizedEvent(t *testing.T) {
 	comment := "<!--" + strings.Repeat("x", 1<<20) + "-->" + ev("1")
 	if _, err := ParseEvents(strings.NewReader(comment)); err == nil {
 		t.Error("a 1 MiB top-level comment must be refused")
+	}
+}
+
+// Review findings: a <Data> name used twice overwrote the first value, and
+// the dedup key ignored the computer and the time, so record IDs reused
+// after a log clear, or on another computer, hid an event.
+func TestAgentKeepsDuplicateDataAndDistinctEvents(t *testing.T) {
+	cat, err := LoadEventCatalog(fstest.MapFS{"events.yaml": {Data: []byte(catalog)}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var r EventRule
+	for _, x := range cat.Events {
+		if x.DataContains != "" && x.Provider == "" {
+			r = x // a rule that matches on the payload, from any provider
+			break
+		}
+	}
+	if r.DataContains == "" {
+		t.Fatal("the catalog has no payload rule")
+	}
+	raw := `<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event"><System>` +
+		`<Provider Name="Any-Provider"/>` +
+		`<EventID>` + strconv.Itoa(r.EventID) + `</EventID><EventRecordID>5</EventRecordID>` +
+		`<TimeCreated SystemTime="2026-11-30T10:00:00Z"/><Channel>` + r.Channel + `</Channel><Computer>A</Computer></System>` +
+		`<EventData><Data Name="M">` + r.DataContains + `doWipe</Data><Data Name="M">other</Data></EventData></Event>`
+	evs, err := ParseEvents(strings.NewReader(raw))
+	if err != nil || len(evs) != 1 {
+		t.Fatalf("parse: %v %v", evs, err)
+	}
+	if len(AgentAlerts(cat, "CANARY-01", evs)) != 1 {
+		t.Errorf("the first of two <Data Name=\"M\"> values was lost")
+	}
+	b := evs[0]
+	b.Computer, b.Time = "B", b.Time.Add(time.Hour)
+	c := evs[0]
+	c.Time = c.Time.Add(2 * time.Hour) // same computer and record ID, after a log clear
+	if n := len(AgentAlerts(cat, "CANARY-01", []WinEvent{evs[0], b, c, evs[0]})); n != 3 {
+		t.Errorf("%d alerts, want 3 (the repeated first event is the only duplicate)", n)
 	}
 }
