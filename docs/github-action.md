@@ -100,19 +100,23 @@ jobs:
         with:
           persist-credentials: false
 
-      # The last successful run on the default branch is the baseline. A
-      # run on another branch, or one that failed, never is: a branch
-      # could upload a crafted snapshot, and a failed run may have none.
+      # The baseline is the newest snapshot that has not expired, uploaded
+      # by a run on the default branch of this repository. A run on another
+      # branch or from a fork never is: it could upload a crafted snapshot.
+      # A run that failed still counts if it uploaded one, so a new finding
+      # fails one run, not every run until the baseline expires.
       - name: Download last week's snapshot
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           default_branch=$(gh repo view "$GITHUB_REPOSITORY" --json defaultBranchRef --jq .defaultBranchRef.name)
-          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow exmachina-weekly.yml \
-            --branch "$default_branch" --status success --limit 1 \
-            --json databaseId --jq '.[0].databaseId // empty')
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=exmachina-snapshot&per_page=100" \
+            --jq "[.artifacts[] | select(.expired == false
+                    and .workflow_run.head_branch == \"$default_branch\"
+                    and .workflow_run.head_repository_id == .workflow_run.repository_id)]
+                  | sort_by(.created_at) | last | .workflow_run.id // empty")
           if [ -z "$run_id" ]; then
-            echo "::notice::No earlier successful run: this run sets the baseline."
+            echo "::notice::No snapshot from an earlier run (first run, or the last one expired): this run sets the baseline."
             exit 0
           fi
           # A baseline that exists but cannot be downloaded fails the job,
@@ -141,6 +145,19 @@ jobs:
         run: |
           "$EXM" diff "$PREVIOUS" "$SNAPSHOT" --fail-on high --format md > /dev/null
 ```
+
+How the comparison behaves:
+
+- **A new high or critical finding fails one run.** That run still uploads
+  its snapshot, so next week's run compares against it and passes unless
+  something else got worse. Fix the finding, or accept it, after the first
+  failure.
+- **An expired baseline** (no run for longer than `retention-days`, for
+  example after GitHub disabled the schedule for inactivity) is treated like
+  the first run: a notice, no comparison, and the run sets a new baseline.
+- **A partial collection** uploads a snapshot that lacks what the failed
+  collectors would have read. The next full run may then report findings
+  from those collectors as new. That is a false alarm, not a missed one.
 
 `fail-on` on the Action itself counts every finding, old and new. Use it
 when you want a run to fail until the findings are fixed.
