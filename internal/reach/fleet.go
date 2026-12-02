@@ -117,9 +117,6 @@ func (f *Fleet) Count(s Set) (devices, personal int) {
 	return s.Len(), s.Intersect(f.personal).Len()
 }
 
-// Device returns the device at index i.
-func (f *Fleet) Device(i int) store.ManagedDevice { return f.devices[i] }
-
 // Warnings returns notes about data that could not be counted.
 func (f *Fleet) Warnings() []string { return f.warnings }
 
