@@ -178,9 +178,12 @@ code scanning availability note, read 2026-12-01). Add
 ```
 
 Ex Machina findings are not about files, so each SARIF result points at
-`exmachina/tenant`. How code scanning shows such results, and whether its
-fingerprints merge alerts across weekly runs, is not yet tested (V-023 in
-[`verify-list.md`](verify-list.md)).
+`exmachina/tenant`, line 1. Code scanning shows each finding as its own
+alert at that path, with the finding ID as the rule, and Ex Machina's
+severity. A later upload updates the same alerts instead of opening new
+ones: each finding has its own fingerprint (ID, principal, capability, role
+and target). Checked by uploading twice on this repository, 2026-12-03
+(V-023 in [`verify-list.md`](verify-list.md)).
 
 ## Inputs
 

@@ -1,5 +1,8 @@
 # M11: the lab tenant run
 
+**Status: planned for v1.1.** v1.0.0 shipped with this checklist accepted as
+open (repo owner, 2026-12-03). Validated on synthetic BlueBook tenants; live-tenant validation is planned for v1.1.
+
 M11 runs Ex Machina against a real tenant for the first time. The gate
 (BUILD_PLAN.md): **the findings match a hand-checked list for the lab
 tenant.** Ex Machina stays read-only throughout. The setup steps below change

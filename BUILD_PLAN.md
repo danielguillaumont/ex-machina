@@ -336,10 +336,18 @@ Each milestone is one branch and one PR. Don't start the next milestone until th
 | **M8 Agents fixture** | `bluebook-agents`, EXM-R-007 labelled experimental | Answer key passes |
 | **M9 Action + release** | `action.yml`, goreleaser, signed checksums, SBOM | Release dry-run produces binaries for Linux, macOS and Windows |
 | **M10 Site** | React + D3 site, BlueBook explorer, docs pages | Site builds in CI and a preview is uploaded as an artifact; Lighthouse accessibility ≥ 90 (gate changed by the repo owner, 2026-12-01: Pages deploy moved to the v1.0 checklist) |
-| **M11 Real-tenant run** | Run against a lab tenant (an M365 Business Premium or E5 trial); fix gaps; record sanitized fixtures from it | Findings match a hand-checked list for the lab tenant (checklist: `docs/m11-lab-run.md`) |
 | **v1.0 Release** | CHANGELOG, README polish, demo recording, write-up draft "Who can wipe your fleet, and can they forge the second key?"; every item in [`docs/release-checklist.md`](docs/release-checklist.md) | A stranger can run `stryker-test` from the README alone |
 
-### 1.18 Definition of done (every PR)
+### 1.18 v1.1: live-tenant validation
+
+v1.0.0 shipped with M11 accepted as open (repo owner, 2026-12-03). v1.0 is
+validated on synthetic BlueBook tenants only. M11 moves to v1.1:
+
+| Milestone | Scope | Gate |
+|---|---|---|
+| **M11 Real-tenant run** | Run against a lab tenant (an M365 Business Premium or E5 trial); fix gaps; record sanitized fixtures from it | Findings match a hand-checked list for the lab tenant (checklist: `docs/m11-lab-run.md`) |
+
+### 1.19 Definition of done (every PR)
 
 - Tests added or updated, `go test ./...` green, race detector clean for concurrent code.
 - No network in unit tests (replay only).

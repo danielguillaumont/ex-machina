@@ -6,6 +6,8 @@ export interface Session {
   theme: string;
   status: string;
   shipped: boolean;
+  /** Shown under the status, for example what a release was validated on. */
+  note?: string;
   modules: string;
   showcase: string;
 }
@@ -15,8 +17,9 @@ export const sessions: Session[] = [
     version: "v1.0",
     name: "Session 1",
     theme: "Know",
-    status: "Release candidate (v1.0.0-rc.2)",
-    shipped: false,
+    status: "Shipped: v1.0.0, 3 December 2026",
+    shipped: true,
+    note: "Validated on synthetic BlueBook tenants; live-tenant validation is planned for v1.1.",
     modules: "Reach (blast radius engine) and Four Eyes (approval-defeat analysis). Read-only.",
     showcase: "One command prints your doomsday list and forged-key paths.",
   },
