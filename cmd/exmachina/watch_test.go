@@ -83,3 +83,32 @@ func TestWatchRunNeutralizesKeys(t *testing.T) {
 		t.Fatalf("escape not neutralized or alert missing: %q", out)
 	}
 }
+
+func TestWatchExport(t *testing.T) {
+	dir := t.TempDir()
+	params := filepath.Join(watchFixtures, "params.yaml")
+	for _, f := range []string{"kql"} {
+		out := filepath.Join(dir, "rules."+f)
+		code, _, errOut := runCLI(t, "watch", "export", "--format", f, "--params", params, "--out", out)
+		if code != exitOK {
+			t.Fatalf("%s: exit %d: %s", f, code, errOut)
+		}
+		raw, err := os.ReadFile(out)
+		if err != nil {
+			t.Fatal(err)
+		}
+		golden, err := os.ReadFile(filepath.Join("../../internal/watch/testdata", map[string]string{"kql": "rules.kql"}[f]))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if string(raw) != strings.ReplaceAll(string(golden), "\r\n", "\n") {
+			t.Errorf("%s export differs from the golden file", f)
+		}
+	}
+	if code, _, _ := runCLI(t, "watch", "export", "--format", "spl", "--params", params, "--out", filepath.Join(dir, "x")); code != exitUsage {
+		t.Errorf("--format spl: exit %d, want %d", code, exitUsage)
+	}
+	if code, _, _ := runCLI(t, "watch", "export", "--params", params, "--out", filepath.Join(dir, "t.exm.db")); code != exitUsage {
+		t.Errorf("snapshot-named output: exit %d, want %d", code, exitUsage)
+	}
+}
