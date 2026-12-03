@@ -68,6 +68,14 @@ is a Session (see `BUILD_PLAN.md`).
   - Boundary tests pin every threshold at its edge. A record whose names have surrounding space or invisible characters is refused. Weekend days and overnight shifts are configurable.
   - Review fix (2026-12-02): request IDs that differ only in case count as duplicates, and names not in Unicode NFC form are refused, so a decomposed accent cannot split one approver in two or slip past the self-approval check.
 - `exmachina caleb verify` checks each Caleb fixture against its answer key, and runs in CI. `exmachina caleb analyze --approvals FILE [--format text|json]` prints per-approver statistics and findings. Both are offline. Tenant strings are made safe for the terminal.
+- Hedwig cloud watcher, read-only (Session 2, offline; proposed). `internal/hedwig` reads canary devices with the read-only Graph client (`GET /v1.0/deviceManagement/managedDevices/{id}`) and replays the polls. It raises:
+  - EXM-H-001 for any new remote action on a canary. The values of `actionName` are not documented, so every action alerts and quotes the name;
+  - EXM-H-002 when a canary's device record is deleted;
+  - EXM-H-003 when a canary has no successful read within the heartbeat.
+
+  Finished actions from before watching began are history. Unknown action states count as live.
+
+  Review fixes (2026-12-02): a malformed action entry (no name, no start, a time that does not parse) no longer makes the whole read fail, which had hidden a real wipe next to it; it is kept and alerts. An action first seen as history that later shows up live again now alerts. An empty canary list, and two canaries with the same name, are refused.
 - `collect --record <dir>` (M11 preparation). It writes every Graph response to a new directory in the replay format, plus the token self-audit (claims only, never the token), so `collect --replay <dir>` repeats a live run offline. The recorder sits under the read-only guard, and a test proves it never sees a refused write. Each recording carries an `UNSANITIZED.txt` marker, and `TestNoUnsanitizedRecording` fails if one ever appears in the repository.
 - docs/m11-lab-run.md: the M11 checklist. It covers the lab tenant, the hand-checked list, the run, the verify-list items a read-only run can settle, and turning the recording into a sanitized fixture.
 - Site pages (M10 part 3 of 3), each scoring 1.00 for accessibility in light and dark mode:
