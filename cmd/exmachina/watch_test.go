@@ -87,7 +87,7 @@ func TestWatchRunNeutralizesKeys(t *testing.T) {
 func TestWatchExport(t *testing.T) {
 	dir := t.TempDir()
 	params := filepath.Join(watchFixtures, "params.yaml")
-	for _, f := range []string{"kql"} {
+	for _, f := range []string{"kql", "sigma"} {
 		out := filepath.Join(dir, "rules."+f)
 		code, _, errOut := runCLI(t, "watch", "export", "--format", f, "--params", params, "--out", out)
 		if code != exitOK {
@@ -97,7 +97,7 @@ func TestWatchExport(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		golden, err := os.ReadFile(filepath.Join("../../internal/watch/testdata", map[string]string{"kql": "rules.kql"}[f]))
+		golden, err := os.ReadFile(filepath.Join("../../internal/watch/testdata", map[string]string{"kql": "rules.kql", "sigma": "rules.sigma.yml"}[f]))
 		if err != nil {
 			t.Fatal(err)
 		}

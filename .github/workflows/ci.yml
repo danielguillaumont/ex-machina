@@ -38,10 +38,12 @@ jobs:
         run: go run ./cmd/exmachina fixtures verify --all
       - name: Watch rules fire on their replays and stay quiet on benign ones
         run: go run ./cmd/exmachina watch test
-      - name: Watch KQL export matches its reviewed golden file
+      - name: Watch KQL and Sigma exports match their reviewed golden files
         run: |
           go run ./cmd/exmachina watch export --format kql --params fixtures/watch/params.yaml --out "$RUNNER_TEMP/rules.kql"
+          go run ./cmd/exmachina watch export --format sigma --params fixtures/watch/params.yaml --out "$RUNNER_TEMP/rules.sigma.yml"
           cmp "$RUNNER_TEMP/rules.kql" internal/watch/testdata/rules.kql
+          cmp "$RUNNER_TEMP/rules.sigma.yml" internal/watch/testdata/rules.sigma.yml
 
   test-windows:
     name: build + test (windows)

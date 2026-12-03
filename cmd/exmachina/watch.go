@@ -51,13 +51,13 @@ func newWatchCmd(opts *globalOptions) *cobra.Command {
 	var exFormat, exParams, exOut string
 	export := &cobra.Command{
 		Use:   "export",
-		Short: "Write every rule as KQL",
+		Short: "Write every rule as KQL or Sigma",
 		Args:  cobra.NoArgs,
 		RunE: func(_ *cobra.Command, _ []string) error {
 			return runWatchExport(exFormat, exParams, exOut)
 		},
 	}
-	export.Flags().StringVar(&exFormat, "format", "kql", "output format: kql")
+	export.Flags().StringVar(&exFormat, "format", "kql", "output format: kql|sigma")
 	export.Flags().StringVar(&exParams, "params", "", "params file with the lists rules use (required)")
 	export.Flags().StringVar(&exOut, "out", "", "output file (required)")
 	_ = export.MarkFlagRequired("params")
@@ -173,8 +173,8 @@ func runWatchRun(opts *globalOptions, eventsPath, paramsPath, format string) err
 }
 
 func runWatchExport(format, paramsPath, out string) error {
-	if format != "kql" {
-		return withCode(exitUsage, fmt.Errorf("unknown --format %q (want kql)", format))
+	if format != "kql" && format != "sigma" {
+		return withCode(exitUsage, fmt.Errorf("unknown --format %q (want kql or sigma)", format))
 	}
 	if err := checkOutputPath("watch export", out); err != nil {
 		return err
@@ -199,7 +199,11 @@ func runWatchExport(format, paramsPath, out string) error {
 	if err != nil {
 		return err
 	}
-	text, err := watch.KQL(c, logs, params)
+	render := watch.KQL
+	if format == "sigma" {
+		render = watch.Sigma
+	}
+	text, err := render(c, logs, params)
 	if err != nil {
 		return err
 	}

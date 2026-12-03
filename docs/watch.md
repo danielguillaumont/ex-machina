@@ -46,7 +46,7 @@ replays:
 - **Fields:** `action`, `actor`, `target`, `target_type`, `result` and `props.<name>`.
 - **Operators:**
   - `equals`, `not_equals`, `in`, `not_in`, `prefix` and `contains`;
-  - `in_list` and `not_in_list`, which check against a named list from the params file, such as the approver groups or the canary devices.
+  - `in_list` and `not_in_list`, which check against a named list from the params file, such as the approver groups or the canary devices. A list must have at least one value, with no padding or invisible characters: an empty `canary_devices` list would silently turn off the wipe-on-canary rule. List names may not start with `exm_`.
 - **Matching is case-insensitive**, as in KQL's `=~` and Sigma's default.
 - **Every rule needs an `action` condition** with `equals` or `in`. Actions come from the vocabulary (`catalogs/watch/vocabulary.yaml`), so a rule never depends on a raw log string.
 
@@ -95,7 +95,7 @@ Fixtures live in `fixtures/watch/`:
 | `app-credential-abuse` | Oscar adds a secret to an app he owns. The app changes one MAA policy and deletes another, then retires four phones (below the burst threshold) | W-002 once; W-004 twice |
 | `benign-week` | Ordinary admin work, with near misses for every rule: four wipes in nine minutes, five over 10 min 1 s, `MAA-Approvers-Archive`, a failed approver add, `CANARY-010` | none |
 
-## Export: KQL (and Sigma, in Watch 5/5)
+## Export: KQL and Sigma
 
 `exmachina watch export --format kql|sigma --params params.yaml --out FILE`
 writes every rule in one file. Where each log lives, and its columns and
@@ -106,16 +106,19 @@ fields, is data in `catalogs/watch/logs.yaml`, with a source per column.
   - an `extend` that maps the log's columns to normalized names, then one `where` per condition.
   - Threshold rules group without regard to case, as the engine does.
   - Threshold rules count in fixed bins, so a burst split across two bins can be missed. The engine's sliding window is the reference, and the query says so.
-- **Sigma 2** (Watch 5/5):
+- **Sigma 2:**
   - one multi-document stream with stable UUIDv5 IDs;
   - a threshold rule becomes an `event_count` correlation plus a named base rule (Sigma correlation spec v2.1.0);
   - only the correlation carries `status` and `level`.
   - The Sigma taxonomy has no Intune service, so Intune rules are listed in the header and not exported.
+  - Sigma cannot fail closed: a `TODO_VERIFY_` field is still valid Sigma, and it would silently match nothing, or everything under `not`. So a rule that needs any unverified field or raw name is listed in the header and not exported. Today that is W-001 to W-003 (the target field and the PIM role field), so the Sigma export holds no rules yet.
+  - A field's Sigma name is used only when it is the same as the field's verified Log Analytics column, since `logs.yaml` has no separate verification for Sigma names. Any other field withholds the rule.
+  - Values escape Sigma's wildcards (`*`, `?` and the backslash), so they match literally, as in the engine.
 - **Fails closed:**
   - A field the rule matches or groups on must be verified. If it is unknown, or mapped but not yet verified, it becomes a `TODO_VERIFY_` token, which does not parse, and a `// TODO(verify)` line gives the candidate. An unverified query fails to run instead of silently matching nothing, or more than the rule means.
   - Raw operation names count only when the vocabulary marks them verified.
   - A field that is only shown (projected) keeps its candidate expression, with a `// TODO(verify)` line, because it does not change what matches.
-  - Today that covers the Intune operation names (V2-007), the Entra target and PIM role fields, every Intune column, and the Sigma target and actor fields.
+  - Today that covers the Intune operation names (V2-007), the Entra target and PIM role fields, every Intune column. In Sigma it also covers the target and actor fields.
 - **CI checks:**
   - each generator runs a structural check before returning (quotes, brackets, known tables and Sigma required keys, condition terms and correlation references);
   - the output must match the reviewed golden files in `internal/watch/testdata`;
@@ -128,7 +131,7 @@ Regenerate the golden files with `go test ./internal/watch -run Export -update`,
 ```bash
 exmachina watch test [--dir fixtures/watch]      # the harness
 exmachina watch run --events events.jsonl --params params.yaml [--format text|json]
-exmachina watch export --format kql --params params.yaml --out FILE
+exmachina watch export --format kql|sigma --params params.yaml --out FILE
 ```
 
 Both commands are offline. They read files and never connect to a tenant.
