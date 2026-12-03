@@ -50,7 +50,15 @@ be done and checked in a pull request.
       and whether the fingerprints merge alerts across runs. Update
       docs/verify-list.md.
       **Done 2026-12-03:** 41 alerts from the first upload, none new from
-      the second; details in docs/verify-list.md.
+      the second; details in docs/verify-list.md. A third upload, on a
+      later commit (`80cc4bd`, run 47178655128), also opened no new alert:
+      the same 41 alerts moved to the new commit, so they carry over
+      across commits too.
+      **Alerts dismissed 2026-12-03:** the 41 alerts came from fixture data,
+      not from this repository, so all 41 were dismissed through the REST
+      API (`PATCH code-scanning/alerts/{number}`, 19:33 to 19:34 UTC) with
+      reason "used in tests" and comment "V-023 SARIF validation on
+      BlueBook fixture data". Open alerts after: 0.
 - [x] Optional: add GitHub artifact attestations to the release workflow.
       On Free plans they work only for public repositories (ADR-015).
       Added in #82: `actions/attest-build-provenance` v4.2.2, verified with
