@@ -44,6 +44,8 @@ jobs:
           go run ./cmd/exmachina watch export --format sigma --params fixtures/watch/params.yaml --out "$RUNNER_TEMP/rules.sigma.yml"
           cmp "$RUNNER_TEMP/rules.kql" internal/watch/testdata/rules.kql
           cmp "$RUNNER_TEMP/rules.sigma.yml" internal/watch/testdata/rules.sigma.yml
+      - name: Caleb fixtures match their answer keys
+        run: go run ./cmd/exmachina caleb verify
 
   test-windows:
     name: build + test (windows)
