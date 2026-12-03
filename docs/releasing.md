@@ -24,8 +24,10 @@ steps in the README ("Verify a release"). Design decisions are in
    - builds the six archives, the source archive and their SBOMs, writes
      `checksums.txt`, signs it with cosign keyless, and uploads everything
      to a **draft** release;
-   - verifies the signature and every checksum, exactly as the README tells
-     users to;
+   - attests SLSA build provenance for every file in `checksums.txt`
+     (`actions/attest-build-provenance`);
+   - verifies the signature, every checksum and every attestation, exactly
+     as the README tells users to;
    - publishes the draft.
 5. Run the **release-smoke** workflow by hand (Actions > release-smoke >
    Run workflow, with the tag). A release made by the workflow's own token
@@ -34,8 +36,14 @@ steps in the README ("Verify a release"). Design decisions are in
      `checksums.txt.sigstore.json`;
    - the Action's download, cosign check, unpack and run on Linux, Windows,
      macOS arm64 and macOS x64;
+   - the README's verify steps, including `gh attestation verify`, on
+     Linux and macOS;
    - that `--auth github-oidc` gets a real GitHub OIDC token and Entra
      answers it.
+6. Run the **readme-check** workflow by hand with the tag. It runs the
+   README's install blocks, as written, on fresh Linux, macOS and Windows
+   runners: download, verify, unpack, then `stryker-test --replay` on a
+   synthetic fixture.
 
 For v1.0.0, also go through [`release-checklist.md`](release-checklist.md).
 

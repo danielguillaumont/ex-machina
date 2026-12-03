@@ -1,0 +1,46 @@
+# V-023: how GitHub code scanning shows Ex Machina's SARIF. Run by hand.
+#
+# Runs the Action on the synthetic bluebook-forged-key fixture (replay, no
+# sign-in, no tenant) and uploads its SARIF to this repository's code
+# scanning, as docs/github-action.md ("Upload SARIF to code scanning")
+# tells users to. Run it twice to see whether alerts merge across runs.
+#
+# Every third-party action is pinned to a full commit SHA, with its tag.
+name: code-scanning-check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sarif:
+    name: upload fixture SARIF
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload SARIF to code scanning
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Build exmachina
+        run: go build -o "$RUNNER_TEMP/bin/exmachina" ./cmd/exmachina && echo "EXM=$RUNNER_TEMP/bin/exmachina" >> "$GITHUB_ENV"
+      - id: exm
+        uses: ./
+        with:
+          replay: fixtures/bluebook-forged-key
+          exmachina-path: ${{ env.EXM }}
+          formats: sarif
+          artifact-name: code-scanning-check
+          retention-days: "1"
+          allow-public-repo: "true" # fixture data only
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        if: always() && steps.exm.outputs.sarif != ''
+        with:
+          sarif_file: ${{ steps.exm.outputs.sarif }}
+          category: exmachina

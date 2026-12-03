@@ -1,0 +1,77 @@
+# README clean-room check: run by hand for a published release.
+#
+# On fresh Linux, macOS and Windows runners, this runs the README's own
+# "download, verify and run" block for the release, as a reader would copy it
+# (scripts/readme_check.py extracts the block; it changes only the version,
+# the OS and architecture, and which checksum line applies). The block
+# downloads the release, checks its cosign signature and checksum, unpacks
+# it and runs `stryker-test --replay` on a synthetic fixture from the same
+# release. Nothing here builds from source or reaches a tenant.
+#
+# macOS runners are used only for releases (TestMacOSOnlyOnReleases).
+# Every third-party action is pinned to a full commit SHA, with its tag.
+name: readme-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag to install, for example v1.0.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    name: README install steps (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, kind: unix, goos: linux, arch: amd64 }
+          - { os: macos-latest, kind: unix, goos: darwin, arch: arm64 }
+          - { os: windows-latest, kind: windows, goos: windows, arch: amd64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      # Only the README and the extractor; the README's block clones the
+      # release's own source for the fixture.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            README.md
+            scripts/readme_check.py
+          sparse-checkout-cone-mode: false
+      # README: "You need cosign v3 or later".
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Run the README block
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          KIND: ${{ matrix.kind }}
+          GOOS: ${{ matrix.goos }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          py=python3
+          if [ "$RUNNER_OS" = Windows ]; then py=python; fi
+          dir="$RUNNER_TEMP/clean-room"
+          mkdir -p "$dir"
+          if [ "$KIND" = unix ]; then
+            "$py" scripts/readme_check.py README.md unix "$VERSION" "$GOOS" "$ARCH" "$dir/steps.sh"
+            (cd "$dir" && bash steps.sh) 2>&1 | tee "$dir/out.txt"
+          else
+            "$py" scripts/readme_check.py README.md windows "$VERSION" "$GOOS" "$ARCH" "$dir/steps.ps1"
+            (cd "$dir" && powershell -NoProfile -ExecutionPolicy Bypass -File steps.ps1) 2>&1 | tee "$dir/out.txt"
+          fi
+      - name: Check what the README promises
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          dir="$RUNNER_TEMP/clean-room"
+          grep -q "Verified OK" "$dir/out.txt"
+          grep -q ": OK" "$dir/out.txt"
+          ! grep -q "MISMATCH" "$dir/out.txt"
+          grep -q "exmachina ${VERSION#v} " "$dir/out.txt"
+          ls "$dir"/exmachina-report.html

@@ -7,6 +7,14 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Added
+
+- README: one install block per platform that downloads a release, verifies its signature and checksum, unpacks it and runs `stryker-test --replay` on a synthetic fixture from the same release. The steps were already there for verifying; downloading, unpacking and running were not.
+- `readme-check` workflow (run by hand for a release): runs those README blocks, as written, on fresh Linux, macOS and Windows runners (`scripts/readme_check.py`). A repository test keeps the lines it depends on in place.
+- `pages` workflow: builds the site and deploys it to GitHub Pages on every push to main.
+- Release: GitHub artifact attestations. The release workflow attests SLSA build provenance for every file in `checksums.txt` (`actions/attest-build-provenance` v4.2.2) and runs `gh attestation verify` on each one before it publishes. The README shows how to check it; release-smoke checks it on Linux and macOS.
+- `code-scanning-check` workflow (run by hand, V-023): uploads the Action's SARIF for the synthetic forged-key fixture to this repository's code scanning.
+
 ### Changed
 
 - Performance at 100,000 devices (docs/performance.md):

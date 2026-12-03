@@ -80,3 +80,8 @@ README.
   GitHub Enterprise Cloud (GitHub docs, "Artifact attestations"
   availability note, read 2026-12-01). They can be added once the
   repository is public.
+
+  Update 2026-12-03: the repository is public, and v1.0.0 adds them
+  alongside cosign. The release workflow attests every file in
+  `checksums.txt` and runs `gh attestation verify` on each one before it
+  publishes. cosign stays the primary check: it needs no GitHub account.

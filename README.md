@@ -161,12 +161,17 @@ log. Verifying proves two things: `checksums.txt` was signed by
 archive matches it.
 
 You need [cosign](https://docs.sigstore.dev/cosign/system_config/installation/)
-v3 or later; the release workflow signs and verifies with v3. On Linux or
-macOS:
+v3 or later (the release workflow signs and verifies with v3), and `git` for
+the synthetic fixture in step 3. On Linux or macOS, this downloads a release,
+verifies it and runs it offline:
 
+<!-- readme-check: unix (CI runs this block on Linux and macOS: .github/workflows/readme-check.yml) -->
 ```bash
-VERSION=v1.0.0   # the tag you downloaded
-ARCHIVE=exmachina_${VERSION#v}_linux_amd64.tar.gz
+VERSION=v1.0.0          # the release to install
+OS=linux ARCH=amd64     # macOS: OS=darwin. Arm, including Apple silicon: ARCH=arm64
+ARCHIVE=exmachina_${VERSION#v}_${OS}_${ARCH}.tar.gz
+BASE=https://github.com/danielguillaumont/ex-machina/releases/download/${VERSION}
+curl -fsSL -O "$BASE/$ARCHIVE" -O "$BASE/checksums.txt" -O "$BASE/checksums.txt.sigstore.json"
 
 # 1. checksums.txt was signed by this repository's release workflow for $VERSION.
 cosign verify-blob \
@@ -178,6 +183,12 @@ cosign verify-blob \
 # 2. Your archive is the one in checksums.txt.
 grep "  ${ARCHIVE}\$" checksums.txt | sha256sum --check          # Linux
 grep "  ${ARCHIVE}\$" checksums.txt | shasum -a 256 --check      # macOS
+
+# 3. Unpack it and run it on a synthetic fixture from the same release.
+tar -xzf "$ARCHIVE" exmachina
+./exmachina --version
+git clone --quiet --depth 1 --branch "$VERSION" https://github.com/danielguillaumont/ex-machina exm-src
+./exmachina stryker-test --replay exm-src/fixtures/bluebook-forged-key
 ```
 
 On macOS, use `shasum`: the `sha256sum` that macOS 15 ships has no
@@ -185,9 +196,13 @@ On macOS, use `shasum`: the `sha256sum` that macOS 15 ships has no
 
 On Windows, in PowerShell:
 
+<!-- readme-check: windows (CI runs this block on Windows: .github/workflows/readme-check.yml) -->
 ```powershell
-$VERSION = "v1.0.0"   # the tag you downloaded
-$ARCHIVE = "exmachina_$($VERSION.Substring(1))_windows_amd64.zip"
+$VERSION = "v1.0.0"   # the release to install
+$ARCH = "amd64"       # Arm: "arm64"
+$ARCHIVE = "exmachina_$($VERSION.Substring(1))_windows_$ARCH.zip"
+$BASE = "https://github.com/danielguillaumont/ex-machina/releases/download/$VERSION"
+foreach ($f in $ARCHIVE, "checksums.txt", "checksums.txt.sigstore.json") { Invoke-WebRequest "$BASE/$f" -OutFile $f -UseBasicParsing }
 
 # 1. checksums.txt was signed by this repository's release workflow for $VERSION.
 cosign verify-blob `
@@ -200,13 +215,43 @@ cosign verify-blob `
 $want = (Get-Content checksums.txt | Where-Object { $_ -like "*  $ARCHIVE" } | ForEach-Object { ($_ -split '\s+')[0] })
 $got = (Get-FileHash $ARCHIVE -Algorithm SHA256).Hash
 if ($want -and $got -ieq $want) { "${ARCHIVE}: OK" } else { "${ARCHIVE}: MISMATCH, do not run it" }
+
+# 3. Unpack it and run it on a synthetic fixture from the same release.
+Expand-Archive $ARCHIVE -DestinationPath exmachina
+.\exmachina\exmachina.exe --version
+git clone --quiet --depth 1 --branch $VERSION https://github.com/danielguillaumont/ex-machina exm-src
+.\exmachina\exmachina.exe stryker-test --replay exm-src\fixtures\bluebook-forged-key
 ```
 
 Step 1 prints `Verified OK`. Step 2 prints `<archive>: OK`. Anything else
-means: do not run the binary. The PowerShell steps were checked against
-the v1.0.0-rc.2 release in Windows PowerShell 5.1 (2026-12-02).
+means: do not run the binary. Step 3 prints the version, then the doomsday
+list for the synthetic BlueBook "forged key" tenant, and writes
+`exmachina-report.html`.
 
-The release workflow runs these same checks before it publishes a release.
+The release workflow runs steps 1 and 2 before it publishes a release. The
+`readme-check` workflow runs both blocks above, as written, on fresh Linux,
+macOS and Windows runners.
+
+### Check build provenance (optional)
+
+From v1.0.0, every file in `checksums.txt` also has a GitHub artifact
+attestation: signed [SLSA build provenance](https://slsa.dev/spec/v1.0/provenance)
+that names the repository, commit, tag and workflow run that built it. The
+release workflow makes it with
+[`actions/attest-build-provenance`](https://github.com/actions/attest-build-provenance).
+Check it with the [GitHub CLI](https://cli.github.com/). It fetches the
+attestation from the GitHub API, so sign in first with `gh auth login`.
+
+```bash
+gh attestation verify "$ARCHIVE" \
+  --repo danielguillaumont/ex-machina \
+  --signer-workflow danielguillaumont/ex-machina/.github/workflows/release.yml \
+  --source-ref "refs/tags/${VERSION}"
+```
+
+In PowerShell, end the lines with a backtick instead of `\` and use
+`$ARCHIVE` and `$VERSION` from the block above. It prints
+`Verification succeeded!` and the workflow run that built the file.
 
 ## Commands
 
