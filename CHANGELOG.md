@@ -15,6 +15,7 @@ is a Session (see `BUILD_PLAN.md`).
 ### Changed
 
 - docs/release-checklist.md: v1.0.0 release records (release workflow, release-smoke, README clean-room run on v1.0.0).
+- docs/release-checklist.md, V-023: the third SARIF upload (a later commit, no new alerts), and the dismissal of all 41 fixture alerts as "used in tests" so the public repository shows no open code scanning alerts.
 
 ## [1.0.0] - 2026-12-03
 
