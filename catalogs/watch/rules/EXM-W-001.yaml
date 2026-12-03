@@ -1,0 +1,20 @@
+id: EXM-W-001
+title: Member added to an MAA approver group
+stage: precursor
+severity: high
+log: entra_audit
+description: >
+  Someone added a member to a group that approves Multi Admin Approval
+  requests. Whoever controls a second approver can supply the second key for
+  their own wipe (EXM-F-010, EXM-F-012). Approver groups rarely change, so
+  every addition is worth a look. A failed attempt does not fire this rule.
+where:
+  - { field: action, op: equals, value: group.member.add }
+  - { field: target, op: in_list, list: approver_groups }
+  - { field: result, op: equals, value: success }
+references:
+  - { title: "Ex Machina EXM-F-010: approver group membership can be changed from outside", url: "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md", date: "2026-12-02" }
+  - { title: "Microsoft Learn: Use Multi Admin Approval in Intune", url: "https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval", date: "2026-12-02" }
+replays:
+  fires: [forged-key-attack]
+  quiet: [benign-week, app-credential-abuse]

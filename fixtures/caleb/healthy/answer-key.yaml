@@ -1,0 +1,8 @@
+# Near misses for every threshold, and no findings:
+# - C-001: one approval in 60 s, one in exactly 2 min 1 s (not fast);
+# - C-002: the only weak text ("wipe pls") is on a rejection;
+# - C-003: decisions at 07:02 and 18:59 are inside 07:00-19:00;
+# - C-004: the top requester has 3 of 7 approvals;
+# - C-005: Ana has a rejection; Ben too;
+# - C-006: 1 of 5 script requests expired (20%, below 25%).
+findings: []

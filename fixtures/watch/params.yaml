@@ -1,0 +1,8 @@
+# Tenant lists the Watch rules refer to, for the BlueBook forged-key tenant
+# (fixtures/bluebook-forged-key). All names are fictional. In a real run
+# these lists would come from a snapshot.
+lists:
+  approver_groups: [MAA-Approvers, App-Approvers]
+  privileged_apps: [BlueBook Autopatch, BlueBook Group Sync]
+  destructive_roles: [Global Administrator, Intune Administrator, Groups Administrator, User Administrator]
+  canary_devices: [CANARY-01, CANARY-02]

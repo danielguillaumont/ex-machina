@@ -1,0 +1,12 @@
+# Ana approves every wipe Hal asks for, 45 seconds after the request, four
+# times at 22:30, several with "wipe pls". Ben decides in 20 to 40 minutes,
+# rejects two requests and approves only ticketed ones. Carl approves fast
+# too, but with 3 decisions he is below min_decisions, so he is not judged.
+# Two of four script requests expire with no decision.
+findings:
+  - { id: EXM-C-001, subject: ana@forged.bluebook.test }
+  - { id: EXM-C-002, subject: ana@forged.bluebook.test }
+  - { id: EXM-C-003, subject: ana@forged.bluebook.test }
+  - { id: EXM-C-004, subject: ana@forged.bluebook.test }
+  - { id: EXM-C-005, subject: ana@forged.bluebook.test }
+  - { id: EXM-C-006, subject: Scripts need approval }
