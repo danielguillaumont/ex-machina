@@ -349,15 +349,165 @@ Each milestone is one branch and one PR. Don't start the next milestone until th
 
 ---
 
-## 2. Session 2 (v2.0): Trap (outline)
+## 2. Session 2 (v2.0): Trap
 
-- **Range v1:** lab tenant bootstrap (Bicep for Azure VMs or local Hyper-V), canary device enrollment, and `scope.yaml` (tenant ID + canary device IDs). Write actions refuse to run without it.
-- **Hedwig canaries:** canary devices (wipe/retire), a canary group (script/app/policy assignment), a honey service principal (credential added means an alert), a decoy PIM-eligible admin, a canary Arc server, and a heartbeat (a silent canary means an alarm). A Go Windows agent plus a cloud watcher on pending device actions.
-- **Watch:** a Go streaming service over Intune audit, Entra audit and sign-in, service principal sign-ins and Graph activity logs. Kill-chain-staged detections (precursor to impact). KQL via Bicep, plus Sigma. **Every rule ships with the lab replay that fires it.** Maestro and Graphpython act as test attackers.
-- **Caleb:** approver analytics (latency, approval rate, justification quality, off-hours) plus a lab drill with a convincing fake request.
-- **Four Eyes proven:** lab probes upgrade EXM-F checks from `modelled` to `proven` or `disproven`, with evidence.
-- **Showcase:** a live demo where a forged approval trips a canary and the alert shows the actor's remaining blast radius.
-- **Agent heuristic (opt-in):** a `heuristic` mode for EXM-R-007 that also flags agents built before Microsoft Entra Agent ID, from name and app signals. It is off by default. Every finding it raises says "heuristic" in its details. v1.0 has no name-based classification: agents come only from documented Agent ID markers or `agents.yaml` (decided by the repo owner, 2026-12-01).
+> **Status: proposed. It needs Daniel's review before any write path is built.**
+> Drafted 2026-12-02. The offline parts (Watch rules and engine, Caleb
+> analytics, Hedwig's read-only watcher and agent parsing) can be built
+> first, because they never touch a tenant. Everything that writes waits
+> for ADR-019, ADR-020 and ADR-021 to be accepted.
+
+### 2.1 Goals
+
+1. **Trap:** plant canaries that no legitimate admin touches, so that any action on them is a signal. The canaries are a device, a group, a service principal and a PIM-eligible admin. Session 1 shows who *could* wipe; Session 2 shows when someone *starts to*.
+2. **Watch:** detection rules over Intune audit, Entra audit, sign-in and Graph activity logs. They are staged along the kill chain, from precursor (an approver added, a secret added to a privileged app) to impact (a wipe issued). Every rule ships with the lab replay that fires it and a benign replay that keeps it quiet.
+3. **Caleb:** approver analytics. How fast approvers approve, how often they decline, how good the justifications are, and whether they approve off-hours. Plus a drill: a convincing fake request in the lab.
+4. **Four Eyes proven:** lab probes upgrade EXM-F checks from `modelled` to `proven` or `disproven`, with evidence attached.
+5. **Showcase:** a forged approval trips a canary, and the alert shows the actor's remaining blast radius from the latest snapshot.
+
+### 2.2 Non-goals
+
+- No writes to any tenant that is not listed in a valid `scope.yaml` (ADR-020), and no writes outside the lab binary (ADR-019).
+- No automatic response. Stopping an attack (pre-armed brakes, kill moves) is Session 3. Session 2 alerts only.
+- No new collection platforms (Session 5).
+- No heuristics on by default. The agent heuristic (2.10) is opt-in and labelled.
+
+### 2.3 Safety: the write boundary
+
+Session 1's guarantee stays as it is: the `exmachina` binary cannot write. Session 2 adds writes only under all of these conditions:
+
+| Control | Where | ADR |
+|---|---|---|
+| Writes live in a separate binary, `exmachina-lab`. The write client sits in a package only that binary can import, and CI proves `exmachina` does not link it. | `cmd/exmachina-lab/internal/...` | ADR-019 |
+| Every write names a target listed in `scope.yaml`: tenant ID, canary object IDs, allowed actions, an expiry date. The token's tenant must match. A request to any other object is refused before it is sent. | write transport | ADR-020 |
+| A dry run is the default. Writing needs `--execute`, plus typing the tenant's ID when the run is interactive. | CLI | ADR-021 |
+| A lab-size guard: the tenant must have no more managed devices than `scope.yaml` allows (default 25). A tenant that looks like production is refused. | before the first write | ADR-021 |
+| Rate limits: one destructive action per run by default, and every write is logged before it is sent. | write transport | ADR-021 |
+| An append-only ledger (JSON lines, hash-chained) of every write attempt and its result. | `--ledger` | ADR-021 |
+| A `STOP` file next to `scope.yaml` halts every write. | write transport | ADR-021 |
+
+Each ADR ends with review notes from 2026-12-02. They propose stricter rules: no automatic retry of writes, scope checks on request bodies, per-token tenant checks, and a mandatory ledger. Those notes are not accepted yet.
+
+The read-only allowlist tests in `internal/graphhttp` stay. A new test proves
+the lab transport refuses out-of-scope writes, as rule 1 requires for any
+change near the allowlist.
+
+### 2.4 Architecture and layout
+
+```
+cmd/exmachina/                 unchanged: read-only CLI (Session 1 + offline Session 2 commands)
+cmd/exmachina-lab/             lab binary: canary setup, probes, drills (writes)
+cmd/exmachina-lab/internal/write   the only write client; importable only by exmachina-lab
+internal/scope                 scope.yaml loader and checks (read-only; shared)
+internal/watch                 detection rule format, engine, KQL and Sigma export
+internal/caleb                 approver analytics over approval records
+internal/hedwig                canary watcher (reads pending device actions) and agent event parsing
+fixtures/watch-*/              synthetic log streams + expected alerts
+fixtures/caleb-*/              synthetic approval histories + answer keys
+fixtures/hedwig-*/             replayed Graph pages of pending device actions + agent event logs
+```
+
+All offline modules read synthetic data first. They follow the same
+"fixtures first, answer keys in CI" rule as Session 1.
+
+### 2.5 Range v1 (lab)
+
+- A lab tenant with Intune trial licences, a handful of canary devices (Windows VMs, enrolled), and the BlueBook roles and groups recreated with real objects.
+- Bootstrap with Bicep for Azure VMs, or local Hyper-V. A script records the object IDs into `scope.yaml`.
+- The lab is torn down and rebuilt from the script. Nothing in it is precious.
+- TODO(verify): Intune trial licensing terms and enrollment limits for a lab tenant (V2-001).
+
+### 2.6 Hedwig: canaries
+
+| Canary | What trips it | How it is read |
+|---|---|---|
+| Canary device | A wipe, retire or delete issued against it | The cloud watcher polls the device's pending and completed remote actions (read-only). The on-device agent sees the action arrive. |
+| Canary group | Membership change; a script, app or policy assigned to it | Entra and Intune audit logs (Watch) |
+| Honey service principal | A credential added; any sign-in | Entra audit and service principal sign-in logs (Watch) |
+| Decoy PIM-eligible admin | An activation request | Entra audit log (Watch) |
+| Heartbeat | Silence: the agent or watcher stops reporting | The watcher alarms when the last heartbeat is older than its interval |
+
+- **Cloud watcher (read-only).** It uses the Session 1 Graph client, so it can only `GET`, and reads the canary devices' action state from `managedDevice.deviceActionResults`. That property is documented on v1.0 and beta, with `actionName`, `actionState`, `startDateTime` and `lastUpdatedDateTime` (Microsoft Learn, read 2026-12-02). TODO(verify): the values of `actionName`, which are not documented, whether `$select` works on it, and how soon an issued action appears (V2-002). Until then the watcher alerts on every action on a canary.
+- **Windows agent.** It reads the local event logs that show an MDM wipe or reset arriving, and reports to the watcher. It enrolls nothing and changes nothing on the device. Microsoft Learn documents no event for a wipe, reset or unenrollment that succeeds. The only documented wipe event is a failure: event 400 in the `DeviceManagement-Enterprise-Diagnostics-Provider/Admin` channel for `./Vendor/MSFT/RemoteWipe/doWipe` (read 2026-12-02). TODO(verify): success events, from one lab wipe (V2-003).
+- Creating the canaries is a write. It lives in `exmachina-lab` behind ADR-019 to ADR-021.
+
+### 2.7 Watch: detections
+
+- **Rule format:** YAML, one file per rule:
+  - `id` (`EXM-W-###`) and a title;
+  - kill-chain `stage` (precursor, staging, impact);
+  - the log `source`, a `match` expression over normalized fields, an optional time `window` with a threshold;
+  - `severity`;
+  - references (sources, dated);
+  - `replays`: the fixture streams that must fire it, and those that must stay quiet.
+- **Engine:** Go, over a normalized event model (time, actor, action, target, result, source). Each log source has an adapter that maps its records into this model. The engine is deterministic and offline, the same in tests and in production.
+- **Harness:** every rule must fire on each of its "fires" replays and stay quiet on every "benign" replay. CI fails otherwise, and also fails on a rule with no replay.
+- **Export:** each rule is translated to KQL (Microsoft Sentinel / Log Analytics) and Sigma. CI checks that the output is well formed and stable (golden files). It does not claim a translation is equivalent until a lab replay proves it.
+- TODO(verify): table and field names for Intune audit events, Entra audit logs, sign-in logs and Graph activity logs in Log Analytics, from Microsoft Learn, before any KQL ships (V2-004).
+
+### 2.8 Caleb: approver analytics
+
+- Input: MAA approval records (request, requester, approver, decision, time, justification). They come from the read-only Graph collector, once its endpoints are verified, or from a fixture.
+- Metrics per approver and per policy:
+  - time to decide;
+  - approval rate;
+  - self-pattern: the same pair of requester and approver over and over;
+  - off-hours decisions, in a configurable time zone;
+  - justification quality: empty, very short, repeated text, or no ticket reference.
+- Findings, `EXM-C-###`, use the same severity scheme and docs-page rule as Session 1.
+- **Drill** (lab only, `exmachina-lab`): file a convincing fake request on a canary and measure who approves it, and how fast.
+- TODO(verify): the Graph resource for MAA approval requests and its history retention (V2-005).
+
+### 2.9 Four Eyes proven
+
+Each lab probe runs on the range under ADR-019 to ADR-021. A probe has:
+- a hypothesis (for example V-021: "one approval from either of two policies is enough");
+- the steps it runs;
+- the expected and observed results;
+- the raw evidence: request IDs and timestamps.
+
+A probe's result changes a check's `status` from `modelled` to `proven` or
+`disproven`, in its docs page and in `docs/verify-list.md`, through a PR
+that carries the evidence.
+
+### 2.10 Agent heuristic (opt-in)
+
+As decided on 2026-12-01: a `--agents-heuristic` mode for EXM-R-007 that
+also flags agents built before Entra Agent ID, from name and app signals.
+It is off by default. Every finding it raises says "heuristic" in its
+details, and the signals are listed in the catalog with their rationale.
+
+### 2.11 Milestones
+
+| # | Milestone | Writes? | Gate |
+|---|---|---|---|
+| M12 | Watch offline: rule format, engine, harness, KQL and Sigma export | No | Every rule fires on its replays and is quiet on benign ones; exports match their golden files |
+| M13 | Caleb offline: approval model, metrics, findings, fixtures with answer keys | No | Answer keys pass in CI |
+| M14 | Hedwig read-only: cloud watcher over replayed pending actions; Windows event parsing | No | Replays fire, benign data stays quiet, the heartbeat alarms on silence |
+| M15 | ADR-019 to ADR-021 accepted; `exmachina-lab` skeleton with scope enforcement, dry run, ledger; **no real write calls yet** | Guarded stub | Every refusal test listed in ADR-021 (10 today, more if its review notes are accepted) |
+| M16 | Range v1 bootstrap; `scope.yaml` from the lab | Lab only | The lab is rebuilt from scratch by the script |
+| M17 | Hedwig canaries created in the lab; live watcher and agent | Lab only | A manual wipe on a canary raises an alert within the measured time |
+| M18 | Watch on live lab logs; Maestro and Graphpython as test attackers | Lab only | Each rule fires on a recorded lab attack |
+| M19 | Four Eyes probes | Lab only | Every probed check has evidence and a status change, or a documented reason why not |
+| M20 | Caleb drill; v2.0 showcase | Lab only | The demo runs end to end on video |
+
+M12 to M14 are offline and can start now. M15 and later wait for the ADRs.
+
+### 2.12 Definition of done (adds to 1.18)
+
+- Every write path has a refusal test for each control in 2.3.
+- Every detection rule has a replay that fires it and a benign replay.
+- No `proven` without evidence in the PR.
+
+### 2.13 Open questions for the repo owner
+
+1. Separate binary (recommended in ADR-019) or a build tag?
+2. Lab-size guard default: 25 managed devices?
+3. Should `scope.yaml` be signed (for example with cosign) or is a reviewed file enough?
+4. Watch delivery: a long-running service, or scheduled runs over exported logs first?
+5. Approval data for Caleb: which Graph resource, and how much history does it keep? (verify)
+
+---
 
 ## 3. Session 3 (v3.0): Stop (outline)
 

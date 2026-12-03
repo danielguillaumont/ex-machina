@@ -31,6 +31,43 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- Session 2 plan (proposed, needs the repo owner's review): BUILD_PLAN.md §2 in full, ADR-019 (writes only in a separate `exmachina-lab` binary), ADR-020 (`scope.yaml`: every write names a listed target), ADR-021 (dry run by default, lab-size guard, rate limits, hash-chained ledger, stop file), and `V2-` items in the verify list.
+- Watch rule format (Session 2, offline; proposed).
+  - A YAML detection rule format with strict validation (`catalogs/watch/rules`).
+  - Six rules, EXM-W-001 to EXM-W-006, from precursor to impact.
+  - An action vocabulary with sourced raw operation names (`catalogs/watch/vocabulary.yaml`). The Entra names are verified against Microsoft Learn; the Intune names stay TODO(verify), V2-007.
+  - A strict normalized event reader.
+  - Research notes in `docs/research/watch-log-schemas.md`.
+- Watch engine (Session 2, offline; proposed).
+  - Runs rules over normalized events and is deterministic: it sorts by time and never reads the clock.
+  - Sliding-window thresholds include both ends. The events behind an alert are used up.
+  - Matching is case-insensitive, as in KQL and Sigma.
+  - Params files hold tenant lists, such as approver groups and canaries.
+  - Fuzz targets cover the event and params parsers.
+  - Review fix (2026-12-02): a params list that is empty, null, padded or holds an invisible character is refused. An empty `canary_devices` list had silently turned off EXM-W-006 (wipe on a canary). List names may not start with `exm_`, the prefix of the columns the KQL export adds.
+- Watch harness and CLI (Session 2, offline; proposed). See `docs/watch.md`.
+  - `exmachina watch test` checks that every rule fires on its replays, stays quiet on the others, and matches each replay's answer key. It fails on any `benign-` replay that raises an alert. It runs in CI.
+  - `exmachina watch run` runs the rules on a file of events, with text or JSON output.
+  - Three synthetic replays in `fixtures/watch`, each with an answer key.
+- Watch KQL export (Session 2, offline; proposed). `exmachina watch export --format kql`.
+  - The log mapping with a source per column is in `catalogs/watch/logs.yaml`.
+  - The generator checks its own output, and CI compares it with a golden file.
+  - Unknown names become `TODO_VERIFY_` tokens, so incomplete queries fail instead of over-matching.
+- Watch Sigma export (Session 2, offline; proposed). `exmachina watch export --format sigma`.
+  - It writes Sigma 2 rules in one multi-document stream with stable UUIDv5 IDs.
+  - Threshold rules become `event_count` correlations, per Sigma correlation spec v2.1.0.
+  - Intune rules are listed but not exported, because the Sigma taxonomy has no Intune service.
+  - A rule that needs an unverified field or raw name is listed but not exported. In Sigma a `TODO_VERIFY_` field is still valid and would silently match nothing, or everything under `not`. Today that holds back W-001 to W-003, so the export lists every rule and contains none until those names are verified.
+  - Values escape Sigma's wildcards (`*`, `?`, `\`) so they match literally, as in the engine.
+  - Output is self-checked and compared with a golden file in CI.
+  - Review fix (2026-12-02): a field's Sigma name is used only when it equals the field's verified Log Analytics column; any other field withholds the rule.
+- Caleb approver analytics (Session 2, offline; **thresholds proposed**). See `docs/caleb.md`.
+  - Per-approver statistics: decisions, approval rate, median time to decide, fast, weak-justification and off-hours approvals.
+  - Six findings, EXM-C-001 to EXM-C-006, with thresholds as data in `catalogs/caleb/caleb.yaml`.
+  - Two fixtures with answer keys, checked by `go test ./internal/caleb`.
+  - Boundary tests pin every threshold at its edge. A record whose names have surrounding space or invisible characters is refused. Weekend days and overnight shifts are configurable.
+  - Review fix (2026-12-02): request IDs that differ only in case count as duplicates, and names not in Unicode NFC form are refused, so a decomposed accent cannot split one approver in two or slip past the self-approval check.
+- `exmachina caleb verify` checks each Caleb fixture against its answer key, and runs in CI. `exmachina caleb analyze --approvals FILE [--format text|json]` prints per-approver statistics and findings. Both are offline. Tenant strings are made safe for the terminal.
 - Hedwig cloud watcher, read-only (Session 2, offline; proposed). `internal/hedwig` reads canary devices with the read-only Graph client (`GET /v1.0/deviceManagement/managedDevices/{id}`) and replays the polls. It raises:
   - EXM-H-001 for any new remote action on a canary. The values of `actionName` are not documented, so every action alerts and quotes the name;
   - EXM-H-002 when a canary's device record is deleted;

@@ -1,0 +1,73 @@
+# Watch action vocabulary (BUILD_PLAN.md §2.7).
+#
+# Rules match normalized actions such as device.wipe, never raw log strings,
+# so one rule runs on synthetic replays and, through an adapter, on real logs.
+#
+# raw: the operation names the log records for this action. They are API
+# facts (CLAUDE.md rule 2): each list needs a source, and verified is a date
+# or null. Empty raw lists mean the KQL and Sigma exports mark the rule
+# TODO(verify) (docs/verify-list.md V2-004).
+#
+# The Entra names are the "Activity" values in Microsoft Learn's audit
+# activity reference (page dated 2026-11-16). The hyphen in "Update
+# application - Certificates and secrets management" is ASCII.
+# TODO(verify): Intune audit names for remote actions and MAA policy changes
+# are not documented on Microsoft Learn (checked 2026-12-02). Community posts
+# show "wipe ManagedDevice"; confirm with `IntuneAuditLogs | distinct
+# OperationName` in a lab before filling them in (V2-007).
+version: 1
+actions:
+  - action: group.member.add
+    log: entra_audit
+    description: A member is added to a group.
+    raw: ["Add member to group"]
+    source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+    verified: "2026-12-02"
+  - action: app.credential.add
+    log: entra_audit
+    description: A password or certificate credential is added to an application or service principal.
+    raw: ["Add service principal credentials", "Update application - Certificates and secrets management"]
+    source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+    verified: "2026-12-02"
+  - action: sp.owner.add
+    log: entra_audit
+    description: An owner is added to a service principal.
+    raw: ["Add owner to service principal"]
+    source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+    verified: "2026-12-02"
+  - action: pim.role.activate
+    log: entra_audit
+    description: An eligible user activates a directory role through Privileged Identity Management. The role name is in props.role.
+    raw: ["Add member to role completed (PIM activation)"]
+    source: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+    verified: "2026-12-02"
+  - action: device.wipe
+    log: intune_audit
+    description: A wipe (factory reset) is issued to a managed device.
+    raw: []
+    source: null
+    verified: null
+  - action: device.retire
+    log: intune_audit
+    description: A retire (remove company data) is issued to a managed device.
+    raw: []
+    source: null
+    verified: null
+  - action: device.delete
+    log: intune_audit
+    description: A managed device record is deleted from Intune.
+    raw: []
+    source: null
+    verified: null
+  - action: maa.policy.update
+    log: intune_audit
+    description: A Multi Admin Approval access policy is changed.
+    raw: []
+    source: null
+    verified: null
+  - action: maa.policy.delete
+    log: intune_audit
+    description: A Multi Admin Approval access policy is deleted.
+    raw: []
+    source: null
+    verified: null
