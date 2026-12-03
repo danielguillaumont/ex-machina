@@ -17,8 +17,9 @@ export function Roadmap() {
             </h2>
             <p className="session-status">
               <span aria-hidden="true">{s.shipped ? "✔ " : "○ "}</span>
-              {s.shipped ? "Shipped" : s.status}
+              {s.status}
             </p>
+            {s.note && <p>{s.note}</p>}
             <p>{s.modules}</p>
             <p className="muted">{s.showcase}</p>
           </li>

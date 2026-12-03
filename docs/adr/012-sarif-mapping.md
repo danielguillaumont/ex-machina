@@ -25,8 +25,10 @@ The page does not cover results that are not in a file.
 
 1. **One fixed location.** Every result points to the relative path
    `exmachina/tenant`, line 1. A logical location names the principal.
-   How GitHub shows a path that is not in the repository is unverified
-   (V-023), and the Action will check it in M9.
+   How GitHub shows a path that is not in the repository was unverified
+   (V-023). Checked on 2026-12-03: code scanning accepts it, shows every
+   result as an alert at `exmachina/tenant` line 1, and a second upload
+   opens no new alerts (docs/verify-list.md, V-023).
 2. **Our own fingerprints.** `primaryLocationLineHash` is a SHA-256 of the
    finding's identity: ID, principal object ID (or name), capability, role
    and target. The detail and score can change without opening a new alert.
@@ -49,7 +51,6 @@ The page does not cover results that are not in a file.
 
 ## Consequences
 
-- If V-023 shows that GitHub hides results whose path is not in the
-  repository, the Action will have to write a placeholder file at
-  `exmachina/tenant` before the upload, or the location will change. A
-  location change would reopen every alert once.
+- V-023 showed that GitHub does not hide results whose path is not in the
+  repository (2026-12-03), so no placeholder file is needed. A location
+  change would still reopen every alert once.

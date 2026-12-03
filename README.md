@@ -28,7 +28,8 @@ Ex Machina answers two questions for your tenant:
 
 ## Quick start
 
-Try it without a tenant. It runs on a synthetic BlueBook fixture, entirely offline:
+Try it without a tenant. It runs on a synthetic BlueBook fixture, entirely offline.
+Validated on synthetic BlueBook tenants; live-tenant validation is planned for v1.1.
 
 ```bash
 git clone https://github.com/danielguillaumont/ex-machina && cd ex-machina
@@ -352,11 +353,14 @@ CI writes statement coverage per package to the job summary
 
 ## Roadmap
 
-Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Only Session 1 is built.
+Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Session 1 shipped as v1.0.0 on 2026-12-03.
+
+Validated on synthetic BlueBook tenants; live-tenant validation is planned for v1.1. The checklist for that run is [`docs/m11-lab-run.md`](docs/m11-lab-run.md).
 
 | Version | Theme | What it adds |
 |---|---|---|
-| **v1.0** | **Know** | Reach and Four Eyes: who can destroy what, and whether the second key holds (this release) |
+| **v1.0** | **Know** | Reach and Four Eyes: who can destroy what, and whether the second key holds (shipped) |
+| v1.1 | Know | Live-tenant validation: a hand-checked run against a lab tenant (M11) |
 | v2.0 | Trap | Canary devices that detect a forged approval, detections, approver analytics, a lab range |
 | v3.0 | Stop | Pre-armed brakes, measuring how fast a wipe can be stopped |
 | v4.0 | Recover | Snapshots, drift and rebuild drills |

@@ -28,6 +28,7 @@ describe("Home", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("When your defense turns on you.");
     expect(screen.getByText(/modelled, not proven/)).toBeTruthy();
     expect(screen.getByText("1 of 2")).toBeTruthy();
+    expect(screen.getByText(/live-tenant validation is planned for v1\.1/)).toBeTruthy();
     expect(await screen.findByText(/THE SECOND KEY CAN BE FORGED/)).toBeTruthy();
     expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/\/data\/stryker-test\.txt$/));
   });

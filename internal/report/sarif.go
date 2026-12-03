@@ -24,9 +24,8 @@ const SARIFSchema = "https://json.schemastore.org/sarif-2.1.0.json"
 // SARIFLocation is the artifact URI every result points to. Findings are
 // about a tenant, not a file, but GitHub only displays results with a
 // physical location, and the path must be relative and the same in every
-// run.
-// TODO(verify): how GitHub code scanning shows a result whose file is not
-// in the repository (V-023); check with the Action in M9.
+// run. Code scanning accepts it and opens one alert per fingerprint, even
+// though the file does not exist (V-023, resolved 2026-12-03).
 const SARIFLocation = "exmachina/tenant"
 
 // securitySeverity maps a severity to GitHub's security-severity bands:

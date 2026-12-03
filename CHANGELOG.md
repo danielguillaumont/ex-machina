@@ -7,47 +7,17 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
-### Added
+## [1.0.0] - 2026-12-03
 
-- README: one install block per platform that downloads a release, verifies its signature and checksum, unpacks it and runs `stryker-test --replay` on a synthetic fixture from the same release. The steps were already there for verifying; downloading, unpacking and running were not.
-- `readme-check` workflow (run by hand for a release): runs those README blocks, as written, on fresh Linux, macOS and Windows runners (`scripts/readme_check.py`). A repository test keeps the lines it depends on in place.
-- `pages` workflow: builds the site and deploys it to GitHub Pages on every push to main.
-- Release: GitHub artifact attestations. The release workflow attests SLSA build provenance for every file in `checksums.txt` (`actions/attest-build-provenance` v4.2.2) and runs `gh attestation verify` on each one before it publishes. The README shows how to check it; release-smoke checks it on Linux and macOS.
-- `code-scanning-check` workflow (run by hand, V-023): uploads the Action's SARIF for the synthetic forged-key fixture to this repository's code scanning.
+First stable release of Session 1 (Know). Ex Machina is read-only: it never
+writes to a tenant. It shows who can wipe, retire or delete devices or run code
+on them through Intune and Entra, how many devices each identity can reach, and
+every modelled way the Multi Admin Approval second key can be forged. Four Eyes
+results are modelled, not proven.
 
-### Changed
+Validated on synthetic BlueBook tenants; live-tenant validation is planned for v1.1.
 
-- Performance at 100,000 devices (docs/performance.md):
-  - `collect` is 37% faster. A new snapshot is synced once, when it is closed, instead of after every 1,000 records.
-  - `analyze` peak memory is down 62%, from 765 MB to 292 MB. Devices per user are stored as index lists, not fleet-sized bitsets, and Intune scopes are built in place.
-- README rewritten.
-  - A one-line hook, a quick start, and a table of every finding ID.
-  - A sourced comparison with Maester, IntuneAccess, BloodHound CE/AzureHound and native Intune MAA (read 2026-12-02).
-  - A safety section and the roadmap.
-  - The demo image (`docs/img/stryker-test.svg`) is rendered from the golden report by `TestDemoSVG`, which fails when the image is stale. `TestReadmeListsEveryFinding` keeps the finding table in step with the catalog.
-- Unit tests are now kept off the network two ways. Every package with tests has a `TestMain` that replaces `http.DefaultTransport` with one that refuses every dial and fails the run (`internal/nonet`; a test proves it catches a request, and `internal/repocheck` checks every test package has the guard). On Linux, CI runs `go test` in a network namespace with only loopback up (`scripts/offline-test.sh`).
-- A repository test keeps macOS runners to release workflows (a `v*` tag or a manual run), never pull requests or branch pushes.
-
-- Every report lists the Microsoft Graph API version each collector used: a "Graph API versions" line in the terminal, Markdown and HTML headers, and `snapshot.apiVersions` in the JSON report and diff (an optional field added to both v1 schemas). A collector can no longer call an endpoint of another API version, so the list is exact.
-- The Action input `allow-public-repository` is now `allow-public-repo` (default `false`). docs/github-action.md explains why: anyone signed in to GitHub can download a public repository's artifacts.
-
-- EXM-R-007 wording, approved by the repo owner (2026-12-01).
-  - Every detail starts with "(Experimental) ".
-  - The MAA sentence uses the capability's verb, never a fixed "wipe": "This is covered by MAA policy "X": a second admin must approve each <verb>.", "No second approver is needed, because MAA policy "X" lists it as an exclusion." or "No Multi Admin Approval policy covers <verb>."
-  - Answer keys can pin a finding's exact `detail`. The `bluebook-agents` key pins all three MAA forms and all three agent sources. A new documented agent, BlueBook Patch Agent, gives the covered form a real example.
-- Percentages in finding details and the HTML report print without decimals when whole ("100%") and with one decimal otherwise ("37.5%"). Before, details always had one decimal and the HTML report rounded to whole numbers.
-- BUILD_PLAN.md: an opt-in "heuristic" agent mode moves to the Session 2 backlog. v1.0 classifies agents only from documented markers or `agents.yaml`.
-- `--fail-on` no longer counts experimental findings (EXM-R-007) in `report`, `stryker-test` and `diff`. Add `--fail-on-experimental` to count them. A note on stderr says how many were skipped.
-- OpenGraph node IDs for roles, scope tags, device sets and placeholders now include the tenant ID (`EXM.<tenant>.<ID>`). Before, two tenants in one BloodHound shared the Global Administrator role, the Groups Administrator role and scope tag `0`. Users, groups, service principals, applications and the tenant keep `EXM.<object ID>`.
-- docs/bloodhound.md, query 1: the filter is now 100 or more devices, not more than 1,000, so it returns results on the BlueBook fixtures.
-- EXM-R-001 for an app that every covering MAA policy excludes now reads: "Excluded from approval: <app> can wipe <N> devices (<P> personal) with no second approver, because MAA policy "<name>" lists it as an exclusion." This wording was approved by the repo owner.
-  - The verb follows the capability (wipe, retire, delete, run scripts on, deploy apps to).
-  - docs/findings-wording.md always shows an example of this form.
-
-### Removed
-
-- Two unused Reach accessors, `Grants.MemberOf` and `Fleet.Device`.
-- `--beta-ok`. It was never read: collection always used beta where Intune needs it. Reports now show which collectors used beta instead (owner decision, 2026-12-01).
+Supersedes 1.0.0-rc.2. Everything since 1.0.0-rc.1:
 
 ### Added
 
@@ -320,6 +290,12 @@ is a Session (see `BUILD_PLAN.md`).
   golangci-lint configuration and CI (build, race tests, lint, Windows tests).
 - `LICENSE` (MIT), `SECURITY.md`, threat model draft, ADR-001 (Go, SQLite
   snapshots, YAML catalogs), verify list.
+- README: one install block per platform that downloads a release, verifies its signature and checksum, unpacks it and runs `stryker-test --replay` on a synthetic fixture from the same release. The steps were already there for verifying; downloading, unpacking and running were not.
+- `readme-check` workflow (run by hand for a release): runs those README blocks, as written, on fresh Linux, macOS and Windows runners (`scripts/readme_check.py`). A repository test keeps the lines it depends on in place.
+- `pages` workflow: builds the site and deploys it to GitHub Pages on every push to main.
+- Release: GitHub artifact attestations. The release workflow attests SLSA build provenance for every file in `checksums.txt` (`actions/attest-build-provenance` v4.2.2) and runs `gh attestation verify` on each one before it publishes. The README shows how to check it; release-smoke checks it on Linux and macOS.
+- `code-scanning-check` workflow (run by hand, V-023): uploads the Action's SARIF for the synthetic forged-key fixture to this repository's code scanning.
+- Site: the roadmap marks Session 1 as shipped, and the home page and roadmap say what v1.0 was validated on.
 
 ### Changed
 
@@ -338,6 +314,39 @@ is a Session (see `BUILD_PLAN.md`).
   any covering policy, not every one: the weaker protection, because
   Microsoft does not document it (V-021). ADR-008 decision 14 makes "assume
   the weaker protection when unverified" the general rule.
+- Performance at 100,000 devices (docs/performance.md):
+  - `collect` is 37% faster. A new snapshot is synced once, when it is closed, instead of after every 1,000 records.
+  - `analyze` peak memory is down 62%, from 765 MB to 292 MB. Devices per user are stored as index lists, not fleet-sized bitsets, and Intune scopes are built in place.
+- README rewritten.
+  - A one-line hook, a quick start, and a table of every finding ID.
+  - A sourced comparison with Maester, IntuneAccess, BloodHound CE/AzureHound and native Intune MAA (read 2026-12-02).
+  - A safety section and the roadmap.
+  - The demo image (`docs/img/stryker-test.svg`) is rendered from the golden report by `TestDemoSVG`, which fails when the image is stale. `TestReadmeListsEveryFinding` keeps the finding table in step with the catalog.
+- Unit tests are now kept off the network two ways. Every package with tests has a `TestMain` that replaces `http.DefaultTransport` with one that refuses every dial and fails the run (`internal/nonet`; a test proves it catches a request, and `internal/repocheck` checks every test package has the guard). On Linux, CI runs `go test` in a network namespace with only loopback up (`scripts/offline-test.sh`).
+- A repository test keeps macOS runners to release workflows (a `v*` tag or a manual run), never pull requests or branch pushes.
+
+- Every report lists the Microsoft Graph API version each collector used: a "Graph API versions" line in the terminal, Markdown and HTML headers, and `snapshot.apiVersions` in the JSON report and diff (an optional field added to both v1 schemas). A collector can no longer call an endpoint of another API version, so the list is exact.
+- The Action input `allow-public-repository` is now `allow-public-repo` (default `false`). docs/github-action.md explains why: anyone signed in to GitHub can download a public repository's artifacts.
+
+- EXM-R-007 wording, approved by the repo owner (2026-12-01).
+  - Every detail starts with "(Experimental) ".
+  - The MAA sentence uses the capability's verb, never a fixed "wipe": "This is covered by MAA policy "X": a second admin must approve each <verb>.", "No second approver is needed, because MAA policy "X" lists it as an exclusion." or "No Multi Admin Approval policy covers <verb>."
+  - Answer keys can pin a finding's exact `detail`. The `bluebook-agents` key pins all three MAA forms and all three agent sources. A new documented agent, BlueBook Patch Agent, gives the covered form a real example.
+- Percentages in finding details and the HTML report print without decimals when whole ("100%") and with one decimal otherwise ("37.5%"). Before, details always had one decimal and the HTML report rounded to whole numbers.
+- BUILD_PLAN.md: an opt-in "heuristic" agent mode moves to the Session 2 backlog. v1.0 classifies agents only from documented markers or `agents.yaml`.
+- `--fail-on` no longer counts experimental findings (EXM-R-007) in `report`, `stryker-test` and `diff`. Add `--fail-on-experimental` to count them. A note on stderr says how many were skipped.
+- OpenGraph node IDs for roles, scope tags, device sets and placeholders now include the tenant ID (`EXM.<tenant>.<ID>`). Before, two tenants in one BloodHound shared the Global Administrator role, the Groups Administrator role and scope tag `0`. Users, groups, service principals, applications and the tenant keep `EXM.<object ID>`.
+- docs/bloodhound.md, query 1: the filter is now 100 or more devices, not more than 1,000, so it returns results on the BlueBook fixtures.
+- EXM-R-001 for an app that every covering MAA policy excludes now reads: "Excluded from approval: <app> can wipe <N> devices (<P> personal) with no second approver, because MAA policy "<name>" lists it as an exclusion." This wording was approved by the repo owner.
+  - The verb follows the capability (wipe, retire, delete, run scripts on, deploy apps to).
+  - docs/findings-wording.md always shows an example of this form.
+- M11 (real lab tenant run) is accepted as open for v1.0 and moves to v1.1 (BUILD_PLAN.md §1.18, docs/m11-lab-run.md). The README, the site and these notes say so.
+- docs/release-checklist.md records the v1.0 checks: the gitleaks scan, the fixture GUID check, the code scanning check (V-023), and the README clean-room run.
+
+### Removed
+
+- Two unused Reach accessors, `Grants.MemberOf` and `Fleet.Device`.
+- `--beta-ok`. It was never read: collection always used beta where Intune needs it. Reports now show which collectors used beta instead (owner decision, 2026-12-01).
 
 ### Fixed
 
@@ -398,12 +407,12 @@ It supersedes 1.0.0-rc.1. Since rc.1:
 - **Added:** `collect --record`, the project site in `site/`, the CI secret
   scan, and the `release-smoke` workflow.
 
-It contains everything listed under Unreleased above as of this tag. Not for
+It contains the 1.0.0 entries above that were merged before this tag. Not for
 production use.
 
 ## [1.0.0-rc.1] - 2026-12-01
 
 Pre-release to test the release pipeline end to end: build, SBOMs, keyless
 signing, the draft-verify-publish workflow, and the GitHub Action's download
-and verify path. It contains everything listed under Unreleased above as of
+and verify path. It contains the 1.0.0 entries above that were merged before
 this tag. Not for production use.
