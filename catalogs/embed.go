@@ -21,3 +21,9 @@ var WatchFS embed.FS
 //
 //go:embed caleb/caleb.yaml
 var CalebFS embed.FS
+
+// HedwigFS holds hedwig/events.yaml: the Windows events that tell the
+// Hedwig agent an MDM action reached a canary (internal/hedwig).
+//
+//go:embed hedwig/events.yaml
+var HedwigFS embed.FS

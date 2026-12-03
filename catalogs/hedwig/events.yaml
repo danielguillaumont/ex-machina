@@ -1,0 +1,30 @@
+# Windows events that tell the Hedwig agent an MDM wipe, reset or retire
+# reached a canary (BUILD_PLAN.md §2.6). Read 2026-12-02.
+#
+# Microsoft Learn documents NO event for a wipe, reset or unenrollment that
+# succeeds (docs/verify-list.md V2-003). The only documented wipe-related
+# event is a failure: event 400 in the DeviceManagement-Enterprise-
+# Diagnostics-Provider Admin channel, "MDM ConfigurationManager: Command
+# failure status", with the CSP URI ./Vendor/MSFT/RemoteWipe/doWipe in its
+# data. A failed wipe still means someone sent one.
+#
+# The provider name as it appears in an XML export is not documented (Event
+# Viewer shows the source as "DeviceManagement-Enterprise-Diagnostics-
+# Provider"), so the rule matches on channel, event ID and data only.
+#
+# data_contains searches every data value: named <Data>, unnamed <Data>
+# (kept by position) and the raw text of <UserData>. So the rule does not
+# depend on how the export lays out the payload. The Learn page shows the
+# details as Message1 to Message5; the fixtures copy that layout.
+#
+# TODO(verify): success events for doWipe*, push-button reset and MDM
+# unenrollment, from a lab canary (V2-003). Add them here with a source.
+version: 1
+events:
+  - channel: Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider/Admin
+    provider: ""
+    event_id: 400
+    data_contains: "./Vendor/MSFT/RemoteWipe/"
+    meaning: wipe_failed
+    source: https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-management/remotewipe-fails-sending-dowipe-command
+    verified: "2026-12-02"
