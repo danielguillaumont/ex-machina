@@ -7,6 +7,15 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Fixed
+
+- Release workflow: the provenance check now names and counts every file it verifies, and fails if the count differs from `checksums.txt`. `gh attestation verify` prints nothing on success without a terminal, so the v1.0.0 log could not show which files were checked. All 14 files of v1.0.0 verify (checked by hand, 2026-12-03).
+- README, "Check build provenance": says what `gh attestation verify` prints, instead of a success message it shows only in a terminal.
+
+### Changed
+
+- docs/release-checklist.md: v1.0.0 release records (release workflow, release-smoke, README clean-room run on v1.0.0).
+
 ## [1.0.0] - 2026-12-03
 
 First stable release of Session 1 (Know). Ex Machina is read-only: it never

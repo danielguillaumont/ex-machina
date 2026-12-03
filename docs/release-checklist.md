@@ -65,16 +65,27 @@ be done and checked in a pull request.
       planned for v1.1."
 - [x] `CHANGELOG.md` has `## [1.0.0] - <date>` (docs/releasing.md).
 - [x] The site's roadmap marks Session 1 as shipped (`site/src/roadmap.ts`).
-- [ ] The release workflow published `v1.0.0`, after verifying its own
+- [x] The release workflow published `v1.0.0`, after verifying its own
       signature and checksums.
-- [ ] `release-smoke` passes for `v1.0.0` on every runner: assets, the
+      **Done 2026-12-03:** run 47179659083 on tag `v1.0.0` (commit
+      `80cc4bd`) published
+      <https://github.com/danielguillaumont/ex-machina/releases/tag/v1.0.0>
+      with 16 assets. cosign `Verified OK` and every checksum OK in the run.
+      All 14 files in `checksums.txt` also verify with `gh attestation
+      verify` (one SLSA v1 provenance attestation, signer
+      `release.yml@refs/tags/v1.0.0`; re-checked by hand after the run).
+- [x] `release-smoke` passes for `v1.0.0` on every runner: assets, the
       Action's download and verify, and the `github-oidc` check.
-- [ ] A stranger can run `stryker-test` from the README alone (the v1.0
+      **Done 2026-12-03:** run 47181122507: release assets,
+      `ubuntu-latest`, `windows-latest`, `macos-latest` and
+      `macos-15-intel` all passed.
+- [x] A stranger can run `stryker-test` from the README alone (the v1.0
       gate in BUILD_PLAN.md).
+      **v1.0.0, 2026-12-03:** `readme-check` run 47181128579 passed on
+      `ubuntu-latest`, `macos-latest` and `windows-latest`.
       **rc.2, 2026-12-03:** the `readme-check` workflow (run 47176784203)
       ran the README's install blocks, as written, on fresh
       `ubuntu-latest`, `macos-latest` (arm64) and `windows-latest`
       runners: download, `Verified OK`, `<archive>: OK`, unpack,
       `--version`, then `stryker-test --replay` on `bluebook-forged-key`
-      (36 findings, report written). No README step needed a fix. Run it
-      again for v1.0.0 after the tag.
+      (36 findings, report written). No README step needed a fix.
