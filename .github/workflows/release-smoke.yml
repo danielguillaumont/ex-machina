@@ -100,6 +100,11 @@ jobs:
           else
             grep "  ${ARCHIVE}\$" checksums.txt | sha256sum --check
           fi
+          # README "Check build provenance" (releases from v1.0.0).
+          gh attestation verify "$ARCHIVE" \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
+            --source-ref "refs/tags/${VERSION}"
       - name: github-oidc reaches Entra with a real GitHub token
         shell: bash
         env:

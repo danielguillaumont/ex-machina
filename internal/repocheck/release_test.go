@@ -158,8 +158,9 @@ func TestGoreleaserConfig(t *testing.T) {
 }
 
 // TestReleaseWorkflow: keyless signing needs the id-token permission, the
-// release uses no secret but GITHUB_TOKEN, and the README's verification
-// command names the same workflow identity the release workflow checks.
+// release uses no secret but GITHUB_TOKEN, the release attests build
+// provenance and checks it before publishing, and the README's verification
+// commands name the same workflow identity the release workflow checks.
 func TestReleaseWorkflow(t *testing.T) {
 	wf := read(t, ".github/workflows/release.yml")
 	if !strings.Contains(wf, "id-token: write") {
@@ -170,7 +171,8 @@ func TestReleaseWorkflow(t *testing.T) {
 			t.Errorf("release.yml uses secrets.%s; releases must not need stored secrets", m[1])
 		}
 	}
-	for _, want := range []string{"--draft", "--release-notes", "cosign verify-blob", "sha256sum --check", "Check the draft's release notes", "--draft=false"} {
+	for _, want := range []string{"--draft", "--release-notes", "cosign verify-blob", "sha256sum --check", "Check the draft's release notes", "--draft=false",
+		"attestations: write", "actions/attest-build-provenance@", "subject-checksums: dist/checksums.txt", "gh attestation verify"} {
 		if !strings.Contains(wf, want) {
 			t.Errorf("release.yml does not contain %q", want)
 		}
@@ -182,6 +184,8 @@ func TestReleaseWorkflow(t *testing.T) {
 		"--certificate-identity \"https://github.com/danielguillaumont/ex-machina/.github/workflows/release.yml@refs/tags/${VERSION}\"",
 		"--certificate-oidc-issuer https://token.actions.githubusercontent.com",
 		"--bundle checksums.txt.sigstore.json",
+		"gh attestation verify",
+		"--signer-workflow danielguillaumont/ex-machina/.github/workflows/release.yml",
 	} {
 		if !strings.Contains(readme, want) {
 			t.Errorf("README.md verification steps do not contain %q", want)
