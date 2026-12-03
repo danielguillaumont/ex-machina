@@ -1,0 +1,27 @@
+{"time":"2026-11-23T08:30:00Z","log":"signin","action":"signin.success","actor":"nathan@forged.bluebook.test","result":"success"}
+{"time":"2026-11-23T09:00:00Z","log":"entra_audit","action":"group.member.add","actor":"nathan@forged.bluebook.test","target":"Helpdesk-Team","target_type":"group","result":"success","props":{"member":"user23@forged.bluebook.test"}}
+{"time":"2026-11-24T08:30:00Z","log":"signin","action":"signin.success","actor":"nathan@forged.bluebook.test","result":"success"}
+{"time":"2026-11-24T09:00:00Z","log":"entra_audit","action":"group.member.add","actor":"nathan@forged.bluebook.test","target":"Wipe-Scope","target_type":"group","result":"success","props":{"member":"user24@forged.bluebook.test"}}
+{"time":"2026-11-25T08:30:00Z","log":"signin","action":"signin.success","actor":"nathan@forged.bluebook.test","result":"success"}
+{"time":"2026-11-25T09:00:00Z","log":"entra_audit","action":"group.member.add","actor":"nathan@forged.bluebook.test","target":"Helpdesk-Team","target_type":"group","result":"success","props":{"member":"user25@forged.bluebook.test"}}
+{"time":"2026-11-26T08:30:00Z","log":"signin","action":"signin.success","actor":"nathan@forged.bluebook.test","result":"success"}
+{"time":"2026-11-26T09:00:00Z","log":"entra_audit","action":"group.member.add","actor":"nathan@forged.bluebook.test","target":"Wipe-Scope","target_type":"group","result":"success","props":{"member":"user26@forged.bluebook.test"}}
+{"time":"2026-11-27T08:30:00Z","log":"signin","action":"signin.success","actor":"nathan@forged.bluebook.test","result":"success"}
+{"time":"2026-11-27T09:00:00Z","log":"entra_audit","action":"group.member.add","actor":"nathan@forged.bluebook.test","target":"Helpdesk-Team","target_type":"group","result":"success","props":{"member":"user27@forged.bluebook.test"}}
+{"time":"2026-11-23T11:00:00Z","log":"entra_audit","action":"pim.role.activate","actor":"pia@forged.bluebook.test","target":"Helpdesk Administrator","target_type":"role","result":"success","props":{"role":"Helpdesk Administrator"}}
+{"time":"2026-11-24T09:00:00Z","log":"intune_audit","action":"device.retire","actor":"hana@forged.bluebook.test","target":"BB-PHONE-100","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-24T09:08:00Z","log":"intune_audit","action":"device.retire","actor":"hana@forged.bluebook.test","target":"BB-PHONE-108","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-24T09:16:00Z","log":"intune_audit","action":"device.retire","actor":"hana@forged.bluebook.test","target":"BB-PHONE-116","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-25T14:00:00Z","log":"intune_audit","action":"device.wipe","actor":"ana@forged.bluebook.test","target":"BB-LAPTOP-100","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-25T14:03:00Z","log":"intune_audit","action":"device.wipe","actor":"ana@forged.bluebook.test","target":"BB-LAPTOP-103","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-25T14:06:00Z","log":"intune_audit","action":"device.wipe","actor":"ana@forged.bluebook.test","target":"BB-LAPTOP-106","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-25T14:09:00Z","log":"intune_audit","action":"device.wipe","actor":"ana@forged.bluebook.test","target":"BB-LAPTOP-109","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-26T10:00:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-200","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-26T10:02:30Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-202","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-26T10:05:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-205","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-26T10:07:30Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-207","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-26T10:10:01Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-210","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-26T15:00:00Z","log":"entra_audit","action":"app.credential.add","actor":"nathan@forged.bluebook.test","target":"exmachina-reader","target_type":"servicePrincipal","result":"success"}
+{"time":"2026-11-27T10:00:00Z","log":"entra_audit","action":"group.member.add","actor":"ana@forged.bluebook.test","target":"MAA-Approvers-Archive","target_type":"group","result":"success","props":{"member":"dora@forged.bluebook.test"}}
+{"time":"2026-11-27T10:05:00Z","log":"intune_audit","action":"device.delete","actor":"hana@forged.bluebook.test","target":"CANARY-010","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-27T10:06:00Z","log":"entra_audit","action":"group.member.add","actor":"nathan@forged.bluebook.test","target":"MAA-Approvers","target_type":"group","result":"failure","props":{"member":"user1@forged.bluebook.test"}}

@@ -1,0 +1,16 @@
+id: EXM-W-006
+title: Destructive action on a canary device
+stage: impact
+severity: critical
+log: intune_audit
+description: >
+  A wipe, retire or delete was issued to a canary device. No one has a reason
+  to touch a canary (Hedwig, BUILD_PLAN.md §2.6), so one action is enough.
+where:
+  - { field: action, op: in, values: [device.wipe, device.retire, device.delete] }
+  - { field: target, op: in_list, list: canary_devices }
+references:
+  - { title: "Ex Machina BUILD_PLAN.md §2.6: Hedwig canaries", url: "https://github.com/danielguillaumont/ex-machina/blob/session-2/BUILD_PLAN.md", date: "2026-12-02" }
+replays:
+  fires: [forged-key-attack]
+  quiet: [benign-week, app-credential-abuse]

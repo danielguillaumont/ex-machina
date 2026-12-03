@@ -1,0 +1,67 @@
+# Caleb approver analytics: findings and thresholds (BUILD_PLAN.md §2.8).
+#
+# STATUS: PROPOSED. These numbers are first guesses, not measurements, and
+# they are scoring decisions for the repo owner (CLAUDE.md: "stop and ask on
+# scoring weights"). Each one says why it was picked. Change them here; the
+# code reads nothing else.
+version: 1
+status: proposed
+
+# Approvers with fewer decisions than this are not judged at all: too little
+# data to call anything a pattern.
+min_decisions: 5
+
+# Work hours, in the tenant's time zone (an IANA name). Decisions outside
+# them, or on Saturday and Sunday, are off-hours.
+timezone: UTC
+work_hours: { start: "07:00", end: "19:00" }
+# Weekend days are off hours all day. Set your own. An end before the start
+# above means an overnight shift.
+weekend: [saturday, sunday]
+
+# A justification is weak when it is shorter than min_length characters,
+# names no ticket, or repeats text used on repeat_count or more requests.
+justification:
+  min_length: 20
+  # Any token like ABC-1234, INC0012345 or CHG12345. A tenant with its own
+  # ticket format should set this.
+  ticket_pattern: '\b[A-Z]{2,}-?[0-9]{3,}\b'
+  repeat_count: 3
+
+findings:
+  - id: EXM-C-001
+    title: Approver decides most requests too fast to have read them
+    severity: high
+    # Two minutes from request to approval is not enough to check the
+    # target, the requester and the ticket. Half of all approvals that fast
+    # is a habit, not an exception.
+    fast_minutes: 2
+    share: 0.5
+  - id: EXM-C-002
+    title: Approver approves requests with weak justifications
+    severity: medium
+    # Three or more approvals with no ticket, very short text or copied text.
+    count: 3
+  - id: EXM-C-003
+    title: Approver approves outside work hours
+    severity: medium
+    # An approval at night or at the weekend is harder to check with a
+    # colleague, and a fake request is easier to slip through then.
+    count: 3
+  - id: EXM-C-004
+    title: One requester accounts for most of an approver's approvals
+    severity: medium
+    # A fixed pair behaves like one person with two keys.
+    share: 0.6
+  - id: EXM-C-005
+    title: Approver has never rejected a request
+    severity: low
+    # Ten decisions and no rejection: the brake has never been used.
+    min_decisions: 10
+  - id: EXM-C-006
+    title: Many requests to a policy expire with no decision
+    severity: low
+    # Nobody is watching the approver queue. Operational, and it trains
+    # requesters to look for a way around.
+    min_requests: 4
+    share: 0.25
