@@ -86,5 +86,23 @@ export function dataURL(file: string): string {
 export async function loadReport(): Promise<Report> {
   const res = await fetch(dataURL("report.json"));
   if (!res.ok) throw new Error(`report.json: ${res.status}`);
-  return (await res.json()) as Report;
+  return checkReport(await res.json());
 }
+
+/** checkReport refuses data without the top-level shape every page relies
+ * on, so a bad file gives a clear message instead of a blank site. Deeper
+ * problems are caught by the page error boundary. */
+export function checkReport(x: unknown): Report {
+  const r = x as Partial<Record<keyof Report, unknown>> | null;
+  if (typeof r !== "object" || r === null) throw new Error("report.json is not an object");
+  for (const k of ["findings", "doomsday", "coverage"] as const) {
+    if (!Array.isArray(r[k])) throw new Error(`report.json: ${k} is not a list`);
+  }
+  for (const k of ["fleet", "summary", "snapshot"] as const) {
+    if (typeof r[k] !== "object" || r[k] === null) throw new Error(`report.json: ${k} is missing`);
+  }
+  return x as Report;
+}
+
+/** Finding IDs link to docs/findings/<ID>.md, so only real IDs do. */
+export const findingID = /^EXM-[RF]-\d{3}$/;

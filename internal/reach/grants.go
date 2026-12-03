@@ -158,9 +158,6 @@ func (g *Grants) Holders() []string {
 // grants of its groups.
 func (g *Grants) Held(holder string) []Grant { return g.byHolder[holder] }
 
-// MemberOf returns the groups id is a transitive member of.
-func (g *Grants) MemberOf(id string) []string { return g.memberOf[id] }
-
 // Holdings returns the grants a holder can use directly: its own, and those
 // of every group it is a transitive member of.
 //

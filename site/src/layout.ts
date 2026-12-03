@@ -55,7 +55,9 @@ export function columns(g: Graph): Map<string, number> {
   // The fleet is always the last column.
   for (const n of g.nodes) if (n.role === "approver") col.set(n.id, 0);
   for (const n of g.nodes) if (!col.has(n.id) && n.id !== FLEET_ID) col.set(n.id, base + 1);
-  const last = Math.max(base + 1, ...[...col.values()]) + 1;
+  let last = base + 1;
+  for (const c of col.values()) last = Math.max(last, c); // no spread: it overflows on big graphs
+  last += 1;
   col.set(FLEET_ID, last);
   return col;
 }
@@ -70,7 +72,8 @@ export function layout(g: Graph): Layout {
     const c = col.get(n.id) ?? 1;
     groups.set(c, [...(groups.get(c) ?? []), n]);
   }
-  const busiest = Math.max(...[...groups.values()].map((v) => v.length));
+  let busiest = 0;
+  for (const v of groups.values()) busiest = Math.max(busiest, v.length);
   const height = Math.max(busiest * ROW, 4 * ROW) + 2 * PAD;
   const width = last * COL + 2 * PAD;
   const nodes: SimNode[] = [];

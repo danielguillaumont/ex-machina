@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
@@ -168,5 +169,49 @@ func TestGitHubOIDCFreshAssertionPerTokenRequest(t *testing.T) {
 	}
 	if want := []string{"jwt-1", "jwt-2"}; strings.Join(entra.assertions, ",") != strings.Join(want, ",") {
 		t.Errorf("assertions sent to Entra %v, want %v (a new GitHub token per request)", entra.assertions, want)
+	}
+}
+
+// Review finding: the Graph client no longer retries token errors, so one
+// GitHub 5xx at a token refresh failed a collector. The OIDC request now
+// retries 429, 5xx and network errors, a bounded number of times, and
+// nothing else.
+func TestGitHubOIDCRetriesTransientFailures(t *testing.T) {
+	cases := []struct {
+		name     string
+		statuses []int // per call; past the end, 200
+		ok       bool
+		calls    int32
+	}{
+		{"one 503", []int{503}, true, 2},
+		{"two 502 then ok", []int{502, 429}, true, 3},
+		{"always 503", []int{503, 503, 503, 503}, false, oidcAttempts},
+		{"403 is not retried", []int{403, 403}, false, 1},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var calls atomic.Int32
+			srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+				n := int(calls.Add(1))
+				if n <= len(tc.statuses) {
+					w.WriteHeader(tc.statuses[n-1])
+					return
+				}
+				_, _ = w.Write([]byte(`{"value":"jwt"}`))
+			}))
+			defer srv.Close()
+			gh, err := newGitHubOIDC(env(map[string]string{githubTokenURLEnv: srv.URL, githubTokenEnv: "t"}), srv.Client())
+			if err != nil {
+				t.Fatal(err)
+			}
+			gh.sleep = func(context.Context, time.Duration) error { return nil }
+			tok, err := gh.assertion(context.Background())
+			if (err == nil) != tc.ok || (tc.ok && tok != "jwt") {
+				t.Errorf("token %q, err %v", tok, err)
+			}
+			if calls.Load() != tc.calls {
+				t.Errorf("%d requests, want %d", calls.Load(), tc.calls)
+			}
+		})
 	}
 }

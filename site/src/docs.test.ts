@@ -3,6 +3,22 @@ import { docs, docSource, renderMarkdown, rewriteLink, slugify } from "./docs";
 
 const repo = "https://github.com/danielguillaumont/ex-machina";
 
+describe("unsafe markdown", () => {
+  it("turns links with other schemes into dead links", () => {
+    expect(rewriteLink("javascript:alert(1)", "methodology.md")).toBe("#");
+    expect(rewriteLink("JaVaScRiPt:alert(1)", "methodology.md")).toBe("#");
+    expect(rewriteLink("data:text/html,x", "methodology.md")).toBe("#");
+    const html = renderMarkdown("[x](javascript:alert(1)) ![i](data:image/svg+xml,x)", "methodology.md");
+    expect(html).not.toMatch(/javascript:|data:/i);
+  });
+  it("shows raw HTML as text", () => {
+    const html = renderMarkdown('<img src=x onerror="alert(1)">\n\nText <b onclick="x()">bold</b>', "methodology.md");
+    expect(html).not.toContain("<img");
+    expect(html).not.toContain("<b ");
+    expect(html).toContain("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;");
+  });
+});
+
 describe("rewriteLink", () => {
   it("keeps absolute URLs", () => {
     expect(rewriteLink("https://learn.microsoft.com/x", "methodology.md")).toBe("https://learn.microsoft.com/x");

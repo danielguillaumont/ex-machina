@@ -15,7 +15,7 @@ export const sessions: Session[] = [
     version: "v1.0",
     name: "Session 1",
     theme: "Know",
-    status: "Release candidate (v1.0.0-rc.1)",
+    status: "Release candidate (v1.0.0-rc.2)",
     shipped: false,
     modules: "Reach (blast radius engine) and Four Eyes (approval-defeat analysis). Read-only.",
     showcase: "One command prints your doomsday list and forged-key paths.",

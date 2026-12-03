@@ -115,3 +115,23 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
 .sessions li.shipped { border-left-color: var(--ok); }
 .sessions h2 { font-size: 1.2rem; margin: 0.5rem 0 0.25rem; }
 .session-status { font-weight: 600; margin: 0; }
+
+/* How it works: the pipeline diagram (colours from the page tokens, so it
+   follows light and dark mode). */
+.pipeline-figure { margin: 1.5rem 0 2rem; }
+.pipeline { width: 100%; height: auto; display: block; }
+.pipe-box { fill: var(--panel); stroke: var(--fg); stroke-width: 2; }
+.pipe-external { stroke-dasharray: 6 4; }
+.pipe-title { fill: var(--fg); font-size: 18px; font-weight: 700; }
+.pipe-sub { fill: var(--muted); font-size: 15px; }
+.pipe-line { stroke: var(--fg); stroke-width: 2; }
+.pipe-arrowhead { fill: var(--fg); }
+.pipe-bracket { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.pipe-note { fill: var(--muted); font-size: 15px; }
+.steps { padding-left: 1.5rem; max-width: 50rem; }
+.steps h2 { font-size: 1.2rem; margin: 1.25rem 0 0.25rem; }
+
+/* Compare */
+.compare th[scope="row"] { font-weight: 600; min-width: 12rem; }
+.compare td, .compare th { min-width: 10rem; }
+.sources { padding-left: 1.25rem; }

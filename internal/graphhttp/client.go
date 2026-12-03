@@ -79,6 +79,10 @@ func New(opts Options) (*Client, error) {
 			// Never follow redirects: Graph endpoints we use don't redirect,
 			// and a redirect to another host must not be followed silently.
 			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+			// A connection that stalls must not hang a collection: one
+			// request, body included, gets RequestTimeout before it is
+			// retried.
+			Timeout: RequestTimeout,
 		},
 		tokens:        opts.Tokens,
 		maxRetries:    opts.MaxRetries,
@@ -150,15 +154,28 @@ func (c *Client) GetJSON(ctx context.Context, ref string, v any) error {
 	return nil
 }
 
+// noRetry marks a local failure that sending the request again cannot fix:
+// a token error, an oversized response, a recording that cannot be
+// written. Only network and server failures are retried.
+type noRetry struct{ error }
+
+func (e noRetry) Unwrap() error { return e.error }
+
 // do sends one logical request, retrying throttled and transient failures.
 func (c *Client) do(ctx context.Context, method, rawURL string, body []byte) ([]byte, error) {
 	var lastErr error
 	for attempt := 0; ; attempt++ {
 		status, header, respBody, err := c.roundTrip(ctx, method, rawURL, body)
+		var nr noRetry
 		switch {
 		case err != nil:
-			if errors.Is(err, ErrWriteRefused) || ctx.Err() != nil {
+			// A refused write, a canceled run and a request missing from a
+			// recording give the same answer on every attempt.
+			if errors.Is(err, ErrWriteRefused) || errors.Is(err, ErrNoReplay) || ctx.Err() != nil {
 				return nil, err
+			}
+			if errors.As(err, &nr) {
+				return nil, nr.error
 			}
 			lastErr = err
 		case status >= 200 && status < 300:
@@ -189,7 +206,7 @@ func (c *Client) roundTrip(ctx context.Context, method, rawURL string, body []by
 	}
 	req, err := http.NewRequestWithContext(ctx, method, rawURL, rdr)
 	if err != nil {
-		return 0, nil, nil, fmt.Errorf("graphhttp: build request: %w", err)
+		return 0, nil, nil, noRetry{fmt.Errorf("graphhttp: build request: %w", err)}
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", c.userAgent)
@@ -199,7 +216,7 @@ func (c *Client) roundTrip(ctx context.Context, method, rawURL string, body []by
 	if c.tokens != nil {
 		tok, err := c.tokens.Token(ctx)
 		if err != nil {
-			return 0, nil, nil, fmt.Errorf("graphhttp: get token: %w", err)
+			return 0, nil, nil, noRetry{fmt.Errorf("graphhttp: get token: %w", err)}
 		}
 		req.Header.Set("Authorization", "Bearer "+tok)
 	}
@@ -214,7 +231,7 @@ func (c *Client) roundTrip(ctx context.Context, method, rawURL string, body []by
 		return 0, nil, nil, fmt.Errorf("graphhttp: read response: %w", err)
 	}
 	if len(respBody) > maxResponseBody {
-		return 0, nil, nil, fmt.Errorf("graphhttp: response larger than %d bytes", maxResponseBody)
+		return 0, nil, nil, noRetry{fmt.Errorf("graphhttp: response larger than %d bytes", maxResponseBody)}
 	}
 	return resp.StatusCode, resp.Header, respBody, nil
 }
@@ -281,8 +298,23 @@ func redactQuery(raw string) string {
 }
 
 // LiveTransport returns the transport for real Graph calls: a clone of
-// http.DefaultTransport. It is the only place Ex Machina reaches the network,
-// and New always wraps it in the read-only allowlist.
+// http.DefaultTransport behind the read-only allowlist. It is the only
+// network transport for Graph traffic. (Sign-in goes through azidentity and
+// the GitHub OIDC fetch in internal/auth, which never carry Graph calls.)
+//
+// The allowlist is applied here as well as in New, so even code that uses
+// LiveTransport directly cannot send a write (egress review, 2026-12-02).
 func LiveTransport() http.RoundTripper {
-	return http.DefaultTransport.(*http.Transport).Clone()
+	return readOnlyTransport{next: liveHTTP()}
 }
+
+func liveHTTP() *http.Transport {
+	t := http.DefaultTransport.(*http.Transport).Clone()
+	t.ResponseHeaderTimeout = 2 * time.Minute
+	return t
+}
+
+// RequestTimeout bounds one HTTP request, response body included. A full
+// Graph page is at most a few MiB (maxResponseBody is 64 MiB), so 5 minutes
+// is generous.
+const RequestTimeout = 5 * time.Minute

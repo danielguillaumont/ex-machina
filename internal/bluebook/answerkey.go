@@ -55,6 +55,12 @@ func LoadAnswerKey(path string) (*AnswerKey, error) {
 	if err != nil {
 		return nil, fmt.Errorf("bluebook: read answer key: %w", err)
 	}
+	return ParseAnswerKey(raw, path)
+}
+
+// ParseAnswerKey parses and checks answer-key YAML; name labels errors.
+func ParseAnswerKey(raw []byte, name string) (*AnswerKey, error) {
+	path := name
 	dec := yaml.NewDecoder(bytes.NewReader(raw))
 	dec.KnownFields(true)
 	var k AnswerKey
