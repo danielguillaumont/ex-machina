@@ -1,0 +1,9 @@
+# Two hours of quiet. CANARY-02 has a finished retire from before watching began (history), and one throttled read at 10:30, retried successfully at 10:32, inside the heartbeat. (Without the retry, the next good read at 10:35 would land exactly on the deadline, which counts as silent.) The agent logs only unrelated MDM events.
+# actionName values are synthetic: Graph documents none (docs/verify-list.md V2-002).
+heartbeat: 10m
+started: 2026-11-30T10:00:00Z
+now: 2026-11-30T12:00:00Z
+canaries:
+  - { id: 11111111-1111-1111-1111-111111111111, name: CANARY-01 }
+  - { id: 22222222-2222-2222-2222-222222222222, name: CANARY-02 }
+agent: { device: CANARY-01, events: events.xml }

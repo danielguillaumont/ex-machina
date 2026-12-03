@@ -1,0 +1,2 @@
+alerts:
+  - { id: EXM-H-003, device: CANARY-02, count: 1 }

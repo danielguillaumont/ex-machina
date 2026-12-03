@@ -1,0 +1,4 @@
+alerts:
+  - { id: EXM-H-001, device: CANARY-01, count: 1 }  # one wipe, seen pending then active: one alert
+  - { id: EXM-H-002, device: CANARY-01, count: 1 }  # the record is gone from 10:25
+  - { id: EXM-H-004, device: CANARY-01, count: 1 }  # event 400 for ./Vendor/MSFT/RemoteWipe/doWipe

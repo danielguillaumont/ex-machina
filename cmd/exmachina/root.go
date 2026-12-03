@@ -132,8 +132,8 @@ Session 1 is read-only. It never writes to your tenant.`,
 		newStrykerTestCmd(opts),
 		newFixturesCmd(opts),
 		newWatchCmd(opts),
-
 		newCalebCmd(opts),
+		newHedwigCmd(opts),
 		newVersionCmd(opts),
 	)
 	return root, opts

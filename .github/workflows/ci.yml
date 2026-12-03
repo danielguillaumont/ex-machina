@@ -46,6 +46,8 @@ jobs:
           cmp "$RUNNER_TEMP/rules.sigma.yml" internal/watch/testdata/rules.sigma.yml
       - name: Caleb fixtures match their answer keys
         run: go run ./cmd/exmachina caleb verify
+      - name: Hedwig scenarios match their expected alerts
+        run: go run ./cmd/exmachina hedwig verify
 
   test-windows:
     name: build + test (windows)
