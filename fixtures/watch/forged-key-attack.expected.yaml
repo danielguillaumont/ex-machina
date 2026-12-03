@@ -1,0 +1,8 @@
+# Hal activates Groups Administrator, adds a new account to MAA-Approvers,
+# then wipes nine laptops and a canary in eight minutes. The first five wipes
+# fire EXM-W-005; the next five (canary included) fire it again.
+alerts:
+  - { rule: EXM-W-001, key: hal@forged.bluebook.test, count: 1 }
+  - { rule: EXM-W-003, key: hal@forged.bluebook.test, count: 1 }
+  - { rule: EXM-W-005, key: hal@forged.bluebook.test, count: 2 }
+  - { rule: EXM-W-006, key: hal@forged.bluebook.test, count: 1 }

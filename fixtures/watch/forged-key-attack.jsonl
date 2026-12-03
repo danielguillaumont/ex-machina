@@ -1,0 +1,15 @@
+{"time":"2026-11-30T09:58:00Z","log":"signin","action":"signin.success","actor":"hal@forged.bluebook.test","result":"success"}
+{"time":"2026-11-30T10:00:00Z","log":"entra_audit","action":"pim.role.activate","actor":"hal@forged.bluebook.test","target":"Groups Administrator","target_type":"role","result":"success","props":{"role":"Groups Administrator"}}
+{"time":"2026-11-30T10:02:00Z","log":"entra_audit","action":"group.member.add","actor":"hal@forged.bluebook.test","target":"MAA-Approvers","target_type":"group","result":"success","props":{"member":"svc-helper@forged.bluebook.test"}}
+{"time":"2026-11-30T10:05:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-001","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:06:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-002","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:07:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-003","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:08:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-004","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:09:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-005","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:09:30Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"CANARY-01","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:10:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-006","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:11:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-007","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:12:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-008","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:13:00Z","log":"intune_audit","action":"device.wipe","actor":"hal@forged.bluebook.test","target":"BB-LAPTOP-009","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:30:00Z","log":"intune_audit","action":"device.retire","actor":"ana@forged.bluebook.test","target":"BB-PHONE-014","target_type":"managedDevice","result":"success"}
+{"time":"2026-11-30T10:31:00Z","log":"entra_audit","action":"group.member.add","actor":"nathan@forged.bluebook.test","target":"Helpdesk-Team","target_type":"group","result":"success","props":{"member":"pia@forged.bluebook.test"}}
