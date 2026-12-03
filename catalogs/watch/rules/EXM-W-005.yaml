@@ -1,0 +1,19 @@
+id: EXM-W-005
+title: Burst of destructive device actions by one actor
+stage: impact
+severity: critical
+log: intune_audit
+description: >
+  One actor issued 5 or more wipe, retire or delete actions within 10 minutes.
+  The Stryker attack was reported as a mass wipe issued through Intune
+  itself. A burst like this is the impact stage, and the time to stop it is
+  short.
+where:
+  - { field: action, op: in, values: [device.wipe, device.retire, device.delete] }
+threshold: { count: 5, window: 10m, by: actor }
+references:
+  - { title: "BleepingComputer: Medtech giant Stryker offline after Iran-linked wiper malware attack", url: "https://www.bleepingcomputer.com/news/security/medtech-giant-stryker-offline-after-iran-linked-wiper-malware-attack/", date: "2026-12-02" }
+  - { title: "Ex Machina EXM-R-001: unprotected destructive reach", url: "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md", date: "2026-12-02" }
+replays:
+  fires: [forged-key-attack]
+  quiet: [benign-week, app-credential-abuse]

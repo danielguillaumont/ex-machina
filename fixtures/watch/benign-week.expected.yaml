@@ -1,0 +1,7 @@
+# A week of ordinary activity, with near misses:
+# - four wipes in nine minutes, and five wipes spread over 10 minutes and 1 second (EXM-W-005 needs five within 10 minutes);
+# - a group named MAA-Approvers-Archive, and a failed add to MAA-Approvers (EXM-W-001);
+# - a device named CANARY-010 (EXM-W-006 matches whole names);
+# - PIM activation of Helpdesk Administrator (EXM-W-003);
+# - a secret on exmachina-reader (EXM-W-002).
+alerts: []
