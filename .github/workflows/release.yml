@@ -119,12 +119,22 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REF: ${{ github.ref }}
         run: |
-          awk '{ print $2 }' checksums.txt | while read -r f; do
+          # gh prints nothing on success without a terminal, so count and
+          # name each file. stdin is /dev/null so gh cannot read the list.
+          n=0
+          for f in $(awk '{ print $2 }' checksums.txt); do
             gh attestation verify "$f" \
               --repo "$GITHUB_REPOSITORY" \
               --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
-              --source-ref "$REF"
+              --source-ref "$REF" < /dev/null
+            echo "attestation OK: $f"
+            n=$((n + 1))
           done
+          want=$(wc -l < checksums.txt)
+          if [ "$n" -ne "$want" ]; then
+            echo "verified $n attestations, want $want" >&2
+            exit 1
+          fi
 
       - name: Check the draft's release notes
         env:

@@ -251,8 +251,10 @@ gh attestation verify "$ARCHIVE" \
 ```
 
 In PowerShell, end the lines with a backtick instead of `\` and use
-`$ARCHIVE` and `$VERSION` from the block above. It prints
-`Verification succeeded!` and the workflow run that built the file.
+`$ARCHIVE` and `$VERSION` from the block above. It exits with status 0
+when the attestation checks out, and non-zero otherwise. Outside a terminal
+it prints nothing on success; add `--format json` to see the attestation,
+including the commit and workflow run that built the file.
 
 ## Commands
 
