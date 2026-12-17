@@ -313,6 +313,31 @@
                   "reach"
                 ]
               }
+            },
+            {
+              "id": "EXM-R-012",
+              "shortDescription": {
+                "text": "Eligible admin can activate a role that wipes devices with no approval"
+              },
+              "fullDescription": {
+                "text": "Eligible admin can activate a role that wipes devices with no approval"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-012.md",
+              "help": {
+                "text": "EXM-R-012: Eligible admin can activate a role that wipes devices with no approval. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-012.md",
+                "markdown": "**EXM-R-012**: Eligible admin can activate a role that wipes devices with no approval\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-012.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
             }
           ]
         }
@@ -991,6 +1016,48 @@
             "principal": "BlueBook Autopatch",
             "principalKind": "ServicePrincipal",
             "score": 100,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-012",
+          "level": "error",
+          "message": {
+            "text": "ava@bluebook.test is eligible for Intune Administrator and can activate it with no approval, then wipe, retire, delete or run scripts on 300 devices (20 personal). Activation requires a justification, for up to 10 hours. PIM itself asks for no MFA, so only Conditional Access stands between a stolen password and the role."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ava@bluebook.test",
+                  "fullyQualifiedName": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "78e29b934ec0e5d430a839a0139eed6c"
+          },
+          "properties": {
+            "devices": 300,
+            "path": "ava@bluebook.test -EligibleForEntraRole-> Intune Administrator",
+            "personal": 20,
+            "principal": "ava@bluebook.test",
+            "principalKind": "User",
+            "role": "Intune Administrator",
+            "score": 80,
             "severity": "critical"
           }
         },
@@ -2117,7 +2184,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-small.exm.db",
-        "snapshotHash": "a9b7a3e4ede59a0c05136c97f3e209272a1241dc8b9d815e91121a60b3204276",
+        "snapshotHash": "be2e81330468e9cf7aff645dbdf38347c9ff2fd2baaa3c87a795df4a0d3527d4",
         "threshold": 10
       }
     }

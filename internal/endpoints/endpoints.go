@@ -31,7 +31,10 @@ type Endpoint struct {
 	Path   string
 	Select []string
 	// Top is the requested page size; 0 means use the service default.
-	Top    int
+	Top int
+	// Filter and Expand are written as $filter and $expand, as given.
+	Filter string
+	Expand string
 	Source string
 }
 
@@ -50,6 +53,12 @@ func (e Endpoint) Relative(id string) string {
 	}
 	if e.Top > 0 {
 		q = append(q, "$top="+strconv.Itoa(e.Top))
+	}
+	if e.Filter != "" {
+		q = append(q, "$filter="+url.QueryEscape(e.Filter))
+	}
+	if e.Expand != "" {
+		q = append(q, "$expand="+url.QueryEscape(e.Expand))
 	}
 	if len(q) > 0 {
 		p += "?" + strings.Join(q, "&")
@@ -167,6 +176,18 @@ var (
 	}
 )
 
+// PIM policy endpoints, v1.0.
+var (
+	// The rules that govern activating each Entra role: approval, MFA,
+	// justification and maximum duration. The list needs a scope filter.
+	// Optional; RoleManagementPolicy.Read.Directory is least privileged.
+	RoleManagementPolicyAssignments = Endpoint{
+		Version: V1, Path: "/policies/roleManagementPolicyAssignments",
+		Filter: "scopeId eq '/' and scopeType eq 'DirectoryRole'", Expand: "policy($expand=rules)",
+		Source: "https://learn.microsoft.com/graph/api/policyroot-list-rolemanagementpolicyassignments?view=graph-rest-1.0",
+	}
+)
+
 // Intune endpoints. RBAC scope fields, scope tags, device scope tags and MAA
 // exist only in beta (docs/research/graph-endpoints.md §7, §8, §10).
 var (
@@ -229,6 +250,6 @@ func All() []Endpoint {
 		Applications, ApplicationOwners, ApplicationFederatedCredentials, OAuth2PermissionGrants, Devices,
 		EntraRoleDefinitions, EntraRoleAssignments, EntraRoleAssignmentInstances, EntraRoleEligibilityInstances,
 		IntuneRoleDefinitions, IntuneRoleDefinitionAssignments, IntuneRoleAssignments, IntuneScopeTags,
-		ManagedDevices, MAAPolicies, UserRegistrationDetails, ConditionalAccessPolicies,
+		ManagedDevices, MAAPolicies, UserRegistrationDetails, ConditionalAccessPolicies, RoleManagementPolicyAssignments,
 	}
 }

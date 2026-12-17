@@ -99,7 +99,18 @@ must_find:
     detail: "BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential \"autopatch-ci\" admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it."
   - { id: EXM-R-011, principal: BlueBook Packaging, devices: 300, personal: 20 }
 
+  # EXM-R-012: ava is eligible for Intune Administrator, which activates
+  # with a justification only. Critical: ava also has EXM-R-001.
+  - id: EXM-R-012
+    principal: ava@bluebook.test
+    role: Intune Administrator
+    devices: 300
+    personal: 20
+    detail: "ava@bluebook.test is eligible for Intune Administrator and can activate it with no approval, then wipe, retire, delete or run scripts on 300 devices (20 personal). Activation requires a justification, for up to 10 hours. PIM itself asks for no MFA, so only Conditional Access stands between a stolen password and the role."
+
 must_not_find:
+  # kyoko holds Intune Administrator standing: PIM approval would not stop that.
+  - { id: EXM-R-012, principal: kyoko@bluebook.test, role: Intune Administrator }
   # A pull request trust on a read-only app reaches no device.
   - { id: EXM-R-011, principal: BlueBook Reports }
   # Remediations run only on Windows; BB-0251 is macOS.

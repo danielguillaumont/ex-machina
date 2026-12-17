@@ -87,6 +87,7 @@ var collectors = []collector{
 	{name: "federated_credentials", version: endpoints.V1, optional: true, run: collectFederatedCredentials},
 	{name: "oauth_grants", version: endpoints.V1, run: collectOAuthGrants},
 	{name: "entra_pim", version: endpoints.V1, optional: true, run: collectEntraPIM},
+	{name: "pim_policies", version: endpoints.V1, optional: true, run: collectPIMPolicies},
 	{name: "entra_roles", version: endpoints.V1, run: collectEntraRoles},
 	{name: "intune_rbac", version: endpoints.Beta, run: collectIntuneRBAC},
 	{name: "scope_tags", version: endpoints.Beta, run: collectScopeTags},

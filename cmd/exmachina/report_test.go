@@ -26,7 +26,7 @@ func TestReportTerminal(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("report: exit %d: %s", code, stderr)
 	}
-	for _, want := range []string{"DOOMSDAY LIST  top 9 of 9 principals", "FOUR EYES COVERAGE", "FINDINGS  45 (critical 16",
+	for _, want := range []string{"DOOMSDAY LIST  top 9 of 9 principals", "FOUR EYES COVERAGE", "FINDINGS  46 (critical 17",
 		"Each finding ID has a page", readOnlyFooter} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout has no %q:\n%s", want, stdout)
@@ -98,8 +98,8 @@ func TestReportFailOn(t *testing.T) {
 		stderr string
 	}{
 		{"none", exitOK, ""},
-		{"critical", exitFindings, "16 findings at or above critical (--fail-on)"},
-		{"low", exitFindings, "45 findings at or above low"},
+		{"critical", exitFindings, "17 findings at or above critical (--fail-on)"},
+		{"low", exitFindings, "46 findings at or above low"},
 		{"info", exitUsage, `--fail-on "info"`},
 	}
 	for _, tt := range tests {
@@ -222,7 +222,7 @@ func TestReportJSON(t *testing.T) {
 	if err := json.Unmarshal([]byte(stdout), &r); err != nil {
 		t.Fatalf("stdout is not JSON: %v\n%s", err, stdout)
 	}
-	if r.Version != 1 || r.Snapshot.Name != "small.exm.db" || len(r.Findings) != 45 || r.Notice != readOnlyFooter {
+	if r.Version != 1 || r.Snapshot.Name != "small.exm.db" || len(r.Findings) != 46 || r.Notice != readOnlyFooter {
 		t.Errorf("report = %+v", r)
 	}
 	// The API versions come from the snapshot's collector status records.
@@ -230,7 +230,7 @@ func TestReportJSON(t *testing.T) {
 	for _, v := range r.Snapshot.APIVersions {
 		versions[v.Collector] = v.Version
 	}
-	if len(versions) != 15 || versions["maa"] != "beta" || versions["users"] != "v1.0" {
+	if len(versions) != 16 || versions["maa"] != "beta" || versions["users"] != "v1.0" {
 		t.Errorf("apiVersions = %v", versions)
 	}
 }
@@ -346,7 +346,8 @@ func TestStrykerTestAcceptedRisks(t *testing.T) {
 	exp := time.Now().UTC().AddDate(0, 6, 0).Format(time.DateOnly)
 	accepted := filepath.Join(out, "accepted.yaml")
 	body := "version: 1\naccepted:\n  - {finding: EXM-R-001, principal: \"*\", reason: test, owner: test, expires: " + exp + "}\n" +
-		"  - {finding: EXM-R-011, principal: \"*\", reason: test, owner: test, expires: " + exp + "}\n"
+		"  - {finding: EXM-R-011, principal: \"*\", reason: test, owner: test, expires: " + exp + "}\n" +
+		"  - {finding: EXM-R-012, principal: \"*\", reason: test, owner: test, expires: " + exp + "}\n"
 	if err := os.WriteFile(accepted, []byte(body), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -355,7 +356,7 @@ func TestStrykerTestAcceptedRisks(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("exit %d, want %d: %s", code, exitOK, stderr)
 	}
-	if !strings.Contains(stdout, "ACCEPTED RISKS  17") {
+	if !strings.Contains(stdout, "ACCEPTED RISKS  18") {
 		t.Errorf("stdout has no accepted risks section:\n%s", stdout)
 	}
 

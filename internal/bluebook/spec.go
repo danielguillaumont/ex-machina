@@ -37,6 +37,10 @@ type Spec struct {
 	// ConditionalAccess lists Conditional Access policies. When nil the
 	// endpoint returns 403 (as for a tenant without Policy.Read.All).
 	ConditionalAccess []CAPolicySpec `yaml:"conditional_access"`
+	// PIMPolicies sets PIM activation rules per Entra role. When nil the
+	// fixture answers 403 (RoleManagementPolicy.Read.Directory not
+	// granted); when set, roles not listed get the defaults.
+	PIMPolicies []PIMPolicySpec `yaml:"pim_policies"`
 
 	Users             []UserSpec             `yaml:"users"`
 	Groups            []GroupSpec            `yaml:"groups"`

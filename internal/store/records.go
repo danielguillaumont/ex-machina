@@ -256,6 +256,29 @@ type FederatedCredential struct {
 	MatchingExpression string `db:"matching_expression"`
 }
 
+// PIMRolePolicy is what PIM requires to activate an eligible Entra role,
+// from the role's management policy rules (ADR-029).
+type PIMRolePolicy struct {
+	// RoleDefinitionID is the Entra role definition the policy applies to
+	// (the template ID for built-in roles).
+	RoleDefinitionID string `db:"role_definition_id,pk"`
+	PolicyID         string `db:"policy_id"`
+	// ApprovalRequired is the activation approval rule
+	// (Approval_EndUser_Assignment).
+	ApprovalRequired bool `db:"approval_required"`
+	// Approvers are the primary approvers of every stage: "user:<id>",
+	// "group:<id>", or the @odata.type of any other subject set.
+	Approvers []string `db:"approvers"`
+	// ActivationRules are the enabled rules on activation
+	// (Enablement_EndUser_Assignment), such as MultiFactorAuthentication.
+	ActivationRules []string `db:"activation_rules"`
+	// MaxDuration is the longest activation, an ISO 8601 duration.
+	MaxDuration string `db:"max_duration"`
+	// AuthContext is the authentication context required on activation,
+	// or empty.
+	AuthContext string `db:"auth_context"`
+}
+
 // AgentDeclaration marks a principal as agent-like from a user-supplied
 // agents.yaml allowlist.
 type AgentDeclaration struct {

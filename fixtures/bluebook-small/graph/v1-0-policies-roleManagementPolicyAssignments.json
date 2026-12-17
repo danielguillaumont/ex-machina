@@ -1,0 +1,318 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/policies/roleManagementPolicyAssignments?$filter=scopeId+eq+%27%2F%27+and+scopeType+eq+%27DirectoryRole%27\u0026$expand=policy%28%24expand%3Drules%29"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "id": "DirectoryRole_f4dc362f-e858-5ed4-a2bc-a5bba9493d04_b4a37d82-df6e-53e0-8048-fdada9e04512_62e90394-69f5-4237-9190-012177145e10",
+            "policy": {
+              "id": "DirectoryRole_f4dc362f-e858-5ed4-a2bc-a5bba9493d04_b4a37d82-df6e-53e0-8048-fdada9e04512",
+              "rules": [
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyExpirationRule",
+                  "id": "Expiration_EndUser_Assignment",
+                  "isExpirationRequired": true,
+                  "maximumDuration": "PT8H",
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyEnablementRule",
+                  "enabledRules": [
+                    "MultiFactorAuthentication",
+                    "Justification"
+                  ],
+                  "id": "Enablement_EndUser_Assignment",
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyApprovalRule",
+                  "id": "Approval_EndUser_Assignment",
+                  "setting": {
+                    "@odata.type": "microsoft.graph.approvalSettings",
+                    "approvalMode": "SingleStage",
+                    "approvalStages": [
+                      {
+                        "approvalStageTimeOutInDays": 1,
+                        "escalationApprovers": [],
+                        "escalationTimeInMinutes": 0,
+                        "isApproverJustificationRequired": true,
+                        "isEscalationEnabled": false,
+                        "primaryApprovers": [
+                          {
+                            "@odata.type": "#microsoft.graph.singleUser",
+                            "description": null,
+                            "isBackup": false,
+                            "userId": "8241dae2-982b-56d7-bf91-177bff3ac947"
+                          }
+                        ]
+                      }
+                    ],
+                    "isApprovalRequired": true,
+                    "isApprovalRequiredForExtension": false,
+                    "isRequestorJustificationRequired": true
+                  },
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyAuthenticationContextRule",
+                  "claimValue": "",
+                  "id": "AuthenticationContext_EndUser_Assignment",
+                  "isEnabled": false,
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyEnablementRule",
+                  "enabledRules": [
+                    "Justification"
+                  ],
+                  "id": "Enablement_Admin_Assignment",
+                  "target": {
+                    "caller": "Admin",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                }
+              ]
+            },
+            "policyId": "DirectoryRole_f4dc362f-e858-5ed4-a2bc-a5bba9493d04_b4a37d82-df6e-53e0-8048-fdada9e04512",
+            "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10",
+            "scopeId": "/",
+            "scopeType": "DirectoryRole"
+          },
+          {
+            "id": "DirectoryRole_f4dc362f-e858-5ed4-a2bc-a5bba9493d04_67d4ec47-2364-5a58-a43c-18727698363c_3a2c62db-5318-420d-8d74-23affee5d9d5",
+            "policy": {
+              "id": "DirectoryRole_f4dc362f-e858-5ed4-a2bc-a5bba9493d04_67d4ec47-2364-5a58-a43c-18727698363c",
+              "rules": [
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyExpirationRule",
+                  "id": "Expiration_EndUser_Assignment",
+                  "isExpirationRequired": true,
+                  "maximumDuration": "PT10H",
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyEnablementRule",
+                  "enabledRules": [
+                    "Justification"
+                  ],
+                  "id": "Enablement_EndUser_Assignment",
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyApprovalRule",
+                  "id": "Approval_EndUser_Assignment",
+                  "setting": {
+                    "@odata.type": "microsoft.graph.approvalSettings",
+                    "approvalMode": "NoApproval",
+                    "approvalStages": [],
+                    "isApprovalRequired": false,
+                    "isApprovalRequiredForExtension": false,
+                    "isRequestorJustificationRequired": true
+                  },
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyAuthenticationContextRule",
+                  "claimValue": "",
+                  "id": "AuthenticationContext_EndUser_Assignment",
+                  "isEnabled": false,
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyEnablementRule",
+                  "enabledRules": [
+                    "Justification"
+                  ],
+                  "id": "Enablement_Admin_Assignment",
+                  "target": {
+                    "caller": "Admin",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                }
+              ]
+            },
+            "policyId": "DirectoryRole_f4dc362f-e858-5ed4-a2bc-a5bba9493d04_67d4ec47-2364-5a58-a43c-18727698363c",
+            "roleDefinitionId": "3a2c62db-5318-420d-8d74-23affee5d9d5",
+            "scopeId": "/",
+            "scopeType": "DirectoryRole"
+          },
+          {
+            "id": "DirectoryRole_f4dc362f-e858-5ed4-a2bc-a5bba9493d04_9d357bb4-78e8-5af8-a9f1-c3bb6ce64f87_fdd7a751-b60b-444a-984c-02652fe8fa1c",
+            "policy": {
+              "id": "DirectoryRole_f4dc362f-e858-5ed4-a2bc-a5bba9493d04_9d357bb4-78e8-5af8-a9f1-c3bb6ce64f87",
+              "rules": [
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyExpirationRule",
+                  "id": "Expiration_EndUser_Assignment",
+                  "isExpirationRequired": true,
+                  "maximumDuration": "PT8H",
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyEnablementRule",
+                  "enabledRules": [
+                    "MultiFactorAuthentication",
+                    "Justification"
+                  ],
+                  "id": "Enablement_EndUser_Assignment",
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyApprovalRule",
+                  "id": "Approval_EndUser_Assignment",
+                  "setting": {
+                    "@odata.type": "microsoft.graph.approvalSettings",
+                    "approvalMode": "NoApproval",
+                    "approvalStages": [],
+                    "isApprovalRequired": false,
+                    "isApprovalRequiredForExtension": false,
+                    "isRequestorJustificationRequired": true
+                  },
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyAuthenticationContextRule",
+                  "claimValue": "",
+                  "id": "AuthenticationContext_EndUser_Assignment",
+                  "isEnabled": false,
+                  "target": {
+                    "caller": "EndUser",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.unifiedRoleManagementPolicyEnablementRule",
+                  "enabledRules": [
+                    "Justification"
+                  ],
+                  "id": "Enablement_Admin_Assignment",
+                  "target": {
+                    "caller": "Admin",
+                    "enforcedSettings": [],
+                    "inheritableSettings": [],
+                    "level": "Assignment",
+                    "operations": [
+                      "All"
+                    ]
+                  }
+                }
+              ]
+            },
+            "policyId": "DirectoryRole_f4dc362f-e858-5ed4-a2bc-a5bba9493d04_9d357bb4-78e8-5af8-a9f1-c3bb6ce64f87",
+            "roleDefinitionId": "fdd7a751-b60b-444a-984c-02652fe8fa1c",
+            "scopeId": "/",
+            "scopeType": "DirectoryRole"
+          }
+        ]
+      }
+    }
+  }
+]

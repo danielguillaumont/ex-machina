@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-small.exm.db",
-    "hash": "a9b7a3e4ede59a0c05136c97f3e209272a1241dc8b9d815e91121a60b3204276",
+    "hash": "be2e81330468e9cf7aff645dbdf38347c9ff2fd2baaa3c87a795df4a0d3527d4",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-small",
     "tenantId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
@@ -67,6 +67,10 @@
         "version": "v1.0"
       },
       {
+        "collector": "pim_policies",
+        "version": "v1.0"
+      },
+      {
         "collector": "scope_tags",
         "version": "beta"
       },
@@ -83,9 +87,9 @@
     "personal": 20
   },
   "summary": {
-    "findings": 45,
+    "findings": 46,
     "bySeverity": {
-      "critical": 16,
+      "critical": 17,
       "high": 27,
       "low": 0,
       "medium": 2
@@ -735,6 +739,147 @@
           "standing": true,
           "protectedBy": [],
           "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-012",
+      "title": "Eligible admin can activate a role that wipes devices with no approval",
+      "severity": "critical",
+      "principal": "ava@bluebook.test",
+      "principalId": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+      "principalKind": "User",
+      "role": "Intune Administrator",
+      "devices": 300,
+      "personal": 20,
+      "score": 80,
+      "detail": "ava@bluebook.test is eligible for Intune Administrator and can activate it with no approval, then wipe, retire, delete or run scripts on 300 devices (20 personal). Activation requires a justification, for up to 10 hours. PIM itself asks for no MFA, so only Conditional Access stands between a stolen password and the role.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+              "fromName": "ava@bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+              "fromName": "ava@bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        },
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+              "fromName": "ava@bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        },
+        {
+          "capability": "run_platform_script",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+              "fromName": "ava@bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        },
+        {
+          "capability": "run_remediation",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+              "fromName": "ava@bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        },
+        {
+          "capability": "run_shell_script",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+              "fromName": "ava@bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
         }
       ]
     },
