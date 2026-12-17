@@ -61,7 +61,7 @@ Tenant-wide findings have no principal.
 - **Details:**
   - (bluebook-forged-key) BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
   - (bluebook-small) kyoko@bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
-  - (bluebook-forged-key) nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.
+  - (bluebook-stryker) it-admin@stryker.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
 
 ### EXM-R-006
 
@@ -126,6 +126,7 @@ Tenant-wide findings have no principal.
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers deploy_app. 0 principals can deploy apps without a second administrator's approval.
   - (bluebook-small) No Multi Admin Approval access policy covers deploy_app. 3 principals can deploy apps without a second administrator's approval.
+  - (bluebook-stryker) No Multi Admin Approval access policy covers deploy_app. 2 principals can deploy apps without a second administrator's approval.
 
 ### EXM-F-004
 

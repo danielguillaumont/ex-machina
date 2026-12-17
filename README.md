@@ -28,6 +28,10 @@ ransomware or malware" (as quoted by
 17 March 2026). Reports differ on the details, including the number of
 devices; see the [threat model](docs/threat-model.md).
 
+[`docs/stryker-replay.md`](docs/stryker-replay.md) rebuilds the reported case
+as a test tenant and walks it step by step: the findings that flag it, the
+three changes that stop it, and an alert that fires in the first 5 minutes.
+
 Ex Machina answers two questions for your tenant:
 
 1. **Reach:** which identities can wipe, retire, delete, run scripts on or deploy apps to your devices? How many devices, by which path?

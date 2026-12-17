@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups?$select=id,displayName,isAssignableToRole,securityEnabled,mailEnabled,groupTypes,membershipRule\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "displayName": "Helpdesk-NA",
+            "groupTypes": [],
+            "id": "2cbcc492-6314-56f1-a725-19cde2af4e0e",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "Region-NA",
+            "groupTypes": [],
+            "id": "bd1a26c4-1bbf-56cd-96f1-f0433d32815d",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          }
+        ]
+      }
+    }
+  }
+]

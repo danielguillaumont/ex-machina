@@ -35,7 +35,7 @@ func rules(t *testing.T, name string) ([]Rule, []string) {
 // TestSamples: on every fixture, every rule fires on its fire log and stays
 // quiet on its quiet log.
 func TestSamples(t *testing.T) {
-	for _, name := range []string{"bluebook-small", "bluebook-scoped", "bluebook-forged-key", "bluebook-agents"} {
+	for _, name := range []string{"bluebook-small", "bluebook-scoped", "bluebook-forged-key", "bluebook-agents", "bluebook-stryker"} {
 		rs, _ := rules(t, name)
 		if len(rs) == 0 {
 			t.Errorf("%s: no rules", name)
