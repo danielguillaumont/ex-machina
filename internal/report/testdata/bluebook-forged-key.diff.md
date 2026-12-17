@@ -39,7 +39,7 @@ EXM-R-001 threshold: 10% of the fleet.
 
 | Severity | ID | About | Details |
 |---|---|---|---|
-| critical | [EXM-F-017](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md) | zed@forged.bluebook.test / MAA-Approvers | zed@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Retire needs approval, Scripts need approval, Wipe needs approval. A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025). |
+| critical | [EXM-F-017](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md) | zed@forged.bluebook.test / MAA-Approvers | zed@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Retire needs approval, Scripts need approval, Wipe needs approval. Conditional Access requires MFA at every sign-in for this approver (Require MFA for MAA approvers), who has an MFA method registered. A new password alone may then not be enough. The severity is unchanged because this is modelled, not tested (V-025). |
 
 ### Resolved
 

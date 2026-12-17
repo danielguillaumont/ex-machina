@@ -10,6 +10,7 @@ is a Session (see `BUILD_PLAN.md`).
 ### Added
 
 - Optional `conditional_access` collector (ADR-024). It reads Conditional Access policies with `Policy.Read.All` and keeps the parts that decide whether a policy requires MFA. Any other condition is kept by name. The analysis that uses it comes in the next change.
+- Conditional Access context for approver takeover (EXM-F-017, ADR-024). Each password-only takeover names the enabled policies that require MFA for the approvers on every sign-in, and how many of them have a method registered. Severity is unchanged until a lab test. New verify items V-029 and V-030.
 - `bluebook-forged-key` has one Conditional Access policy that counts and three decoys that do not (report-only, location-based, MFA or compliant device).
 
 ### Changed
