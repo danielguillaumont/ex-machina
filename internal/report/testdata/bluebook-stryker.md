@@ -5,9 +5,9 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-stryker.exm.db` |
-| Content hash | `e781260f248063f3d93dfb4212ba8dd478cbd2f87806d057651e8e8fd06c3e65` |
+| Content hash | `10ad61af97710d07d85b5614a184f87967f5ee03753482bae297a9ec0c190192` |
 | Collected | 2026-12-01T00:00:00Z |
-| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, users |
+| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, users |
 | Fleet | 800 devices, 120 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |

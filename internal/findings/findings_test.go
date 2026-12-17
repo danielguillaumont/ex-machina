@@ -99,7 +99,7 @@ func TestFindingContent(t *testing.T) {
 	fs := derive(t, fixtureSnapshot(t, filepath.Join(fixturesRoot, "bluebook-small")), 10)
 	cat := mustCatalog(t)
 	// Findings whose severity follows the case (ADR-026, ADR-028).
-	varies := map[string][]string{ReachAdminMFA: {"critical"}, ReachPipeline: {"critical", "medium"}}
+	varies := map[string][]string{ReachAdminMFA: {"critical"}, ReachPipeline: {"critical", "medium"}, ReachPIMNoApproval: {"critical"}}
 	for _, f := range fs {
 		def := cat.Findings[f.ID]
 		sevOK := f.Severity == def.Severity || slices.Contains(varies[f.ID], f.Severity)

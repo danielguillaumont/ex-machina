@@ -65,14 +65,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <p class="tagline">When your defense turns on you.</p>
   <dl class="facts">
     <dt>Snapshot</dt><dd class="mono">bluebook-small.exm.db</dd>
-    <dt>Content hash</dt><dd class="mono">a9b7a3e4ede59a0c05136c97f3e209272a1241dc8b9d815e91121a60b3204276</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, users</dd>
+    <dt>Content hash</dt><dd class="mono">be2e81330468e9cf7aff645dbdf38347c9ff2fd2baaa3c87a795df4a0d3527d4</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, users</dd>
     <dt>Fleet</dt><dd>300 devices, 20 personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
   </dl>
   <ul class="tiles" aria-label="Findings by severity">
-    <li><span class="n">45</span> findings</li>
-    <li><span class="n sev-critical">16</span> critical</li>
+    <li><span class="n">46</span> findings</li>
+    <li><span class="n sev-critical">17</span> critical</li>
     <li><span class="n sev-high">27</span> high</li>
     <li><span class="n sev-medium">2</span> medium</li>
     <li><span class="n sev-low">0</span> low</li>
@@ -277,7 +277,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details id="p-ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b">
-    <summary><h3>ava@bluebook.test</h3> <span class="muted">score 80.0, 300 devices, 4 findings</span></summary>
+    <summary><h3>ava@bluebook.test</h3> <span class="muted">score 80.0, 300 devices, 5 findings</span></summary>
     <p>Top path: <strong>wipe</strong> on 300 devices (20 personal), no MAA policy, needs PIM activation.</p>
     <ol class="steps">
       <li><span class="mono">ava@bluebook.test</span> <strong>EligibleForEntraRole</strong> <span class="mono">Intune Administrator</span></li>
@@ -286,6 +286,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> ava@bluebook.test can delete 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers delete.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> ava@bluebook.test can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> ava@bluebook.test can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-012.md">EXM-R-012</a> ava@bluebook.test is eligible for Intune Administrator and can activate it with no approval, then wipe, retire, delete or run scripts on 300 devices (20 personal). Activation requires a justification, for up to 10 hours. PIM itself asks for no MFA, so only Conditional Access stands between a stolen password and the role.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> ava@bluebook.test can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees&#39; own data.</li>
     </ul>
   </details>
@@ -454,6 +455,13 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
+    <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-012: Eligible admin can activate a role that wipes devices with no approval</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-012.md">What EXM-R-012 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>ava@bluebook.test is eligible for Intune Administrator and can activate it with no approval, then wipe, retire, delete or run scripts on 300 devices (20 personal). Activation requires a justification, for up to 10 hours. PIM itself asks for no MFA, so only Conditional Access stands between a stolen password and the role.<br><span class="muted">Path:</span> <span class="mono">ava@bluebook.test → EligibleForEntraRole → Intune Administrator</span></li>
+    </ul>
+  </details>
+  <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-001: No MAA policy covers device wipe / retire / delete</h3> <span class="muted">(3)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a></p>
     <ul class="findings">
@@ -552,7 +560,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
 </section>
 
 <footer>
-  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">a9b7a3e4ede59a0c05136c97f3e209272a1241dc8b9d815e91121a60b3204276</span>.</p>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">be2e81330468e9cf7aff645dbdf38347c9ff2fd2baaa3c87a795df4a0d3527d4</span>.</p>
   <p><strong>Read-only. No changes were made to your tenant.</strong></p>
 </footer>
 </main>

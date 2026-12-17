@@ -1,0 +1,17 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/policies/roleManagementPolicyAssignments?$filter=scopeId+eq+%27%2F%27+and+scopeType+eq+%27DirectoryRole%27\u0026$expand=policy%28%24expand%3Drules%29"
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "Authorization_RequestDenied",
+          "message": "BlueBook fixture: RoleManagementPolicy.Read.Directory not granted"
+        }
+      }
+    }
+  }
+]

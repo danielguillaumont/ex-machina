@@ -191,8 +191,9 @@ func TestOpenReadsOlderSchema(t *testing.T) {
 		version int
 		drop    []string
 	}{
-		{1, []string{"conditional_access_policies", "federated_credentials"}},
-		{2, []string{"federated_credentials"}},
+		{1, []string{"conditional_access_policies", "federated_credentials", "pim_role_policies"}},
+		{2, []string{"federated_credentials", "pim_role_policies"}},
+		{3, []string{"pim_role_policies"}},
 	} {
 		t.Run(strconv.Itoa(tt.version), func(t *testing.T) {
 			ctx := context.Background()
@@ -229,7 +230,7 @@ func TestOpenReadsOlderSchema(t *testing.T) {
 			if err != nil {
 				t.Fatalf("load version %d: %v", tt.version, err)
 			}
-			if snap.Schema != tt.version || len(snap.Users) != 1 || snap.ConditionalAccess != nil || snap.FederatedCredentials != nil {
+			if snap.Schema != tt.version || len(snap.Users) != 1 || snap.ConditionalAccess != nil || snap.FederatedCredentials != nil || snap.PIMRolePolicies != nil {
 				t.Errorf("snap = %+v", snap)
 			}
 			if got := snap.Hash(); got != old.Hash() {

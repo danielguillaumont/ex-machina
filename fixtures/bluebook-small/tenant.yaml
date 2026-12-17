@@ -147,6 +147,14 @@ entra_assignments:
   - { principal: ava, role: intune-admin, eligible: true }
   - { principal: sam, role: groups-admin }
 
+# PIM activation rules (EXM-R-012). Intune Administrator activates with a
+# justification only: no approval, no MFA. Global Administrator needs
+# nathan's approval. Other roles get the defaults (MFA and justification,
+# 8 hours, no approval).
+pim_policies:
+  - { role: intune-admin, activation: [Justification], max_duration: PT10H }
+  - { role: global-admin, approval: true, approvers: [nathan] }
+
 # Intune resource action strings are community-sourced (V-008).
 intune_roles:
   - key: helpdesk-l2-role

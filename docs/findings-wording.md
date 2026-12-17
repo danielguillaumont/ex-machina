@@ -116,6 +116,13 @@ Tenant-wide findings have no principal.
   - (bluebook-small) BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential "autopatch-ci" admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it.
   - (bluebook-small) BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential "packaging-release" admits workflows in bluebook-corp/packaging that use the environment "Production" (GitHub Actions).
 
+### EXM-R-012
+
+- **Title:** Eligible admin can activate a role that wipes devices with no approval
+- **Severity:** high
+- **Details:**
+  - (bluebook-small) ava@bluebook.test is eligible for Intune Administrator and can activate it with no approval, then wipe, retire, delete or run scripts on 300 devices (20 personal). Activation requires a justification, for up to 10 hours. PIM itself asks for no MFA, so only Conditional Access stands between a stolen password and the role.
+
 ## Four Eyes
 
 ### EXM-F-001

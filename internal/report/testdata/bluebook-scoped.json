@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-scoped.exm.db",
-    "hash": "13daee15584587e84e2da97b85f645b1d5409cf06dea16283d4a1c009b34f279",
+    "hash": "ad19307673f4402e98f1c6385468692da293d1c403e063af95a61de6b4966408",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-scoped",
     "tenantId": "f04bdbee-61c5-533d-855e-d5143790920d",
@@ -64,6 +64,10 @@
       },
       {
         "collector": "oauth_grants",
+        "version": "v1.0"
+      },
+      {
+        "collector": "pim_policies",
         "version": "v1.0"
       },
       {

@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "782ad02a8d477766b68c3a4ba7ca6a48aeebc900d84471e4efb6f2b5aca528ad",
+    "hash": "252007ed50697ac7d040b7c3b7979b8ead09cd3c9d0ed5999fcc685fd1947ad9",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -64,6 +64,10 @@
       },
       {
         "collector": "oauth_grants",
+        "version": "v1.0"
+      },
+      {
+        "collector": "pim_policies",
         "version": "v1.0"
       },
       {

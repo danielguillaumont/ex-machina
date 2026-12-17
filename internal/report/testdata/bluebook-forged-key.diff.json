@@ -9,7 +9,7 @@
   },
   "old": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "782ad02a8d477766b68c3a4ba7ca6a48aeebc900d84471e4efb6f2b5aca528ad",
+    "hash": "252007ed50697ac7d040b7c3b7979b8ead09cd3c9d0ed5999fcc685fd1947ad9",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -67,6 +67,10 @@
         "version": "v1.0"
       },
       {
+        "collector": "pim_policies",
+        "version": "v1.0"
+      },
+      {
         "collector": "scope_tags",
         "version": "beta"
       },
@@ -80,7 +84,7 @@
   },
   "new": {
     "name": "bluebook-forged-key-next.exm.db",
-    "hash": "08e742e95290ff0a40229c8cc8e28b921ba41ecc34d3a422d45bfc304b7c6bc3",
+    "hash": "183ad0b71d1716c6f9a00beeb61f7f7e48d63675bed912fcc165a63af4d308f3",
     "collectedAt": "2026-12-08T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -135,6 +139,10 @@
       },
       {
         "collector": "oauth_grants",
+        "version": "v1.0"
+      },
+      {
+        "collector": "pim_policies",
         "version": "v1.0"
       },
       {

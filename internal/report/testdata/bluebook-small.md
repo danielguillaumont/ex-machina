@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-small.exm.db` |
-| Content hash | `a9b7a3e4ede59a0c05136c97f3e209272a1241dc8b9d815e91121a60b3204276` |
+| Content hash | `be2e81330468e9cf7aff645dbdf38347c9ff2fd2baaa3c87a795df4a0d3527d4` |
 | Collected | 2026-12-01T00:00:00Z |
-| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, users |
+| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, users |
 | Fleet | 300 devices, 20 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 45 (critical 16, high 27, medium 2, low 0) |
+| Findings | 46 (critical 17, high 27, medium 2, low 0) |
 
 ## Doomsday list
 
@@ -90,6 +90,14 @@ Severity **critical**, 1 finding. [What it is and how to fix it](https://github.
   - 2 more paths in the JSON report.
 - BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential "packaging-release" admits workflows in bluebook-corp/packaging that use the environment "Production" (GitHub Actions).
   - Path: BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph
+
+### EXM-R-012: Eligible admin can activate a role that wipes devices with no approval
+
+Severity **critical**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-012.md).
+
+- ava@bluebook.test is eligible for Intune Administrator and can activate it with no approval, then wipe, retire, delete or run scripts on 300 devices (20 personal). Activation requires a justification, for up to 10 hours. PIM itself asks for no MFA, so only Conditional Access stands between a stolen password and the role.
+  - Path: ava@bluebook.test → EligibleForEntraRole → Intune Administrator
+  - 5 more paths in the JSON report.
 
 ### EXM-F-001: No MAA policy covers device wipe / retire / delete
 

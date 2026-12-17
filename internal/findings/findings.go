@@ -31,6 +31,7 @@ const (
 	ReachAdminMFA      = "EXM-R-009"
 	ReachTier0Device   = "EXM-R-010"
 	ReachPipeline      = "EXM-R-011"
+	ReachPIMNoApproval = "EXM-R-012"
 )
 
 // Finding is one reported risk. Principal, Capability, Role and Target
@@ -101,6 +102,7 @@ func Reach(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog, opts O
 		d.agent(p)
 		d.tier0Device(p)
 		d.pipeline(p)
+		d.pimApproval(p)
 	}
 	d.broadScope()
 	d.tokenWrite()
