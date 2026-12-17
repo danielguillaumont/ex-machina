@@ -32,7 +32,11 @@ type jsonReport struct {
 	Coverage   []findings.CoverageRow     `json:"coverage"`
 	Collection []findings.CollectorStatus `json:"collection"`
 	Warnings   []string                   `json:"warnings"`
-	Notice     string                     `json:"notice"`
+	// CatalogCheck is absent when the analysis was stored by an older build.
+	CatalogCheck *findings.CatalogCheck `json:"catalogCheck,omitempty"`
+	// Accepted is absent when no accepted-risks file was given.
+	Accepted []AcceptedFinding `json:"accepted,omitempty"`
+	Notice   string            `json:"notice"`
 }
 
 type jsonTool struct {
@@ -54,20 +58,22 @@ type jsonSummary struct {
 func JSON(w io.Writer, r *Report) error {
 	a := r.Analysis
 	out := jsonReport{
-		Schema:     SchemaID,
-		Version:    JSONVersion,
-		Tool:       jsonTool{Name: "exmachina", Version: a.ToolVersion, InformationURI: ToolURL, Methodology: MethodologyURL},
-		Snapshot:   r.Snapshot,
-		AnalyzedAt: a.AnalyzedAt,
-		Threshold:  a.Threshold,
-		Fleet:      a.Fleet,
-		Summary:    jsonSummary{Findings: len(a.Findings), BySeverity: map[string]int{}, Partial: r.Partial()},
-		Findings:   nonNil(r.Findings()),
-		Doomsday:   nonNil(a.Doomsday),
-		Coverage:   nonNil(a.Coverage),
-		Collection: nonNil(a.Collection),
-		Warnings:   nonNil(a.Warnings),
-		Notice:     ReadOnlyFooter,
+		Schema:       SchemaID,
+		Version:      JSONVersion,
+		Tool:         jsonTool{Name: "exmachina", Version: a.ToolVersion, InformationURI: ToolURL, Methodology: MethodologyURL},
+		Snapshot:     r.Snapshot,
+		AnalyzedAt:   a.AnalyzedAt,
+		Threshold:    a.Threshold,
+		Fleet:        a.Fleet,
+		Summary:      jsonSummary{Findings: len(a.Findings), BySeverity: map[string]int{}, Partial: r.Partial()},
+		Findings:     nonNil(r.Findings()),
+		Doomsday:     nonNil(a.Doomsday),
+		Coverage:     nonNil(a.Coverage),
+		Collection:   nonNil(a.Collection),
+		Warnings:     nonNil(a.Warnings),
+		CatalogCheck: a.CatalogCheck,
+		Accepted:     r.Accepted,
+		Notice:       ReadOnlyFooter,
 	}
 	for _, s := range a.BySeverity() {
 		out.Summary.BySeverity[s.Severity] = s.Count

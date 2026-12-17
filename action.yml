@@ -51,6 +51,10 @@ inputs:
     description: Path to an agents.yaml in your repository (EXM-R-007).
     required: false
     default: ""
+  accepted-risks:
+    description: Path to an accepted-risks YAML file in your repository. Matching findings are listed apart and do not count towards fail-on (docs/accepted-risks.md).
+    required: false
+    default: ""
   formats:
     description: Report files to write (comma-separated json,md,html,sarif). md is added when step-summary is true.
     required: false
@@ -232,6 +236,7 @@ runs:
         THRESHOLD: ${{ inputs.threshold }}
         MAA_EXCLUSIONS: ${{ inputs.maa-exclusions }}
         AGENTS: ${{ inputs.agents }}
+        ACCEPTED_RISKS: ${{ inputs.accepted-risks }}
         FORMATS: ${{ inputs.formats }}
         STEP_SUMMARY: ${{ inputs.step-summary }}
         PREVIOUS: ${{ inputs.previous-snapshot }}
@@ -257,6 +262,7 @@ runs:
         [ -n "$THRESHOLD" ] && args+=(--threshold "$THRESHOLD")
         [ -n "$MAA_EXCLUSIONS" ] && args+=(--maa-exclusions "$MAA_EXCLUSIONS")
         [ -n "$AGENTS" ] && args+=(--agents "$AGENTS")
+        [ -n "$ACCEPTED_RISKS" ] && args+=(--accepted-risks "$ACCEPTED_RISKS")
 
         # The terminal report prints tenant-controlled names (groups, users,
         # apps). Stop the runner from reading workflow commands

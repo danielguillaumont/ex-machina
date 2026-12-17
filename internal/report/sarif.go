@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"slices"
 	"sort"
 	"strings"
 
@@ -101,6 +102,17 @@ type sarifResult struct {
 	Locations           []sarifLocation   `json:"locations"`
 	PartialFingerprints map[string]string `json:"partialFingerprints"`
 	Properties          map[string]any    `json:"properties"`
+	// Suppressions marks a finding an accepted-risks file matched. Code
+	// scanning shows a suppressed result as closed.
+	Suppressions []sarifSuppression `json:"suppressions,omitempty"`
+}
+
+// sarifSuppression is SARIF 2.1.0 §3.35: an external suppression the user
+// accepted, with its justification.
+type sarifSuppression struct {
+	Kind          string `json:"kind"`
+	Status        string `json:"status"`
+	Justification string `json:"justification"`
 }
 
 type sarifLocation struct {
@@ -160,11 +172,20 @@ func SARIF(w io.Writer, r *Report) error {
 	}
 
 	ids := r.ByID()
-	sort.Slice(ids, func(i, j int) bool { return ids[i].ID < ids[j].ID })
 	experimental := map[string]bool{}
 	for _, f := range a.Findings {
 		experimental[f.ID] = experimental[f.ID] || f.Experimental
 	}
+	// Accepted findings keep their rule, so their suppressed results
+	// resolve.
+	for _, x := range r.Accepted {
+		f := x.Finding
+		experimental[f.ID] = experimental[f.ID] || f.Experimental
+		if !slices.ContainsFunc(ids, func(s IDSummary) bool { return s.ID == f.ID }) {
+			ids = append(ids, IDSummary{ID: f.ID, Title: f.Title, Severity: f.Severity})
+		}
+	}
+	sort.Slice(ids, func(i, j int) bool { return ids[i].ID < ids[j].ID })
 	for _, s := range ids {
 		url := FindingDocURL(s.ID)
 		run.Tool.Driver.Rules = append(run.Tool.Driver.Rules, sarifRule{
@@ -182,46 +203,57 @@ func SARIF(w io.Writer, r *Report) error {
 	}
 
 	for _, f := range r.Findings() {
-		loc := sarifLocation{PhysicalLocation: sarifPhysical{
-			ArtifactLocation: sarifArtifact{URI: SARIFLocation},
-			Region:           sarifRegion{StartLine: 1, StartColumn: 1, EndLine: 1, EndColumn: 1},
-		}}
-		if f.Principal != "" {
-			loc.LogicalLocations = []sarifLogical{{Name: f.Principal, FullyQualifiedName: f.PrincipalID, Kind: "resource"}}
-		}
-		props := map[string]any{"severity": f.Severity}
-		for k, v := range map[string]string{"principal": f.Principal, "principalKind": f.PrincipalKind,
-			"capability": f.Capability, "role": f.Role, "target": f.Target} {
-			if v != "" {
-				props[k] = v
-			}
-		}
-		if f.Devices != nil {
-			props["devices"] = *f.Devices
-		}
-		if f.Personal != nil {
-			props["personal"] = *f.Personal
-		}
-		if f.Score > 0 {
-			props["score"] = f.Score
-		}
-		if len(f.Paths) > 0 {
-			props["path"] = PathText(f.Paths[0], ASCIIArrow)
-		}
-		run.Results = append(run.Results, sarifResult{
-			RuleID:              f.ID,
-			Level:               sarifLevel[f.Severity],
-			Message:             sarifText{Text: f.Detail},
-			Locations:           []sarifLocation{loc},
-			PartialFingerprints: map[string]string{"primaryLocationLineHash": Fingerprint(f)},
-			Properties:          props,
-		})
+		run.Results = append(run.Results, sarifResultOf(f))
+	}
+	for _, x := range r.Accepted {
+		res := sarifResultOf(x.Finding)
+		res.Suppressions = []sarifSuppression{{Kind: "external", Status: "accepted",
+			Justification: fmt.Sprintf("%s (owner %s, expires %s)", x.Acceptance.Reason, x.Acceptance.Owner, x.Acceptance.Expires)}}
+		run.Results = append(run.Results, res)
 	}
 
 	enc := json.NewEncoder(w)
 	enc.SetEscapeHTML(false)
 	enc.SetIndent("", "  ")
 	return enc.Encode(sarifLog{Schema: SARIFSchema, Version: "2.1.0", Runs: []sarifRun{run}})
+}
+
+// sarifResultOf is one finding as a SARIF result.
+func sarifResultOf(f findings.Finding) sarifResult {
+	loc := sarifLocation{PhysicalLocation: sarifPhysical{
+		ArtifactLocation: sarifArtifact{URI: SARIFLocation},
+		Region:           sarifRegion{StartLine: 1, StartColumn: 1, EndLine: 1, EndColumn: 1},
+	}}
+	if f.Principal != "" {
+		loc.LogicalLocations = []sarifLogical{{Name: f.Principal, FullyQualifiedName: f.PrincipalID, Kind: "resource"}}
+	}
+	props := map[string]any{"severity": f.Severity}
+	for k, v := range map[string]string{"principal": f.Principal, "principalKind": f.PrincipalKind,
+		"capability": f.Capability, "role": f.Role, "target": f.Target} {
+		if v != "" {
+			props[k] = v
+		}
+	}
+	if f.Devices != nil {
+		props["devices"] = *f.Devices
+	}
+	if f.Personal != nil {
+		props["personal"] = *f.Personal
+	}
+	if f.Score > 0 {
+		props["score"] = f.Score
+	}
+	if len(f.Paths) > 0 {
+		props["path"] = PathText(f.Paths[0], ASCIIArrow)
+	}
+	return sarifResult{
+		RuleID:              f.ID,
+		Level:               sarifLevel[f.Severity],
+		Message:             sarifText{Text: f.Detail},
+		Locations:           []sarifLocation{loc},
+		PartialFingerprints: map[string]string{"primaryLocationLineHash": Fingerprint(f)},
+		Properties:          props,
+	}
 }
 
 // Fingerprint identifies a finding across runs: the answer-key identity
