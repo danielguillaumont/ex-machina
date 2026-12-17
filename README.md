@@ -428,6 +428,28 @@ from passing without testing anything.
 CI writes statement coverage per package to the job summary
 (`go test ./... -coverprofile=coverage.out` locally).
 
+### How this was built
+
+Most of the code was written with an AI coding assistant (Claude Code),
+working to a plan and rules I set. Two files show that process openly:
+
+- [`CLAUDE.md`](CLAUDE.md): the rules the assistant follows. Read-only
+  Graph access, no invented API facts, catalogs as data with sources,
+  fixtures before logic, no secrets.
+- [`NIGHT_LOG.md`](NIGHT_LOG.md): the log of one unattended overnight run,
+  including what failed and what was left for me to decide.
+
+AI output is treated as untrusted until something checks it:
+
+- Every Graph endpoint, field and permission name links to Microsoft Learn.
+  Anything not yet confirmed is marked `TODO(verify)` and listed in
+  [`docs/verify-list.md`](docs/verify-list.md).
+- Every finding is pinned by a hand-written answer key on a BlueBook
+  fixture, and metamorphic tests check properties that need no answer key.
+- 10 required CI checks gate every merge, including Windows, race, fuzz,
+  secret scan and a 100,000-device scale test.
+- Nothing is called "proven" until it has been seen in a real lab tenant.
+
 ## Roadmap
 
 Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Session 1 shipped as v1.0.0 on 2026-12-03.

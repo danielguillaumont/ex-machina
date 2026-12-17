@@ -9,6 +9,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- README, "How this was built": how the AI-assisted process works and how its output is checked.
 - README "Limitations": no live-tenant run yet, unpublished Intune action strings (V-008), modelled scoping (V-011, V-012), worst-case approver takeover without Conditional Access (V-025), modelled Four Eyes, user-supplied MAA exclusions (V-017).
 - README badges: CI, release, Go Reference, OpenSSF Scorecard, licence.
 - `CONTRIBUTING.md`, and issue forms for wrong results and documentation corrections.
@@ -29,7 +30,6 @@ is a Session (see `BUILD_PLAN.md`).
 
 - README status line: names v1.0.0, not the release candidate.
 - BUILD_PLAN.md: removed two links to private pages that visitors cannot open.
-
 - Release workflow: the provenance check now names and counts every file it verifies, and fails if the count differs from `checksums.txt`. `gh attestation verify` prints nothing on success without a terminal, so the v1.0.0 log could not show which files were checked. All 14 files of v1.0.0 verify (checked by hand, 2026-12-03).
 - README, "Check build provenance": says what `gh attestation verify` prints, instead of a success message it shows only in a terminal.
 
