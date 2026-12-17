@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-small.exm.db",
-    "hash": "8bcca5545d7778b510336bd81a697080b9fad505d97e0c8673809cb4b678257e",
+    "hash": "2028f692a5eef1061ff84103c652a0ac4636cd5aad6015f063669c9360058d58",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-small",
     "tenantId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
@@ -24,6 +24,10 @@
       },
       {
         "collector": "auth_methods",
+        "version": "v1.0"
+      },
+      {
+        "collector": "conditional_access",
         "version": "v1.0"
       },
       {

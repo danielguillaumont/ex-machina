@@ -7,40 +7,62 @@ import (
 	"fmt"
 	"reflect"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 )
 
-// SchemaVersion changes whenever a table or column changes. Snapshots with a
-// different version are refused rather than misread.
-const SchemaVersion = 1
+// SchemaVersion changes whenever a table or column changes. A table added in
+// a later version carries a `since` tag, so older snapshots still open: the
+// table reads as empty and the hash is computed as it was when sealed.
+// Snapshots from a newer version, or with a changed column, are refused
+// rather than misread.
+//
+// Version 2 added conditional_access_policies (ADR-024).
+const SchemaVersion = 2
+
+// MinSchemaVersion is the oldest snapshot version this build reads.
+const MinSchemaVersion = 1
 
 // Snapshot is the full content of a .exm.db file, in memory. Its fields are
 // the schema: each field tagged `table:"name"` becomes one table, in field
 // order, with columns from the record type's `db` tags.
 type Snapshot struct {
-	Users                 []User                 `table:"users"`
-	Groups                []Group                `table:"groups"`
-	GroupMembers          []GroupMember          `table:"group_members"`
-	Owners                []Owner                `table:"owners"`
-	ServicePrincipals     []ServicePrincipal     `table:"service_principals"`
-	Applications          []Application          `table:"applications"`
-	AppRoles              []AppRole              `table:"app_roles"`
-	AppRoleAssignments    []AppRoleAssignment    `table:"app_role_assignments"`
-	OAuth2Grants          []OAuth2Grant          `table:"oauth2_grants"`
-	EntraRoleDefinitions  []EntraRoleDefinition  `table:"entra_role_definitions"`
-	EntraRoleAssignments  []EntraRoleAssignment  `table:"entra_role_assignments"`
-	IntuneRoleDefinitions []IntuneRoleDefinition `table:"intune_role_definitions"`
-	IntuneRoleAssignments []IntuneRoleAssignment `table:"intune_role_assignments"`
-	ScopeTags             []ScopeTag             `table:"scope_tags"`
-	ManagedDevices        []ManagedDevice        `table:"managed_devices"`
-	EntraDevices          []EntraDevice          `table:"entra_devices"`
-	MAAPolicies           []MAAPolicy            `table:"maa_policies"`
-	MAAExclusions         []MAAExclusion         `table:"maa_exclusions"`
-	AuthMethods           []AuthMethods          `table:"auth_methods"`
-	AgentDeclarations     []AgentDeclaration     `table:"agent_declarations"`
-	CollectorRuns         []CollectorRun         `table:"collector_runs"`
-	TokenAudits           []TokenAudit           `table:"token_audits"`
+	Users                 []User                    `table:"users"`
+	Groups                []Group                   `table:"groups"`
+	GroupMembers          []GroupMember             `table:"group_members"`
+	Owners                []Owner                   `table:"owners"`
+	ServicePrincipals     []ServicePrincipal        `table:"service_principals"`
+	Applications          []Application             `table:"applications"`
+	AppRoles              []AppRole                 `table:"app_roles"`
+	AppRoleAssignments    []AppRoleAssignment       `table:"app_role_assignments"`
+	OAuth2Grants          []OAuth2Grant             `table:"oauth2_grants"`
+	EntraRoleDefinitions  []EntraRoleDefinition     `table:"entra_role_definitions"`
+	EntraRoleAssignments  []EntraRoleAssignment     `table:"entra_role_assignments"`
+	IntuneRoleDefinitions []IntuneRoleDefinition    `table:"intune_role_definitions"`
+	IntuneRoleAssignments []IntuneRoleAssignment    `table:"intune_role_assignments"`
+	ScopeTags             []ScopeTag                `table:"scope_tags"`
+	ManagedDevices        []ManagedDevice           `table:"managed_devices"`
+	EntraDevices          []EntraDevice             `table:"entra_devices"`
+	MAAPolicies           []MAAPolicy               `table:"maa_policies"`
+	MAAExclusions         []MAAExclusion            `table:"maa_exclusions"`
+	AuthMethods           []AuthMethods             `table:"auth_methods"`
+	ConditionalAccess     []ConditionalAccessPolicy `table:"conditional_access_policies" since:"2"`
+	AgentDeclarations     []AgentDeclaration        `table:"agent_declarations"`
+	CollectorRuns         []CollectorRun            `table:"collector_runs"`
+	TokenAudits           []TokenAudit              `table:"token_audits"`
+
+	// Schema is the version the snapshot was written with. Zero means
+	// SchemaVersion. It is not a table.
+	Schema int `table:"-"`
+}
+
+// schema returns the version used to hash and read the snapshot.
+func (s *Snapshot) schema() int {
+	if s.Schema == 0 {
+		return SchemaVersion
+	}
+	return s.Schema
 }
 
 type colKind int
@@ -63,6 +85,7 @@ type tableDef struct {
 	name     string
 	field    int // index of the slice field in Snapshot
 	elem     reflect.Type
+	since    int // first schema version with this table
 	cols     []column
 	pkFields []int // indexes into cols
 }
@@ -80,10 +103,20 @@ func tables() []tableDef {
 		for i := 0; i < st.NumField(); i++ {
 			f := st.Field(i)
 			name := f.Tag.Get("table")
+			if name == "-" {
+				continue
+			}
 			if name == "" || f.Type.Kind() != reflect.Slice {
 				panic(fmt.Sprintf("store: Snapshot field %s needs a table tag and slice type", f.Name))
 			}
-			td := tableDef{name: name, field: i, elem: f.Type.Elem()}
+			td := tableDef{name: name, field: i, elem: f.Type.Elem(), since: 1}
+			if v := f.Tag.Get("since"); v != "" {
+				n, err := strconv.Atoi(v)
+				if err != nil || n < 1 || n > SchemaVersion {
+					panic(fmt.Sprintf("store: table %s has bad since tag %q", name, v))
+				}
+				td.since = n
+			}
 			for j := 0; j < td.elem.NumField(); j++ {
 				ef := td.elem.Field(j)
 				tag := ef.Tag.Get("db")
@@ -157,9 +190,13 @@ func (td tableDef) pkKey(vals []any) string {
 // hashes the same.
 func (s *Snapshot) Hash() string {
 	h := sha256.New()
-	fmt.Fprintf(h, "exmachina-snapshot-v%d\n", SchemaVersion)
+	v := s.schema()
+	fmt.Fprintf(h, "exmachina-snapshot-v%d\n", v)
 	sv := reflect.ValueOf(s).Elem()
 	for _, td := range tables() {
+		if td.since > v {
+			continue
+		}
 		rows := sv.Field(td.field)
 		type keyed struct {
 			key  string

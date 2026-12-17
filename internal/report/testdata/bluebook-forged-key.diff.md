@@ -4,7 +4,7 @@
 |---|---|---|
 | Snapshot | `bluebook-forged-key.exm.db` | `bluebook-forged-key-next.exm.db` |
 | Collected | 2026-12-01T00:00:00Z | 2026-12-08T00:00:00Z |
-| Content hash | `86922ae86944` | `9e2deec295ad` |
+| Content hash | `5f05d5083ca4` | `409d409992b3` |
 
 EXM-R-001 threshold: 10% of the fleet.
 

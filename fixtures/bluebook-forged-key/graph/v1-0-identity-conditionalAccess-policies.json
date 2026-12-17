@@ -1,0 +1,204 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/identity/conditionalAccess/policies"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "conditions": {
+              "applications": {
+                "excludeApplications": [],
+                "includeApplications": [
+                  "All"
+                ],
+                "includeAuthenticationContextClassReferences": [],
+                "includeUserActions": []
+              },
+              "clientAppTypes": [
+                "all"
+              ],
+              "devices": null,
+              "locations": null,
+              "platforms": null,
+              "signInRiskLevels": [],
+              "userRiskLevels": [],
+              "users": {
+                "excludeGroups": [],
+                "excludeRoles": [],
+                "excludeUsers": [
+                  "e812fccf-59d0-53f6-9cbb-6d6506247e36"
+                ],
+                "includeGroups": [
+                  "cc8feeb4-636b-5932-bded-924b59760b99"
+                ],
+                "includeRoles": [],
+                "includeUsers": []
+              }
+            },
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "displayName": "Require MFA for MAA approvers",
+            "grantControls": {
+              "authenticationStrength": null,
+              "builtInControls": [
+                "mfa"
+              ],
+              "customAuthenticationFactors": [],
+              "operator": "OR",
+              "termsOfUse": []
+            },
+            "id": "9dfcaf48-df33-5abc-947f-01e885bd0b47",
+            "sessionControls": null,
+            "state": "enabled"
+          },
+          {
+            "conditions": {
+              "applications": {
+                "excludeApplications": [],
+                "includeApplications": [
+                  "All"
+                ],
+                "includeAuthenticationContextClassReferences": [],
+                "includeUserActions": []
+              },
+              "clientAppTypes": [
+                "all"
+              ],
+              "devices": null,
+              "locations": null,
+              "platforms": null,
+              "signInRiskLevels": [],
+              "userRiskLevels": [],
+              "users": {
+                "excludeGroups": [],
+                "excludeRoles": [],
+                "excludeUsers": [],
+                "includeGroups": [],
+                "includeRoles": [],
+                "includeUsers": [
+                  "All"
+                ]
+              }
+            },
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "displayName": "Require MFA for all users (report-only)",
+            "grantControls": {
+              "authenticationStrength": null,
+              "builtInControls": [
+                "mfa"
+              ],
+              "customAuthenticationFactors": [],
+              "operator": "OR",
+              "termsOfUse": []
+            },
+            "id": "964a49cc-547a-5fb2-8764-e6ca00e56a61",
+            "sessionControls": null,
+            "state": "enabledForReportingButNotEnforced"
+          },
+          {
+            "conditions": {
+              "applications": {
+                "excludeApplications": [],
+                "includeApplications": [
+                  "All"
+                ],
+                "includeAuthenticationContextClassReferences": [],
+                "includeUserActions": []
+              },
+              "clientAppTypes": [
+                "all"
+              ],
+              "devices": null,
+              "locations": {
+                "excludeLocations": [
+                  "AllTrusted"
+                ],
+                "includeLocations": [
+                  "All"
+                ]
+              },
+              "platforms": null,
+              "signInRiskLevels": [],
+              "userRiskLevels": [],
+              "users": {
+                "excludeGroups": [],
+                "excludeRoles": [],
+                "excludeUsers": [],
+                "includeGroups": [],
+                "includeRoles": [],
+                "includeUsers": [
+                  "All"
+                ]
+              }
+            },
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "displayName": "Require MFA off trusted networks",
+            "grantControls": {
+              "authenticationStrength": null,
+              "builtInControls": [
+                "mfa"
+              ],
+              "customAuthenticationFactors": [],
+              "operator": "OR",
+              "termsOfUse": []
+            },
+            "id": "2297ad4b-9337-5dcf-8f66-03bf48d53fce",
+            "sessionControls": null,
+            "state": "enabled"
+          },
+          {
+            "conditions": {
+              "applications": {
+                "excludeApplications": [],
+                "includeApplications": [
+                  "All"
+                ],
+                "includeAuthenticationContextClassReferences": [],
+                "includeUserActions": []
+              },
+              "clientAppTypes": [
+                "all"
+              ],
+              "devices": null,
+              "locations": null,
+              "platforms": null,
+              "signInRiskLevels": [],
+              "userRiskLevels": [],
+              "users": {
+                "excludeGroups": [],
+                "excludeRoles": [],
+                "excludeUsers": [],
+                "includeGroups": [],
+                "includeRoles": [
+                  "62e90394-69f5-4237-9190-012177145e10",
+                  "fe930be7-5e62-47db-91af-98c3a49a38b1",
+                  "729827e3-9c14-49f7-bb1b-9608f156bbb8",
+                  "c4e39bd9-1100-46d3-8c65-fb160da0071f"
+                ],
+                "includeUsers": []
+              }
+            },
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "displayName": "Admins need MFA or a compliant device",
+            "grantControls": {
+              "authenticationStrength": null,
+              "builtInControls": [
+                "mfa",
+                "compliantDevice"
+              ],
+              "customAuthenticationFactors": [],
+              "operator": "OR",
+              "termsOfUse": []
+            },
+            "id": "6fec1706-56da-58bf-80ee-2639faf9859a",
+            "sessionControls": null,
+            "state": "enabled"
+          }
+        ]
+      }
+    }
+  }
+]

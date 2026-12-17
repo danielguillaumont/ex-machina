@@ -23,6 +23,11 @@
 #     Administrators, and lets him reset ana's credentials. carl is in a
 #     role-assignable group, so only nathan (Global Administrator) can reset
 #     him.
+#   - Conditional Access (ADR-024): one enabled policy requires MFA for
+#     MAA-Approvers on every sign-in, so pia's reset of ana's password is
+#     annotated as MFA-covered. Three decoys do not count: a report-only
+#     policy, one that skips trusted locations, and one that accepts a
+#     compliant device instead of MFA.
 #
 # Device layout:
 #   FK-0001..0090  company, Windows; FK-0001..0040 are in Wipe-Scope
@@ -45,6 +50,7 @@ token:
     - DeviceManagementRBAC.Read.All
     - DeviceManagementManagedDevices.Read.All
     - AuditLog.Read.All
+    - Policy.Read.All
 
 auth_methods:
   - { users: [ana], methods: [fido2SecurityKey, microsoftAuthenticatorPush] }
@@ -52,6 +58,27 @@ auth_methods:
   - { users: [carl], methods: [windowsHelloForBusiness] }
   - { users: [dora], methods: [mobilePhone] }
   - { users: [nathan, hal, uma, gina, oscar, pia, hana], methods: [microsoftAuthenticatorPush] }
+
+conditional_access:
+  - key: approver-mfa
+    name: Require MFA for MAA approvers
+    groups: [maa-approvers]
+    exclude_users: [nathan]
+    controls: [mfa]
+  - key: all-report-only
+    name: Require MFA for all users (report-only)
+    state: enabledForReportingButNotEnforced
+    users: [All]
+    controls: [mfa]
+  - key: untrusted-locations
+    name: Require MFA off trusted networks
+    users: [All]
+    other: [locations]
+    controls: [mfa]
+  - key: admins-mfa-or-device
+    name: Admins need MFA or a compliant device
+    roles: [global-admin, user-admin, helpdesk-admin, auth-admin]
+    controls: [mfa, compliantDevice]
 
 users:
   - { key: nathan, name: Nathan Bateman }

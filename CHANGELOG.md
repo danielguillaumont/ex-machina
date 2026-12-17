@@ -7,6 +7,15 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Added
+
+- Optional `conditional_access` collector (ADR-024). It reads Conditional Access policies with `Policy.Read.All` and keeps the parts that decide whether a policy requires MFA. Any other condition is kept by name. The analysis that uses it comes in the next change.
+- `bluebook-forged-key` has one Conditional Access policy that counts and three decoys that do not (report-only, location-based, MFA or compliant device).
+
+### Changed
+
+- Snapshot schema version 2 adds the `conditional_access_policies` table. Version 1 snapshots, including those from v1.0.0, still open and verify.
+
 ### Fixed
 
 - Release workflow: the provenance check now names and counts every file it verifies, and fails if the count differs from `checksums.txt`. `gh attestation verify` prints nothing on success without a terminal, so the v1.0.0 log could not show which files were checked. All 14 files of v1.0.0 verify (checked by hand, 2026-12-03).
