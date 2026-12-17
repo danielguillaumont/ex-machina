@@ -31,7 +31,7 @@ func TestAnalyzeStoresFindingsAndKeepsHash(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("analyze: exit %d: %s", code, stderr)
 	}
-	for _, want := range []string{"fleet:    300 devices, 20 personal", "findings: 43 (critical 15, high 27, medium 1, low 0)",
+	for _, want := range []string{"fleet:    300 devices, 20 personal", "findings: 45 (critical 16, high 27, medium 2, low 0)",
 		"EXM-R-001   15  Principal can wipe", readOnlyFooter} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout has no %q:\n%s", want, stdout)
@@ -52,7 +52,7 @@ func TestAnalyzeStoresFindingsAndKeepsHash(t *testing.T) {
 	if err := json.Unmarshal(raw, &a); err != nil {
 		t.Fatal(err)
 	}
-	if a.Version != findings.AnalysisVersion || a.SnapshotHash != hash || len(a.Findings) != 43 || a.Threshold != 10 || a.AnalyzedAt == "" {
+	if a.Version != findings.AnalysisVersion || a.SnapshotHash != hash || len(a.Findings) != 45 || a.Threshold != 10 || a.AnalyzedAt == "" {
 		t.Errorf("stored analysis: version %d, hash %s, %d findings, threshold %v, at %q", a.Version, a.SnapshotHash, len(a.Findings), a.Threshold, a.AnalyzedAt)
 	}
 	if after, err := st.Hash(ctx); err != nil || after != hash {
@@ -109,7 +109,7 @@ func TestVerifyAll(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("exit %d:\n%s\n%s", code, stdout, stderr)
 	}
-	for _, want := range []string{"PASS bluebook-small (43 findings)", "PASS bluebook-scoped (29 findings)", "PASS bluebook-forged-key (43 findings)"} {
+	for _, want := range []string{"PASS bluebook-small (45 findings)", "PASS bluebook-scoped (29 findings)", "PASS bluebook-forged-key (43 findings)"} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout has no %q:\n%s", want, stdout)
 		}

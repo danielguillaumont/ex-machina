@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-small.exm.db",
-    "hash": "1782825f8b41b646c5b6a68f2102ac94ddb522cffa3d76e1efb9128c017d101b",
+    "hash": "a9b7a3e4ede59a0c05136c97f3e209272a1241dc8b9d815e91121a60b3204276",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-small",
     "tenantId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
@@ -47,6 +47,10 @@
         "version": "v1.0"
       },
       {
+        "collector": "federated_credentials",
+        "version": "v1.0"
+      },
+      {
         "collector": "groups",
         "version": "v1.0"
       },
@@ -79,12 +83,12 @@
     "personal": 20
   },
   "summary": {
-    "findings": 43,
+    "findings": 45,
     "bySeverity": {
-      "critical": 15,
+      "critical": 16,
       "high": 27,
       "low": 0,
-      "medium": 1
+      "medium": 2
     },
     "partial": false
   },
@@ -654,6 +658,83 @@
           "standing": true,
           "protectedBy": [],
           "score": 90
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-011",
+      "title": "Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices",
+      "severity": "critical",
+      "principal": "BlueBook Autopatch",
+      "principalId": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+      "principalKind": "ServicePrincipal",
+      "devices": 300,
+      "personal": 20,
+      "score": 100,
+      "detail": "BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential \"autopatch-ci\" admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+              "fromName": "BlueBook Autopatch",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+              "fromName": "BlueBook Autopatch",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        },
+        {
+          "capability": "run_remediation",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+              "fromName": "BlueBook Autopatch",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
         }
       ]
     },
@@ -2245,6 +2326,41 @@
       "principal": "",
       "principalKind": "Tenant",
       "detail": "The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists."
+    },
+    {
+      "id": "EXM-R-011",
+      "title": "Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices",
+      "severity": "medium",
+      "principal": "BlueBook Packaging",
+      "principalId": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+      "principalKind": "ServicePrincipal",
+      "devices": 300,
+      "personal": 20,
+      "score": 100,
+      "detail": "BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential \"packaging-release\" admits workflows in bluebook-corp/packaging that use the environment \"Production\" (GitHub Actions).",
+      "paths": [
+        {
+          "capability": "run_platform_script",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+              "fromName": "BlueBook Packaging",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementConfiguration.ReadWrite.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
     }
   ],
   "doomsday": [

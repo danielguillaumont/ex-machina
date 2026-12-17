@@ -51,6 +51,11 @@ findings:
       - 3a2c62db-5318-420d-8d74-23affee5d9d5
       - e8611ab8-c189-46e8-94e1-60213ab1f814
       - 7be44c8a-adaf-4e2a-84d6-ab2649e08a13
+  - id: EXM-R-011
+    title: Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices
+    # medium when every gate is narrow; critical when the same app has
+    # EXM-R-001 and a gate is weak (ADR-028).
+    severity: high
 
   # Four Eyes (BUILD_PLAN.md §1.10). Modelled in Session 1 (ADR-008).
   - id: EXM-F-001

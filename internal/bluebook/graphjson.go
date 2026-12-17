@@ -258,6 +258,18 @@ func (w *writer) applications() {
 			owners = append(owners, refObj(r))
 		}
 		w.list(endpoints.ApplicationOwners, a.AppObjectID, owners)
+		var fics []obj
+		for _, f := range a.Federated {
+			o := obj{"id": f.ID, "name": f.Name, "issuer": f.Issuer, "audiences": f.Audiences, "description": nil,
+				"subject": nil, "claimsMatchingExpression": nil}
+			if f.Subject != "" {
+				o["subject"] = f.Subject
+			} else {
+				o["claimsMatchingExpression"] = obj{"value": f.MatchingExpression, "languageVersion": 1}
+			}
+			fics = append(fics, o)
+		}
+		w.list(endpoints.ApplicationFederatedCredentials, a.AppObjectID, fics)
 	}
 	w.list(endpoints.Applications, "", items)
 }

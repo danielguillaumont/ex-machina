@@ -122,6 +122,13 @@ var (
 		Version: V1, Path: "/applications/{id}/owners", Select: []string{"id"},
 		Source: "https://learn.microsoft.com/graph/api/application-list-owners?view=graph-rest-1.0",
 	}
+	// Federated identity credentials of one application: the external
+	// token issuers (GitHub Actions, other clouds) it trusts. Optional
+	// collector; Application.Read.All is least privileged.
+	ApplicationFederatedCredentials = Endpoint{
+		Version: V1, Path: "/applications/{id}/federatedIdentityCredentials",
+		Source: "https://learn.microsoft.com/graph/api/application-list-federatedidentitycredentials?view=graph-rest-1.0",
+	}
 	OAuth2PermissionGrants = Endpoint{
 		Version: V1, Path: "/oauth2PermissionGrants",
 		Source: "https://learn.microsoft.com/graph/api/oauth2permissiongrant-list?view=graph-rest-1.0",
@@ -219,7 +226,7 @@ func All() []Endpoint {
 	return []Endpoint{
 		Users, Groups, GroupTransitiveMembers, GroupMembers, GroupOwners,
 		ServicePrincipals, AgentIdentities, ServicePrincipalOwners, GraphServicePrincipal, AppRoleAssignedTo,
-		Applications, ApplicationOwners, OAuth2PermissionGrants, Devices,
+		Applications, ApplicationOwners, ApplicationFederatedCredentials, OAuth2PermissionGrants, Devices,
 		EntraRoleDefinitions, EntraRoleAssignments, EntraRoleAssignmentInstances, EntraRoleEligibilityInstances,
 		IntuneRoleDefinitions, IntuneRoleDefinitionAssignments, IntuneRoleAssignments, IntuneScopeTags,
 		ManagedDevices, MAAPolicies, UserRegistrationDetails, ConditionalAccessPolicies,

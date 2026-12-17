@@ -92,6 +92,12 @@ apps:
     app_owners: [caleb]
     permissions: [DeviceManagementManagedDevices.PrivilegedOperations.All]
     key_credentials: 1
+    # EXM-R-011: any pull request workflow in the repo gets Autopatch's
+    # token, and the subject uses names (subject recycling).
+    federated:
+      - name: autopatch-ci
+        issuer: https://token.actions.githubusercontent.com
+        subject: repo:bluebook-corp/autopatch:pull_request
   # Packaging app with the permission Mandiant saw abused (6 Nov 2024): it
   # can run scripts on and deploy apps to every device, including the
   # admin workstations (EXM-R-010).
@@ -100,11 +106,22 @@ apps:
     registration: true
     permissions: [DeviceManagementConfiguration.ReadWrite.All]
     key_credentials: 1
+    # EXM-R-011 at medium: an environment gate and the immutable subject
+    # format are as narrow as GitHub subjects go.
+    federated:
+      - name: packaging-release
+        issuer: https://token.actions.githubusercontent.com
+        subject: repo:bluebook-corp@1000001/packaging@2000002:environment:Production
   - key: reports
     name: BlueBook Reports
     registration: true
     permissions: [DeviceManagementManagedDevices.Read.All]
     key_credentials: 1
+    # A weak trust on a read-only app is not EXM-R-011.
+    federated:
+      - name: reports-ci
+        issuer: https://token.actions.githubusercontent.com
+        subject: repo:bluebook-corp/reports:pull_request
   - key: exmachina-reader
     name: exmachina-reader
     registration: true

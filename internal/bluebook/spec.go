@@ -104,6 +104,20 @@ type AppSpec struct {
 	Keys         int      `yaml:"key_credentials"`
 	Secrets      int      `yaml:"password_credentials"`
 	Disabled     bool     `yaml:"disabled"`
+	// Federated lists federated identity credentials on the app
+	// registration (ADR-028).
+	Federated []FederatedSpec `yaml:"federated"`
+}
+
+// FederatedSpec is a federated identity credential: Ex Machina trusts tokens
+// from Issuer whose subject is Subject. Expression replaces Subject on a
+// flexible credential.
+type FederatedSpec struct {
+	Name       string   `yaml:"name"`
+	Issuer     string   `yaml:"issuer"`
+	Subject    string   `yaml:"subject"`
+	Expression string   `yaml:"expression"`
+	Audiences  []string `yaml:"audiences"` // default [api://AzureADTokenExchange]
 }
 
 // EntraRoleSpec is a directory role definition.

@@ -160,12 +160,20 @@ func TestSARIFGoldenSchemaAndGitHubRules(t *testing.T) {
 				t.Fatalf("%d runs", len(s.Runs))
 			}
 			run := s.Runs[0]
+			// A rule carries the highest severity among its findings: some
+			// IDs vary by case (ADR-026, ADR-028).
+			rank := map[string]int{"low": 1, "medium": 2, "high": 3, "critical": 4}
 			severity := map[string]string{}
 			for _, f := range r.Analysis.Findings {
-				severity[f.ID] = f.Severity
+				if rank[f.Severity] > rank[severity[f.ID]] {
+					severity[f.ID] = f.Severity
+				}
 			}
 			rules := map[string]bool{}
 			for _, rule := range run.Tool.Driver.Rules {
+				if rules[rule.ID] {
+					t.Errorf("%s: more than one rule", rule.ID)
+				}
 				rules[rule.ID] = true
 				score, err := strconv.ParseFloat(rule.Properties.SecuritySeverity, 64)
 				if err != nil || band(score) != severity[rule.ID] {

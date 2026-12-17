@@ -18,8 +18,9 @@ import (
 // Snapshots from a newer version, or with a changed column, are refused
 // rather than misread.
 //
-// Version 2 added conditional_access_policies (ADR-024).
-const SchemaVersion = 2
+// Version 2 added conditional_access_policies (ADR-024). Version 3 added
+// federated_credentials (ADR-028).
+const SchemaVersion = 3
 
 // MinSchemaVersion is the oldest snapshot version this build reads.
 const MinSchemaVersion = 1
@@ -48,6 +49,7 @@ type Snapshot struct {
 	MAAExclusions         []MAAExclusion            `table:"maa_exclusions"`
 	AuthMethods           []AuthMethods             `table:"auth_methods"`
 	ConditionalAccess     []ConditionalAccessPolicy `table:"conditional_access_policies" since:"2"`
+	FederatedCredentials  []FederatedCredential     `table:"federated_credentials" since:"3"`
 	AgentDeclarations     []AgentDeclaration        `table:"agent_declarations"`
 	CollectorRuns         []CollectorRun            `table:"collector_runs"`
 	TokenAudits           []TokenAudit              `table:"token_audits"`

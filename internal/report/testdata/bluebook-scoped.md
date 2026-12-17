@@ -5,9 +5,9 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-scoped.exm.db` |
-| Content hash | `a98283cc8b004af34d18ac9357c2ce7b7e7f9fecd000a83d0421f983b4aae036` |
+| Content hash | `13daee15584587e84e2da97b85f645b1d5409cf06dea16283d4a1c009b34f279` |
 | Collected | 2026-12-01T00:00:00Z |
-| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users |
+| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, users |
 | Fleet | 120 devices, 20 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |

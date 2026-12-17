@@ -10,6 +10,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/danielguillaumont/ex-machina/internal/catalog"
 	"github.com/danielguillaumont/ex-machina/internal/findings"
 )
 
@@ -171,7 +172,19 @@ func SARIF(w io.Writer, r *Report) error {
 			sarifNotification{Level: level, Message: sarifText{Text: msg}})
 	}
 
-	ids := r.ByID()
+	// One rule per ID. An ID whose severity varies by case (ADR-026,
+	// ADR-028) appears once per severity in ByID; its rule takes the
+	// highest, and each result keeps its own level.
+	var ids []IDSummary
+	for _, s := range r.ByID() {
+		i := slices.IndexFunc(ids, func(x IDSummary) bool { return x.ID == s.ID })
+		switch {
+		case i < 0:
+			ids = append(ids, s)
+		case slices.Index(catalog.Severities, s.Severity) < slices.Index(catalog.Severities, ids[i].Severity):
+			ids[i].Severity = s.Severity
+		}
+	}
 	experimental := map[string]bool{}
 	for _, f := range a.Findings {
 		experimental[f.ID] = experimental[f.ID] || f.Experimental

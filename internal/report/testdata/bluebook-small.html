@@ -65,16 +65,16 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <p class="tagline">When your defense turns on you.</p>
   <dl class="facts">
     <dt>Snapshot</dt><dd class="mono">bluebook-small.exm.db</dd>
-    <dt>Content hash</dt><dd class="mono">1782825f8b41b646c5b6a68f2102ac94ddb522cffa3d76e1efb9128c017d101b</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users</dd>
+    <dt>Content hash</dt><dd class="mono">a9b7a3e4ede59a0c05136c97f3e209272a1241dc8b9d815e91121a60b3204276</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, users</dd>
     <dt>Fleet</dt><dd>300 devices, 20 personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
   </dl>
   <ul class="tiles" aria-label="Findings by severity">
-    <li><span class="n">43</span> findings</li>
-    <li><span class="n sev-critical">15</span> critical</li>
+    <li><span class="n">45</span> findings</li>
+    <li><span class="n sev-critical">16</span> critical</li>
     <li><span class="n sev-high">27</span> high</li>
-    <li><span class="n sev-medium">1</span> medium</li>
+    <li><span class="n sev-medium">2</span> medium</li>
     <li><span class="n sev-low">0</span> low</li>
     <li><span class="n">9</span> principals can reach devices</li>
   </ul>
@@ -205,7 +205,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <h2 id="paths-h">Path cards</h2>
   <p class="muted">One card per principal: its top path step by step, and every finding about it.</p>
   <details id="p-a3fc9c24-ce08-502a-b767-41f53ba0d591">
-    <summary><h3>BlueBook Autopatch</h3> <span class="muted">score 100.0, 300 devices, 7 findings</span></summary>
+    <summary><h3>BlueBook Autopatch</h3> <span class="muted">score 100.0, 300 devices, 8 findings</span></summary>
     <p>Top path: <strong>wipe</strong> on 300 devices (20 personal), no MAA policy, app-only.</p>
     <ol class="steps">
       <li><span class="mono">BlueBook Autopatch</span> <strong>HasAppPermission</strong> (DeviceManagementManagedDevices.PrivilegedOperations.All) <span class="mono">Microsoft Graph</span></li>
@@ -213,6 +213,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <ul class="findings">
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook Autopatch can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> BlueBook Autopatch can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md">EXM-R-011</a> BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;autopatch-ci&#34; admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 300 devices (20 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Autopatch is an app-only identity. Anyone holding its credentials can wipe 300 devices (20 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook Autopatch can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees&#39; own data.</li>
@@ -221,7 +222,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details id="p-e0fc25a7-7afc-517f-8206-41a19c4a11ad">
-    <summary><h3>BlueBook Packaging</h3> <span class="muted">score 100.0, 300 devices, 3 findings</span></summary>
+    <summary><h3>BlueBook Packaging</h3> <span class="muted">score 100.0, 300 devices, 4 findings</span></summary>
     <p>Top path: <strong>run_platform_script</strong> on 300 devices (20 personal), no MAA policy, app-only.</p>
     <ol class="steps">
       <li><span class="mono">BlueBook Packaging</span> <strong>HasAppPermission</strong> (DeviceManagementConfiguration.ReadWrite.All) <span class="mono">Microsoft Graph</span></li>
@@ -230,6 +231,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a> BlueBook Packaging can run scripts and deploy apps on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test&#39;s signed-in session and with it the role.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a> BlueBook Packaging can run scripts and deploy apps on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test&#39;s signed-in session and with it the role.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a> BlueBook Packaging can deploy apps to BB-0251, the primary device of kyoko@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take kyoko@bluebook.test&#39;s signed-in session and with it the role.</li>
+      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md">EXM-R-011</a> BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;packaging-release&#34; admits workflows in bluebook-corp/packaging that use the environment &#34;Production&#34; (GitHub Actions).</li>
     </ul>
   </details>
   <details id="p-3718805e-9064-5e78-8b08-0a6634c74ecb">
@@ -444,6 +446,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
+    <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-011: Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md">What EXM-R-011 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;autopatch-ci&#34; admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;packaging-release&#34; admits workflows in bluebook-corp/packaging that use the environment &#34;Production&#34; (GitHub Actions).<br><span class="muted">Path:</span> <span class="mono">BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph</span></li>
+    </ul>
+  </details>
+  <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-001: No MAA policy covers device wipe / retire / delete</h3> <span class="muted">(3)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a></p>
     <ul class="findings">
@@ -531,10 +541,18 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li>The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists.</li>
     </ul>
   </details>
+  <details>
+    <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-011: Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md">What EXM-R-011 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;autopatch-ci&#34; admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;packaging-release&#34; admits workflows in bluebook-corp/packaging that use the environment &#34;Production&#34; (GitHub Actions).<br><span class="muted">Path:</span> <span class="mono">BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph</span></li>
+    </ul>
+  </details>
 </section>
 
 <footer>
-  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">1782825f8b41b646c5b6a68f2102ac94ddb522cffa3d76e1efb9128c017d101b</span>.</p>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">a9b7a3e4ede59a0c05136c97f3e209272a1241dc8b9d815e91121a60b3204276</span>.</p>
   <p><strong>Read-only. No changes were made to your tenant.</strong></p>
 </footer>
 </main>

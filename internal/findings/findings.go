@@ -30,6 +30,7 @@ const (
 	ReachTokenWrite    = "EXM-R-008" //nolint:gosec // a finding ID, not a credential
 	ReachAdminMFA      = "EXM-R-009"
 	ReachTier0Device   = "EXM-R-010"
+	ReachPipeline      = "EXM-R-011"
 )
 
 // Finding is one reported risk. Principal, Capability, Role and Target
@@ -99,6 +100,7 @@ func Reach(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog, opts O
 		d.standingAdmin(p)
 		d.agent(p)
 		d.tier0Device(p)
+		d.pipeline(p)
 	}
 	d.broadScope()
 	d.tokenWrite()

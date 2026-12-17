@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-stryker.exm.db",
-    "hash": "8df4cb336d3f7f5e24971176a3f6620b00ca772efc9dca6532db8905e787b52b",
+    "hash": "e781260f248063f3d93dfb4212ba8dd478cbd2f87806d057651e8e8fd06c3e65",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-stryker",
     "tenantId": "0ee626fd-3041-58b8-8f4a-57e7971dadc1",
@@ -44,6 +44,10 @@
       },
       {
         "collector": "entra_roles",
+        "version": "v1.0"
+      },
+      {
+        "collector": "federated_credentials",
         "version": "v1.0"
       },
       {

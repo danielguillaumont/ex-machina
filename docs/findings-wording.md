@@ -108,6 +108,14 @@ Tenant-wide findings have no principal.
   - (bluebook-small) BlueBook Autopatch can run scripts on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test's signed-in session and with it the role.
   - (bluebook-small) BlueBook Packaging can run scripts and deploy apps on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test's signed-in session and with it the role.
 
+### EXM-R-011
+
+- **Title:** Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices
+- **Severity:** high
+- **Details:**
+  - (bluebook-small) BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential "autopatch-ci" admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it.
+  - (bluebook-small) BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential "packaging-release" admits workflows in bluebook-corp/packaging that use the environment "Production" (GitHub Actions).
+
 ## Four Eyes
 
 ### EXM-F-001

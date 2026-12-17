@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"runtime"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -186,43 +187,55 @@ func TestOpenRejectsOtherSchemaVersion(t *testing.T) {
 // A snapshot written before a table existed still opens: the table reads as
 // empty and the hash matches the one it was sealed with.
 func TestOpenReadsOlderSchema(t *testing.T) {
-	ctx := context.Background()
-	path := tempPath(t)
-	s, err := Create(ctx, path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := s.Insert(ctx, User{ID: "u1", DisplayName: "Caleb"}); err != nil {
-		t.Fatal(err)
-	}
-	// Make the file look like a version 1 snapshot.
-	if _, err := s.db.ExecContext(ctx, `DROP TABLE conditional_access_policies`); err != nil {
-		t.Fatal(err)
-	}
-	if err := s.SetMeta(ctx, MetaSchemaVersion, "1"); err != nil {
-		t.Fatal(err)
-	}
-	v1 := &Snapshot{Schema: 1, Users: []User{{ID: "u1", DisplayName: "Caleb"}}}
-	v2 := &Snapshot{Users: v1.Users}
-	if v1.Hash() == v2.Hash() {
-		t.Fatal("version 1 and 2 hashes are equal; the version is not hashed")
-	}
-	_ = s.Close()
+	for _, tt := range []struct {
+		version int
+		drop    []string
+	}{
+		{1, []string{"conditional_access_policies", "federated_credentials"}},
+		{2, []string{"federated_credentials"}},
+	} {
+		t.Run(strconv.Itoa(tt.version), func(t *testing.T) {
+			ctx := context.Background()
+			path := tempPath(t)
+			s, err := Create(ctx, path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := s.Insert(ctx, User{ID: "u1", DisplayName: "Caleb"}); err != nil {
+				t.Fatal(err)
+			}
+			// Make the file look like an older snapshot.
+			for _, table := range tt.drop {
+				if _, err := s.db.ExecContext(ctx, `DROP TABLE `+table); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := s.SetMeta(ctx, MetaSchemaVersion, strconv.Itoa(tt.version)); err != nil {
+				t.Fatal(err)
+			}
+			old := &Snapshot{Schema: tt.version, Users: []User{{ID: "u1", DisplayName: "Caleb"}}}
+			current := &Snapshot{Users: old.Users}
+			if old.Hash() == current.Hash() {
+				t.Fatal("older and current hashes are equal; the version is not hashed")
+			}
+			_ = s.Close()
 
-	o, err := Open(ctx, path)
-	if err != nil {
-		t.Fatalf("open version 1: %v", err)
-	}
-	defer o.Close()
-	snap, err := o.Load(ctx)
-	if err != nil {
-		t.Fatalf("load version 1: %v", err)
-	}
-	if snap.Schema != 1 || len(snap.Users) != 1 || snap.ConditionalAccess != nil {
-		t.Errorf("snap = %+v", snap)
-	}
-	if got := snap.Hash(); got != v1.Hash() {
-		t.Errorf("hash = %s, want the version 1 hash %s", got, v1.Hash())
+			o, err := Open(ctx, path)
+			if err != nil {
+				t.Fatalf("open version %d: %v", tt.version, err)
+			}
+			defer o.Close()
+			snap, err := o.Load(ctx)
+			if err != nil {
+				t.Fatalf("load version %d: %v", tt.version, err)
+			}
+			if snap.Schema != tt.version || len(snap.Users) != 1 || snap.ConditionalAccess != nil || snap.FederatedCredentials != nil {
+				t.Errorf("snap = %+v", snap)
+			}
+			if got := snap.Hash(); got != old.Hash() {
+				t.Errorf("hash = %s, want the version %d hash %s", got, tt.version, old.Hash())
+			}
+		})
 	}
 }
 

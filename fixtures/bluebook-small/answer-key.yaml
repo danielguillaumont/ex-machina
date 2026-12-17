@@ -89,7 +89,19 @@ must_find:
     devices: 1
     detail: "BlueBook Packaging can deploy apps to BB-0251, the primary device of kyoko@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take kyoko@bluebook.test's signed-in session and with it the role."
 
+  # EXM-R-011: apps with destructive reach that trust GitHub Actions tokens.
+  # Autopatch trusts every pull request workflow (critical: it also has
+  # EXM-R-001); Packaging trusts one environment with immutable IDs (medium).
+  - id: EXM-R-011
+    principal: BlueBook Autopatch
+    devices: 300
+    personal: 20
+    detail: "BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential \"autopatch-ci\" admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it."
+  - { id: EXM-R-011, principal: BlueBook Packaging, devices: 300, personal: 20 }
+
 must_not_find:
+  # A pull request trust on a read-only app reaches no device.
+  - { id: EXM-R-011, principal: BlueBook Reports }
   # Remediations run only on Windows; BB-0251 is macOS.
   - { id: EXM-R-010, principal: BlueBook Autopatch, role: Intune Administrator, target: kyoko@bluebook.test }
   # Tier 0 admins gain nothing from another admin's device.
