@@ -52,7 +52,10 @@ type Result struct {
 	EligibleRoles []*EligibleRole
 	// AuthMethodsCollected is true when registration details were read.
 	AuthMethodsCollected bool
-	Warnings             []string
+	// ConditionalAccessCollected is true when Conditional Access policies
+	// were read.
+	ConditionalAccessCollected bool
+	Warnings                   []string
 
 	covered map[model.Capability][]*Policy
 }
@@ -116,6 +119,7 @@ func Analyze(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog) *Res
 	})
 	r.forgery(snap, res)
 	r.takeovers(snap, cat)
+	r.conditionalAccess(snap)
 	return r
 }
 

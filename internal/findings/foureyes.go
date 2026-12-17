@@ -422,11 +422,49 @@ func (d *deriver) takeover(fe *foureyes.Result) {
 		f.Detail = fmt.Sprintf("%s can reset %s of %d of %d enabled approvers in %s (%s), %s. Signed in as one of them, it can approve requests for: %s.",
 			f.Principal, what, len(x.Approvers), enabled, x.Group.Name, strings.Join(names, ", "), how, policyNames(x.Group.Policies))
 		if !x.Methods {
-			f.Detail += " A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025)."
+			f.Detail += takeoverMFA(fe, x)
 		}
 		if x.Scoped {
 			f.Detail += " The role is scoped to an administrative unit, whose members are not collected, so the approvers are assumed to be in it (V-026)."
 		}
 		d.add(FourEyesTakeover, f)
 	}
+}
+
+// takeoverMFA says what the collected Conditional Access policies do to a
+// password-only takeover. It never changes severity: whether MFA stops the
+// takeover is modelled, not tested (ADR-024, V-025).
+func takeoverMFA(fe *foureyes.Result, x foureyes.Takeover) string {
+	switch {
+	case !fe.ConditionalAccessCollected:
+		return " A password reset is counted as a takeover because Conditional Access and MFA enforcement are not collected (V-025)."
+	case len(x.MFACovered) == 0:
+		return " No enabled Conditional Access policy that was read requires MFA on every sign-in for these approvers, so a password reset is counted as a takeover (V-025)."
+	}
+	covered, total := len(x.MFACovered), len(x.Approvers)
+	var s string
+	switch {
+	case total == 1:
+		s = " Conditional Access requires MFA at every sign-in for this approver"
+	case covered == total:
+		s = fmt.Sprintf(" Conditional Access requires MFA at every sign-in for all %d of these approvers", total)
+	default:
+		s = fmt.Sprintf(" Conditional Access requires MFA at every sign-in for %d of these %d approvers", covered, total)
+	}
+	s += " (" + strings.Join(x.MFAPolicies, ", ") + ")"
+	if fe.AuthMethodsCollected {
+		switch reg := len(x.MFARegistered); {
+		case covered == 1 && reg == 1:
+			s += ", who has an MFA method registered"
+		case covered == 1:
+			s += ", who has no MFA method registered"
+		default:
+			s += fmt.Sprintf(", %d of whom have an MFA method registered", reg)
+		}
+	}
+	s += ". A new password alone may then not be enough"
+	if fe.AuthMethodsCollected && len(x.MFARegistered) < covered {
+		s += ", but an approver with no method registered may be asked to register one at sign-in (V-030)"
+	}
+	return s + ". The severity is unchanged because this is modelled, not tested (V-025)."
 }
