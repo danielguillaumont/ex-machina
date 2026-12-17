@@ -1,5 +1,5 @@
 Ex Machina  When your defense turns on you.
-Snapshot 5f05d5083ca4  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
+Snapshot 594989471806  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
 Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
 Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
          conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users
@@ -51,11 +51,12 @@ FOUR EYES COVERAGE  (Multi Admin Approval access policies)
   apps                       covered     2 holders  Apps need approval
   Intune RBAC                none        2 holders  no access policy
 
-FINDINGS  41 (critical 18, high 20, medium 3, low 0)
+FINDINGS  43 (critical 20, high 20, medium 3, low 0)
   CRITICAL EXM-F-016    2  A destructive principal and its forgery path both exist: the combined ...
   CRITICAL EXM-F-012    3  A principal can create a new account and make it an approver (for exam...
   CRITICAL EXM-F-017    7  Approver takeover: a principal can reset an approver's credentials
   CRITICAL EXM-R-001    6  Principal can wipe / retire / delete >= threshold % of fleet with no M...
+  CRITICAL EXM-R-009    2  Admin who can wipe devices can sign in without MFA to some apps
   HIGH     EXM-F-001    2  No MAA policy covers device wipe / retire / delete
   HIGH     EXM-F-004    1  No MAA policy covers Intune RBAC role changes
   HIGH     EXM-F-006    1  MAA policy has exclusions (list each excluded object and what it bypas...

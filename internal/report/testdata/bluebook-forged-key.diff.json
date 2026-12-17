@@ -9,7 +9,7 @@
   },
   "old": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "5f05d5083ca4f07d1d667b56ca101d64e1cccde1e48e1a70aaeea76d06996e42",
+    "hash": "594989471806762afd2baaada12de7cb0da5423b8b40b6e3cf520133c6101f13",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -76,7 +76,7 @@
   },
   "new": {
     "name": "bluebook-forged-key-next.exm.db",
-    "hash": "409d409992b3d4d5f7113e1de5d4a38802c95c5bbc44cab7a1a3295abcfc3ab7",
+    "hash": "7fcc7ed05bd77bd96eac862d36ab0b61c71fd4b5ed709552a002457684915408",
     "collectedAt": "2026-12-08T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -160,17 +160,17 @@
       "new": 104
     },
     "findings": {
-      "old": 41,
-      "new": 37
+      "old": 43,
+      "new": 40
     },
     "bySeverity": {
       "critical": {
-        "old": 18,
-        "new": 15
+        "old": 20,
+        "new": 16
       },
       "high": {
         "old": 20,
-        "new": 19
+        "new": 21
       },
       "low": {
         "old": 0,
@@ -183,9 +183,9 @@
     }
   },
   "summary": {
-    "newFindings": 1,
+    "newFindings": 2,
     "resolvedFindings": 5,
-    "changedFindings": 10,
+    "changedFindings": 12,
     "changedPrincipals": 4,
     "changedCoverage": 1,
     "noChange": false
@@ -275,6 +275,80 @@
         "principalKind": "User",
         "target": "MAA-Approvers",
         "detail": "zed@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Retire needs approval, Scripts need approval, Wipe needs approval. Conditional Access requires MFA at every sign-in for this approver (Require MFA for MAA approvers), who has an MFA method registered. A new password alone may then not be enough. The severity is unchanged because this is modelled, not tested (V-025)."
+      },
+      {
+        "id": "EXM-R-009",
+        "title": "Admin who can wipe devices can sign in without MFA to some apps",
+        "severity": "high",
+        "principal": "zed@forged.bluebook.test",
+        "principalId": "4c1d9c0e-0000-4000-8000-00000000a2ed",
+        "principalKind": "User",
+        "devices": 40,
+        "personal": 0,
+        "score": 48.4,
+        "detail": "zed@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: \"Admins need MFA or a compliant device\" can be satisfied without MFA; \"Require MFA for all users (report-only)\" is report-only; \"Require MFA off trusted networks\" has other conditions (locations).",
+        "paths": [
+          {
+            "capability": "wipe",
+            "steps": [
+              {
+                "kind": "MemberOf",
+                "from": "4c1d9c0e-0000-4000-8000-00000000a2ed",
+                "fromName": "zed@forged.bluebook.test",
+                "to": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+                "toName": "Ops-Wipe"
+              },
+              {
+                "kind": "HasIntuneRole",
+                "from": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+                "fromName": "Ops-Wipe",
+                "to": "intunerole.7a4af47a-8538-54b2-8dee-62942ebafedc",
+                "toName": "BlueBook Remote Wipe",
+                "via": "BlueBook Remote Wipe"
+              }
+            ],
+            "devices": 40,
+            "personal": 0,
+            "hops": 0,
+            "requiresPIMActivation": false,
+            "requiresHumanSignIn": true,
+            "standing": true,
+            "protectedBy": [
+              "0a2619a8-0901-59ec-8de7-e2c04d20c8b3"
+            ],
+            "score": 48.4
+          },
+          {
+            "capability": "retire",
+            "steps": [
+              {
+                "kind": "MemberOf",
+                "from": "4c1d9c0e-0000-4000-8000-00000000a2ed",
+                "fromName": "zed@forged.bluebook.test",
+                "to": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+                "toName": "Ops-Wipe"
+              },
+              {
+                "kind": "HasIntuneRole",
+                "from": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+                "fromName": "Ops-Wipe",
+                "to": "intunerole.7a4af47a-8538-54b2-8dee-62942ebafedc",
+                "toName": "BlueBook Remote Wipe",
+                "via": "BlueBook Remote Wipe"
+              }
+            ],
+            "devices": 40,
+            "personal": 0,
+            "hops": 0,
+            "requiresPIMActivation": false,
+            "requiresHumanSignIn": true,
+            "standing": true,
+            "protectedBy": [
+              "retire-next"
+            ],
+            "score": 48.4
+          }
+        ]
       }
     ],
     "resolved": [
@@ -583,6 +657,159 @@
           "paths": [
             {
               "capability": "delete",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [],
+              "score": 90
+            }
+          ]
+        },
+        "old": {
+          "severity": "critical",
+          "devices": 100,
+          "personal": 10
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-R-009",
+          "title": "Admin who can wipe devices can sign in without MFA to some apps",
+          "severity": "critical",
+          "principal": "nathan@forged.bluebook.test",
+          "principalId": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+          "principalKind": "User",
+          "devices": 104,
+          "personal": 10,
+          "score": 90,
+          "detail": "nathan@forged.bluebook.test can wipe, retire, delete or run scripts on 104 devices (10 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: \"Admins need MFA or a compliant device\" can be satisfied without MFA; \"Require MFA for admins (one app excluded)\" excludes 1 app; \"Require MFA for all users (report-only)\" is report-only; \"Require MFA off trusted networks\" has other conditions (locations).",
+          "paths": [
+            {
+              "capability": "wipe",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [
+                "0a2619a8-0901-59ec-8de7-e2c04d20c8b3"
+              ],
+              "score": 75
+            },
+            {
+              "capability": "retire",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [
+                "retire-next"
+              ],
+              "score": 75
+            },
+            {
+              "capability": "delete",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [],
+              "score": 90
+            },
+            {
+              "capability": "run_platform_script",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [
+                "1ee8042d-8425-58e6-95cd-e8e2f1f5c7d3"
+              ],
+              "score": 75
+            },
+            {
+              "capability": "run_remediation",
+              "steps": [
+                {
+                  "kind": "HasEntraRole",
+                  "from": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "fromName": "nathan@forged.bluebook.test",
+                  "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+                  "toName": "Global Administrator",
+                  "via": "Global Administrator"
+                }
+              ],
+              "devices": 104,
+              "personal": 10,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [],
+              "score": 90
+            },
+            {
+              "capability": "run_shell_script",
               "steps": [
                 {
                   "kind": "HasEntraRole",
@@ -1043,6 +1270,87 @@
           "severity": "high",
           "devices": 100,
           "personal": 10
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-R-009",
+          "title": "Admin who can wipe devices can sign in without MFA to some apps",
+          "severity": "high",
+          "principal": "hal@forged.bluebook.test",
+          "principalId": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+          "principalKind": "User",
+          "devices": 40,
+          "personal": 0,
+          "score": 48.4,
+          "detail": "hal@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: \"Admins need MFA or a compliant device\" can be satisfied without MFA; \"Require MFA for admins (one app excluded)\" excludes 1 app; \"Require MFA for all users (report-only)\" is report-only; \"Require MFA off trusted networks\" has other conditions (locations).",
+          "paths": [
+            {
+              "capability": "wipe",
+              "steps": [
+                {
+                  "kind": "MemberOf",
+                  "from": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+                  "fromName": "hal@forged.bluebook.test",
+                  "to": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+                  "toName": "Ops-Wipe"
+                },
+                {
+                  "kind": "HasIntuneRole",
+                  "from": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+                  "fromName": "Ops-Wipe",
+                  "to": "intunerole.7a4af47a-8538-54b2-8dee-62942ebafedc",
+                  "toName": "BlueBook Remote Wipe",
+                  "via": "BlueBook Remote Wipe"
+                }
+              ],
+              "devices": 40,
+              "personal": 0,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [
+                "0a2619a8-0901-59ec-8de7-e2c04d20c8b3"
+              ],
+              "score": 48.4
+            },
+            {
+              "capability": "retire",
+              "steps": [
+                {
+                  "kind": "MemberOf",
+                  "from": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+                  "fromName": "hal@forged.bluebook.test",
+                  "to": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+                  "toName": "Ops-Wipe"
+                },
+                {
+                  "kind": "HasIntuneRole",
+                  "from": "33a67167-4d14-5ba6-93d3-866b58cce68f",
+                  "fromName": "Ops-Wipe",
+                  "to": "intunerole.7a4af47a-8538-54b2-8dee-62942ebafedc",
+                  "toName": "BlueBook Remote Wipe",
+                  "via": "BlueBook Remote Wipe"
+                }
+              ],
+              "devices": 40,
+              "personal": 0,
+              "hops": 0,
+              "requiresPIMActivation": false,
+              "requiresHumanSignIn": true,
+              "standing": true,
+              "protectedBy": [
+                "retire-next"
+              ],
+              "score": 48.4
+            }
+          ]
+        },
+        "old": {
+          "severity": "critical",
+          "devices": 40,
+          "personal": 0
         }
       }
     ]

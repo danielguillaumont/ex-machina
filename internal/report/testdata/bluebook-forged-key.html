@@ -65,14 +65,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <p class="tagline">When your defense turns on you.</p>
   <dl class="facts">
     <dt>Snapshot</dt><dd class="mono">bluebook-forged-key.exm.db</dd>
-    <dt>Content hash</dt><dd class="mono">5f05d5083ca4f07d1d667b56ca101d64e1cccde1e48e1a70aaeea76d06996e42</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users</dd>
+    <dt>Content hash</dt><dd class="mono">594989471806762afd2baaada12de7cb0da5423b8b40b6e3cf520133c6101f13</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users</dd>
     <dt>Fleet</dt><dd>100 devices, 10 personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
   </dl>
   <ul class="tiles" aria-label="Findings by severity">
-    <li><span class="n">41</span> findings</li>
-    <li><span class="n sev-critical">18</span> critical</li>
+    <li><span class="n">43</span> findings</li>
+    <li><span class="n sev-critical">20</span> critical</li>
     <li><span class="n sev-high">20</span> high</li>
     <li><span class="n sev-medium">3</span> medium</li>
     <li><span class="n sev-low">0</span> low</li>
@@ -175,7 +175,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details id="p-e812fccf-59d0-53f6-9cbb-6d6506247e36">
-    <summary><h3>nathan@forged.bluebook.test</h3> <span class="muted">score 90.0, 100 devices, 11 findings</span></summary>
+    <summary><h3>nathan@forged.bluebook.test</h3> <span class="muted">score 90.0, 100 devices, 12 findings</span></summary>
     <p>Top path: <strong>retire</strong> on 100 devices (10 personal), no MAA policy.</p>
     <ol class="steps">
       <li><span class="mono">nathan@forged.bluebook.test</span> <strong>HasEntraRole</strong> <span class="mono">Global Administrator</span></li>
@@ -188,6 +188,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md">EXM-F-017</a> nathan@forged.bluebook.test can reset the password or authentication methods of 2 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test, ben@forged.bluebook.test), as Global Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> nathan@forged.bluebook.test can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> nathan@forged.bluebook.test can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md">EXM-R-009</a> nathan@forged.bluebook.test can wipe, retire, delete or run scripts on 100 devices (10 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: &#34;Admins need MFA or a compliant device&#34; can be satisfied without MFA; &#34;Require MFA for admins (one app excluded)&#34; excludes 1 app; &#34;Require MFA for all users (report-only)&#34; is report-only; &#34;Require MFA off trusted networks&#34; has other conditions (locations).</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md">EXM-F-010</a> nathan@forged.bluebook.test is not an approver but can add members to the approver group App-Approvers (add_role_assignable_group_member through Global Administrator). The group approves: Apps need approval.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md">EXM-F-010</a> nathan@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through Global Administrator). The group approves: Scripts need approval, Wipe needs approval.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> nathan@forged.bluebook.test can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees&#39; own data.</li>
@@ -195,7 +196,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details id="p-b8ad1cf7-88f0-5744-be74-0bde477366ab">
-    <summary><h3>hal@forged.bluebook.test</h3> <span class="muted">score 63.7, 40 devices, 5 findings</span></summary>
+    <summary><h3>hal@forged.bluebook.test</h3> <span class="muted">score 63.7, 40 devices, 6 findings</span></summary>
     <p>Top path: <strong>retire</strong> on 40 devices (0 personal), no MAA policy.</p>
     <ol class="steps">
       <li><span class="mono">hal@forged.bluebook.test</span> <strong>MemberOf</strong> <span class="mono">Ops-Wipe</span></li>
@@ -206,6 +207,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-012.md">EXM-F-012</a> hal@forged.bluebook.test can create a user (create_user through User Administrator) and add it to the approver group MAA-Approvers (add_group_member through User Administrator). That account can approve hal@forged.bluebook.test&#39;s own requests for: Scripts need approval, Wipe needs approval.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md">EXM-F-017</a> hal@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as User Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. Conditional Access requires MFA at every sign-in for this approver (Require MFA for MAA approvers), who has an MFA method registered. A new password alone may then not be enough. The severity is unchanged because this is modelled, not tested (V-025).</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> hal@forged.bluebook.test can retire 40 of 100 devices (40%), 0 of them personal, and no Multi Admin Approval policy covers retire.</li>
+      <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md">EXM-R-009</a> hal@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: &#34;Admins need MFA or a compliant device&#34; can be satisfied without MFA; &#34;Require MFA for admins (one app excluded)&#34; excludes 1 app; &#34;Require MFA for all users (report-only)&#34; is report-only; &#34;Require MFA off trusted networks&#34; has other conditions (locations).</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md">EXM-F-010</a> hal@forged.bluebook.test is not an approver but can add members to the approver group MAA-Approvers (add_group_member through User Administrator). The group approves: Scripts need approval, Wipe needs approval.</li>
     </ul>
   </details>
@@ -341,6 +343,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
+    <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-009: Admin who can wipe devices can sign in without MFA to some apps</h3> <span class="muted">(2)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md">What EXM-R-009 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>hal@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: &#34;Admins need MFA or a compliant device&#34; can be satisfied without MFA; &#34;Require MFA for admins (one app excluded)&#34; excludes 1 app; &#34;Require MFA for all users (report-only)&#34; is report-only; &#34;Require MFA off trusted networks&#34; has other conditions (locations).<br><span class="muted">Path:</span> <span class="mono">hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe</span></li>
+      <li>nathan@forged.bluebook.test can wipe, retire, delete or run scripts on 100 devices (10 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: &#34;Admins need MFA or a compliant device&#34; can be satisfied without MFA; &#34;Require MFA for admins (one app excluded)&#34; excludes 1 app; &#34;Require MFA for all users (report-only)&#34; is report-only; &#34;Require MFA off trusted networks&#34; has other conditions (locations).<br><span class="muted">Path:</span> <span class="mono">nathan@forged.bluebook.test → HasEntraRole → Global Administrator</span></li>
+    </ul>
+  </details>
+  <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-001: No MAA policy covers device wipe / retire / delete</h3> <span class="muted">(2)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a></p>
     <ul class="findings">
@@ -438,7 +448,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
 </section>
 
 <footer>
-  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">5f05d5083ca4f07d1d667b56ca101d64e1cccde1e48e1a70aaeea76d06996e42</span>.</p>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">594989471806762afd2baaada12de7cb0da5423b8b40b6e3cf520133c6101f13</span>.</p>
   <p><strong>Read-only. No changes were made to your tenant.</strong></p>
 </footer>
 </main>

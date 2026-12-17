@@ -28,6 +28,10 @@
 #     annotated as MFA-covered. Three decoys do not count: a report-only
 #     policy, one that skips trusted locations, and one that accepts a
 #     compliant device instead of MFA.
+#   - Admin MFA coverage (EXM-R-009): nathan and hal can wipe, retire or
+#     delete devices, and no policy requires MFA for them on every app. A
+#     fifth policy requires MFA for their roles but leaves out one app, like
+#     the Intune Company Portal gap Bureau Veritas reported (1 Jul 2026).
 #
 # Device layout:
 #   FK-0001..0090  company, Windows; FK-0001..0040 are in Wipe-Scope
@@ -79,6 +83,13 @@ conditional_access:
     name: Admins need MFA or a compliant device
     roles: [global-admin, user-admin, helpdesk-admin, auth-admin]
     controls: [mfa, compliantDevice]
+  - key: admins-mfa-but-one-app
+    name: Require MFA for admins (one app excluded)
+    roles: [global-admin, user-admin]
+    # A fictional app ID standing in for a client app left out of the
+    # policy, as in the Company Portal case.
+    exclude_apps: [bb000000-0000-4000-8000-00000000c0de]
+    controls: [mfa]
 
 users:
   - { key: nathan, name: Nathan Bateman }

@@ -16,6 +16,7 @@ is a Session (see `BUILD_PLAN.md`).
 - Fix planner engine (`internal/plan`, ADR-025). It chooses changes greedily, one at a time: add an MAA policy, remove an MAA exclusion, an app permission or an Intune role assignment, or make a standing role PIM-eligible. It proves each step by re-running the full analysis on a changed copy of the snapshot. It never imports the Graph client.
 - `exmachina plan`: a fix planner (ADR-025, docs/fix-planner.md). It proposes the fewest changes it can find that remove unprotected destructive reach: add an MAA policy, remove an MAA exclusion, an app permission or an Intune role assignment, or make a standing role PIM-eligible. It proves each step by re-running the full analysis. `--changes` measures a hand-written change list (what-if). It is offline and read-only.
 - README, "How this was built": how the AI-assisted process works and how its output is checked.
+- EXM-R-009: a user who can wipe, retire, delete or run scripts on devices, and no enabled Conditional Access policy requires MFA for them on every app. The detail lists each policy that applies but leaves a gap (report-only, excluded apps, locations, a non-MFA alternative). Critical when the same user has EXM-R-001, high otherwise. Reported only when Conditional Access was collected (ADR-026). `bluebook-forged-key` gains a policy that leaves out one app, like the Company Portal gap Bureau Veritas reported.
 - README "Limitations": no live-tenant run yet, unpublished Intune action strings (V-008), modelled scoping (V-011, V-012), worst-case approver takeover without Conditional Access (V-025), modelled Four Eyes, user-supplied MAA exclusions (V-017).
 - README badges: CI, release, Go Reference, OpenSSF Scorecard, licence.
 - `CONTRIBUTING.md`, and issue forms for wrong results and documentation corrections.
@@ -31,6 +32,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Changed
 
+- Conditional Access coverage moved to `internal/condaccess`, shared by EXM-F-017 and EXM-R-009.
 - Snapshot schema version 2 adds the `conditional_access_policies` table. Version 1 snapshots, including those from v1.0.0, still open and verify.
 
 ### Fixed

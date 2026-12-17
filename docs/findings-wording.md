@@ -91,6 +91,14 @@ Tenant-wide findings have no principal.
 - **Details:**
   - (bluebook-scoped) The identity that collected this snapshot holds write permissions: DeviceManagementManagedDevices.PrivilegedOperations.All. Ex Machina only reads; use an identity with the read permissions in docs/permissions.md.
 
+### EXM-R-009
+
+- **Title:** Admin who can wipe devices can sign in without MFA to some apps
+- **Severity:** high
+- **Details:**
+  - (bluebook-forged-key) hal@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: "Admins need MFA or a compliant device" can be satisfied without MFA; "Require MFA for admins (one app excluded)" excludes 1 app; "Require MFA for all users (report-only)" is report-only; "Require MFA off trusted networks" has other conditions (locations).
+  - (bluebook-forged-key) nathan@forged.bluebook.test can wipe, retire, delete or run scripts on 100 devices (10 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: "Admins need MFA or a compliant device" can be satisfied without MFA; "Require MFA for admins (one app excluded)" excludes 1 app; "Require MFA for all users (report-only)" is report-only; "Require MFA off trusted networks" has other conditions (locations).
+
 ## Four Eyes
 
 ### EXM-F-001
