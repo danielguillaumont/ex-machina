@@ -20,8 +20,8 @@ import (
 //
 // Version 2 added conditional_access_policies (ADR-024). Version 3 added
 // federated_credentials (ADR-028). Version 4 added pim_role_policies
-// (ADR-029).
-const SchemaVersion = 4
+// (ADR-029). Version 5 added sign_in_activity (ADR-030).
+const SchemaVersion = 5
 
 // MinSchemaVersion is the oldest snapshot version this build reads.
 const MinSchemaVersion = 1
@@ -52,6 +52,7 @@ type Snapshot struct {
 	ConditionalAccess     []ConditionalAccessPolicy `table:"conditional_access_policies" since:"2"`
 	FederatedCredentials  []FederatedCredential     `table:"federated_credentials" since:"3"`
 	PIMRolePolicies       []PIMRolePolicy           `table:"pim_role_policies" since:"4"`
+	SignIns               []SignInActivity          `table:"sign_in_activity" since:"5"`
 	AgentDeclarations     []AgentDeclaration        `table:"agent_declarations"`
 	CollectorRuns         []CollectorRun            `table:"collector_runs"`
 	TokenAudits           []TokenAudit              `table:"token_audits"`

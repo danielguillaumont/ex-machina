@@ -9,6 +9,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"time"
 
 	"go.yaml.in/yaml/v3"
 
@@ -70,6 +71,7 @@ func (t *Tenant) Render() (map[string][]byte, error) {
 		return nil, fmt.Errorf("bluebook: encode token audit: %w", err)
 	}
 	out[TokenAuditFile] = append(tok, '\n')
+	out[AsOfFile] = []byte(t.AsOf.Format(time.RFC3339) + "\n")
 	if len(t.MAAExclusions) > 0 {
 		b, err := t.exclusionsFile()
 		if err != nil {

@@ -32,6 +32,7 @@ const (
 	ReachTier0Device   = "EXM-R-010"
 	ReachPipeline      = "EXM-R-011"
 	ReachPIMNoApproval = "EXM-R-012"
+	ReachDormant       = "EXM-R-013"
 )
 
 // Finding is one reported risk. Principal, Capability, Role and Target
@@ -103,6 +104,7 @@ func Reach(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog, opts O
 		d.tier0Device(p)
 		d.pipeline(p)
 		d.pimApproval(p)
+		d.dormant(p)
 	}
 	d.broadScope()
 	d.tokenWrite()

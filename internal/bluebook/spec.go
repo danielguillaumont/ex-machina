@@ -27,6 +27,12 @@ type Spec struct {
 	Name     string `yaml:"name"`
 	Domain   string `yaml:"domain"`
 	PageSize int    `yaml:"page_size"` // items per generated page; exercises paging
+	// AsOf is the collection time of a replay, RFC 3339. Sign-in ages are
+	// measured from it. Default 2026-12-01T00:00:00Z.
+	AsOf string `yaml:"as_of"`
+	// SignIns reports whether user sign-in activity answers. When false it
+	// returns 403 (AuditLog.Read.All not granted).
+	SignIns bool `yaml:"sign_ins"`
 
 	Token TokenSpec `yaml:"token"`
 	// PIM reports whether PIM endpoints answer. When false they return 403.
@@ -76,6 +82,12 @@ type UserSpec struct {
 	Guest     bool   `yaml:"guest"`
 	Synced    bool   `yaml:"synced"`
 	AgentUser bool   `yaml:"agent_user"`
+	// IdleDays is days since the last sign-in at AsOf (default 1).
+	// NeverSignedIn leaves every sign-in time empty. CreatedDaysAgo
+	// defaults to 400.
+	IdleDays       *int `yaml:"idle_days"`
+	NeverSignedIn  bool `yaml:"never_signed_in"`
+	CreatedDaysAgo int  `yaml:"created_days_ago"`
 }
 
 // GroupSpec is a group. Members are user, group or app keys; Devices are

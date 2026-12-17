@@ -25,6 +25,9 @@ name: bluebook-small
 domain: bluebook.test
 page_size: 100
 pim: true
+# User sign-in activity answers (EXM-R-013), measured from as_of.
+as_of: "2026-12-01T00:00:00Z"
+sign_ins: true
 
 token:
   principal: exmachina-reader
@@ -40,10 +43,13 @@ token:
 users:
   - { key: nathan, name: Nathan Bateman }
   - { key: kyoko, name: Kyoko }
-  - { key: ava, name: Ava }
+  # Dormant, but only eligible: activation needs a sign-in (not EXM-R-013).
+  - { key: ava, name: Ava, idle_days: 150 }
   - { key: caleb, name: Caleb Smith }
-  - { key: jay, name: Jay Hughes }
-  - { key: lena, name: Lena Ortiz }
+  # Help-desk wipe holder who has not signed in for 214 days (EXM-R-013).
+  - { key: jay, name: Jay Hughes, idle_days: 214 }
+  # Never signed in, created 120 days ago.
+  - { key: lena, name: Lena Ortiz, never_signed_in: true, created_days_ago: 120 }
   - { key: sam, name: Sam Patel }
   - { key: audrey, name: Audrey Lim }
   - { key: "staff{001..042}", name: "Staff {}" }

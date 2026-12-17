@@ -71,3 +71,30 @@ func TestRecordingPassesTransportErrors(t *testing.T) {
 type roundTripFunc func(*http.Request) (*http.Response, error)
 
 func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+// TestRecordingKeepsRequestsThatShareAKey: two reads of /users that differ
+// only in $select share a replay key. Both are recorded, and the replay
+// serves them in the order they were made.
+func TestRecordingKeepsRequestsThatShareAKey(t *testing.T) {
+	ft := &fakeTransport{handlers: []func(*http.Request) *http.Response{
+		respond(200, `{"value":[{"id":"first"}]}`), respond(200, `{"value":[{"id":"second"}]}`)}}
+	dir := filepath.Join(t.TempDir(), "rec")
+	c, _ := newTestClient(t, &RecordingTransport{Next: ft, Dir: dir})
+	urls := []string{"/v1.0/users?$select=id", "/v1.0/users?$select=id,signInActivity"}
+	for _, u := range urls {
+		if _, err := c.Get(context.Background(), u); err != nil {
+			t.Fatal(err)
+		}
+	}
+	rt, err := LoadReplay(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rc, _ := newTestClient(t, rt)
+	for i, want := range []string{"first", "second"} {
+		body, err := rc.Get(context.Background(), urls[i])
+		if err != nil || !strings.Contains(string(body), want) {
+			t.Errorf("replay %d = %s (%v), want %q", i, body, err, want)
+		}
+	}
+}

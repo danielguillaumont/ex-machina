@@ -67,6 +67,9 @@ Exit code 3 means some collectors failed; the snapshot says which.`,
 				if err := writeRecordingAudit(record, src.audit); err != nil {
 					return err
 				}
+				if err := writeRecordingClock(record, src); err != nil {
+					return err
+				}
 				_, _ = fmt.Fprintf(opts.stderr, "recording to %s: it holds real tenant data; do not commit it unsanitized\n", record)
 			}
 			if err := src.loadFiles(exclusions, agents, replay); err != nil {
@@ -87,7 +90,8 @@ Exit code 3 means some collectors failed; the snapshot says which.`,
 type source struct {
 	client *graphhttp.Client
 	audit  auth.Audit
-	name   string // "live" or "replay:<dir>"
+	name   string           // "live" or "replay:<dir>"
+	now    func() time.Time // collection clock; nil means time.Now
 
 	exclusions     *collect.Exclusions // nil when no file was given
 	exclusionsFrom string              // "file:<name>"
@@ -236,6 +240,15 @@ func openReplay(dir, record string) (*source, error) {
 		return nil, err
 	}
 	src := &source{client: c, name: "replay:" + filepath.ToSlash(dir)}
+	// Sign-in ages are measured from the fixture's as-of time, so a
+	// replay gives the same snapshot on any day.
+	if raw, err := os.ReadFile(filepath.Join(dir, bluebook.AsOfFile)); err == nil {
+		at, err := time.Parse(time.RFC3339, strings.TrimSpace(string(raw)))
+		if err != nil {
+			return nil, withCode(exitUsage, fmt.Errorf("replay: %s: %w", bluebook.AsOfFile, err))
+		}
+		src.now = func() time.Time { return at }
+	}
 	raw, err := os.ReadFile(filepath.Join(dir, bluebook.TokenAuditFile))
 	switch {
 	case errors.Is(err, os.ErrNotExist):
@@ -305,7 +318,7 @@ func collectInto(ctx context.Context, opts *globalOptions, src *source, st *stor
 		Permissions: src.audit.Permissions, WritePermissions: src.audit.WritePermissions}); err != nil {
 		return nil, "", err
 	}
-	res, err := collect.Run(ctx, collect.Options{Client: src.client, Sink: st, Logger: opts.logger})
+	res, err := collect.Run(ctx, collect.Options{Client: src.client, Sink: st, Logger: opts.logger, Now: src.now})
 	if err != nil {
 		return nil, "", fmt.Errorf("collect: %w", err)
 	}

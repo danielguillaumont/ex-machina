@@ -81,6 +81,7 @@ what it is, why it matters, how it is derived, and how to fix it.
 | [EXM-R-010](docs/findings/EXM-R-010.md) | high | An identity can run code on the primary device of a Global, Intune, Privileged Role or Privileged Authentication Administrator |
 | [EXM-R-011](docs/findings/EXM-R-011.md) | high | A GitHub Actions workflow or other outside workload can get a token for an app that can wipe devices, with no secret to steal |
 | [EXM-R-012](docs/findings/EXM-R-012.md) | high | A PIM-eligible admin can activate a role that wipes devices with no approval |
+| [EXM-R-013](docs/findings/EXM-R-013.md) | medium | An account that has not signed in for 90 days still holds standing power to wipe devices |
 | [EXM-F-001](docs/findings/EXM-F-001.md) | high | No MAA policy covers device wipe, retire or delete |
 | [EXM-F-002](docs/findings/EXM-F-002.md) | high | No MAA policy covers scripts |
 | [EXM-F-003](docs/findings/EXM-F-003.md) | high | No MAA policy covers apps |

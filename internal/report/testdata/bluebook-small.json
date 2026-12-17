@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-small.exm.db",
-    "hash": "be2e81330468e9cf7aff645dbdf38347c9ff2fd2baaa3c87a795df4a0d3527d4",
+    "hash": "877e1ae08d90006996ef29153290d4e33849863d233bdf2880a7ef432da5acc3",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-small",
     "tenantId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
@@ -75,6 +75,10 @@
         "version": "beta"
       },
       {
+        "collector": "sign_ins",
+        "version": "v1.0"
+      },
+      {
         "collector": "users",
         "version": "v1.0"
       }
@@ -87,12 +91,12 @@
     "personal": 20
   },
   "summary": {
-    "findings": 46,
+    "findings": 48,
     "bySeverity": {
       "critical": 17,
       "high": 27,
       "low": 0,
-      "medium": 2
+      "medium": 4
     },
     "partial": false
   },
@@ -2504,6 +2508,146 @@
           "standing": true,
           "protectedBy": [],
           "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-013",
+      "title": "Account that has not signed in for 90 days holds standing power to wipe devices",
+      "severity": "medium",
+      "principal": "jay@bluebook.test",
+      "principalId": "4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc",
+      "principalKind": "User",
+      "devices": 95,
+      "personal": 5,
+      "score": 78.5,
+      "detail": "jay@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and last signed in on 2026-05-01: 214 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc",
+              "fromName": "jay@bluebook.test",
+              "to": "a1e27cce-4feb-50de-a84c-e7db6469d04b",
+              "toName": "Helpdesk-L2"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "a1e27cce-4feb-50de-a84c-e7db6469d04b",
+              "fromName": "Helpdesk-L2",
+              "to": "intunerole.fbac3fa4-09db-52cb-8545-6884e9650187",
+              "toName": "BlueBook Helpdesk L2",
+              "via": "BlueBook Helpdesk L2"
+            }
+          ],
+          "devices": 95,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 78.5
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc",
+              "fromName": "jay@bluebook.test",
+              "to": "a1e27cce-4feb-50de-a84c-e7db6469d04b",
+              "toName": "Helpdesk-L2"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "a1e27cce-4feb-50de-a84c-e7db6469d04b",
+              "fromName": "Helpdesk-L2",
+              "to": "intunerole.fbac3fa4-09db-52cb-8545-6884e9650187",
+              "toName": "BlueBook Helpdesk L2",
+              "via": "BlueBook Helpdesk L2"
+            }
+          ],
+          "devices": 95,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 78.5
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-013",
+      "title": "Account that has not signed in for 90 days holds standing power to wipe devices",
+      "severity": "medium",
+      "principal": "lena@bluebook.test",
+      "principalId": "1e8246fe-7dcc-5eb3-8e0c-772e4ee52781",
+      "principalKind": "User",
+      "devices": 95,
+      "personal": 5,
+      "score": 78.5,
+      "detail": "lena@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and has never signed in (created 2026-08-03): 120 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "1e8246fe-7dcc-5eb3-8e0c-772e4ee52781",
+              "fromName": "lena@bluebook.test",
+              "to": "a1e27cce-4feb-50de-a84c-e7db6469d04b",
+              "toName": "Helpdesk-L2"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "a1e27cce-4feb-50de-a84c-e7db6469d04b",
+              "fromName": "Helpdesk-L2",
+              "to": "intunerole.fbac3fa4-09db-52cb-8545-6884e9650187",
+              "toName": "BlueBook Helpdesk L2",
+              "via": "BlueBook Helpdesk L2"
+            }
+          ],
+          "devices": 95,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 78.5
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "1e8246fe-7dcc-5eb3-8e0c-772e4ee52781",
+              "fromName": "lena@bluebook.test",
+              "to": "a1e27cce-4feb-50de-a84c-e7db6469d04b",
+              "toName": "Helpdesk-L2"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "a1e27cce-4feb-50de-a84c-e7db6469d04b",
+              "fromName": "Helpdesk-L2",
+              "to": "intunerole.fbac3fa4-09db-52cb-8545-6884e9650187",
+              "toName": "BlueBook Helpdesk L2",
+              "via": "BlueBook Helpdesk L2"
+            }
+          ],
+          "devices": 95,
+          "personal": 5,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 78.5
         }
       ]
     }

@@ -65,16 +65,16 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <p class="tagline">When your defense turns on you.</p>
   <dl class="facts">
     <dt>Snapshot</dt><dd class="mono">bluebook-small.exm.db</dd>
-    <dt>Content hash</dt><dd class="mono">be2e81330468e9cf7aff645dbdf38347c9ff2fd2baaa3c87a795df4a0d3527d4</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, users</dd>
+    <dt>Content hash</dt><dd class="mono">877e1ae08d90006996ef29153290d4e33849863d233bdf2880a7ef432da5acc3</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users</dd>
     <dt>Fleet</dt><dd>300 devices, 20 personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
   </dl>
   <ul class="tiles" aria-label="Findings by severity">
-    <li><span class="n">46</span> findings</li>
+    <li><span class="n">48</span> findings</li>
     <li><span class="n sev-critical">17</span> critical</li>
     <li><span class="n sev-high">27</span> high</li>
-    <li><span class="n sev-medium">2</span> medium</li>
+    <li><span class="n sev-medium">4</span> medium</li>
     <li><span class="n sev-low">0</span> low</li>
     <li><span class="n">9</span> principals can reach devices</li>
   </ul>
@@ -291,7 +291,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details id="p-4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc">
-    <summary><h3>jay@bluebook.test</h3> <span class="muted">score 78.5, 95 devices, 3 findings</span></summary>
+    <summary><h3>jay@bluebook.test</h3> <span class="muted">score 78.5, 95 devices, 4 findings</span></summary>
     <p>Top path: <strong>wipe</strong> on 95 devices (5 personal), no MAA policy.</p>
     <ol class="steps">
       <li><span class="mono">jay@bluebook.test</span> <strong>MemberOf</strong> <span class="mono">Helpdesk-L2</span></li>
@@ -301,10 +301,11 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> jay@bluebook.test can retire 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers retire.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> jay@bluebook.test can wipe 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers wipe.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> jay@bluebook.test can wipe, retire or delete 5 personal devices (of 95 devices in reach). Personal devices hold employees&#39; own data.</li>
+      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-013.md">EXM-R-013</a> jay@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and last signed in on 2026-05-01: 214 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.</li>
     </ul>
   </details>
   <details id="p-1e8246fe-7dcc-5eb3-8e0c-772e4ee52781">
-    <summary><h3>lena@bluebook.test</h3> <span class="muted">score 78.5, 95 devices, 3 findings</span></summary>
+    <summary><h3>lena@bluebook.test</h3> <span class="muted">score 78.5, 95 devices, 4 findings</span></summary>
     <p>Top path: <strong>wipe</strong> on 95 devices (5 personal), no MAA policy.</p>
     <ol class="steps">
       <li><span class="mono">lena@bluebook.test</span> <strong>MemberOf</strong> <span class="mono">Helpdesk-L2</span></li>
@@ -314,6 +315,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> lena@bluebook.test can retire 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers retire.</li>
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> lena@bluebook.test can wipe 95 of 300 devices (31.7%), 5 of them personal, and no Multi Admin Approval policy covers wipe.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> lena@bluebook.test can wipe, retire or delete 5 personal devices (of 95 devices in reach). Personal devices hold employees&#39; own data.</li>
+      <li><span class="sev sev-medium">medium</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-013.md">EXM-R-013</a> lena@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and has never signed in (created 2026-08-03): 120 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.</li>
     </ul>
   </details>
   <details id="p-bc198316-0611-58c3-afa0-90db7a383e73">
@@ -557,10 +559,18 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li>BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;packaging-release&#34; admits workflows in bluebook-corp/packaging that use the environment &#34;Production&#34; (GitHub Actions).<br><span class="muted">Path:</span> <span class="mono">BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph</span></li>
     </ul>
   </details>
+  <details>
+    <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-013: Account that has not signed in for 90 days holds standing power to wipe devices</h3> <span class="muted">(2)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-013.md">What EXM-R-013 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>jay@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and last signed in on 2026-05-01: 214 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.<br><span class="muted">Path:</span> <span class="mono">jay@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2</span></li>
+      <li>lena@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and has never signed in (created 2026-08-03): 120 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.<br><span class="muted">Path:</span> <span class="mono">lena@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2</span></li>
+    </ul>
+  </details>
 </section>
 
 <footer>
-  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">be2e81330468e9cf7aff645dbdf38347c9ff2fd2baaa3c87a795df4a0d3527d4</span>.</p>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">877e1ae08d90006996ef29153290d4e33849863d233bdf2880a7ef432da5acc3</span>.</p>
   <p><strong>Read-only. No changes were made to your tenant.</strong></p>
 </footer>
 </main>

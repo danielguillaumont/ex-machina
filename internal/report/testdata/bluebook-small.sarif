@@ -338,6 +338,31 @@
                   "reach"
                 ]
               }
+            },
+            {
+              "id": "EXM-R-013",
+              "shortDescription": {
+                "text": "Account that has not signed in for 90 days holds standing power to wipe devices"
+              },
+              "fullDescription": {
+                "text": "Account that has not signed in for 90 days holds standing power to wipe devices"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-013.md",
+              "help": {
+                "text": "EXM-R-013: Account that has not signed in for 90 days holds standing power to wipe devices. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-013.md",
+                "markdown": "**EXM-R-013**: Account that has not signed in for 90 days holds standing power to wipe devices\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-013.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
             }
           ]
         }
@@ -2175,6 +2200,88 @@
             "score": 100,
             "severity": "medium"
           }
+        },
+        {
+          "ruleId": "EXM-R-013",
+          "level": "warning",
+          "message": {
+            "text": "jay@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and last signed in on 2026-05-01: 214 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "jay@bluebook.test",
+                  "fullyQualifiedName": "4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bd874189fca9d16301115d5d8ae7cbfb"
+          },
+          "properties": {
+            "devices": 95,
+            "path": "jay@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "jay@bluebook.test",
+            "principalKind": "User",
+            "score": 78.5,
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "EXM-R-013",
+          "level": "warning",
+          "message": {
+            "text": "lena@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and has never signed in (created 2026-08-03): 120 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "lena@bluebook.test",
+                  "fullyQualifiedName": "1e8246fe-7dcc-5eb3-8e0c-772e4ee52781",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "20a1af830701a79f43e2d5c2b40c70bf"
+          },
+          "properties": {
+            "devices": 95,
+            "path": "lena@bluebook.test -MemberOf-> Helpdesk-L2 -HasIntuneRole-> BlueBook Helpdesk L2",
+            "personal": 5,
+            "principal": "lena@bluebook.test",
+            "principalKind": "User",
+            "score": 78.5,
+            "severity": "medium"
+          }
         }
       ],
       "properties": {
@@ -2184,7 +2291,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-small.exm.db",
-        "snapshotHash": "be2e81330468e9cf7aff645dbdf38347c9ff2fd2baaa3c87a795df4a0d3527d4",
+        "snapshotHash": "877e1ae08d90006996ef29153290d4e33849863d233bdf2880a7ef432da5acc3",
         "threshold": 10
       }
     }

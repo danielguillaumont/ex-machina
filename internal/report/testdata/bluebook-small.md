@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-small.exm.db` |
-| Content hash | `be2e81330468e9cf7aff645dbdf38347c9ff2fd2baaa3c87a795df4a0d3527d4` |
+| Content hash | `877e1ae08d90006996ef29153290d4e33849863d233bdf2880a7ef432da5acc3` |
 | Collected | 2026-12-01T00:00:00Z |
-| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, users |
+| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
 | Fleet | 300 devices, 20 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 46 (critical 17, high 27, medium 2, low 0) |
+| Findings | 48 (critical 17, high 27, medium 4, low 0) |
 
 ## Doomsday list
 
@@ -215,6 +215,17 @@ Severity **medium**, 1 finding. [What it is and how to fix it](https://github.co
   - 2 more paths in the JSON report.
 - BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential "packaging-release" admits workflows in bluebook-corp/packaging that use the environment "Production" (GitHub Actions).
   - Path: BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph
+
+### EXM-R-013: Account that has not signed in for 90 days holds standing power to wipe devices
+
+Severity **medium**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-013.md).
+
+- jay@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and last signed in on 2026-05-01: 214 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.
+  - Path: jay@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2
+  - 1 more path in the JSON report.
+- lena@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and has never signed in (created 2026-08-03): 120 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.
+  - Path: lena@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2
+  - 1 more path in the JSON report.
 
 ---
 

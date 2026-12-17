@@ -279,6 +279,20 @@ type PIMRolePolicy struct {
 	AuthContext string `db:"auth_context"`
 }
 
+// SignInActivity is when a user last signed in, as of collection
+// (ADR-030).
+type SignInActivity struct {
+	PrincipalID string `db:"principal_id,pk"`
+	// LastSignIn is the latest of lastSuccessfulSignInDateTime,
+	// lastSignInDateTime and lastNonInteractiveSignInDateTime, RFC 3339,
+	// or empty when none is set.
+	LastSignIn string `db:"last_sign_in"`
+	Created    string `db:"created"` // createdDateTime, RFC 3339
+	// DaysIdle is whole days from LastSignIn (or Created, when the user
+	// never signed in) to collection. -1 when neither is known.
+	DaysIdle int `db:"days_idle"`
+}
+
 // AgentDeclaration marks a principal as agent-like from a user-supplied
 // agents.yaml allowlist.
 type AgentDeclaration struct {
