@@ -40,7 +40,7 @@ func New(r *report.Report, version string) *mcp.Server {
 		return &mcp.ToolAnnotations{Title: title, ReadOnlyHint: true, IdempotentHint: true, OpenWorldHint: &f}
 	}
 	mcp.AddTool(s, &mcp.Tool{Name: "summary", Annotations: ro("Summary"),
-		Description: "Fleet size, finding counts by severity, the top of the doomsday list, and any warnings or failed collectors. Start here."}, h.summary)
+		Description: "Fleet size, finding counts by severity, the top of the doomsday list, the catalog check status, and any warnings or failed collectors. Start here."}, h.summary)
 	mcp.AddTool(s, &mcp.Tool{Name: "list_findings", Annotations: ro("List findings"),
 		Description: "Findings in report order (EXM-F-016 first, then by severity), optionally filtered by finding ID, severity or principal (object ID or name)."}, h.listFindings)
 	mcp.AddTool(s, &mcp.Tool{Name: "who_can", Annotations: ro("Who can"),
@@ -111,6 +111,9 @@ type SummaryOut struct {
 	Top            []Rank         `json:"top"`
 	Partial        bool           `json:"partial"`
 	Warnings       []string       `json:"warnings,omitempty"`
+	// CatalogCheck is ok, partial, fail or skipped (V-008). On fail, Intune
+	// role reach may be under-reported.
+	CatalogCheck string `json:"catalogCheck,omitempty"`
 }
 
 func (h *handlers) summary(_ context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, SummaryOut, error) {
@@ -118,6 +121,9 @@ func (h *handlers) summary(_ context.Context, _ *mcp.CallToolRequest, _ struct{}
 	out := SummaryOut{Snapshot: h.r.Snapshot.Name, CollectedAt: h.r.Snapshot.CollectedAt, Devices: a.Fleet.Devices,
 		PersonalDevice: a.Fleet.Personal, Findings: len(a.Findings), BySeverity: map[string]int{},
 		Partial: h.r.Partial(), Warnings: a.Warnings}
+	if a.CatalogCheck != nil {
+		out.CatalogCheck = a.CatalogCheck.Status
+	}
 	for _, s := range a.BySeverity() {
 		out.BySeverity[s.Severity] = s.Count
 	}

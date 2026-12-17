@@ -32,7 +32,7 @@ claude mcp add exmachina -- exmachina mcp /path/to/tenant.exm.db
 
 | Tool | Arguments | Answers |
 |---|---|---|
-| `summary` | none | Fleet size, findings by severity, the top 10 of the doomsday list, warnings |
+| `summary` | none | Fleet size, findings by severity, the top 10 of the doomsday list, the catalog check status (V-008), warnings |
 | `list_findings` | `id`, `severity`, `principal`, `limit` (all optional) | Findings in report order, with the first path as text |
 | `who_can` | `capability` (such as `wipe`), `limit` | Every principal that can reach a device with it, highest score first |
 | `principal` | `principal`: object ID, UPN or display name | One principal's rank, capabilities, best path and findings |

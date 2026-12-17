@@ -211,6 +211,21 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   {{- end}}
 </section>
 
+{{- if .Accepted}}
+<section id="accepted" aria-labelledby="accepted-h">
+  <h2 id="accepted-h">Accepted risks</h2>
+  <table>
+    <caption>Findings an accepted-risks file matched. They are not counted above, and each is reported again when it expires.</caption>
+    <thead><tr><th scope="col">Finding</th><th scope="col">Principal</th><th scope="col">Reason</th><th scope="col">Owner</th><th scope="col">Expires</th></tr></thead>
+    <tbody>
+    {{- range .Accepted}}
+    <tr><th scope="row"><a href="{{docURL .Finding.ID}}">{{.Finding.ID}}</a></th><td>{{.Finding.Principal}}</td><td>{{.Acceptance.Reason}}</td><td>{{.Acceptance.Owner}}</td><td>{{.Acceptance.Expires}}</td></tr>
+    {{- end}}
+    </tbody>
+  </table>
+</section>
+{{- end}}
+
 {{- if .Analysis.Collection}}
 <section id="collection" aria-labelledby="collection-h">
   <h2 id="collection-h">Collection</h2>

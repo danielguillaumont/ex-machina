@@ -104,6 +104,9 @@ func TestSummaryMatchesReport(t *testing.T) {
 	if out.Top[0].PrincipalID != r.Analysis.Doomsday[0].PrincipalID {
 		t.Errorf("top %s, want %s", out.Top[0].Principal, r.Analysis.Doomsday[0].Principal)
 	}
+	if r.Analysis.CatalogCheck == nil || out.CatalogCheck != r.Analysis.CatalogCheck.Status {
+		t.Errorf("catalog check %q, want the analysis status", out.CatalogCheck)
+	}
 }
 
 func TestListFindingsFilters(t *testing.T) {

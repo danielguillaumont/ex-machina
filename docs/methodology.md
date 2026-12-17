@@ -87,6 +87,31 @@ Rules:
 - A principal's **direct holdings** are its own grants plus those of every
   group it is a transitive member of.
 
+### Catalog check
+
+Microsoft documents the Intune permissions by their admin center names
+("Remote tasks / Wipe") but not the strings that role definitions carry
+(V-008). A wrong string matches nothing, which would hide reach without any
+error. So every analysis compares the catalog with the tenant
+(`internal/findings/catalogcheck.go`):
+
+- For each string in `catalogs/intune_actions.yaml`, it counts the tenant's
+  Intune role definitions that allow it.
+- **fail**: the tenant has at least one built-in role definition, and no
+  definition allows any wipe, retire or delete string. Learn documents
+  built-in roles that perform remote tasks: Help Desk Operator "performs
+  remote tasks on users and devices", and School Administrator can retire
+  devices ([Intune RBAC overview](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview),
+  updated 2026-04-16). The run warns and exits 3.
+- **partial**: some strings are used and some are not. This is normal: a
+  string can be right and simply unused in the tenant.
+- **ok**: every string is used. **skipped**: no role definitions were
+  collected.
+
+The check catches a catalog that is wrong as a whole, such as a renamed
+prefix. It cannot prove a single unused string right or wrong; the M11 lab
+run does that ([`m11-lab-run.md`](m11-lab-run.md)).
+
 ## 3. Device counting
 
 For an Intune role assignment:
@@ -223,6 +248,26 @@ MAA):
 | caleb owns the Autopatch registration (3 steps) | 0.45 + 0.15 + 0.15 + 0.10 + 0 + 0.05 / 3 | 86.7 |
 | ava, PIM-eligible Intune Administrator | 0.45 + 0.15 + 0.15 + 0 + 0 + 0.05 | 80.0 |
 | jay, help desk over 95 devices (2 steps) | 0.45 × log10(96) / log10(301) + 0.15 + 0.15 + 0.10 + 0 + 0.05 / 2 | 78.5 |
+
+### Sensitivity
+
+The weights are a judgement, not a measurement. `TestScoringSensitivity`
+(`internal/findings/metamorphic_test.go`) checks that the ranking does not
+hang on their exact values. It scales each weight by a random factor
+between 0.8 and 1.2, renormalizes them to sum to 1, and ranks again, 200
+times per BlueBook fixture. Results on 2026-12-17:
+
+| Fixture | Principals ranked | Top 3 changed | Largest lead overturned | Lowest Kendall tau |
+|---|---|---|---|---|
+| bluebook-agents | 5 | never | 0.0 points | 1.000 |
+| bluebook-forged-key | 3 | never | 0.0 points | 1.000 |
+| bluebook-scoped | 8 | never | 3.0 points | 0.704 |
+| bluebook-small | 8 | never | 2.3 points | 0.769 |
+
+Principals within about 3 points of each other can swap places. Read
+scores that close as a tie. The test fails if the top 3 ever change, or if
+a lead of more than 5 points is overturned. The fixtures are small, so
+these figures show the method works; they do not predict a large tenant.
 
 ## 6. Four Eyes
 
