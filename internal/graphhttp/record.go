@@ -29,6 +29,10 @@ type RecordingTransport struct {
 	Dir  string
 
 	mu sync.Mutex
+	// seen counts entries written per replay key. Two requests that differ
+	// only in ignored parameters ($select) share a key, so the second is
+	// written beside the first, and replay serves them in the same order.
+	seen map[string]int
 }
 
 // RoundTrip implements http.RoundTripper.
@@ -143,7 +147,16 @@ func (t *RecordingTransport) write(e Entry) error {
 	if err := os.MkdirAll(t.Dir, 0o700); err != nil {
 		return fmt.Errorf("record: create %s: %w", t.Dir, err)
 	}
-	path := filepath.Join(t.Dir, FileName(key))
+	if t.seen == nil {
+		t.seen = map[string]int{}
+	}
+	t.seen[key]++
+	name := FileName(key)
+	if n := t.seen[key]; n > 1 {
+		// "_002" sorts after ".json", so the replay reads it second.
+		name = strings.TrimSuffix(name, ".json") + fmt.Sprintf("_%03d.json", n)
+	}
+	path := filepath.Join(t.Dir, name)
 	if err := os.WriteFile(path, append(data, '\n'), 0o600); err != nil {
 		return fmt.Errorf("record: write %s: %w", path, err)
 	}

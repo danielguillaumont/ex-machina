@@ -19,7 +19,7 @@ Application permissions on Microsoft Graph, with admin consent:
 | `RoleManagement.Read.Directory` | yes | Entra role definitions, role assignments and PIM schedule instances. |
 | `DeviceManagementRBAC.Read.All` | yes | Intune role definitions, role assignments, scope tags and Multi Admin Approval policies. |
 | `DeviceManagementManagedDevices.Read.All` | yes | Intune managed devices (owner type, scope tags, Entra device ID). |
-| `AuditLog.Read.All` | optional | Authentication methods report (MFA registration of MAA approvers). Needs Entra ID P1 or P2. |
+| `AuditLog.Read.All` | optional | Authentication methods report (MFA registration of MAA approvers) and user sign-in activity (EXM-R-013). Needs Entra ID P1 or P2. |
 | `RoleManagementPolicy.Read.Directory` | optional | PIM activation rules per Entra role: approval, MFA, maximum duration (EXM-R-012, ADR-029). Needs Entra ID P2. |
 | `Policy.Read.All` | optional | Conditional Access policies, read only to say whether MFA covers an approver whose password can be reset (EXM-F-017, ADR-024). |
 | `AgentIdentity.Read.All` | optional | Lists Entra Agent ID identities. Without it, agents are still recognized by their `@odata.type`. |
@@ -60,6 +60,7 @@ A collector cannot call an endpoint of another version (`run.use` in
 | `apps` | `/applications/{id}/owners` | v1.0 | `Application.Read.All` |
 | `federated_credentials` | `/applications/{id}/federatedIdentityCredentials` | v1.0 | `Application.Read.All` |
 | `pim_policies` | `/policies/roleManagementPolicyAssignments` | v1.0 | `RoleManagementPolicy.Read.Directory` |
+| `sign_ins` | `/users?$select=id,createdDateTime,signInActivity` | v1.0 | `AuditLog.Read.All` (and `User.Read.All`) |
 | `apps` | `/servicePrincipals(appId='00000003-0000-0000-c000-000000000000')` | v1.0 | `Application.Read.All` |
 | `apps` | `/servicePrincipals/{id}/appRoleAssignedTo` | v1.0 | `Application.Read.All` |
 | `oauth_grants` | `/oauth2PermissionGrants` | v1.0 | `Directory.Read.All` |

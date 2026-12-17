@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"time"
 
 	"github.com/danielguillaumont/ex-machina/internal/auth"
 	"github.com/danielguillaumont/ex-machina/internal/bluebook"
@@ -51,6 +52,20 @@ func recording(next http.RoundTripper, dir string) http.RoundTripper {
 		return next
 	}
 	return &graphhttp.RecordingTransport{Next: next, Dir: filepath.Join(dir, bluebook.GraphDir)}
+}
+
+// writeRecordingClock fixes the collection clock and saves it as as-of.txt,
+// so a replay of the recording measures sign-in ages from the same time.
+func writeRecordingClock(dir string, src *source) error {
+	at := time.Now().UTC().Truncate(time.Second)
+	if src.now != nil {
+		at = src.now().UTC()
+	}
+	src.now = func() time.Time { return at }
+	if err := os.WriteFile(filepath.Join(dir, bluebook.AsOfFile), []byte(at.Format(time.RFC3339)+"\n"), 0o600); err != nil {
+		return fmt.Errorf("record: %s: %w", bluebook.AsOfFile, err)
+	}
+	return nil
 }
 
 // writeRecordingAudit saves the token self-audit next to the responses, so a

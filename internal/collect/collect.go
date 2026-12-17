@@ -17,6 +17,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/danielguillaumont/ex-machina/internal/endpoints"
 	"github.com/danielguillaumont/ex-machina/internal/graphhttp"
@@ -37,6 +38,9 @@ type Options struct {
 	Workers int
 	// FlushEvery is how many records are buffered before writing. Default 1000.
 	FlushEvery int
+	// Now is the collection time that sign-in ages are measured from.
+	// Default time.Now; a replay passes the fixture's as-of time.
+	Now func() time.Time
 }
 
 // Result summarizes a run. The same information is written to the snapshot
@@ -95,6 +99,7 @@ var collectors = []collector{
 	{name: "entra_devices", version: endpoints.V1, run: collectEntraDevices},
 	{name: "auth_methods", version: endpoints.V1, optional: true, run: collectAuthMethods},
 	{name: "conditional_access", version: endpoints.V1, optional: true, run: collectConditionalAccess},
+	{name: "sign_ins", version: endpoints.V1, optional: true, run: collectSignIns},
 }
 
 // APIVersions returns every collector with the Graph API version it uses,
@@ -146,6 +151,9 @@ func Run(ctx context.Context, opts Options) (*Result, error) {
 	}
 	if opts.FlushEvery <= 0 {
 		opts.FlushEvery = 1000
+	}
+	if opts.Now == nil {
+		opts.Now = time.Now
 	}
 	if opts.Logger == nil {
 		opts.Logger = slog.New(slog.DiscardHandler)

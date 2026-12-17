@@ -73,6 +73,14 @@ var (
 		Select: []string{"id", "userPrincipalName", "displayName", "accountEnabled", "userType", "onPremisesSyncEnabled"},
 		Source: "https://learn.microsoft.com/graph/api/user-list?view=graph-rest-1.0",
 	}
+	// Sign-in activity of every user. Optional: it needs AuditLog.Read.All
+	// and Entra ID P1 or P2. With signInActivity selected the page size is
+	// at most 500.
+	UserSignIns = Endpoint{
+		Version: V1, Path: "/users", Top: 500,
+		Select: []string{"id", "createdDateTime", "signInActivity"},
+		Source: "https://learn.microsoft.com/graph/api/user-list?view=graph-rest-1.0",
+	}
 	Groups = Endpoint{
 		Version: V1, Path: "/groups", Top: 999,
 		Select: []string{"id", "displayName", "isAssignableToRole", "securityEnabled", "mailEnabled", "groupTypes", "membershipRule"},
@@ -245,7 +253,7 @@ var ConditionalAccessPolicies = Endpoint{
 // All lists every endpoint, for documentation and tests.
 func All() []Endpoint {
 	return []Endpoint{
-		Users, Groups, GroupTransitiveMembers, GroupMembers, GroupOwners,
+		Users, UserSignIns, Groups, GroupTransitiveMembers, GroupMembers, GroupOwners,
 		ServicePrincipals, AgentIdentities, ServicePrincipalOwners, GraphServicePrincipal, AppRoleAssignedTo,
 		Applications, ApplicationOwners, ApplicationFederatedCredentials, OAuth2PermissionGrants, Devices,
 		EntraRoleDefinitions, EntraRoleAssignments, EntraRoleAssignmentInstances, EntraRoleEligibilityInstances,

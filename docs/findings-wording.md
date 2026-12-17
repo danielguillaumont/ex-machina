@@ -123,6 +123,14 @@ Tenant-wide findings have no principal.
 - **Details:**
   - (bluebook-small) ava@bluebook.test is eligible for Intune Administrator and can activate it with no approval, then wipe, retire, delete or run scripts on 300 devices (20 personal). Activation requires a justification, for up to 10 hours. PIM itself asks for no MFA, so only Conditional Access stands between a stolen password and the role.
 
+### EXM-R-013
+
+- **Title:** Account that has not signed in for 90 days holds standing power to wipe devices
+- **Severity:** medium
+- **Details:**
+  - (bluebook-small) jay@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and last signed in on 2026-05-01: 214 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.
+  - (bluebook-small) lena@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and has never signed in (created 2026-08-03): 120 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.
+
 ## Four Eyes
 
 ### EXM-F-001

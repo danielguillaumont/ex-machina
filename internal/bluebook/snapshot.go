@@ -158,6 +158,7 @@ func (t *Tenant) Snapshot() *store.Snapshot {
 	}
 	s.ConditionalAccess = append(s.ConditionalAccess, t.CAPolicies...)
 	s.PIMRolePolicies = append(s.PIMRolePolicies, t.PIMPolicies...)
+	s.SignIns = append(s.SignIns, t.signIns()...)
 	return s
 }
 

@@ -56,6 +56,10 @@ func collectInto(t *testing.T, entries []graphhttp.Entry, opts Options) (*store.
 	defer func() { _ = st.Close() }()
 	opts.Client = clientFor(t, entries)
 	opts.Sink = st
+	if opts.Now == nil {
+		// A fixed clock, so sign-in ages do not depend on the day.
+		opts.Now = func() time.Time { return time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC) }
+	}
 	res, err := Run(ctx, opts)
 	if err != nil {
 		t.Fatal(err)
@@ -115,7 +119,7 @@ func TestCollectMatchesGenerator(t *testing.T) {
 				t.Fatal(err)
 			}
 			want := tn.Snapshot()
-			got, _, res := collectInto(t, fixtureEntries(t, name), Options{FlushEvery: 37})
+			got, _, res := collectInto(t, fixtureEntries(t, name), Options{FlushEvery: 37, Now: func() time.Time { return tn.AsOf }})
 			if res.Partial() {
 				t.Fatalf("partial collection: %v %+v", res.Failed(), res.Runs)
 			}

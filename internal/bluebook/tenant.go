@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"time"
 
 	"github.com/danielguillaumont/ex-machina/internal/endpoints"
 	"github.com/danielguillaumont/ex-machina/internal/store"
@@ -45,7 +46,9 @@ type Tenant struct {
 	// Agents are the declared agents, in spec order.
 	Agents []DeclaredAgent
 	// CAPolicies are the Conditional Access policies, in spec order.
-	CAPolicies  []store.ConditionalAccessPolicy
+	CAPolicies []store.ConditionalAccessPolicy
+	// AsOf is the replay's collection time (Spec.AsOf).
+	AsOf        time.Time
 	PIMPolicies []store.PIMRolePolicy
 
 	refs    map[string]ref // key -> object
@@ -61,6 +64,8 @@ type Tenant struct {
 type User struct {
 	Key, ID, UPN, Name               string
 	Enabled, Guest, Synced, AgentUsr bool
+	// LastSignIn and Created are sign-in activity times (zero: none).
+	LastSignIn, Created time.Time
 }
 
 // Group is a resolved group.
@@ -177,6 +182,14 @@ func Resolve(s *Spec) (*Tenant, error) {
 		refs: map[string]ref{}, devices: map[string]*Device{}, tags: map[string]*ScopeTag{},
 		roles: map[string]*EntraRole{}, iroles: map[string]*IntuneRole{}, policy: map[string]*MAAPolicy{},
 	}
+	t.AsOf = time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
+	if s.AsOf != "" {
+		at, err := time.Parse(time.RFC3339, s.AsOf)
+		if err != nil {
+			return nil, fmt.Errorf("bluebook: as_of: %w", err)
+		}
+		t.AsOf = at.UTC()
+	}
 	steps := []func() error{t.users, t.groupsShell, t.apps, t.scopeTags, t.devicesAll, t.groupsFill,
 		t.entraRoles, t.intuneRoles, t.maa, t.agents, t.conditionalAccess, t.pimPolicies}
 	for _, step := range steps {
@@ -216,6 +229,17 @@ func (t *Tenant) users() error {
 			}
 			u := &User{Key: k, ID: guid(t.Spec.Name, refUser, k), UPN: k + "@" + t.Spec.Domain, Name: name,
 				Enabled: !us.Disabled, Guest: us.Guest, Synced: us.Synced, AgentUsr: us.AgentUser}
+			created, idle := 400, 1
+			if us.CreatedDaysAgo > 0 {
+				created = us.CreatedDaysAgo
+			}
+			if us.IdleDays != nil {
+				idle = *us.IdleDays
+			}
+			u.Created = t.AsOf.AddDate(0, 0, -created)
+			if !us.NeverSignedIn {
+				u.LastSignIn = t.AsOf.AddDate(0, 0, -idle)
+			}
 			if err := t.addRef(k, refUser, u.ID); err != nil {
 				return err
 			}

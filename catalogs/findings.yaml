@@ -60,6 +60,9 @@ findings:
     title: Eligible admin can activate a role that wipes devices with no approval
     # critical when the same principal has EXM-R-001 (ADR-029).
     severity: high
+  - id: EXM-R-013
+    title: Account that has not signed in for 90 days holds standing power to wipe devices
+    severity: medium
 
   # Four Eyes (BUILD_PLAN.md §1.10). Modelled in Session 1 (ADR-008).
   - id: EXM-F-001

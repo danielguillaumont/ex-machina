@@ -115,5 +115,20 @@
         ]
       }
     }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/users?$select=id,createdDateTime,signInActivity\u0026$top=500"
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "Authorization_RequestDenied",
+          "message": "BlueBook fixture: AuditLog.Read.All not granted"
+        }
+      }
+    }
   }
 ]

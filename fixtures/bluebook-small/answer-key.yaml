@@ -108,7 +108,19 @@ must_find:
     personal: 20
     detail: "ava@bluebook.test is eligible for Intune Administrator and can activate it with no approval, then wipe, retire, delete or run scripts on 300 devices (20 personal). Activation requires a justification, for up to 10 hours. PIM itself asks for no MFA, so only Conditional Access stands between a stolen password and the role."
 
+  # EXM-R-013: standing help-desk wipe and retire held by accounts idle for
+  # 90 days or more (as_of 2026-12-01). jay: last sign-in 214 days before;
+  # lena: never signed in, created 120 days before.
+  - id: EXM-R-013
+    principal: jay@bluebook.test
+    devices: 95
+    personal: 5
+    detail: "jay@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and last signed in on 2026-05-01: 214 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed."
+  - { id: EXM-R-013, principal: lena@bluebook.test, devices: 95, personal: 5 }
+
 must_not_find:
+  # ava has not signed in for 150 days, but the reach is PIM-eligible only.
+  - { id: EXM-R-013, principal: ava@bluebook.test }
   # kyoko holds Intune Administrator standing: PIM approval would not stop that.
   - { id: EXM-R-012, principal: kyoko@bluebook.test, role: Intune Administrator }
   # A pull request trust on a read-only app reaches no device.
