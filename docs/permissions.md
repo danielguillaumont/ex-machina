@@ -20,6 +20,7 @@ Application permissions on Microsoft Graph, with admin consent:
 | `DeviceManagementRBAC.Read.All` | yes | Intune role definitions, role assignments, scope tags and Multi Admin Approval policies. |
 | `DeviceManagementManagedDevices.Read.All` | yes | Intune managed devices (owner type, scope tags, Entra device ID). |
 | `AuditLog.Read.All` | optional | Authentication methods report (MFA registration of MAA approvers). Needs Entra ID P1 or P2. |
+| `Policy.Read.All` | optional | Conditional Access policies, read only to say whether MFA covers an approver whose password can be reset (EXM-F-017, ADR-024). |
 | `AgentIdentity.Read.All` | optional | Lists Entra Agent ID identities. Without it, agents are still recognized by their `@odata.type`. |
 
 Not needed in Session 1: `DeviceManagementConfiguration.Read.All`. No
@@ -70,6 +71,7 @@ A collector cannot call an endpoint of another version (`run.use` in
 | `devices` | `/deviceManagement/managedDevices` | beta | `DeviceManagementManagedDevices.Read.All` |
 | `entra_devices` | `/devices` | v1.0 | `Device.Read.All` |
 | `auth_methods` | `/reports/authenticationMethods/userRegistrationDetails` | v1.0 | `AuditLog.Read.All` |
+| `conditional_access` | `/identity/conditionalAccess/policies` | v1.0 | `Policy.Read.All` |
 
 Why one call to `appRoleAssignedTo` instead of `appRoleAssignments` per service
 principal: it lists every app permission granted on Microsoft Graph in one

@@ -44,6 +44,8 @@ type Store struct {
 	// per-commit fsync, and Close syncs the file once (ADR-018).
 	created bool
 	closed  bool
+	// schema is the version the file was written with.
+	schema int
 }
 
 // CheckPath verifies a snapshot path ends in .exm.db and has none of the
@@ -119,10 +121,12 @@ func Open(ctx context.Context, path string) (*Store, error) {
 		_ = s.Close()
 		return nil, fmt.Errorf("store: %s is not an Ex Machina snapshot: %w", path, err)
 	}
-	if v != strconv.Itoa(SchemaVersion) {
+	n, err := strconv.Atoi(v)
+	if err != nil || n < MinSchemaVersion || n > SchemaVersion {
 		_ = s.Close()
-		return nil, fmt.Errorf("%w: file has %q, this build reads %d", ErrSchemaVersion, v, SchemaVersion)
+		return nil, fmt.Errorf("%w: file has %q, this build reads %d to %d", ErrSchemaVersion, v, MinSchemaVersion, SchemaVersion)
 	}
+	s.schema = n
 	return s, nil
 }
 
@@ -306,9 +310,12 @@ func (s *Store) WriteSnapshot(ctx context.Context, snap *Snapshot) error {
 
 // Load reads the whole snapshot into memory.
 func (s *Store) Load(ctx context.Context) (*Snapshot, error) {
-	snap := &Snapshot{}
+	snap := &Snapshot{Schema: s.schema}
 	sv := reflect.ValueOf(snap).Elem()
 	for _, td := range tables() {
+		if td.since > snap.schema() {
+			continue
+		}
 		if err := s.loadTable(ctx, td, sv.Field(td.field)); err != nil {
 			return nil, err
 		}

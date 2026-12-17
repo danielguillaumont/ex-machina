@@ -34,6 +34,9 @@ type Spec struct {
 	// AuthMethods lists registration details. When nil the report endpoint
 	// returns 403 (as for a tenant without AuditLog.Read.All).
 	AuthMethods []AuthMethodSpec `yaml:"auth_methods"`
+	// ConditionalAccess lists Conditional Access policies. When nil the
+	// endpoint returns 403 (as for a tenant without Policy.Read.All).
+	ConditionalAccess []CAPolicySpec `yaml:"conditional_access"`
 
 	Users             []UserSpec             `yaml:"users"`
 	Groups            []GroupSpec            `yaml:"groups"`
