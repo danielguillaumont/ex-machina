@@ -173,6 +173,7 @@ func collectApps(ctx context.Context, r *run) (int, error) {
 	if err := perObject(ctx, r, endpoints.ApplicationOwners, appIDs, owners(b, "application")); err != nil {
 		return b.n, finish(b, err)
 	}
+	r.appObjectIDs, r.appsListed = appIDs, true
 
 	err = collectGraphPermissions(ctx, r, b)
 	return b.n, finish(b, err)

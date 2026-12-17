@@ -80,6 +80,7 @@ func (t *Tenant) Snapshot() *store.Snapshot {
 			for _, r := range a.AppOwners {
 				s.Owners = append(s.Owners, store.Owner{ObjectID: a.AppObjectID, OwnerID: r.ID, ObjectKind: "application", OwnerType: r.Kind})
 			}
+			s.FederatedCredentials = append(s.FederatedCredentials, a.Federated...)
 		}
 	}
 	if g := t.graphSP; g != nil {

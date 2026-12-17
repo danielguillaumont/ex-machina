@@ -84,6 +84,7 @@ var collectors = []collector{
 	{name: "groups", version: endpoints.V1, run: collectGroups},
 	{name: "agent_identities", version: endpoints.V1, optional: true, run: collectAgentIdentities},
 	{name: "apps", version: endpoints.V1, run: collectApps},
+	{name: "federated_credentials", version: endpoints.V1, optional: true, run: collectFederatedCredentials},
 	{name: "oauth_grants", version: endpoints.V1, run: collectOAuthGrants},
 	{name: "entra_pim", version: endpoints.V1, optional: true, run: collectEntraPIM},
 	{name: "entra_roles", version: endpoints.V1, run: collectEntraRoles},
@@ -125,6 +126,8 @@ type run struct {
 
 	approverGroups map[string]bool // from maa
 	agentIDs       map[string]bool // from agent_identities
+	appObjectIDs   []string        // application object IDs, from apps
+	appsListed     bool            // apps listed every application
 	// pim maps a role assignment ID to its schedule instance (from
 	// entra_pim). Nil when PIM data is unavailable.
 	pim map[string]pimInstance

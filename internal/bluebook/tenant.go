@@ -89,6 +89,7 @@ type App struct {
 	AppRoleOrder             []string
 	Keys, Secrets            int
 	Enabled                  bool
+	Federated                []store.FederatedCredential
 }
 
 // EntraRole is a resolved role definition.
@@ -252,6 +253,21 @@ func (t *Tenant) apps() error {
 		}
 		if a.Registration {
 			a.AppObjectID = guid(t.Spec.Name, "application", as.Key)
+		}
+		if len(as.Federated) > 0 && !a.Registration {
+			return fmt.Errorf("bluebook: app %q: federated credentials need registration: true", as.Key)
+		}
+		for _, f := range as.Federated {
+			if (f.Subject == "") == (f.Expression == "") {
+				return fmt.Errorf("bluebook: app %q credential %q: set exactly one of subject and expression", as.Key, f.Name)
+			}
+			aud := f.Audiences
+			if aud == nil {
+				aud = []string{"api://AzureADTokenExchange"}
+			}
+			a.Federated = append(a.Federated, store.FederatedCredential{ApplicationID: a.AppObjectID,
+				ID: guid(t.Spec.Name, "fic", as.Key+"/"+f.Name), Name: f.Name, Issuer: f.Issuer,
+				Subject: f.Subject, MatchingExpression: f.Expression, Audiences: aud})
 		}
 		for _, r := range as.AppRoles {
 			a.AppRoles[r] = guid(t.Spec.Name, "approle", as.Key+"/"+r)

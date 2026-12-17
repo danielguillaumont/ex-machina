@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-scoped.exm.db",
-    "hash": "a98283cc8b004af34d18ac9357c2ce7b7e7f9fecd000a83d0421f983b4aae036",
+    "hash": "13daee15584587e84e2da97b85f645b1d5409cf06dea16283d4a1c009b34f279",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-scoped",
     "tenantId": "f04bdbee-61c5-533d-855e-d5143790920d",
@@ -44,6 +44,10 @@
       },
       {
         "collector": "entra_roles",
+        "version": "v1.0"
+      },
+      {
+        "collector": "federated_credentials",
         "version": "v1.0"
       },
       {

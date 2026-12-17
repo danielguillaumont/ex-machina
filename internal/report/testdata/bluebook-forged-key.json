@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "594989471806762afd2baaada12de7cb0da5423b8b40b6e3cf520133c6101f13",
+    "hash": "782ad02a8d477766b68c3a4ba7ca6a48aeebc900d84471e4efb6f2b5aca528ad",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -44,6 +44,10 @@
       },
       {
         "collector": "entra_roles",
+        "version": "v1.0"
+      },
+      {
+        "collector": "federated_credentials",
         "version": "v1.0"
       },
       {

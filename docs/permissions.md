@@ -15,7 +15,7 @@ Application permissions on Microsoft Graph, with admin consent:
 | Permission | Required | Why |
 |---|---|---|
 | `Directory.Read.All` | yes | Users, groups, members, owners, Entra devices, delegated grants. `oauth2PermissionGrants` lists it as least privileged, so it also covers the rest. |
-| `Application.Read.All` | yes | Service principals, app registrations, their owners, and Microsoft Graph app permission grants (`appRoleAssignedTo`). |
+| `Application.Read.All` | yes | Service principals, app registrations, their owners and federated identity credentials, and Microsoft Graph app permission grants (`appRoleAssignedTo`). |
 | `RoleManagement.Read.Directory` | yes | Entra role definitions, role assignments and PIM schedule instances. |
 | `DeviceManagementRBAC.Read.All` | yes | Intune role definitions, role assignments, scope tags and Multi Admin Approval policies. |
 | `DeviceManagementManagedDevices.Read.All` | yes | Intune managed devices (owner type, scope tags, Entra device ID). |
@@ -57,6 +57,7 @@ A collector cannot call an endpoint of another version (`run.use` in
 | `apps` | `/servicePrincipals/{id}/owners` | v1.0 | `Application.Read.All` |
 | `apps` | `/applications` | v1.0 | `Application.Read.All` |
 | `apps` | `/applications/{id}/owners` | v1.0 | `Application.Read.All` |
+| `federated_credentials` | `/applications/{id}/federatedIdentityCredentials` | v1.0 | `Application.Read.All` |
 | `apps` | `/servicePrincipals(appId='00000003-0000-0000-c000-000000000000')` | v1.0 | `Application.Read.All` |
 | `apps` | `/servicePrincipals/{id}/appRoleAssignedTo` | v1.0 | `Application.Read.All` |
 | `oauth_grants` | `/oauth2PermissionGrants` | v1.0 | `Directory.Read.All` |

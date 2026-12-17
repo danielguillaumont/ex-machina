@@ -1,6 +1,6 @@
 EX MACHINA DIFF  When your defense turns on you.
-  old  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z  594989471806
-  new  bluebook-forged-key-next.exm.db  2026-12-08T00:00:00Z  7fcc7ed05bd7
+  old  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z  782ad02a8d47
+  new  bluebook-forged-key-next.exm.db  2026-12-08T00:00:00Z  08e742e95290
   EXM-R-001 threshold 10% of the fleet
 
 BLAST RADIUS                            old      new   change

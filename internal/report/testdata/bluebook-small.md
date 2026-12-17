@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-small.exm.db` |
-| Content hash | `1782825f8b41b646c5b6a68f2102ac94ddb522cffa3d76e1efb9128c017d101b` |
+| Content hash | `a9b7a3e4ede59a0c05136c97f3e209272a1241dc8b9d815e91121a60b3204276` |
 | Collected | 2026-12-01T00:00:00Z |
-| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users |
+| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, users |
 | Fleet | 300 devices, 20 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 43 (critical 15, high 27, medium 1, low 0) |
+| Findings | 45 (critical 16, high 27, medium 2, low 0) |
 
 ## Doomsday list
 
@@ -80,6 +80,16 @@ Severity **critical**, 15 findings. [What it is and how to fix it](https://githu
   - Path: nathan@bluebook.test → HasEntraRole → Global Administrator
 - nathan@bluebook.test can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.
   - Path: nathan@bluebook.test → HasEntraRole → Global Administrator
+
+### EXM-R-011: Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices
+
+Severity **critical**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md).
+
+- BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential "autopatch-ci" admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it.
+  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+  - 2 more paths in the JSON report.
+- BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential "packaging-release" admits workflows in bluebook-corp/packaging that use the environment "Production" (GitHub Actions).
+  - Path: BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph
 
 ### EXM-F-001: No MAA policy covers device wipe / retire / delete
 
@@ -187,6 +197,16 @@ Severity **high**, 5 findings. [What it is and how to fix it](https://github.com
 Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md).
 
 - The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists.
+
+### EXM-R-011: Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices
+
+Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md).
+
+- BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential "autopatch-ci" admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it.
+  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+  - 2 more paths in the JSON report.
+- BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential "packaging-release" admits workflows in bluebook-corp/packaging that use the environment "Production" (GitHub Actions).
+  - Path: BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph
 
 ---
 

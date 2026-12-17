@@ -240,6 +240,22 @@ type ConditionalAccessPolicy struct {
 	AuthStrength string `db:"auth_strength"`
 }
 
+// FederatedCredential is a federated identity credential on an application:
+// an external token issuer whose tokens, for a matching subject, Entra
+// exchanges for the application's own token (ADR-028).
+type FederatedCredential struct {
+	ApplicationID string   `db:"application_id,pk"` // application object ID
+	ID            string   `db:"id,pk"`
+	Name          string   `db:"name"`
+	Issuer        string   `db:"issuer"`
+	Subject       string   `db:"subject"`
+	Audiences     []string `db:"audiences"`
+	// MatchingExpression is set instead of Subject on a flexible federated
+	// identity credential (preview). TODO(verify): property name and API
+	// version (V-032).
+	MatchingExpression string `db:"matching_expression"`
+}
+
 // AgentDeclaration marks a principal as agent-like from a user-supplied
 // agents.yaml allowlist.
 type AgentDeclaration struct {

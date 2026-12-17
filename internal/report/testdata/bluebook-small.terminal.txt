@@ -1,8 +1,9 @@
 Ex Machina  When your defense turns on you.
-Snapshot 1782825f8b41  bluebook-small.exm.db  2026-12-01T00:00:00Z
+Snapshot a9b7a3e4ede5  bluebook-small.exm.db  2026-12-01T00:00:00Z
 Fleet    300 devices, 20 personal. EXM-R-001 threshold 10% of the fleet.
 Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
-         conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users
+         conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups,
+         oauth_grants, users
 
 DOOMSDAY LIST  top 9 of 9 principals, by score
     # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN
@@ -48,8 +49,9 @@ FOUR EYES COVERAGE  (Multi Admin Approval access policies)
   apps                       none        4 holders  no access policy
   Intune RBAC                none        3 holders  no access policy
 
-FINDINGS  43 (critical 15, high 27, medium 1, low 0)
+FINDINGS  45 (critical 16, high 27, medium 2, low 0)
   CRITICAL EXM-R-001   15  Principal can wipe / retire / delete >= threshold % of fleet with no M...
+  CRITICAL EXM-R-011    1  Outside workload (such as a GitHub Actions workflow) can get a token f...
   HIGH     EXM-F-001    3  No MAA policy covers device wipe / retire / delete
   HIGH     EXM-F-002    1  No MAA policy covers scripts
   HIGH     EXM-F-003    1  No MAA policy covers apps
@@ -60,6 +62,7 @@ FINDINGS  43 (critical 15, high 27, medium 1, low 0)
   HIGH     EXM-R-005    2  Standing (non-PIM) Global Admin / Intune Admin assignments
   HIGH     EXM-R-010    5  Can run code on a Tier 0 admin's device
   MEDIUM   EXM-F-005    1  No MAA policy protects MAA policy changes themselves
+  MEDIUM   EXM-R-011    1  Outside workload (such as a GitHub Actions workflow) can get a token f...
 
 hint line
 Read-only. No changes were made to your tenant.

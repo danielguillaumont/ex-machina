@@ -288,6 +288,31 @@
                   "reach"
                 ]
               }
+            },
+            {
+              "id": "EXM-R-011",
+              "shortDescription": {
+                "text": "Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices"
+              },
+              "fullDescription": {
+                "text": "Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md",
+              "help": {
+                "text": "EXM-R-011: Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md",
+                "markdown": "**EXM-R-011**: Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
             }
           ]
         }
@@ -925,6 +950,47 @@
             "principal": "nathan@bluebook.test",
             "principalKind": "User",
             "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-011",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential \"autopatch-ci\" admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "82f4aecf091094d1a564ff572340267b"
+          },
+          "properties": {
+            "devices": 300,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 20,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
             "severity": "critical"
           }
         },
@@ -2001,6 +2067,47 @@
             "principalKind": "Tenant",
             "severity": "medium"
           }
+        },
+        {
+          "ruleId": "EXM-R-011",
+          "level": "warning",
+          "message": {
+            "text": "BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential \"packaging-release\" admits workflows in bluebook-corp/packaging that use the environment \"Production\" (GitHub Actions)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Packaging",
+                  "fullyQualifiedName": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "13fb576ee0da646a1616db1dea970613"
+          },
+          "properties": {
+            "devices": 300,
+            "path": "BlueBook Packaging -HasAppPermission (DeviceManagementConfiguration.ReadWrite.All)-> Microsoft Graph",
+            "personal": 20,
+            "principal": "BlueBook Packaging",
+            "principalKind": "ServicePrincipal",
+            "score": 100,
+            "severity": "medium"
+          }
         }
       ],
       "properties": {
@@ -2010,7 +2117,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-small.exm.db",
-        "snapshotHash": "1782825f8b41b646c5b6a68f2102ac94ddb522cffa3d76e1efb9128c017d101b",
+        "snapshotHash": "a9b7a3e4ede59a0c05136c97f3e209272a1241dc8b9d815e91121a60b3204276",
         "threshold": 10
       }
     }
