@@ -318,7 +318,8 @@ approver's password or authentication methods can sign in as that approver
 - An actor must be allowed for every one of these.
 - Weakest readings, because the protection is not documented:
   - eligible roles give no protection (V-024);
-  - a password reset alone is a takeover (V-025);
+  - a password reset alone is a takeover (V-025), even when Conditional
+    Access requires MFA (see below);
   - app permissions and roles scoped to an administrative unit reach every
     approver (V-026).
 
@@ -326,6 +327,34 @@ In the worked example, pia, a Helpdesk Administrator, can reset ana's
 password but not ben's, because ben is an Authentication Administrator.
 Only nathan can reset carl, who is in the role-assignable App-Approvers
 group.
+
+**Conditional Access context (ADR-024).** When `Policy.Read.All` is granted,
+Ex Machina reads the Conditional Access policies and adds a sentence to each
+password-only takeover. It names the policies that require MFA for the
+approvers and says how many of them have an MFA method registered. The
+severity does not change: whether MFA stops the takeover is modelled, not
+tested (V-025).
+
+A policy counts only when nothing in it can leave a sign-in uncovered:
+
+- its state is `enabled` (report-only policies do not enforce);
+- it targets all applications, with no excluded application and no user
+  action;
+- it targets all client app types, or none;
+- it sets no other condition, such as a location, platform, device filter
+  or risk level;
+- every way to satisfy its grant includes MFA: `mfa` or an authentication
+  strength, and under `OR` no other control.
+
+An approver is in scope when the policy includes all users, the approver, a
+group it belongs to (transitively), or a role it holds as an active, direct,
+tenant-wide assignment. Any form of a role, including eligible and
+group-held ones, counts for `excludeRoles` (V-029). Each doubt is read
+against the defender, because a false "covered" would hide a real takeover.
+
+In the worked example, "Require MFA for MAA approvers" covers ana. Three
+decoys do not count: a report-only policy, a policy that skips trusted
+locations, and one that accepts a compliant device instead of MFA.
 
 ## 7. Reports
 

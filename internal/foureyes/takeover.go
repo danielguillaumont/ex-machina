@@ -27,6 +27,15 @@ type Takeover struct {
 	// Scoped is true when every via is a role assigned at an
 	// administrative-unit scope, whose membership is not collected.
 	Scoped bool
+
+	// MFACovered are the Approvers that an enabled Conditional Access
+	// policy requires MFA for on every sign-in, by user ID (ADR-024).
+	MFACovered []string
+	// MFARegistered are the MFACovered approvers with an MFA method
+	// registered. Empty when registration details were not read.
+	MFARegistered []string
+	// MFAPolicies names the policies that cover them, sorted.
+	MFAPolicies []string
 }
 
 // resetter is one actor grant: a principal and the rule it holds.

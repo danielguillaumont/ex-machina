@@ -155,6 +155,7 @@ func (t *Tenant) Snapshot() *store.Snapshot {
 			s.AuthMethods = append(s.AuthMethods, store.AuthMethods{UserID: r.ID, IsMfaRegistered: len(am.Methods) > 0, MethodsRegistered: am.Methods})
 		}
 	}
+	s.ConditionalAccess = append(s.ConditionalAccess, t.CAPolicies...)
 	return s
 }
 

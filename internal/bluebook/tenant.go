@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/danielguillaumont/ex-machina/internal/endpoints"
+	"github.com/danielguillaumont/ex-machina/internal/store"
 )
 
 const graphAppID = endpoints.MicrosoftGraphAppID
@@ -43,6 +44,8 @@ type Tenant struct {
 	MAAExclusions []MAAExclusion
 	// Agents are the declared agents, in spec order.
 	Agents []DeclaredAgent
+	// CAPolicies are the Conditional Access policies, in spec order.
+	CAPolicies []store.ConditionalAccessPolicy
 
 	refs    map[string]ref // key -> object
 	devices map[string]*Device
@@ -173,7 +176,7 @@ func Resolve(s *Spec) (*Tenant, error) {
 		roles: map[string]*EntraRole{}, iroles: map[string]*IntuneRole{}, policy: map[string]*MAAPolicy{},
 	}
 	steps := []func() error{t.users, t.groupsShell, t.apps, t.scopeTags, t.devicesAll, t.groupsFill,
-		t.entraRoles, t.intuneRoles, t.maa, t.agents}
+		t.entraRoles, t.intuneRoles, t.maa, t.agents, t.conditionalAccess}
 	for _, step := range steps {
 		if err := step(); err != nil {
 			return nil, err

@@ -9,6 +9,7 @@
     "DeviceManagementManagedDevices.Read.All",
     "DeviceManagementRBAC.Read.All",
     "Directory.Read.All",
+    "Policy.Read.All",
     "RoleManagement.Read.Directory"
   ],
   "writePermissions": null

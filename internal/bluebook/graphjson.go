@@ -45,6 +45,7 @@ func (t *Tenant) Entries() ([]graphhttp.Entry, error) {
 	w.intune()
 	w.maa()
 	w.authMethods()
+	w.conditionalAccess()
 	return w.out, w.err
 }
 
