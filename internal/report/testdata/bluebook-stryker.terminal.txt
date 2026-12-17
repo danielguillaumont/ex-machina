@@ -1,0 +1,45 @@
+Ex Machina  When your defense turns on you.
+Snapshot 8df4cb336d3f  bluebook-stryker.exm.db  2026-12-01T00:00:00Z
+Fleet    800 devices, 120 personal. EXM-R-001 threshold 10% of the fleet.
+Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
+         conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users
+
+DOOMSDAY LIST  top 4 of 4 principals, by score
+    # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN
+    1  90.0  it-admin@stryker.bluebook.test         800      120  none      -        wipe, retire +6
+             top path: wipe 800 devices via it-admin@stryker.bluebook.test -HasEntraRole-> Intune
+               Administrator
+    2  80.0  ga@stryker.bluebook.test               800      120  none      -        wipe, retire +6
+             top path: wipe 800 devices via ga@stryker.bluebook.test -EligibleForEntraRole-> Global
+               Administrator
+    3  63.2  hd1@stryker.bluebook.test              200        0  none      -        wipe
+             top path: wipe 200 devices via hd1@stryker.bluebook.test -MemberOf-> Helpdesk-NA
+               -HasIntuneRole-> Stryker Helpdesk
+    4  63.2  hd2@stryker.bluebook.test              200        0  none      -        wipe
+             top path: wipe 200 devices via hd2@stryker.bluebook.test -MemberOf-> Helpdesk-NA
+               -HasIntuneRole-> Stryker Helpdesk
+  BRAKE: none = no MAA policy on the top path; forgeable = it can supply its own approval.
+  2ND KEY: forge = can create an approver (EXM-F-012); add = can add approvers (EXM-F-010).
+
+FOUR EYES COVERAGE  (Multi Admin Approval access policies)
+  wipe                       none        4 holders  no access policy
+  retire                     none        2 holders  no access policy
+  delete                     none        2 holders  no access policy
+  Windows platform scripts   none        2 holders  no access policy
+  Remediations               none        2 holders  no access policy
+  macOS shell scripts        none        2 holders  no access policy
+  apps                       none        2 holders  no access policy
+  Intune RBAC                none        2 holders  no access policy
+
+FINDINGS  18 (critical 8, high 9, medium 1, low 0)
+  CRITICAL EXM-R-001    8  Principal can wipe / retire / delete >= threshold % of fleet with no M...
+  HIGH     EXM-F-001    3  No MAA policy covers device wipe / retire / delete
+  HIGH     EXM-F-002    1  No MAA policy covers scripts
+  HIGH     EXM-F-003    1  No MAA policy covers apps
+  HIGH     EXM-F-004    1  No MAA policy covers Intune RBAC role changes
+  HIGH     EXM-R-004    2  Personal devices fall inside a destructive blast radius
+  HIGH     EXM-R-005    1  Standing (non-PIM) Global Admin / Intune Admin assignments
+  MEDIUM   EXM-F-005    1  No MAA policy protects MAA policy changes themselves
+
+hint line
+Read-only. No changes were made to your tenant.

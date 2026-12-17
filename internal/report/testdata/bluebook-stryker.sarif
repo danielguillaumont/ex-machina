@@ -1,0 +1,903 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "exmachina",
+          "version": "v0.0.0-test",
+          "informationUri": "https://github.com/danielguillaumont/ex-machina",
+          "rules": [
+            {
+              "id": "EXM-F-001",
+              "shortDescription": {
+                "text": "No MAA policy covers device wipe / retire / delete"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers device wipe / retire / delete"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md",
+              "help": {
+                "text": "EXM-F-001: No MAA policy covers device wipe / retire / delete. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md",
+                "markdown": "**EXM-F-001**: No MAA policy covers device wipe / retire / delete\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-002",
+              "shortDescription": {
+                "text": "No MAA policy covers scripts"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers scripts"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md",
+              "help": {
+                "text": "EXM-F-002: No MAA policy covers scripts. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md",
+                "markdown": "**EXM-F-002**: No MAA policy covers scripts\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-003",
+              "shortDescription": {
+                "text": "No MAA policy covers apps"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers apps"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md",
+              "help": {
+                "text": "EXM-F-003: No MAA policy covers apps. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md",
+                "markdown": "**EXM-F-003**: No MAA policy covers apps\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-004",
+              "shortDescription": {
+                "text": "No MAA policy covers Intune RBAC role changes"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers Intune RBAC role changes"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md",
+              "help": {
+                "text": "EXM-F-004: No MAA policy covers Intune RBAC role changes. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md",
+                "markdown": "**EXM-F-004**: No MAA policy covers Intune RBAC role changes\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-005",
+              "shortDescription": {
+                "text": "No MAA policy protects MAA policy changes themselves"
+              },
+              "fullDescription": {
+                "text": "No MAA policy protects MAA policy changes themselves"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md",
+              "help": {
+                "text": "EXM-F-005: No MAA policy protects MAA policy changes themselves. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md",
+                "markdown": "**EXM-F-005**: No MAA policy protects MAA policy changes themselves\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-001",
+              "shortDescription": {
+                "text": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection"
+              },
+              "fullDescription": {
+                "text": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md",
+              "help": {
+                "text": "EXM-R-001: Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md",
+                "markdown": "**EXM-R-001**: Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-004",
+              "shortDescription": {
+                "text": "Personal devices fall inside a destructive blast radius"
+              },
+              "fullDescription": {
+                "text": "Personal devices fall inside a destructive blast radius"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md",
+              "help": {
+                "text": "EXM-R-004: Personal devices fall inside a destructive blast radius. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md",
+                "markdown": "**EXM-R-004**: Personal devices fall inside a destructive blast radius\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-005",
+              "shortDescription": {
+                "text": "Standing (non-PIM) Global Admin / Intune Admin assignments"
+              },
+              "fullDescription": {
+                "text": "Standing (non-PIM) Global Admin / Intune Admin assignments"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md",
+              "help": {
+                "text": "EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md",
+                "markdown": "**EXM-R-005**: Standing (non-PIM) Global Admin / Intune Admin assignments\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "ga@stryker.bluebook.test can delete 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers delete."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ga@stryker.bluebook.test",
+                  "fullyQualifiedName": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "976ebb888c6c2381055fccbcc1d94ecf"
+          },
+          "properties": {
+            "capability": "delete",
+            "devices": 800,
+            "path": "ga@stryker.bluebook.test -EligibleForEntraRole-> Global Administrator",
+            "personal": 120,
+            "principal": "ga@stryker.bluebook.test",
+            "principalKind": "User",
+            "score": 80,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "ga@stryker.bluebook.test can retire 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ga@stryker.bluebook.test",
+                  "fullyQualifiedName": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "323b3ae89cea392cd21b7621cd404615"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 800,
+            "path": "ga@stryker.bluebook.test -EligibleForEntraRole-> Global Administrator",
+            "personal": 120,
+            "principal": "ga@stryker.bluebook.test",
+            "principalKind": "User",
+            "score": 80,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "ga@stryker.bluebook.test can wipe 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ga@stryker.bluebook.test",
+                  "fullyQualifiedName": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1a9c1b129c5eabb65b28968d972e48b7"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 800,
+            "path": "ga@stryker.bluebook.test -EligibleForEntraRole-> Global Administrator",
+            "personal": 120,
+            "principal": "ga@stryker.bluebook.test",
+            "principalKind": "User",
+            "score": 80,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "hd1@stryker.bluebook.test can wipe 200 of 800 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "hd1@stryker.bluebook.test",
+                  "fullyQualifiedName": "7b5a3880-5b3b-5d91-a2bd-45171fb8271d",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6b5309094a1d8e2aadb15d22576ef767"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 200,
+            "path": "hd1@stryker.bluebook.test -MemberOf-> Helpdesk-NA -HasIntuneRole-> Stryker Helpdesk",
+            "personal": 0,
+            "principal": "hd1@stryker.bluebook.test",
+            "principalKind": "User",
+            "score": 63.2,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "hd2@stryker.bluebook.test can wipe 200 of 800 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "hd2@stryker.bluebook.test",
+                  "fullyQualifiedName": "803bec0f-a82c-5b9a-8a27-de23cbc9fe5e",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6b695a083923d65621f30515b019af11"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 200,
+            "path": "hd2@stryker.bluebook.test -MemberOf-> Helpdesk-NA -HasIntuneRole-> Stryker Helpdesk",
+            "personal": 0,
+            "principal": "hd2@stryker.bluebook.test",
+            "principalKind": "User",
+            "score": 63.2,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "it-admin@stryker.bluebook.test can delete 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers delete."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "it-admin@stryker.bluebook.test",
+                  "fullyQualifiedName": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "44b3b15b60c5f5bb7324016efa2665a2"
+          },
+          "properties": {
+            "capability": "delete",
+            "devices": 800,
+            "path": "it-admin@stryker.bluebook.test -HasEntraRole-> Intune Administrator",
+            "personal": 120,
+            "principal": "it-admin@stryker.bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "it-admin@stryker.bluebook.test can retire 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers retire."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "it-admin@stryker.bluebook.test",
+                  "fullyQualifiedName": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "517971bc969be73a0a21b753a19ca5ca"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 800,
+            "path": "it-admin@stryker.bluebook.test -HasEntraRole-> Intune Administrator",
+            "personal": 120,
+            "principal": "it-admin@stryker.bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-001",
+          "level": "error",
+          "message": {
+            "text": "it-admin@stryker.bluebook.test can wipe 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers wipe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "it-admin@stryker.bluebook.test",
+                  "fullyQualifiedName": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d98d4703e48abb4e8410d82108c382ff"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 800,
+            "path": "it-admin@stryker.bluebook.test -HasEntraRole-> Intune Administrator",
+            "personal": 120,
+            "principal": "it-admin@stryker.bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1fe2f2dbf4da6ad427f8c18c4f19683f"
+          },
+          "properties": {
+            "capability": "delete",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers retire. 2 principals can retire devices without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8104c0a1ece0f694c38a90fe07ac5870"
+          },
+          "properties": {
+            "capability": "retire",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers wipe. 4 principals can wipe devices without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b2c9ec5cc7277039dc1d461681f5e9c5"
+          },
+          "properties": {
+            "capability": "wipe",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-002",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers scripts. 2 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "53a91f82aeafadc0740e8bcc495b9a0e"
+          },
+          "properties": {
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-003",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers deploy_app. 2 principals can deploy apps without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "68e29c4cd4a5a370c82ce112e846bdad"
+          },
+          "properties": {
+            "capability": "deploy_app",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-004",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator's approval."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9335ed19ec32e4eb5af8889127531a17"
+          },
+          "properties": {
+            "capability": "change_rbac",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "ga@stryker.bluebook.test can wipe, retire or delete 120 personal devices (of 800 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ga@stryker.bluebook.test",
+                  "fullyQualifiedName": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7720089f1fb48bd16877a94c4088ec8c"
+          },
+          "properties": {
+            "devices": 800,
+            "path": "ga@stryker.bluebook.test -EligibleForEntraRole-> Global Administrator",
+            "personal": 120,
+            "principal": "ga@stryker.bluebook.test",
+            "principalKind": "User",
+            "score": 80,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-004",
+          "level": "error",
+          "message": {
+            "text": "it-admin@stryker.bluebook.test can wipe, retire or delete 120 personal devices (of 800 devices in reach). Personal devices hold employees' own data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "it-admin@stryker.bluebook.test",
+                  "fullyQualifiedName": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "741d4a9619b10874686d6a097cf415eb"
+          },
+          "properties": {
+            "devices": 800,
+            "path": "it-admin@stryker.bluebook.test -HasEntraRole-> Intune Administrator",
+            "personal": 120,
+            "principal": "it-admin@stryker.bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-005",
+          "level": "error",
+          "message": {
+            "text": "it-admin@stryker.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "it-admin@stryker.bluebook.test",
+                  "fullyQualifiedName": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b6890d5eff5a87ac7c01a0c15c5aea88"
+          },
+          "properties": {
+            "principal": "it-admin@stryker.bluebook.test",
+            "principalKind": "User",
+            "role": "Intune Administrator",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-005",
+          "level": "warning",
+          "message": {
+            "text": "The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "605f7c8b161ddc37098d5fb245a692ea"
+          },
+          "properties": {
+            "principalKind": "Tenant",
+            "severity": "medium"
+          }
+        }
+      ],
+      "properties": {
+        "fleet": {
+          "devices": 800,
+          "personal": 120
+        },
+        "notice": "Read-only. No changes were made to your tenant.",
+        "snapshot": "bluebook-stryker.exm.db",
+        "snapshotHash": "8df4cb336d3f7f5e24971176a3f6620b00ca772efc9dca6532db8905e787b52b",
+        "threshold": 10
+      }
+    }
+  ]
+}

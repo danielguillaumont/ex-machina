@@ -1,0 +1,72 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals(appId='00000003-0000-0000-c000-000000000000')?$select=id,appId,displayName,appRoles"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "appId": "00000003-0000-0000-c000-000000000000",
+        "appRoles": [
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "Directory.Read.All",
+            "id": "67c35d8c-1f7a-5115-95e8-019fb68cbec5",
+            "isEnabled": true,
+            "value": "Directory.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "RoleManagement.Read.Directory",
+            "id": "d579f6f4-16de-54dc-aa50-203392a482a7",
+            "isEnabled": true,
+            "value": "RoleManagement.Read.Directory"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "Application.Read.All",
+            "id": "e42b6e84-f416-5032-a3a6-69b5808ec97b",
+            "isEnabled": true,
+            "value": "Application.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementRBAC.Read.All",
+            "id": "9e84cf57-004b-50aa-be8c-d45bd2d1859a",
+            "isEnabled": true,
+            "value": "DeviceManagementRBAC.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementManagedDevices.Read.All",
+            "id": "d7be494e-09c1-524f-b5ea-f887a8c913ff",
+            "isEnabled": true,
+            "value": "DeviceManagementManagedDevices.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceManagementConfiguration.Read.All",
+            "id": "d377b0d2-c287-5181-873a-dd4cc7a5e96a",
+            "isEnabled": true,
+            "value": "DeviceManagementConfiguration.Read.All"
+          }
+        ],
+        "displayName": "Microsoft Graph",
+        "id": "310d5618-c261-5ef0-b441-5be3b2001a85"
+      }
+    }
+  }
+]

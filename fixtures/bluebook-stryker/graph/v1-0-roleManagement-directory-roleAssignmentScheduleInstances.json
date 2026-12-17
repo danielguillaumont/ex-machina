@@ -1,0 +1,24 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/roleManagement/directory/roleAssignmentScheduleInstances?$select=id,principalId,roleDefinitionId,directoryScopeId,assignmentType,endDateTime,roleAssignmentOriginId"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "assignmentType": "Assigned",
+            "directoryScopeId": "/",
+            "endDateTime": null,
+            "id": "6507454c-eea6-5ad2-b554-9cb2eebf1acd",
+            "principalId": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+            "roleAssignmentOriginId": "6507454c-eea6-5ad2-b554-9cb2eebf1acd",
+            "roleDefinitionId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
+          }
+        ]
+      }
+    }
+  }
+]

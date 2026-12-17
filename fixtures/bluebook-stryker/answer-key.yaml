@@ -1,0 +1,49 @@
+# Answer key for bluebook-stryker. Worked out by hand from tenant.yaml.
+#
+# Fleet: 800 devices, 120 personal (ST-0681..0800).
+# EXM-R-001 threshold: 10% of 800 = 80 devices.
+# Helpdesk-NA reach: Region-NA = ST-0001..0200, all company = 200 devices.
+
+fixture: bluebook-stryker
+threshold: 10
+fleet:
+  devices: 800
+  personal: 120
+
+must_find:
+  # The compromised account (A1): Intune Administrator reaches every device,
+  # and no MAA policy covers anything (A2).
+  - { id: EXM-R-001, principal: it-admin@stryker.bluebook.test, capability: wipe, devices: 800, personal: 120 }
+  - { id: EXM-R-001, principal: it-admin@stryker.bluebook.test, capability: retire, devices: 800, personal: 120 }
+  - { id: EXM-R-001, principal: it-admin@stryker.bluebook.test, capability: delete, devices: 800, personal: 120 }
+  # PIM-eligible still counts: activation is one step away.
+  - { id: EXM-R-001, principal: ga@stryker.bluebook.test, capability: wipe, devices: 800, personal: 120 }
+  - { id: EXM-R-001, principal: ga@stryker.bluebook.test, capability: retire, devices: 800, personal: 120 }
+  - { id: EXM-R-001, principal: ga@stryker.bluebook.test, capability: delete, devices: 800, personal: 120 }
+  # 200 of 800 devices = 25%, above the 10% threshold.
+  - { id: EXM-R-001, principal: hd1@stryker.bluebook.test, capability: wipe, devices: 200, personal: 0 }
+  - { id: EXM-R-001, principal: hd2@stryker.bluebook.test, capability: wipe, devices: 200, personal: 0 }
+
+  # EXM-R-004: personal devices inside the blast radius (A3).
+  - { id: EXM-R-004, principal: it-admin@stryker.bluebook.test, devices: 800, personal: 120 }
+  - { id: EXM-R-004, principal: ga@stryker.bluebook.test, devices: 800, personal: 120 }
+
+  # EXM-R-005: the standing Intune Administrator assignment (A1).
+  - { id: EXM-R-005, principal: it-admin@stryker.bluebook.test, role: Intune Administrator }
+
+  # EXM-F-001..005: no MAA policy at all (A2).
+  - { id: EXM-F-001, capability: wipe }
+  - { id: EXM-F-001, capability: retire }
+  - { id: EXM-F-001, capability: delete }
+  - { id: EXM-F-002 }
+  - { id: EXM-F-003, capability: deploy_app }
+  - { id: EXM-F-004, capability: change_rbac }
+  - { id: EXM-F-005 }
+
+must_not_find:
+  # The GA uses PIM: no standing assignment.
+  - { id: EXM-R-005, principal: ga@stryker.bluebook.test, role: Global Administrator }
+  # The helpdesk role is scoped to a group, not to all devices.
+  - { id: EXM-R-006, principal: Helpdesk - NA }
+  # The helpdesk reaches no personal device.
+  - { id: EXM-R-004, principal: hd1@stryker.bluebook.test }

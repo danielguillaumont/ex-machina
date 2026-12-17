@@ -1,0 +1,17 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/identity/conditionalAccess/policies"
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "Authorization_RequestDenied",
+          "message": "BlueBook fixture: Policy.Read.All not granted"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleDefinition",
+            "description": "",
+            "displayName": "Stryker Helpdesk",
+            "id": "820f64f9-342d-5b49-b4f1-c82cc1de43d4",
+            "isBuiltIn": false,
+            "isBuiltInRoleDefinition": false,
+            "rolePermissions": [
+              {
+                "resourceActions": [
+                  {
+                    "allowedResourceActions": [
+                      "Microsoft.Intune_RemoteTasks_Wipe",
+                      "Microsoft.Intune_ManagedDevices_Read"
+                    ],
+                    "notAllowedResourceActions": []
+                  }
+                ]
+              }
+            ],
+            "roleScopeTagIds": [
+              "0"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]
