@@ -333,9 +333,19 @@ To run it weekly from GitHub with OIDC sign-in (no stored secret), use the
 [GitHub Action](docs/github-action.md).
 
 Exit codes: 0 no findings at or above `--fail-on` (default `none`), 1
-findings at or above it, 2 usage or auth error, 3 partial collection.
+findings at or above it, 2 usage or auth error, 3 partial collection or a
+failed catalog check (below).
 Experimental findings (EXM-R-007) do not count towards `--fail-on` unless
-you add `--fail-on-experimental`. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
+you add `--fail-on-experimental`.
+
+Every run checks its own catalog against your tenant. Microsoft does not
+publish the Intune permission strings (V-008), so Ex Machina counts how many
+of your Intune role definitions use each string in
+[`catalogs/intune_actions.yaml`](catalogs/intune_actions.yaml). If your tenant
+has built-in Intune roles but none of them uses the catalog's wipe, retire or
+delete strings, the strings are probably wrong for your tenant. The run then
+prints a warning and exits 3 instead of reporting less reach than there is.
+The JSON report has the counts under `catalogCheck`. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
 
 The permissions to grant are listed in [`docs/permissions.md`](docs/permissions.md).
 

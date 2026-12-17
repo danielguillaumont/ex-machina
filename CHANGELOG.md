@@ -13,6 +13,7 @@ is a Session (see `BUILD_PLAN.md`).
 - README badges: CI, release, Go Reference, OpenSSF Scorecard, licence.
 - `CONTRIBUTING.md`, and issue forms for wrong results and documentation corrections.
 - OpenSSF Scorecard workflow (`.github/workflows/scorecard.yml`), weekly and on every push to main.
+- Catalog check (V-008). Every analysis counts the tenant's Intune role definitions that use each action string in `catalogs/intune_actions.yaml`. If built-in role definitions exist but none uses a wipe, retire or delete string, the run warns and exits 3, instead of under-reporting reach through Intune roles. The JSON report has the result under `catalogCheck` (optional, so `report.v1.json` stays compatible). See docs/methodology.md, "Catalog check".
 
 ### Fixed
 
