@@ -249,6 +249,26 @@ MAA):
 | ava, PIM-eligible Intune Administrator | 0.45 + 0.15 + 0.15 + 0 + 0 + 0.05 | 80.0 |
 | jay, help desk over 95 devices (2 steps) | 0.45 × log10(96) / log10(301) + 0.15 + 0.15 + 0.10 + 0 + 0.05 / 2 | 78.5 |
 
+### Sensitivity
+
+The weights are a judgement, not a measurement. `TestScoringSensitivity`
+(`internal/findings/metamorphic_test.go`) checks that the ranking does not
+hang on their exact values. It scales each weight by a random factor
+between 0.8 and 1.2, renormalizes them to sum to 1, and ranks again, 200
+times per BlueBook fixture. Results on 2026-12-17:
+
+| Fixture | Principals ranked | Top 3 changed | Largest lead overturned | Lowest Kendall tau |
+|---|---|---|---|---|
+| bluebook-agents | 5 | never | 0.0 points | 1.000 |
+| bluebook-forged-key | 3 | never | 0.0 points | 1.000 |
+| bluebook-scoped | 8 | never | 3.0 points | 0.704 |
+| bluebook-small | 8 | never | 2.3 points | 0.769 |
+
+Principals within about 3 points of each other can swap places. Read
+scores that close as a tie. The test fails if the top 3 ever change, or if
+a lead of more than 5 points is overturned. The fixtures are small, so
+these figures show the method works; they do not predict a large tenant.
+
 ## 6. Four Eyes
 
 Four Eyes asks two questions about Intune Multi Admin Approval (MAA):
