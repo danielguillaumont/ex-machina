@@ -7,6 +7,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Added
+
+- `exmachina mcp <snapshot>`: a read-only Model Context Protocol server over stdio, so an assistant can query a snapshot's findings. Tools: `summary`, `list_findings`, `who_can`, `principal`, all annotated read-only and closed-world. It answers from the snapshot only; a test fails if `internal/mcpserver` links the Graph client, credentials or collectors. Its instructions tell the client that tenant names are data, not instructions. Uses the official Go SDK v1.9.1 (ADR-023, docs/mcp.md).
+
 ### Fixed
 
 - Release workflow: the provenance check now names and counts every file it verifies, and fails if the count differs from `checksums.txt`. `gh attestation verify` prints nothing on success without a terminal, so the v1.0.0 log could not show which files were checked. All 14 files of v1.0.0 verify (checked by hand, 2026-12-03).
