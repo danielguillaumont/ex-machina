@@ -139,8 +139,10 @@ func TestDiffForgedKeyNextWeek(t *testing.T) {
 	if has(d.ResolvedFindings, "EXM-F-017", "nathan@forged.bluebook.test", "") {
 		t.Error("nathan's takeover is still there and must not be resolved")
 	}
-	if len(d.NewFindings) != 1 || !has(d.NewFindings, "EXM-F-017", "zed@forged.bluebook.test", "") {
-		t.Errorf("new findings: want only zed's EXM-F-017, got %+v", d.NewFindings)
+	// zed joins Ops-Wipe, and no policy requires MFA for zed on every app.
+	if len(d.NewFindings) != 2 || !has(d.NewFindings, "EXM-F-017", "zed@forged.bluebook.test", "") ||
+		!has(d.NewFindings, "EXM-R-009", "zed@forged.bluebook.test", "") {
+		t.Errorf("new findings: want zed's EXM-F-017 and EXM-R-009, got %+v", d.NewFindings)
 	}
 	changed := false
 	for _, c := range d.ChangedFindings {

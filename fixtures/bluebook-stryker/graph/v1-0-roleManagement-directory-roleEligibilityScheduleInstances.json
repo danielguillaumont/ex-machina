@@ -1,0 +1,22 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/roleManagement/directory/roleEligibilityScheduleInstances?$select=id,principalId,roleDefinitionId,directoryScopeId,endDateTime"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "directoryScopeId": "/",
+            "endDateTime": null,
+            "id": "c5741372-4389-55f5-9127-7d2b37b4e9a3",
+            "principalId": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+            "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+          }
+        ]
+      }
+    }
+  }
+]

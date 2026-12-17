@@ -19,6 +19,7 @@ generated from the code for review.
 | [EXM-R-006](EXM-R-006.md) | medium | Intune role assignment scoped to all devices or all users |
 | [EXM-R-007](EXM-R-007.md) | medium | Agent-like identity holds a destructive capability (experimental, labelled) |
 | [EXM-R-008](EXM-R-008.md) | medium | Ex Machina's own token holds write permissions |
+| [EXM-R-009](EXM-R-009.md) | high | Admin who can wipe devices can sign in without MFA to some apps |
 | [EXM-R-010](EXM-R-010.md) | high | Can run code on a Tier 0 admin's device |
 
 ## Four Eyes (can the MAA second key be forged)

@@ -70,6 +70,15 @@ must_find:
   - { id: EXM-R-001, principal: BlueBook Autopatch, capability: wipe, devices: 100, personal: 10 }
   - { id: EXM-R-001, principal: BlueBook Autopatch, capability: retire, devices: 100, personal: 10 }
 
+  # EXM-R-009: no enabled policy requires MFA for them on every app. Four
+  # policies apply to both and each leaves a gap; hal's detail pins all four.
+  - { id: EXM-R-009, principal: nathan@forged.bluebook.test, devices: 100, personal: 10 }
+  - id: EXM-R-009
+    principal: hal@forged.bluebook.test
+    devices: 40
+    personal: 0
+    detail: "hal@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: \"Admins need MFA or a compliant device\" can be satisfied without MFA; \"Require MFA for admins (one app excluded)\" excludes 1 app; \"Require MFA for all users (report-only)\" is report-only; \"Require MFA off trusted networks\" has other conditions (locations)."
+
   # EXM-R-002: app-only identity holds a destructive capability.
   - { id: EXM-R-002, principal: BlueBook Autopatch, capability: wipe, devices: 100, personal: 10 }
   - { id: EXM-R-002, principal: BlueBook Autopatch, capability: retire, devices: 100, personal: 10 }

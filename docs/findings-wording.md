@@ -61,7 +61,7 @@ Tenant-wide findings have no principal.
 - **Details:**
   - (bluebook-forged-key) BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
   - (bluebook-small) kyoko@bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
-  - (bluebook-forged-key) nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.
+  - (bluebook-stryker) it-admin@stryker.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
 
 ### EXM-R-006
 
@@ -90,6 +90,14 @@ Tenant-wide findings have no principal.
 - **Severity:** medium
 - **Details:**
   - (bluebook-scoped) The identity that collected this snapshot holds write permissions: DeviceManagementManagedDevices.PrivilegedOperations.All. Ex Machina only reads; use an identity with the read permissions in docs/permissions.md.
+
+### EXM-R-009
+
+- **Title:** Admin who can wipe devices can sign in without MFA to some apps
+- **Severity:** high
+- **Details:**
+  - (bluebook-forged-key) hal@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: "Admins need MFA or a compliant device" can be satisfied without MFA; "Require MFA for admins (one app excluded)" excludes 1 app; "Require MFA for all users (report-only)" is report-only; "Require MFA off trusted networks" has other conditions (locations).
+  - (bluebook-forged-key) nathan@forged.bluebook.test can wipe, retire, delete or run scripts on 100 devices (10 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: "Admins need MFA or a compliant device" can be satisfied without MFA; "Require MFA for admins (one app excluded)" excludes 1 app; "Require MFA for all users (report-only)" is report-only; "Require MFA off trusted networks" has other conditions (locations).
 
 ### EXM-R-010
 
@@ -127,6 +135,7 @@ Tenant-wide findings have no principal.
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers deploy_app. 0 principals can deploy apps without a second administrator's approval.
   - (bluebook-small) No Multi Admin Approval access policy covers deploy_app. 4 principals can deploy apps without a second administrator's approval.
+  - (bluebook-stryker) No Multi Admin Approval access policy covers deploy_app. 2 principals can deploy apps without a second administrator's approval.
 
 ### EXM-F-004
 

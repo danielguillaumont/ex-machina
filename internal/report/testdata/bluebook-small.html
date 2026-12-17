@@ -79,7 +79,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <li><span class="n">9</span> principals can reach devices</li>
   </ul>
   <nav aria-label="Sections">
-    <ul>
+    <ul><li><a href="#chain">Kill chain</a></li>
       <li><a href="#doomsday">Doomsday list</a></li>
       <li><a href="#paths">Path cards</a></li>
       <li><a href="#coverage">Four Eyes coverage</a></li>
@@ -88,6 +88,16 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </nav>
 </header>
+<section id="chain" aria-labelledby="chain-h">
+  <h2 id="chain-h">Kill chain</h2>
+  <p>How an attacker would use the top identity, <a href="#p-a3fc9c24-ce08-502a-b767-41f53ba0d591">BlueBook Autopatch</a>, step by step. Each step names the findings that show it.</p>
+  <ol class="chain">
+    <li><strong>Get in</strong> <span class="bad">open</span><br>Steal a secret or certificate of BlueBook Autopatch. No sign-in, MFA or PIM stands in the way of an app. <span class="muted">(<a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a>, <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a>)</span></li>
+    <li><strong>Reach the fleet</strong> <span class="bad">open</span><br>It can act on 300 of 300 devices (100%), 20 of them personal, with: wipe, retire, run_remediation. <span class="muted">(<a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a>, <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a>)</span></li>
+    <li><strong>Get past the second key</strong> <span class="bad">open</span><br>Nothing: no Multi Admin Approval policy applies to its top path, so each request runs at once.</li>
+    <li><strong>Stop it</strong><br>exmachina plan lists the fewest changes that remove unprotected reach and proves each one. exmachina detections writes an alert for bulk actions by this identity (EXM-D-001).</li>
+  </ol>
+</section>
 
 <section id="doomsday" aria-labelledby="doomsday-h">
   <h2 id="doomsday-h">Doomsday list</h2>

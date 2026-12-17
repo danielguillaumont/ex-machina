@@ -28,6 +28,10 @@ ransomware or malware" (as quoted by
 17 March 2026). Reports differ on the details, including the number of
 devices; see the [threat model](docs/threat-model.md).
 
+[`docs/stryker-replay.md`](docs/stryker-replay.md) rebuilds the reported case
+as a test tenant and walks it step by step: the findings that flag it, the
+three changes that stop it, and an alert that fires in the first 5 minutes.
+
 Ex Machina answers two questions for your tenant:
 
 1. **Reach:** which identities can wipe, retire, delete, run scripts on or deploy apps to your devices? How many devices, by which path?
@@ -73,6 +77,7 @@ what it is, why it matters, how it is derived, and how to fix it.
 | [EXM-R-006](docs/findings/EXM-R-006.md) | medium | An Intune role assignment is scoped to all devices or all users |
 | [EXM-R-007](docs/findings/EXM-R-007.md) | medium | An AI agent identity holds a destructive capability (experimental) |
 | [EXM-R-008](docs/findings/EXM-R-008.md) | medium | Ex Machina's own token holds write permissions |
+| [EXM-R-009](docs/findings/EXM-R-009.md) | high | An admin who can wipe devices can sign in without MFA to some apps; critical when the same admin has EXM-R-001 (needs Conditional Access) |
 | [EXM-R-010](docs/findings/EXM-R-010.md) | high | An identity can run code on the primary device of a Global, Intune, Privileged Role or Privileged Authentication Administrator |
 | [EXM-F-001](docs/findings/EXM-F-001.md) | high | No MAA policy covers device wipe, retire or delete |
 | [EXM-F-002](docs/findings/EXM-F-002.md) | high | No MAA policy covers scripts |
@@ -306,6 +311,7 @@ exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
 exmachina plan tenant.exm.db               # fewest changes that remove unprotected reach, each proved
 exmachina stryker-test                     # collect + analyze + report in one shot
 exmachina mcp tenant.exm.db                # serve the findings to an AI assistant (MCP, read-only)
+exmachina detections tenant.exm.db         # KQL rules naming this tenant's dangerous identities, with test logs
 exmachina fixtures verify --all            # check the BlueBook answer keys
 ```
 
@@ -343,6 +349,13 @@ See [`docs/fix-planner.md`](docs/fix-planner.md).
 who can wipe your fleet and by which path. It answers from the snapshot
 over stdio and never contacts a tenant. Tools and client setup are in
 [`docs/mcp.md`](docs/mcp.md).
+
+`exmachina detections <snapshot>` writes Microsoft Sentinel (KQL) rules that
+name this tenant's own dangerous identities, MAA-excluded apps, approvers and
+Conditional Access policies. A bulk-wipe rule fires on 5 devices in 5
+minutes, not 5 in an hour. Each rule comes with a synthetic log that must
+fire it and one that must not, as runnable KQL. See
+[`docs/detections.md`](docs/detections.md).
 
 To run it weekly from GitHub with OIDC sign-in (no stored secret), use the
 [GitHub Action](docs/github-action.md).

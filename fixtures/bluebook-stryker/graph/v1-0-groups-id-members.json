@@ -1,0 +1,836 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/2cbcc492-6314-56f1-a725-19cde2af4e0e/members?$select=id\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "7b5a3880-5b3b-5d91-a2bd-45171fb8271d"
+          },
+          {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "803bec0f-a82c-5b9a-8a27-de23cbc9fe5e"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/bd1a26c4-1bbf-56cd-96f1-f0433d32815d/members?$select=id\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "83c51c82-35e0-52bb-a737-12f3d9c9328f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "ea1c994b-d835-55bc-9c8f-249d5f8dbdda"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "811730d2-cefc-5b68-8f59-1b7003c84b46"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "34f89386-8299-55bc-b36d-24947646ffed"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "700c354a-fb2f-5920-bcaf-17f8ac3cf7d8"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4aae2640-595f-528a-8ced-ee3749affb0f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "36804379-481f-52f3-b198-b15ade067cab"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "6df723d1-dfd4-5ef2-a874-1a22082ab487"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "9fd39531-06f0-53b4-9453-15f7cdb26135"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e21dd445-6374-57b9-a7ae-8f2332d89ace"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "cc987a94-816f-514c-8fbb-c9b5a29d9f47"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "29178b32-9fd8-5a08-a455-7322aeb81d90"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "5f619a9c-200e-5cb3-9e68-f7d952bc79de"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "65a905e9-1e84-5ae8-8ca1-4e798fc33fc1"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d5d0cf0b-1ce7-50d1-b1b9-86fe4af6a818"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "2fb1bc01-d6b0-53bb-a4b7-9edc3180c014"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "9e132034-481f-5625-a615-099235e5046e"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d8ee0522-1acc-5ecf-9b37-34a2ce1f4711"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "8f381df7-77c5-5930-9eb6-ad1e272f50f9"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4fa2183a-8524-5c1f-91b4-fa0cb640c4e0"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "2cf8a958-aa3d-5fa6-820f-c75b4e694b9b"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "fc010f1a-02d1-5544-b2c3-5245156b0f97"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "8e1043a1-1c12-5552-a874-ca14e4ccf113"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "f7ccb344-415b-56ad-b13b-8016f727e761"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "1589466f-67b3-5764-8619-0df630b848f1"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "1ca12d0e-4720-51fa-b871-5eca483a880e"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "aa30bf17-aa84-52b0-a5c2-3daa52a317ea"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "b452d6c9-d491-513c-ada9-e886891f91b0"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "58c5d129-0a76-5471-b415-97cfe05ced5a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "f5bad3a0-67bb-5431-a9b6-cffe223a6a42"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "ae18d772-fd1a-5d57-9a04-7ee1e2378f28"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "86480edb-f048-5aea-9f0e-60baeb3e1383"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "5e06b023-5d9d-508e-8353-cde7c1f93c1d"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "5c63fc8e-5f92-57e5-8802-31fe4c12c979"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "5a3e64d0-5d81-5217-bbae-da0b2aac3f41"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "253ab856-cc85-5cba-bfb9-fdbbca82af54"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "a7218bcd-11f3-58c0-806d-4cc7ae14544e"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "8a072d85-fe1a-5c7a-b508-59da08a4407f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "9c41b045-124c-5fc9-a47a-431c13622a85"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "be53e928-d389-57d3-8f22-3f302fde358c"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d78925a9-c59d-5407-aefc-b6c0a51fbf2a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "1f61f0be-d904-59b0-99da-39b03153bc18"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e4a6bb02-1a8a-5a69-9bc6-c113f68ab9a6"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "8f63e9fb-c265-5d67-8d5f-03390461cdc8"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "12ee3936-fb4c-5815-9ff8-3aebbe2056b0"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "2f7798eb-fe62-5296-a3ca-665c4a08fb19"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "9a022da6-053d-5aba-b786-212aed850743"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "834efe9e-d1b6-5762-bee9-912a96bec07a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "6e731914-7a82-5380-9eeb-1449f952a471"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "1a0fec14-a297-5900-9e17-e5495a5881e5"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "3fb730af-0ae6-5b43-b166-c641d17c8f0c"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "485bed9f-7779-5f1c-a793-6eb928cd128f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "2567b546-1e15-50ae-ae5c-cab1f9b19f16"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "6bfa1da9-ff7b-5bc5-86e7-c984443a1f2e"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "cb0ef8c3-27a3-5b34-a28c-0bb91e296cbd"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "865b985c-125a-5625-9be8-f55c7c3f2d8e"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "7bc6f59e-85be-55d0-bc00-64c0c9a2952d"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "17a4a708-7f4b-577e-afaf-7b6f3e74c1c2"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "596374a3-494e-5e81-8847-79704113d447"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "bbd567bd-914d-5d52-ba01-5e26c7afb7a1"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e7553473-79b6-5039-a4ee-a28691537f59"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "cacd4147-d4e8-505d-bebd-5d65328c2030"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4265037a-4c2e-5ea4-add3-10091be853a7"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "28fe9025-d817-5cf4-9fa7-1b1cc4ff70c8"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "ba043263-f6f6-5f08-ba8f-4e04681631f1"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4ad8c2c0-20aa-5766-85e0-7f2354641058"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "a37fead6-5ee3-5e4a-8ea7-afebdf39f1e5"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "7eaa81dc-97d3-5d5d-a9f6-1d70a3cb539d"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "ba9fb5ba-73e2-5fdc-90ac-dcd9cb0cc79c"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "0ba40fd1-99a4-52bc-8594-53b80fe2fbbc"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "195f79bd-1102-5fc4-8b2a-58f6c120254b"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "ad12dea9-2c09-5d30-bea8-242400eceee8"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "f6cc6310-8065-5c29-9e00-b97ff515c7ee"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d78a0e10-9b9d-5f77-89a1-f03b6c3e624e"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "de4fd65b-9a7e-5d18-9aa4-3851f5f0f74a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "943e9c78-43d8-5e0a-b560-93345ee82bb7"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d6f97dbd-db5b-5b98-a5e6-eaed0e911569"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "5f083c76-b8c8-5907-bb97-f4af3eb712b1"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "77547ce8-2d63-5dcc-b81e-7eb0715fd29c"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "ac0f1693-11e6-516b-9281-5160dce8860c"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "860e31ef-e9af-513f-a86a-98af5a30d756"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "c7dde298-d8aa-5b84-b89e-c6f9cd3e6fa0"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "62b8c605-51d7-5ce2-bc7c-fdc47ca9ed72"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d182c65b-9ece-5aad-b33a-01a64886d869"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "8aba8450-d55c-5dbe-97cd-45d7580d408f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d4cde8cc-f646-5b00-8efc-eba0ba39837b"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "98c7627f-3467-5d8b-b6f6-1a535fd8fd88"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "b8ab9e79-877b-5463-9517-4fb516983438"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "b4435b20-4624-557c-bdb8-aa5b740df945"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "3dd15b5c-9877-535b-9719-bc6a5799aa28"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "1e06ece5-b46a-55e9-b428-52f0ac765abe"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "53c4159c-1531-5d16-b040-116ee89aa4b8"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "1c6a3f78-9831-538c-8ec6-750840ee1dae"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "8dd48d95-fff5-52bd-b475-d329c4ea4013"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "a2af066b-8a7e-5b2e-9bc5-fb0dae6f0674"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "c95d6e99-9e6f-560c-802d-08aa2cd6d37a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "8203834e-8b0f-5105-8aba-51e18ff10bff"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "829022b6-c0ef-5b42-9fe6-79069813e751"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "6c171c54-112b-55a2-bd7e-52d67727570b"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e77d9f6c-8a14-52c0-b233-9d62b2b79f91"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "45f031ee-05a7-5b81-93fe-3633eb2b61c8"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "ef5a732a-b3a2-5701-b149-ef2ced64d8b7"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "b1a9d575-4e3e-5280-b1ee-3946103ccdec"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "173db5bd-1647-53fd-b67a-5e92ec65b2c4"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "eff9ba3f-0ad2-5c0a-bbf8-9abf6fa4c68a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e7202dd3-5ad3-5a88-a6f7-4960a1c15a81"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "f6bce742-ebfb-5b46-9c14-f27e1891c9fc"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "daf0d964-8190-54f3-802f-a00c069437b4"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "a9b4ef06-0d23-5bbb-a622-278d3828a5eb"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "1006f38d-f5b4-5379-b350-49d7431b4403"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "300dc4b1-5bf6-53d2-b511-cc15cf01d7aa"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4f2cd095-09c3-55e7-984d-c4f0ab79b7ea"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "c029cf77-75d6-590b-aebe-eea930403867"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "bc091418-03b8-57ac-80c7-387db2a7757a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "42d7d2e5-dc71-5da5-9f43-f56f42d4f331"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "8f5c2dcb-e799-5dd4-8a5f-c2cffd962867"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "786c4a9a-111a-57f4-bf75-6878a60b3923"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "019288c9-5508-5031-bc6d-d0a6e94151d6"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4ae3e030-3347-5b17-b7f7-35721f935449"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "afb4a4b8-9f9e-507e-ba4c-4c00bac1f4dc"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "ae39a09f-ec6e-57d9-acc0-eb879c7fbe00"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e25d6e1d-ec22-5926-900d-8aa854658f5b"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "5e91265f-4750-5933-9d6e-8dd2db6d8a8d"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "7857e7de-0381-59d9-b661-cead8e013f71"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "3a1449ec-38cb-5b05-ab95-ee79cf27dfec"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "36e990d6-5b30-58af-bda3-d3e34c4c0534"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "9e829f2f-2e8b-59b8-ac46-380c9e20d551"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e8a97ee9-a868-5151-a0db-8ab13e1fe95a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "1cea3fb9-c4fd-5faf-9f2c-9bafbfafad34"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "9af56057-cc9e-505e-8a90-738b6338d0f3"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "614dd56a-41f2-5fb6-9f2e-4e37ae178064"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "dbd87aa0-8c8a-5ce7-948e-e31f1c364457"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "371bd735-585b-5bb0-a7bd-2e1ddad1d3d5"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "5cc46ecd-a82c-5d03-9690-229b55af8121"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "65c73258-d258-585e-acab-60113c2102d9"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "1fa1a4b9-fb19-5df5-8baf-1f5272cf53fb"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "b8e953fd-efe5-5ead-a271-e62b97728b82"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "9188db1d-82f4-504f-a7a4-335c9566511d"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "b683ec8c-1bb2-50a1-ad89-a5d645a82990"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "311afec0-38f6-5083-9fe9-c82e0d49f20c"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "005c9ea6-dbff-5913-a69c-319192a95086"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4ba985e8-5dad-549c-9024-ab1cafea76ef"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d233b3c5-6065-560b-a9d1-c1d73411173d"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "15f2999a-c0cf-5e12-9ced-00cbdc7b7eff"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e4f0a23a-ec2a-5e48-95d5-490b1c1fc241"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "df4671da-e69a-562a-86a4-e385c30dc779"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "22be30a7-a0d4-5e16-9b10-641f7e09f2a3"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "a4c458b0-99ed-5910-b566-8a04fbc80d13"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e0d8102c-dcd2-5887-8cb4-a97ce4a1a8b5"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d1926693-aa8e-5805-895c-bd69e78eb33a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4f5cfbb9-4d7a-5c39-bd13-e07303c8b877"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "15be70c5-25a7-569f-a55a-826eeb0a13a1"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "7d736b07-ba59-5154-9a37-967169d83455"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "45166a75-a1ab-5be7-88f4-95de338a17e0"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "c15927c2-d3dd-52b3-bb38-a0a4690a9b6f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "bd19078c-e2aa-5ac5-b08e-76232f56e8b0"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "7ffc4349-de4e-5775-83b1-87fda3c968c4"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "3835ee06-0602-55e6-a00b-5f8d66d81a32"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d65e4d5b-c8c5-53f4-9b43-14c89100931a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "2108334d-109e-5007-82dd-63ec87d226b2"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "9026987f-d567-54b3-8547-6060494eba71"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "046a5e93-dd86-5e52-a4f1-ff15c46ac7c8"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "a8b85ac9-354b-5021-a708-d10b94c34df2"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "5e4cb41d-5f03-5247-9e8d-ac950a50c7fb"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "78ab5ffa-781e-5d17-968d-c4c504fcc5aa"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "f78161b9-1379-5629-b27f-00b22cb4bf49"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "d0cec088-b774-523f-b96d-f4f2c6c12391"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "2725870f-6d97-53bd-87e3-df5593b319e9"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "f6cc4796-0718-5761-83af-84ba063aa9ad"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "dd6c0c36-ca7c-582c-819b-2217ecf9450f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "18211ad4-50d4-5430-8d56-f64f240d96ee"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "88f6b393-28ad-5892-9f34-30c642e7dc2a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "6d033c5c-a9f7-5cc4-a275-beaca6e6af5f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "eb1af6c2-83d8-555f-ad1f-37abcaf29df4"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "a541900c-c9fb-51d5-99dd-41716ab4a5a7"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4f6db584-232f-547d-ae29-31a931fcdf12"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "393ebeb2-9931-554c-8c04-0a80cc311ddf"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "59b19e4c-146e-57d7-bf3a-281cf3f8eef9"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4b4da266-8ec5-532c-b140-76ecb4fcae1f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "3b6384ca-32b9-554f-99b6-1dd83477752a"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "62838fe8-6260-55ac-a73d-52d0eda6d29e"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4d803d0a-0ff7-56da-9ccb-c5ba02302bda"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "b7c58c88-ef60-5df3-9d75-5df836198791"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e1c11c20-6b56-52e7-adda-932975058a42"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "9857f8f0-3577-54a0-8a45-acc2ffb3370e"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "81d9d5b9-4330-5878-ac27-84cf6eccba74"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "1ec27a95-8eee-5df3-80e6-ca632ceb2524"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "05ff1512-5eef-52a5-9017-dcd6f5f651de"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "894c228d-0fc6-52ae-9213-ff49692ea5ae"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "e24926af-c43d-5a6f-9279-046479e476ad"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "8d6bf37a-486a-506d-9bba-381c8889b09e"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "3616e991-3e20-5588-8510-04d8dce09596"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "c9b39d35-ead5-597f-8717-447d8f2be0b5"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4c894629-f853-575d-adee-49c2bd110b84"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "12ea4034-e0af-564b-93ef-c8859391fe7f"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4d011ee9-1179-573f-918a-a698d4140bd0"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "fd69215e-3959-5fdc-895d-747d39baa8a5"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "a1a0a0c7-44f4-5128-9e2f-e1fbc4bc36c2"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "4d62d5e5-b177-5e5f-a682-4609771d68d8"
+          },
+          {
+            "@odata.type": "#microsoft.graph.device",
+            "id": "76f0fea3-2384-5499-8ab3-2c9f3e9b6ea8"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
+	"github.com/danielguillaumont/ex-machina/internal/condaccess"
 	"github.com/danielguillaumont/ex-machina/internal/model"
 	"github.com/danielguillaumont/ex-machina/internal/reach"
 	"github.com/danielguillaumont/ex-machina/internal/store"
@@ -27,6 +28,7 @@ const (
 	ReachBroadScope    = "EXM-R-006"
 	ReachAgent         = "EXM-R-007"
 	ReachTokenWrite    = "EXM-R-008" //nolint:gosec // a finding ID, not a credential
+	ReachAdminMFA      = "EXM-R-009"
 	ReachTier0Device   = "EXM-R-010"
 )
 
@@ -90,6 +92,7 @@ func Reach(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog, opts O
 	d := &deriver{snap: snap, res: res, cat: cat, opts: opts, names: names(snap), agents: model.AgentSources(snap)}
 	for _, p := range res.Principals {
 		d.unprotected(p)
+		d.adminMFA(p)
 		d.appOnly(p)
 		d.escalation(p)
 		d.personal(p)
@@ -128,6 +131,9 @@ type deriver struct {
 	// agents maps agent principals to model.AgentSourceDocumented or
 	// model.AgentSourceDeclared.
 	agents map[string]string
+	// ca is built on first use, and only when Conditional Access was
+	// collected.
+	ca *condaccess.Index
 	// tier0 maps Tier 0 admins to their roles (EXM-R-010), built on first
 	// use.
 	tier0 map[string][]string

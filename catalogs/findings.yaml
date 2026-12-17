@@ -36,6 +36,10 @@ findings:
   - id: EXM-R-008
     title: Ex Machina's own token holds write permissions
     severity: medium
+  - id: EXM-R-009
+    title: Admin who can wipe devices can sign in without MFA to some apps
+    # critical when the same user has EXM-R-001 (ADR-026).
+    severity: high
   - id: EXM-R-010
     title: Can run code on a Tier 0 admin's device
     severity: high

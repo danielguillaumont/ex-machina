@@ -420,6 +420,31 @@
                   "reach"
                 ]
               }
+            },
+            {
+              "id": "EXM-R-009",
+              "shortDescription": {
+                "text": "Admin who can wipe devices can sign in without MFA to some apps"
+              },
+              "fullDescription": {
+                "text": "Admin who can wipe devices can sign in without MFA to some apps"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md",
+              "help": {
+                "text": "EXM-R-009: Admin who can wipe devices can sign in without MFA to some apps. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md",
+                "markdown": "**EXM-R-009**: Admin who can wipe devices can sign in without MFA to some apps\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
             }
           ]
         }
@@ -1135,6 +1160,88 @@
           },
           "properties": {
             "capability": "retire",
+            "devices": 100,
+            "path": "nathan@forged.bluebook.test -HasEntraRole-> Global Administrator",
+            "personal": 10,
+            "principal": "nathan@forged.bluebook.test",
+            "principalKind": "User",
+            "score": 90,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-009",
+          "level": "error",
+          "message": {
+            "text": "hal@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: \"Admins need MFA or a compliant device\" can be satisfied without MFA; \"Require MFA for admins (one app excluded)\" excludes 1 app; \"Require MFA for all users (report-only)\" is report-only; \"Require MFA off trusted networks\" has other conditions (locations)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "hal@forged.bluebook.test",
+                  "fullyQualifiedName": "b8ad1cf7-88f0-5744-be74-0bde477366ab",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8e06a8934231e58fbf072a2ada5d4fca"
+          },
+          "properties": {
+            "devices": 40,
+            "path": "hal@forged.bluebook.test -MemberOf-> Ops-Wipe -HasIntuneRole-> BlueBook Remote Wipe",
+            "personal": 0,
+            "principal": "hal@forged.bluebook.test",
+            "principalKind": "User",
+            "score": 63.7,
+            "severity": "critical"
+          }
+        },
+        {
+          "ruleId": "EXM-R-009",
+          "level": "error",
+          "message": {
+            "text": "nathan@forged.bluebook.test can wipe, retire, delete or run scripts on 100 devices (10 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: \"Admins need MFA or a compliant device\" can be satisfied without MFA; \"Require MFA for admins (one app excluded)\" excludes 1 app; \"Require MFA for all users (report-only)\" is report-only; \"Require MFA off trusted networks\" has other conditions (locations)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@forged.bluebook.test",
+                  "fullyQualifiedName": "e812fccf-59d0-53f6-9cbb-6d6506247e36",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dd0345d844d84d8b76361412955b836a"
+          },
+          "properties": {
             "devices": 100,
             "path": "nathan@forged.bluebook.test -HasEntraRole-> Global Administrator",
             "personal": 10,
@@ -1998,7 +2105,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-forged-key.exm.db",
-        "snapshotHash": "5f05d5083ca4f07d1d667b56ca101d64e1cccde1e48e1a70aaeea76d06996e42",
+        "snapshotHash": "594989471806762afd2baaada12de7cb0da5423b8b40b6e3cf520133c6101f13",
         "threshold": 10
       }
     }
