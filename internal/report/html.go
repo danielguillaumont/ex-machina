@@ -38,6 +38,7 @@ type htmlView struct {
 	Forged      []findings.Finding
 	Cards       []htmlCard
 	Personal    []findings.Finding
+	Chain       *killChain
 	Partial     bool
 	Methodology string
 	Footer      string
@@ -69,6 +70,10 @@ func HTML(w io.Writer, r *Report) error {
 	}
 	for _, rk := range r.Analysis.Doomsday {
 		v.Cards = append(v.Cards, htmlCard{Rank: rk, Anchor: anchor(rk.PrincipalID), Findings: byPrincipal[rk.PrincipalID]})
+	}
+	if len(r.Analysis.Doomsday) > 0 {
+		top := r.Analysis.Doomsday[0]
+		v.Chain = newKillChain(top, byPrincipal[top.PrincipalID], r.Analysis.Fleet.Devices)
 	}
 	return htmlPage.Execute(w, v)
 }

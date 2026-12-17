@@ -39,6 +39,10 @@ The same snapshot also shows the next-worst routes: the PIM-eligible
 Global Administrator (all 800 devices once activated) and each helpdesk
 member (200 devices, 25% of the fleet).
 
+The HTML report shows the same walk for any tenant's top identity, in its
+**Kill chain** section: get in, reach the fleet, get past the second key,
+and how to stop it, each step with the findings that show it.
+
 ## How fast the alert fires
 
 `internal/detect/stryker_test.go` replays the reported tempo on the fixture:
