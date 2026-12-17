@@ -303,8 +303,10 @@ exmachina analyze tenant.exm.db            # run Reach and Four Eyes
 exmachina report tenant.exm.db --format terminal|json|md|html|sarif
 exmachina export opengraph tenant.exm.db   # BloodHound OpenGraph
 exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
+exmachina plan tenant.exm.db               # fewest changes that remove unprotected reach, each proved
 exmachina stryker-test                     # collect + analyze + report in one shot
 exmachina mcp tenant.exm.db                # serve the findings to an AI assistant (MCP, read-only)
+exmachina detections tenant.exm.db         # KQL rules naming this tenant's dangerous identities, with test logs
 exmachina fixtures verify --all            # check the BlueBook answer keys
 ```
 
@@ -331,10 +333,24 @@ terminal|json|md`; the JSON follows
 [`schemas/diff.v1.json`](schemas/diff.v1.json). With `--fail-on`, exit 1
 means a *new* finding at or above that severity.
 
+`exmachina plan <snapshot>` proposes the fewest changes it can find that stop
+any identity from wiping, retiring or deleting devices without MAA. For
+example, it can add an MAA policy, remove an exclusion, or make a standing
+admin PIM-eligible. It proves each step by re-running the full analysis on a
+changed copy of the snapshot, and `--changes` measures your own change list.
+See [`docs/fix-planner.md`](docs/fix-planner.md).
+
 `exmachina mcp <snapshot>` lets an assistant such as Claude or Copilot ask
 who can wipe your fleet and by which path. It answers from the snapshot
 over stdio and never contacts a tenant. Tools and client setup are in
 [`docs/mcp.md`](docs/mcp.md).
+
+`exmachina detections <snapshot>` writes Microsoft Sentinel (KQL) rules that
+name this tenant's own dangerous identities, MAA-excluded apps, approvers and
+Conditional Access policies. A bulk-wipe rule fires on 5 devices in 5
+minutes, not 5 in an hour. Each rule comes with a synthetic log that must
+fire it and one that must not, as runnable KQL. See
+[`docs/detections.md`](docs/detections.md).
 
 To run it weekly from GitHub with OIDC sign-in (no stored secret), use the
 [GitHub Action](docs/github-action.md).
@@ -428,6 +444,28 @@ from passing without testing anything.
 
 CI writes statement coverage per package to the job summary
 (`go test ./... -coverprofile=coverage.out` locally).
+
+### How this was built
+
+Most of the code was written with an AI coding assistant (Claude Code),
+working to a plan and rules I set. Two files show that process openly:
+
+- [`CLAUDE.md`](CLAUDE.md): the rules the assistant follows. Read-only
+  Graph access, no invented API facts, catalogs as data with sources,
+  fixtures before logic, no secrets.
+- [`NIGHT_LOG.md`](NIGHT_LOG.md): the log of one unattended overnight run,
+  including what failed and what was left for me to decide.
+
+AI output is treated as untrusted until something checks it:
+
+- Every Graph endpoint, field and permission name links to Microsoft Learn.
+  Anything not yet confirmed is marked `TODO(verify)` and listed in
+  [`docs/verify-list.md`](docs/verify-list.md).
+- Every finding is pinned by a hand-written answer key on a BlueBook
+  fixture, and metamorphic tests check properties that need no answer key.
+- 10 required CI checks gate every merge, including Windows, race, fuzz,
+  secret scan and a 100,000-device scale test.
+- Nothing is called "proven" until it has been seen in a real lab tenant.
 
 ## Roadmap
 
