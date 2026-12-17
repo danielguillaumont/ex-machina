@@ -19,6 +19,16 @@
             "resourceId": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9"
           },
           {
+            "appRoleId": "06e01ed7-92b7-5956-8f89-bfc1ad8af9c5",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "b9ed7b59-e870-5c81-a6bd-afd97476341f",
+            "principalDisplayName": "BlueBook Packaging",
+            "principalId": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9"
+          },
+          {
             "appRoleId": "9188bce6-076f-5dfa-9684-b899d1940526",
             "createdDateTime": "2026-01-01T00:00:00Z",
             "id": "7dfbe733-7514-5119-9b55-40337e4f7f39",

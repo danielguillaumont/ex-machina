@@ -27,6 +27,7 @@ const (
 	ReachBroadScope    = "EXM-R-006"
 	ReachAgent         = "EXM-R-007"
 	ReachTokenWrite    = "EXM-R-008" //nolint:gosec // a finding ID, not a credential
+	ReachTier0Device   = "EXM-R-010"
 )
 
 // Finding is one reported risk. Principal, Capability, Role and Target
@@ -94,6 +95,7 @@ func Reach(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog, opts O
 		d.personal(p)
 		d.standingAdmin(p)
 		d.agent(p)
+		d.tier0Device(p)
 	}
 	d.broadScope()
 	d.tokenWrite()
@@ -126,7 +128,10 @@ type deriver struct {
 	// agents maps agent principals to model.AgentSourceDocumented or
 	// model.AgentSourceDeclared.
 	agents map[string]string
-	out    []Finding
+	// tier0 maps Tier 0 admins to their roles (EXM-R-010), built on first
+	// use.
+	tier0 map[string][]string
+	out   []Finding
 }
 
 func (d *deriver) add(id string, f Finding) {

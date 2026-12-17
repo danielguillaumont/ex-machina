@@ -20,7 +20,7 @@
             "roleScopeTagIds": [
               "0cc89a93-3740-5678-996e-af492f612c82"
             ],
-            "userId": null
+            "userId": "8241dae2-982b-56d7-bf91-177bff3ac947"
           },
           {
             "@odata.type": "#microsoft.graph.managedDevice",
@@ -33,7 +33,7 @@
             "roleScopeTagIds": [
               "0cc89a93-3740-5678-996e-af492f612c82"
             ],
-            "userId": null
+            "userId": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b"
           },
           {
             "@odata.type": "#microsoft.graph.managedDevice",
@@ -3297,7 +3297,7 @@
             "roleScopeTagIds": [
               "0"
             ],
-            "userId": null
+            "userId": "3718805e-9064-5e78-8b08-0a6634c74ecb"
           },
           {
             "@odata.type": "#microsoft.graph.managedDevice",

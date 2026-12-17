@@ -7,6 +7,8 @@
 #     Devices-EU group AND the EU scope tag: 95 devices, 5 personal
 #   - owner (caleb) of an app holding DeviceManagementManagedDevices.PrivilegedOperations.All
 #   - Groups Administrator (sam) who can add themselves to the help-desk group
+#   - an app that can run scripts on the admin workstations BB-0001
+#     (nathan), BB-0002 (ava) and BB-0251 (kyoko) (EXM-R-010)
 #   - decoys: a read-only all-devices assignment, a read-only reporting app
 #   - no MAA policies
 #
@@ -90,6 +92,14 @@ apps:
     app_owners: [caleb]
     permissions: [DeviceManagementManagedDevices.PrivilegedOperations.All]
     key_credentials: 1
+  # Packaging app with the permission Mandiant saw abused (6 Nov 2024): it
+  # can run scripts on and deploy apps to every device, including the
+  # admin workstations (EXM-R-010).
+  - key: packaging
+    name: BlueBook Packaging
+    registration: true
+    permissions: [DeviceManagementConfiguration.ReadWrite.All]
+    key_credentials: 1
   - key: reports
     name: BlueBook Reports
     registration: true
@@ -158,8 +168,12 @@ scope_tags:
   - { key: eu, name: EU }
 
 devices:
-  - { names: "BB-{0001..0250}", owner: company, os: Windows, tags: [default] }
-  - { names: "BB-{0251..0280}", owner: company, os: macOS, tags: [default] }
+  # Admin workstations: primary users are the Tier 0 admins (EXM-R-010).
+  - { names: BB-0001, owner: company, os: Windows, tags: [default], user: nathan }
+  - { names: BB-0002, owner: company, os: Windows, tags: [default], user: ava }
+  - { names: "BB-{0003..0250}", owner: company, os: Windows, tags: [default] }
+  - { names: BB-0251, owner: company, os: macOS, tags: [default], user: kyoko }
+  - { names: "BB-{0252..0280}", owner: company, os: macOS, tags: [default] }
   - { names: "BB-{0281..0300}", owner: personal, os: iOS, tags: [default], enrollment: userEnrollment }
 
 device_tags:

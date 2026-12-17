@@ -36,6 +36,17 @@ findings:
   - id: EXM-R-008
     title: Ex Machina's own token holds write permissions
     severity: medium
+  - id: EXM-R-010
+    title: Can run code on a Tier 0 admin's device
+    severity: high
+    # Global Administrator, Intune Administrator, Privileged Role
+    # Administrator, Privileged Authentication Administrator (template IDs
+    # from entra_roles.yaml).
+    roles:
+      - 62e90394-69f5-4237-9190-012177145e10
+      - 3a2c62db-5318-420d-8d74-23affee5d9d5
+      - e8611ab8-c189-46e8-94e1-60213ab1f814
+      - 7be44c8a-adaf-4e2a-84d6-ab2649e08a13
 
   # Four Eyes (BUILD_PLAN.md §1.10). Modelled in Session 1 (ADR-008).
   - id: EXM-F-001

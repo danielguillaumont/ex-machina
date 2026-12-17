@@ -19,6 +19,18 @@
   {
     "request": {
       "method": "GET",
+      "url": "/v1.0/applications/bbc8d1a5-89a0-5d58-a123-b1758ec4d100/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
       "url": "/v1.0/applications/627bd6e5-d6a2-53bc-a92e-9216bff792e2/owners?$select=id"
     },
     "response": {

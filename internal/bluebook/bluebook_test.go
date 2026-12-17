@@ -270,6 +270,10 @@ func TestAnswerKeysNameRealPrincipals(t *testing.T) {
 			for _, p := range tn.MAAPolicies {
 				targets[p.Name] = true
 			}
+			// EXM-R-010 targets are the Tier 0 admins, by principal name.
+			for n := range known {
+				targets[n] = true
+			}
 			roles := map[string]bool{}
 			for _, r := range tn.EntraRoles {
 				roles[r.Name] = true

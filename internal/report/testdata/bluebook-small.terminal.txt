@@ -1,34 +1,37 @@
 Ex Machina  When your defense turns on you.
-Snapshot 2028f692a5ee  bluebook-small.exm.db  2026-12-01T00:00:00Z
+Snapshot 1782825f8b41  bluebook-small.exm.db  2026-12-01T00:00:00Z
 Fleet    300 devices, 20 personal. EXM-R-001 threshold 10% of the fleet.
 Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
          conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users
 
-DOOMSDAY LIST  top 8 of 8 principals, by score
+DOOMSDAY LIST  top 9 of 9 principals, by score
     # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN
     1 100.0  BlueBook Autopatch                     300       20  none      -        wipe, retire +1
              top path: wipe 300 devices via BlueBook Autopatch -HasAppPermission
                (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph
-    2  90.0  kyoko@bluebook.test                    300       20  none      -        wipe, retire +6
+    2 100.0  BlueBook Packaging                     300       20  none      -        script, app
+             top path: run_platform_script 300 devices via BlueBook Packaging -HasAppPermission
+               (DeviceManagementConfiguration.ReadWrite.All)-> Microsoft Graph
+    3  90.0  kyoko@bluebook.test                    300       20  none      -        wipe, retire +6
              top path: wipe 300 devices via kyoko@bluebook.test -HasEntraRole-> Intune Administrator
-    3  90.0  nathan@bluebook.test                   300       20  none      -        wipe, retire +6
+    4  90.0  nathan@bluebook.test                   300       20  none      -        wipe, retire +6
              top path: wipe 300 devices via nathan@bluebook.test -HasEntraRole-> Global
                Administrator
-    4  86.7  caleb@bluebook.test                    300       20  none      -        wipe, retire +1
+    5  86.7  caleb@bluebook.test                    300       20  none      -        wipe, retire +1
              top path: wipe 300 devices via caleb@bluebook.test -OwnerOf-> BlueBook Autopatch, then
                caleb@bluebook.test -CanBecome (owner adds a credential)-> BlueBook Autopatch
                -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)->
                Microsoft Graph
-    5  80.0  ava@bluebook.test                      300       20  none      -        wipe, retire +6
+    6  80.0  ava@bluebook.test                      300       20  none      -        wipe, retire +6
              top path: wipe 300 devices via ava@bluebook.test -EligibleForEntraRole-> Intune
                Administrator
-    6  78.5  jay@bluebook.test                       95        5  none      -        wipe, retire
+    7  78.5  jay@bluebook.test                       95        5  none      -        wipe, retire
              top path: wipe 95 devices via jay@bluebook.test -MemberOf-> Helpdesk-L2
                -HasIntuneRole-> BlueBook Helpdesk L2
-    7  78.5  lena@bluebook.test                      95        5  none      -        wipe, retire
+    8  78.5  lena@bluebook.test                      95        5  none      -        wipe, retire
              top path: wipe 95 devices via lena@bluebook.test -MemberOf-> Helpdesk-L2
                -HasIntuneRole-> BlueBook Helpdesk L2
-    8  77.7  sam@bluebook.test                       95        5  none      -        wipe, retire
+    9  77.7  sam@bluebook.test                       95        5  none      -        wipe, retire
              top path: wipe 95 devices via sam@bluebook.test -CanAddMember (add_group_member (Groups
                Administrator))-> Helpdesk-L2, then sam@bluebook.test -MemberOf-> Helpdesk-L2
                -HasIntuneRole-> BlueBook Helpdesk L2
@@ -39,13 +42,13 @@ FOUR EYES COVERAGE  (Multi Admin Approval access policies)
   wipe                       none        6 holders  no access policy
   retire                     none        6 holders  no access policy
   delete                     none        3 holders  no access policy
-  Windows platform scripts   none        3 holders  no access policy
+  Windows platform scripts   none        4 holders  no access policy
   Remediations               none        4 holders  no access policy
   macOS shell scripts        none        3 holders  no access policy
-  apps                       none        3 holders  no access policy
+  apps                       none        4 holders  no access policy
   Intune RBAC                none        3 holders  no access policy
 
-FINDINGS  38 (critical 15, high 22, medium 1, low 0)
+FINDINGS  43 (critical 15, high 27, medium 1, low 0)
   CRITICAL EXM-R-001   15  Principal can wipe / retire / delete >= threshold % of fleet with no M...
   HIGH     EXM-F-001    3  No MAA policy covers device wipe / retire / delete
   HIGH     EXM-F-002    1  No MAA policy covers scripts
@@ -55,6 +58,7 @@ FINDINGS  38 (critical 15, high 22, medium 1, low 0)
   HIGH     EXM-R-003    4  Self-grant escalation: can give itself a destructive capability
   HIGH     EXM-R-004    8  Personal devices fall inside a destructive blast radius
   HIGH     EXM-R-005    2  Standing (non-PIM) Global Admin / Intune Admin assignments
+  HIGH     EXM-R-010    5  Can run code on a Tier 0 admin's device
   MEDIUM   EXM-F-005    1  No MAA policy protects MAA policy changes themselves
 
 hint line

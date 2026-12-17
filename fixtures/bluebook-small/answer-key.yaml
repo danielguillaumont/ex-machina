@@ -76,7 +76,24 @@ must_find:
   - { id: EXM-F-004, capability: change_rbac }
   - { id: EXM-F-005 }
 
+  # EXM-R-010: code on a Tier 0 admin's primary device. BB-0251 is macOS,
+  # where Remediations do not run, so only Packaging (apps) reaches kyoko.
+  - { id: EXM-R-010, principal: BlueBook Autopatch, role: Global Administrator, target: nathan@bluebook.test, devices: 1 }
+  - { id: EXM-R-010, principal: BlueBook Autopatch, role: Intune Administrator, target: ava@bluebook.test, devices: 1 }
+  - { id: EXM-R-010, principal: BlueBook Packaging, role: Global Administrator, target: nathan@bluebook.test, devices: 1 }
+  - { id: EXM-R-010, principal: BlueBook Packaging, role: Intune Administrator, target: ava@bluebook.test, devices: 1 }
+  - id: EXM-R-010
+    principal: BlueBook Packaging
+    role: Intune Administrator
+    target: kyoko@bluebook.test
+    devices: 1
+    detail: "BlueBook Packaging can deploy apps to BB-0251, the primary device of kyoko@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take kyoko@bluebook.test's signed-in session and with it the role."
+
 must_not_find:
+  # Remediations run only on Windows; BB-0251 is macOS.
+  - { id: EXM-R-010, principal: BlueBook Autopatch, role: Intune Administrator, target: kyoko@bluebook.test }
+  # Tier 0 admins gain nothing from another admin's device.
+  - { id: EXM-R-010, principal: kyoko@bluebook.test, role: Global Administrator, target: nathan@bluebook.test }
   # Read Only Operator grants no destructive capability, even over all devices.
   - { id: EXM-R-001, principal: audrey@bluebook.test, capability: wipe }
   - { id: EXM-R-006, principal: Auditors - all devices, note: "all-devices scope, but the role is read-only" }

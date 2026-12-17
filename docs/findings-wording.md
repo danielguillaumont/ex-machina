@@ -91,6 +91,15 @@ Tenant-wide findings have no principal.
 - **Details:**
   - (bluebook-scoped) The identity that collected this snapshot holds write permissions: DeviceManagementManagedDevices.PrivilegedOperations.All. Ex Machina only reads; use an identity with the read permissions in docs/permissions.md.
 
+### EXM-R-010
+
+- **Title:** Can run code on a Tier 0 admin's device
+- **Severity:** high
+- **Details:**
+  - (bluebook-small) BlueBook Autopatch can run scripts on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test's signed-in session and with it the role.
+  - (bluebook-small) BlueBook Autopatch can run scripts on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test's signed-in session and with it the role.
+  - (bluebook-small) BlueBook Packaging can run scripts and deploy apps on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test's signed-in session and with it the role.
+
 ## Four Eyes
 
 ### EXM-F-001
@@ -109,7 +118,7 @@ Tenant-wide findings have no principal.
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers scripts. 3 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
   - (bluebook-scoped) No Multi Admin Approval access policy covers scripts. 1 principal can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
-  - (bluebook-small) No Multi Admin Approval access policy covers scripts. 4 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
+  - (bluebook-small) No Multi Admin Approval access policy covers scripts. 5 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
 
 ### EXM-F-003
 
@@ -117,7 +126,7 @@ Tenant-wide findings have no principal.
 - **Severity:** high
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers deploy_app. 0 principals can deploy apps without a second administrator's approval.
-  - (bluebook-small) No Multi Admin Approval access policy covers deploy_app. 3 principals can deploy apps without a second administrator's approval.
+  - (bluebook-small) No Multi Admin Approval access policy covers deploy_app. 4 principals can deploy apps without a second administrator's approval.
 
 ### EXM-F-004
 

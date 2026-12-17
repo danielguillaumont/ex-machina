@@ -65,18 +65,18 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <p class="tagline">When your defense turns on you.</p>
   <dl class="facts">
     <dt>Snapshot</dt><dd class="mono">bluebook-small.exm.db</dd>
-    <dt>Content hash</dt><dd class="mono">2028f692a5eef1061ff84103c652a0ac4636cd5aad6015f063669c9360058d58</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users</dd>
+    <dt>Content hash</dt><dd class="mono">1782825f8b41b646c5b6a68f2102ac94ddb522cffa3d76e1efb9128c017d101b</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users</dd>
     <dt>Fleet</dt><dd>300 devices, 20 personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
   </dl>
   <ul class="tiles" aria-label="Findings by severity">
-    <li><span class="n">38</span> findings</li>
+    <li><span class="n">43</span> findings</li>
     <li><span class="n sev-critical">15</span> critical</li>
-    <li><span class="n sev-high">22</span> high</li>
+    <li><span class="n sev-high">27</span> high</li>
     <li><span class="n sev-medium">1</span> medium</li>
     <li><span class="n sev-low">0</span> low</li>
-    <li><span class="n">8</span> principals can reach devices</li>
+    <li><span class="n">9</span> principals can reach devices</li>
   </ul>
   <nav aria-label="Sections">
     <ul>
@@ -108,6 +108,16 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </tr>
     <tr>
       <td class="num">2</td>
+      <td class="num">100.0</td>
+      <th scope="row"><a href="#p-e0fc25a7-7afc-517f-8206-41a19c4a11ad">BlueBook Packaging</a> <span class="muted">ServicePrincipal</span></th>
+      <td class="num">300 <span class="muted">(100%)</span></td>
+      <td class="num">20</td>
+      <td><span class="bad">none</span></td>
+      <td>-</td>
+      <td class="mono">run_platform_script, deploy_app</td>
+    </tr>
+    <tr>
+      <td class="num">3</td>
       <td class="num">90.0</td>
       <th scope="row"><a href="#p-3718805e-9064-5e78-8b08-0a6634c74ecb">kyoko@bluebook.test</a> <span class="muted">User</span></th>
       <td class="num">300 <span class="muted">(100%)</span></td>
@@ -117,7 +127,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <td class="mono">wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac</td>
     </tr>
     <tr>
-      <td class="num">3</td>
+      <td class="num">4</td>
       <td class="num">90.0</td>
       <th scope="row"><a href="#p-8241dae2-982b-56d7-bf91-177bff3ac947">nathan@bluebook.test</a> <span class="muted">User</span></th>
       <td class="num">300 <span class="muted">(100%)</span></td>
@@ -127,7 +137,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <td class="mono">wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac</td>
     </tr>
     <tr>
-      <td class="num">4</td>
+      <td class="num">5</td>
       <td class="num">86.7</td>
       <th scope="row"><a href="#p-609fe33c-82d1-5049-a02a-8404d4ffb79d">caleb@bluebook.test</a> <span class="muted">User</span></th>
       <td class="num">300 <span class="muted">(100%)</span></td>
@@ -137,7 +147,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <td class="mono">wipe, retire, run_remediation</td>
     </tr>
     <tr>
-      <td class="num">5</td>
+      <td class="num">6</td>
       <td class="num">80.0</td>
       <th scope="row"><a href="#p-ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b">ava@bluebook.test</a> <span class="muted">User</span></th>
       <td class="num">300 <span class="muted">(100%)</span></td>
@@ -147,7 +157,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <td class="mono">wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac</td>
     </tr>
     <tr>
-      <td class="num">6</td>
+      <td class="num">7</td>
       <td class="num">78.5</td>
       <th scope="row"><a href="#p-4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc">jay@bluebook.test</a> <span class="muted">User</span></th>
       <td class="num">95 <span class="muted">(31.7%)</span></td>
@@ -157,7 +167,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <td class="mono">wipe, retire</td>
     </tr>
     <tr>
-      <td class="num">7</td>
+      <td class="num">8</td>
       <td class="num">78.5</td>
       <th scope="row"><a href="#p-1e8246fe-7dcc-5eb3-8e0c-772e4ee52781">lena@bluebook.test</a> <span class="muted">User</span></th>
       <td class="num">95 <span class="muted">(31.7%)</span></td>
@@ -167,7 +177,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <td class="mono">wipe, retire</td>
     </tr>
     <tr>
-      <td class="num">8</td>
+      <td class="num">9</td>
       <td class="num">77.7</td>
       <th scope="row"><a href="#p-bc198316-0611-58c3-afa0-90db7a383e73">sam@bluebook.test</a> <span class="muted">User</span></th>
       <td class="num">95 <span class="muted">(31.7%)</span></td>
@@ -185,7 +195,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <h2 id="paths-h">Path cards</h2>
   <p class="muted">One card per principal: its top path step by step, and every finding about it.</p>
   <details id="p-a3fc9c24-ce08-502a-b767-41f53ba0d591">
-    <summary><h3>BlueBook Autopatch</h3> <span class="muted">score 100.0, 300 devices, 5 findings</span></summary>
+    <summary><h3>BlueBook Autopatch</h3> <span class="muted">score 100.0, 300 devices, 7 findings</span></summary>
     <p>Top path: <strong>wipe</strong> on 300 devices (20 personal), no MAA policy, app-only.</p>
     <ol class="steps">
       <li><span class="mono">BlueBook Autopatch</span> <strong>HasAppPermission</strong> (DeviceManagementManagedDevices.PrivilegedOperations.All) <span class="mono">Microsoft Graph</span></li>
@@ -196,6 +206,20 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 300 devices (20 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a> BlueBook Autopatch is an app-only identity. Anyone holding its credentials can wipe 300 devices (20 personal) without signing in.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> BlueBook Autopatch can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees&#39; own data.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a> BlueBook Autopatch can run scripts on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test&#39;s signed-in session and with it the role.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a> BlueBook Autopatch can run scripts on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test&#39;s signed-in session and with it the role.</li>
+    </ul>
+  </details>
+  <details id="p-e0fc25a7-7afc-517f-8206-41a19c4a11ad">
+    <summary><h3>BlueBook Packaging</h3> <span class="muted">score 100.0, 300 devices, 3 findings</span></summary>
+    <p>Top path: <strong>run_platform_script</strong> on 300 devices (20 personal), no MAA policy, app-only.</p>
+    <ol class="steps">
+      <li><span class="mono">BlueBook Packaging</span> <strong>HasAppPermission</strong> (DeviceManagementConfiguration.ReadWrite.All) <span class="mono">Microsoft Graph</span></li>
+    </ol>
+    <ul class="findings">
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a> BlueBook Packaging can run scripts and deploy apps on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test&#39;s signed-in session and with it the role.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a> BlueBook Packaging can run scripts and deploy apps on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test&#39;s signed-in session and with it the role.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a> BlueBook Packaging can deploy apps to BB-0251, the primary device of kyoko@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take kyoko@bluebook.test&#39;s signed-in session and with it the role.</li>
     </ul>
   </details>
   <details id="p-3718805e-9064-5e78-8b08-0a6634c74ecb">
@@ -329,7 +353,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <tr>
       <th scope="row">Windows platform scripts</th>
       <td><span class="bad">none</span></td>
-      <td class="num">3</td>
+      <td class="num">4</td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -353,7 +377,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <tr>
       <th scope="row">apps</th>
       <td><span class="bad">none</span></td>
-      <td class="num">3</td>
+      <td class="num">4</td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -422,14 +446,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-002: No MAA policy covers scripts</h3> <span class="muted">(1)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md">What EXM-F-002 is and how to fix it</a></p>
     <ul class="findings">
-      <li>No Multi Admin Approval access policy covers scripts. 4 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator&#39;s approval.</li>
+      <li>No Multi Admin Approval access policy covers scripts. 5 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-003: No MAA policy covers apps</h3> <span class="muted">(1)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md">What EXM-F-003 is and how to fix it</a></p>
     <ul class="findings">
-      <li>No Multi Admin Approval access policy covers deploy_app. 3 principals can deploy apps without a second administrator&#39;s approval.</li>
+      <li>No Multi Admin Approval access policy covers deploy_app. 4 principals can deploy apps without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
@@ -480,6 +504,17 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-010: Can run code on a Tier 0 admin&#39;s device</h3> <span class="muted">(5)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">What EXM-R-010 is and how to fix it</a></p>
+    <ul class="findings">
+      <li>BlueBook Autopatch can run scripts on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test&#39;s signed-in session and with it the role.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Autopatch can run scripts on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test&#39;s signed-in session and with it the role.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>BlueBook Packaging can run scripts and deploy apps on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test&#39;s signed-in session and with it the role.<br><span class="muted">Path:</span> <span class="mono">BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph</span></li>
+      <li>BlueBook Packaging can run scripts and deploy apps on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test&#39;s signed-in session and with it the role.<br><span class="muted">Path:</span> <span class="mono">BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph</span></li>
+      <li>BlueBook Packaging can deploy apps to BB-0251, the primary device of kyoko@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take kyoko@bluebook.test&#39;s signed-in session and with it the role.<br><span class="muted">Path:</span> <span class="mono">BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph</span></li>
+    </ul>
+  </details>
+  <details>
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-005: No MAA policy protects MAA policy changes themselves</h3> <span class="muted">(1)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md">What EXM-F-005 is and how to fix it</a></p>
     <ul class="findings">
@@ -489,7 +524,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
 </section>
 
 <footer>
-  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">2028f692a5eef1061ff84103c652a0ac4636cd5aad6015f063669c9360058d58</span>.</p>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">1782825f8b41b646c5b6a68f2102ac94ddb522cffa3d76e1efb9128c017d101b</span>.</p>
   <p><strong>Read-only. No changes were made to your tenant.</strong></p>
 </footer>
 </main>

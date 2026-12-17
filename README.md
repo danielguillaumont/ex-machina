@@ -73,6 +73,7 @@ what it is, why it matters, how it is derived, and how to fix it.
 | [EXM-R-006](docs/findings/EXM-R-006.md) | medium | An Intune role assignment is scoped to all devices or all users |
 | [EXM-R-007](docs/findings/EXM-R-007.md) | medium | An AI agent identity holds a destructive capability (experimental) |
 | [EXM-R-008](docs/findings/EXM-R-008.md) | medium | Ex Machina's own token holds write permissions |
+| [EXM-R-010](docs/findings/EXM-R-010.md) | high | An identity can run code on the primary device of a Global, Intune, Privileged Role or Privileged Authentication Administrator |
 | [EXM-F-001](docs/findings/EXM-F-001.md) | high | No MAA policy covers device wipe, retire or delete |
 | [EXM-F-002](docs/findings/EXM-F-002.md) | high | No MAA policy covers scripts |
 | [EXM-F-003](docs/findings/EXM-F-003.md) | high | No MAA policy covers apps |
