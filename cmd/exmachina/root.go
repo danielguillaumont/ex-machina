@@ -131,6 +131,7 @@ Session 1 is read-only. It never writes to your tenant.`,
 		newDiffCmd(opts),
 		newStrykerTestCmd(opts),
 		newMCPCmd(opts),
+		newDetectionsCmd(opts),
 		newFixturesCmd(opts),
 		newVersionCmd(opts),
 	)

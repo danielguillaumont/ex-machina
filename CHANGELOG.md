@@ -9,6 +9,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `exmachina detections <snapshot>`: six KQL rules tailored to the tenant (EXM-D-001 to EXM-D-006). They watch bulk wipe, retire or delete by identities that can reach devices (5 devices in 5 minutes by default, `--bulk`), any such action by an MAA-excluded app, approver group membership changes, approver password or security info resets, Conditional Access policy changes, and new credentials on apps that can wipe devices. Each rule ships with a fire log and a quiet log of near misses, as KQL over an inline `datatable`, and CI checks both against a model of the rule. IntuneAuditLogs field names are not documented on Learn (V-031). ADR-027, docs/detections.md.
 - Fix planner engine (`internal/plan`, ADR-025). It chooses changes greedily, one at a time: add an MAA policy, remove an MAA exclusion, an app permission or an Intune role assignment, or make a standing role PIM-eligible. It proves each step by re-running the full analysis on a changed copy of the snapshot. It never imports the Graph client. The command that uses it comes in the next change.
 - README "Limitations": no live-tenant run yet, unpublished Intune action strings (V-008), modelled scoping (V-011, V-012), worst-case approver takeover without Conditional Access (V-025), modelled Four Eyes, user-supplied MAA exclusions (V-017).
 - README badges: CI, release, Go Reference, OpenSSF Scorecard, licence.
