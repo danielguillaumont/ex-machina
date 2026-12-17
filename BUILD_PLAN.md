@@ -9,9 +9,10 @@ This plan has two layers:
 1. **Session 1 (v1.0), in full detail.** This is what we build now: read-only, with no lab writes.
 2. **Sessions 2 to 5, as an outline.** Each one gets its own detailed plan when the previous Session ships.
 
-Background docs (the source of truth for intent):
-- Flagship design: https://claude.ai/artifact/FYGvuQz3qgE58XZ3njwNLa
-- Market research & final evolution: https://claude.ai/artifact/3ax9JhwtkehVdE85Gpwz7U
+Background: the reported Stryker incident and the MAA model are summarized,
+with sources, in [`docs/threat-model.md`](docs/threat-model.md). Research notes
+on Graph endpoints, permissions and OpenGraph are in
+[`docs/research/`](docs/research/README.md).
 
 ---
 
