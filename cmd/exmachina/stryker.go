@@ -21,9 +21,9 @@ const reportBase = "exmachina-report"
 var reportExt = map[string]string{"json": ".json", "md": ".md", "html": ".html", "sarif": ".sarif"}
 
 type strykerFlags struct {
-	replay, exclusions, agents, out, reportDir, failOn string
-	formats                                            []string
-	failOnExperimental                                 bool
+	replay, exclusions, agents, out, reportDir, failOn, accepted string
+	formats                                                      []string
+	failOnExperimental                                           bool
 }
 
 func newStrykerTestCmd(opts *globalOptions) *cobra.Command {
@@ -49,6 +49,7 @@ collectors failed).`,
 	}
 	cmd.Flags().StringVar(&f.replay, "replay", "", "collect from a fixture directory instead of the network")
 	cmd.Flags().StringVar(&f.exclusions, "maa-exclusions", "", "YAML file listing apps excluded from MAA access policies")
+	addAcceptedFlag(cmd, &f.accepted)
 	cmd.Flags().StringVar(&f.agents, "agents", "", "YAML file listing identities that are AI agents (EXM-R-007)")
 	cmd.Flags().StringVar(&f.out, "out", "", "snapshot path (default: exmachina-<UTC time>.exm.db; never overwritten)")
 	cmd.Flags().StringVar(&f.reportDir, "report-dir", ".", "directory for report files")
@@ -74,6 +75,10 @@ func runStrykerTest(ctx context.Context, opts *globalOptions, f strykerFlags) er
 	}
 	if fi, err := os.Stat(f.reportDir); err != nil || !fi.IsDir() {
 		return withCode(exitUsage, fmt.Errorf("--report-dir %s: not an existing directory", f.reportDir))
+	}
+	accepted, err := loadAccepted(f.accepted)
+	if err != nil {
+		return err
 	}
 	src, err := openSource(ctx, opts, f.replay, "")
 	if err != nil {
@@ -103,6 +108,9 @@ func runStrykerTest(ctx context.Context, opts *globalOptions, f strykerFlags) er
 	}
 	r, err := reportFor(ctx, st, a)
 	if err != nil {
+		return err
+	}
+	if err := applyAccepted(opts, r, accepted); err != nil {
 		return err
 	}
 	// The snapshot is complete: sync it (ADR-018) before claiming success.

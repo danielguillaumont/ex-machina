@@ -105,6 +105,15 @@ func Markdown(w io.Writer, r *Report) error {
 		t.printf("\n")
 	}
 
+	if len(r.Accepted) > 0 {
+		t.printf("## Accepted risks\n\nThese findings are not counted above. Each entry expires and is then reported again.\n\n")
+		t.printf("| Finding | Principal | Reason | Owner | Expires |\n|---|---|---|---|---|\n")
+		for _, x := range r.Accepted {
+			t.printf("| %s | %s | %s | %s | %s |\n", x.Finding.ID, mdCell(x.Finding.Principal), mdCell(x.Acceptance.Reason),
+				mdCell(x.Acceptance.Owner), mdCell(x.Acceptance.Expires))
+		}
+		t.printf("\n")
+	}
 	if len(a.Collection) > 0 {
 		t.printf("## Collection\n\n| Collector | Status | Error |\n|---|---|---|\n")
 		for _, c := range a.Collection {

@@ -9,6 +9,15 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- README "Limitations": no live-tenant run yet, unpublished Intune action strings (V-008), modelled scoping (V-011, V-012), worst-case approver takeover without Conditional Access (V-025), modelled Four Eyes, user-supplied MAA exclusions (V-017).
+- README badges: CI, release, Go Reference, OpenSSF Scorecard, licence.
+- `CONTRIBUTING.md`, and issue forms for wrong results and documentation corrections.
+- OpenSSF Scorecard workflow (`.github/workflows/scorecard.yml`), weekly and on every push to main.
+- Catalog check (V-008). Every analysis counts the tenant's Intune role definitions that use each action string in `catalogs/intune_actions.yaml`. If built-in role definitions exist but none uses a wipe, retire or delete string, the run warns and exits 3, instead of under-reporting reach through Intune roles. The JSON report has the result under `catalogCheck` (optional, so `report.v1.json` stays compatible). See docs/methodology.md, "Catalog check".
+- Accepted risks (`--accepted-risks` on `report` and `stryker-test`, `accepted-risks` Action input). Each entry names a finding and principal (or `*`), a reason, an owner and an expiry at most a year away. Matching findings move to an "Accepted risks" section in every format and do not count towards `--fail-on`. SARIF keeps them as results with an external, accepted suppression. Expired or unused entries give warnings, and unknown fields are refused. The stored analysis is unchanged (ADR-022, docs/accepted-risks.md). JSON report: optional `accepted` (schema v1 stays compatible).
+- Metamorphic tests, which need no answer key. Reach: shuffling the collected lists changes nothing; a principal that holds nothing changes nobody else; adding a role, app permission, owner or membership never lowers reach or lengthens a shortest path, and removing one never raises reach (60 random changes per fixture per relation, with a check that enough of them had an effect). Findings: an added MAA policy of any type never adds EXM-R-001 or raises a score.
+- Scoring sensitivity test: ±20% random changes to the weights, 200 runs per fixture. The top 3 never change, and the largest lead overturned is 3.0 points. docs/methodology.md, "Sensitivity".
+- `exmachina mcp <snapshot>`: a read-only Model Context Protocol server over stdio, so an assistant can query a snapshot's findings. Tools: `summary`, `list_findings`, `who_can`, `principal`, all annotated read-only and closed-world. It answers from the snapshot only; a test fails if `internal/mcpserver` links the Graph client, credentials or collectors. Its instructions tell the client that tenant names are data, not instructions. Uses the official Go SDK v1.9.1 (ADR-023, docs/mcp.md).
 - Optional `conditional_access` collector (ADR-024). It reads Conditional Access policies with `Policy.Read.All` and keeps the parts that decide whether a policy requires MFA. Any other condition is kept by name. The analysis that uses it comes in the next change.
 - Conditional Access context for approver takeover (EXM-F-017, ADR-024). Each password-only takeover names the enabled policies that require MFA for the approvers on every sign-in, and how many of them have a method registered. Severity is unchanged until a lab test. New verify items V-029 and V-030.
 - `bluebook-forged-key` has one Conditional Access policy that counts and three decoys that do not (report-only, location-based, MFA or compliant device).
@@ -18,6 +27,9 @@ is a Session (see `BUILD_PLAN.md`).
 - Snapshot schema version 2 adds the `conditional_access_policies` table. Version 1 snapshots, including those from v1.0.0, still open and verify.
 
 ### Fixed
+
+- README status line: names v1.0.0, not the release candidate.
+- BUILD_PLAN.md: removed two links to private pages that visitors cannot open.
 
 - Release workflow: the provenance check now names and counts every file it verifies, and fails if the count differs from `checksums.txt`. `gh attestation verify` prints nothing on success without a terminal, so the v1.0.0 log could not show which files were checked. All 14 files of v1.0.0 verify (checked by hand, 2026-12-03).
 - README, "Check build provenance": says what `gh attestation verify` prints, instead of a success message it shows only in a terminal.

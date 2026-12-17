@@ -1,14 +1,21 @@
 # Ex Machina
 
+[![ci](https://github.com/danielguillaumont/ex-machina/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/danielguillaumont/ex-machina/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/danielguillaumont/ex-machina)](https://github.com/danielguillaumont/ex-machina/releases)
+[![Go Reference](https://pkg.go.dev/badge/github.com/danielguillaumont/ex-machina.svg)](https://pkg.go.dev/github.com/danielguillaumont/ex-machina)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/danielguillaumont/ex-machina/badge)](https://scorecard.dev/viewer/?uri=github.com/danielguillaumont/ex-machina)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 > **When your defense turns on you.** Ex Machina finds the identities that can wipe your fleet through Microsoft Intune, counts the devices each one could destroy, and shows the ways it models for such an identity to supply the Multi Admin Approval second key itself. Read-only, one command, offline report.
 
 ![exmachina stryker-test on a synthetic tenant: two identities can wipe devices and forge the MAA second key](docs/img/stryker-test.svg)
 
 The image above is a real run on a synthetic tenant. `go test ./internal/report -run TestDemoSVG -update` regenerates it, and the test fails if it goes stale.
 
-> **Status:** release candidate. `v1.0.0-rc.2` is a signed pre-release. See
+> **Status:** `v1.0.0` (3 December 2026) is the current signed release. See
 > [`CHANGELOG.md`](CHANGELOG.md) for what has shipped and
-> [`BUILD_PLAN.md`](BUILD_PLAN.md) for scope.
+> [`BUILD_PLAN.md`](BUILD_PLAN.md) for scope. Read [Limitations](#limitations)
+> before you rely on a result.
 
 ## Why
 
@@ -84,6 +91,35 @@ what it is, why it matters, how it is derived, and how to fix it.
 
 Four Eyes findings are `modelled`: they follow Microsoft's documentation, not
 lab evidence. Gaps are tracked in [`docs/verify-list.md`](docs/verify-list.md).
+
+## Limitations
+
+Read these before you act on a result. Each one is tracked, with how to check
+it, in [`docs/verify-list.md`](docs/verify-list.md).
+
+- **No live tenant yet.** Every result so far comes from synthetic BlueBook
+  tenants. A hand-checked run against a lab tenant is planned for v1.1
+  ([`docs/m11-lab-run.md`](docs/m11-lab-run.md)).
+- **Intune permission strings are not published by Microsoft.** Strings such
+  as `Microsoft.Intune_RemoteTasks_Wipe` come from community exports of real
+  role definitions (V-008). If one is wrong, the rule that uses it matches
+  nothing, and reach through custom Intune roles is under-reported.
+- **Scoping is modelled.** A device counts as reachable when it is in an
+  assignment's scope groups and carries one of its scope tags (V-011).
+  Microsoft does not state that intersection for remote actions. App-only
+  Graph permissions are counted as reaching every device (V-012).
+- **Approver takeover is the worst case.** Conditional Access is not
+  collected, so EXM-F-017 treats a password reset as enough to take over an
+  approver, even where MFA would stop it (V-025).
+- **Four Eyes is modelled, not proven.** Its checks follow Microsoft's
+  documentation. Lab evidence comes in Session 2.
+- **MAA exclusions come from you.** Microsoft Graph has no property for them,
+  so EXM-F-006 sees only the exclusions in the file you pass to
+  `collect --maa-exclusions` (V-017).
+
+Where a finding depends on a verify item, its page names it. If a result looks
+wrong on your tenant, please
+[open a false-positive report](https://github.com/danielguillaumont/ex-machina/issues/new?template=false-positive.yml).
 
 ## How it compares
 
@@ -267,6 +303,7 @@ exmachina report tenant.exm.db --format terminal|json|md|html|sarif
 exmachina export opengraph tenant.exm.db   # BloodHound OpenGraph
 exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
 exmachina stryker-test                     # collect + analyze + report in one shot
+exmachina mcp tenant.exm.db                # serve the findings to an AI assistant (MCP, read-only)
 exmachina fixtures verify --all            # check the BlueBook answer keys
 ```
 
@@ -293,13 +330,35 @@ terminal|json|md`; the JSON follows
 [`schemas/diff.v1.json`](schemas/diff.v1.json). With `--fail-on`, exit 1
 means a *new* finding at or above that severity.
 
+`exmachina mcp <snapshot>` lets an assistant such as Claude or Copilot ask
+who can wipe your fleet and by which path. It answers from the snapshot
+over stdio and never contacts a tenant. Tools and client setup are in
+[`docs/mcp.md`](docs/mcp.md).
+
 To run it weekly from GitHub with OIDC sign-in (no stored secret), use the
 [GitHub Action](docs/github-action.md).
 
 Exit codes: 0 no findings at or above `--fail-on` (default `none`), 1
-findings at or above it, 2 usage or auth error, 3 partial collection.
+findings at or above it, 2 usage or auth error, 3 partial collection or a
+failed catalog check (below).
 Experimental findings (EXM-R-007) do not count towards `--fail-on` unless
-you add `--fail-on-experimental`. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
+you add `--fail-on-experimental`.
+
+Every run checks its own catalog against your tenant. Microsoft does not
+publish the Intune permission strings (V-008), so Ex Machina counts how many
+of your Intune role definitions use each string in
+[`catalogs/intune_actions.yaml`](catalogs/intune_actions.yaml). If your tenant
+has built-in Intune roles but none of them uses the catalog's wipe, retire or
+delete strings, the strings are probably wrong for your tenant. The run then
+prints a warning and exits 3 instead of reporting less reach than there is.
+The JSON report has the counts under `catalogCheck`.
+
+To accept a known risk, such as a break-glass account, list it in a file
+and pass `--accepted-risks <file>` to `report` or `stryker-test`. Each entry
+names the finding and principal, a reason, an owner and an expiry date at
+most a year away. Accepted findings are listed apart, do not count towards
+`--fail-on`, and are marked suppressed in SARIF. When an entry expires, the
+finding is reported again. See [`docs/accepted-risks.md`](docs/accepted-risks.md). Each finding is explained in [`docs/findings/`](docs/findings/README.md).
 
 The permissions to grant are listed in [`docs/permissions.md`](docs/permissions.md).
 
@@ -349,6 +408,22 @@ network; they replay generated Graph JSON. Two checks enforce this:
   up ([`scripts/offline-test.sh`](scripts/offline-test.sh)), so any other
   network attempt fails too. Run it yourself with
   `scripts/offline-test.sh` (needs sudo).
+
+The answer keys are written by hand, so they only catch the mistakes their
+author thought of. Metamorphic tests need no expected values
+(`internal/reach/metamorphic_test.go`, `internal/findings/metamorphic_test.go`):
+
+- shuffling every collected list changes nothing;
+- adding a principal that holds nothing changes nobody else's result;
+- adding a role, permission, owner or membership never lowers anyone's
+  reach or lengthens their shortest path, and removing one never raises it;
+- adding an MAA policy never adds an EXM-R-001 finding or raises a score;
+- ±20% changes to the scoring weights never change the top 3
+  ([methodology §5](docs/methodology.md#sensitivity)).
+
+Each relation runs on every BlueBook fixture with fixed random seeds. A
+check that too few of the random changes had any effect stops a relation
+from passing without testing anything.
 
 CI writes statement coverage per package to the job summary
 (`go test ./... -coverprofile=coverage.out` locally).

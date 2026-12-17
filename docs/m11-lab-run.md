@@ -74,7 +74,7 @@ These are reads, so the lab run can answer them
 | V-005 | which fields the per-definition Intune assignment list returns |
 | V-006 | `$select` and page size on beta `managedDevices` |
 | V-007 | the `@odata.type` strings in member and owner lists |
-| V-008 | the `allowedResourceActions` strings of built-in Intune roles |
+| V-008 | the `allowedResourceActions` strings of built-in Intune roles. The report's `catalogCheck` lists how many role definitions use each catalog string |
 | V-009 | the Default scope tag's ID |
 | V-010 | `managedDevice.azureADDeviceId` against `device.deviceId` |
 | V-019 | the `methodsRegistered` values for phishing-resistant methods |
