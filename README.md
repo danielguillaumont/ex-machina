@@ -305,6 +305,7 @@ exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
 exmachina plan tenant.exm.db               # fewest changes that remove unprotected reach, each proved
 exmachina stryker-test                     # collect + analyze + report in one shot
 exmachina mcp tenant.exm.db                # serve the findings to an AI assistant (MCP, read-only)
+exmachina detections tenant.exm.db         # KQL rules naming this tenant's dangerous identities, with test logs
 exmachina fixtures verify --all            # check the BlueBook answer keys
 ```
 
@@ -342,6 +343,13 @@ See [`docs/fix-planner.md`](docs/fix-planner.md).
 who can wipe your fleet and by which path. It answers from the snapshot
 over stdio and never contacts a tenant. Tools and client setup are in
 [`docs/mcp.md`](docs/mcp.md).
+
+`exmachina detections <snapshot>` writes Microsoft Sentinel (KQL) rules that
+name this tenant's own dangerous identities, MAA-excluded apps, approvers and
+Conditional Access policies. A bulk-wipe rule fires on 5 devices in 5
+minutes, not 5 in an hour. Each rule comes with a synthetic log that must
+fire it and one that must not, as runnable KQL. See
+[`docs/detections.md`](docs/detections.md).
 
 To run it weekly from GitHub with OIDC sign-in (no stored secret), use the
 [GitHub Action](docs/github-action.md).
