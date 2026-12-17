@@ -7,6 +7,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Added
+
+- Catalog check (V-008). Every analysis counts the tenant's Intune role definitions that use each action string in `catalogs/intune_actions.yaml`. If built-in role definitions exist but none uses a wipe, retire or delete string, the run warns and exits 3, instead of under-reporting reach through Intune roles. The JSON report has the result under `catalogCheck` (optional, so `report.v1.json` stays compatible). See docs/methodology.md, "Catalog check".
+
 ### Fixed
 
 - Release workflow: the provenance check now names and counts every file it verifies, and fails if the count differs from `checksums.txt`. `gh attestation verify` prints nothing on success without a terminal, so the v1.0.0 log could not show which files were checked. All 14 files of v1.0.0 verify (checked by hand, 2026-12-03).

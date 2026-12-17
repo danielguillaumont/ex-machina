@@ -87,6 +87,31 @@ Rules:
 - A principal's **direct holdings** are its own grants plus those of every
   group it is a transitive member of.
 
+### Catalog check
+
+Microsoft documents the Intune permissions by their admin center names
+("Remote tasks / Wipe") but not the strings that role definitions carry
+(V-008). A wrong string matches nothing, which would hide reach without any
+error. So every analysis compares the catalog with the tenant
+(`internal/findings/catalogcheck.go`):
+
+- For each string in `catalogs/intune_actions.yaml`, it counts the tenant's
+  Intune role definitions that allow it.
+- **fail**: the tenant has at least one built-in role definition, and no
+  definition allows any wipe, retire or delete string. Learn documents
+  built-in roles that perform remote tasks: Help Desk Operator "performs
+  remote tasks on users and devices", and School Administrator can retire
+  devices ([Intune RBAC overview](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview),
+  updated 2026-04-16). The run warns and exits 3.
+- **partial**: some strings are used and some are not. This is normal: a
+  string can be right and simply unused in the tenant.
+- **ok**: every string is used. **skipped**: no role definitions were
+  collected.
+
+The check catches a catalog that is wrong as a whole, such as a renamed
+prefix. It cannot prove a single unused string right or wrong; the M11 lab
+run does that ([`m11-lab-run.md`](m11-lab-run.md)).
+
 ## 3. Device counting
 
 For an Intune role assignment:
