@@ -33,7 +33,7 @@ func TestDemoSVG(t *testing.T) {
 		out = out[:strings.LastIndex(out[:i], "\n")+1] // also drops the heading's color code
 	}
 	lines := append([]string{demoCommand, ""}, strings.Split(strings.TrimRight(out, "\n "), "\n")...)
-	lines = append(lines, "", "... Four Eyes coverage and all 41 findings follow; exmachina-report.html has the rest.")
+	lines = append(lines, "", "... Four Eyes coverage and all 43 findings follow; exmachina-report.html has the rest.")
 	got := renderSVG(lines)
 	if *update {
 		if err := os.WriteFile(demoSVG, got, 0o644); err != nil {

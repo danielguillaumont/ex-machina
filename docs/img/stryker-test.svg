@@ -9,7 +9,7 @@
 <text x="16" y="56" xml:space="preserve">$ exmachina stryker-test --replay fixtures/bluebook-forged-key</text>
 <text x="16" y="74" xml:space="preserve"></text>
 <text x="16" y="92" xml:space="preserve"><tspan font-weight="bold">Ex Machina</tspan>  When your defense turns on you.</text>
-<text x="16" y="110" xml:space="preserve">Snapshot 5f05d5083ca4  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z</text>
+<text x="16" y="110" xml:space="preserve">Snapshot 594989471806  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z</text>
 <text x="16" y="128" xml:space="preserve">Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.</text>
 <text x="16" y="146" xml:space="preserve">Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,</text>
 <text x="16" y="164" xml:space="preserve">         conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users</text>
@@ -48,6 +48,6 @@
 <text x="16" y="758" xml:space="preserve">  BRAKE: none = no MAA policy on the top path; forgeable = it can supply its own approval.</text>
 <text x="16" y="776" xml:space="preserve">  2ND KEY: forge = can create an approver (EXM-F-012); add = can add approvers (EXM-F-010).</text>
 <text x="16" y="794" xml:space="preserve"></text>
-<text x="16" y="812" xml:space="preserve">... Four Eyes coverage and all 41 findings follow; exmachina-report.html has the rest.</text>
+<text x="16" y="812" xml:space="preserve">... Four Eyes coverage and all 43 findings follow; exmachina-report.html has the rest.</text>
 </g>
 </svg>

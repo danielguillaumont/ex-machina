@@ -73,6 +73,7 @@ what it is, why it matters, how it is derived, and how to fix it.
 | [EXM-R-006](docs/findings/EXM-R-006.md) | medium | An Intune role assignment is scoped to all devices or all users |
 | [EXM-R-007](docs/findings/EXM-R-007.md) | medium | An AI agent identity holds a destructive capability (experimental) |
 | [EXM-R-008](docs/findings/EXM-R-008.md) | medium | Ex Machina's own token holds write permissions |
+| [EXM-R-009](docs/findings/EXM-R-009.md) | high | An admin who can wipe devices can sign in without MFA to some apps; critical when the same admin has EXM-R-001 (needs Conditional Access) |
 | [EXM-F-001](docs/findings/EXM-F-001.md) | high | No MAA policy covers device wipe, retire or delete |
 | [EXM-F-002](docs/findings/EXM-F-002.md) | high | No MAA policy covers scripts |
 | [EXM-F-003](docs/findings/EXM-F-003.md) | high | No MAA policy covers apps |

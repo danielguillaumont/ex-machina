@@ -356,6 +356,13 @@ In the worked example, "Require MFA for MAA approvers" covers ana. Three
 decoys do not count: a report-only policy, a policy that skips trusted
 locations, and one that accepts a compliant device instead of MFA.
 
+**Admin MFA coverage (EXM-R-009, ADR-026).** The same rules apply to every
+user who can wipe, retire, delete or run scripts on devices directly. A user
+with no covering policy gets EXM-R-009, which lists each policy that asks
+for MFA, applies to them and has a gap. It is critical when the user also
+has EXM-R-001, and high otherwise. In the worked example, nathan and hal get
+it; a fifth policy requires MFA for their roles but leaves out one app.
+
 ## 7. Reports
 
 Every report format renders the same analysis (ADR-010).

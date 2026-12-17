@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-forged-key.exm.db` |
-| Content hash | `5f05d5083ca4f07d1d667b56ca101d64e1cccde1e48e1a70aaeea76d06996e42` |
+| Content hash | `594989471806762afd2baaada12de7cb0da5423b8b40b6e3cf520133c6101f13` |
 | Collected | 2026-12-01T00:00:00Z |
 | Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users |
 | Fleet | 100 devices, 10 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 41 (critical 18, high 20, medium 3, low 0) |
+| Findings | 43 (critical 20, high 20, medium 3, low 0) |
 
 ## The second key can be forged
 
@@ -90,6 +90,17 @@ Severity **critical**, 6 findings. [What it is and how to fix it](https://github
   - Path: nathan@forged.bluebook.test → HasEntraRole → Global Administrator
 - nathan@forged.bluebook.test can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.
   - Path: nathan@forged.bluebook.test → HasEntraRole → Global Administrator
+
+### EXM-R-009: Admin who can wipe devices can sign in without MFA to some apps
+
+Severity **critical**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md).
+
+- hal@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: "Admins need MFA or a compliant device" can be satisfied without MFA; "Require MFA for admins (one app excluded)" excludes 1 app; "Require MFA for all users (report-only)" is report-only; "Require MFA off trusted networks" has other conditions (locations).
+  - Path: hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe
+  - 1 more path in the JSON report.
+- nathan@forged.bluebook.test can wipe, retire, delete or run scripts on 100 devices (10 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: "Admins need MFA or a compliant device" can be satisfied without MFA; "Require MFA for admins (one app excluded)" excludes 1 app; "Require MFA for all users (report-only)" is report-only; "Require MFA off trusted networks" has other conditions (locations).
+  - Path: nathan@forged.bluebook.test → HasEntraRole → Global Administrator
+  - 5 more paths in the JSON report.
 
 ### EXM-F-001: No MAA policy covers device wipe / retire / delete
 
