@@ -82,6 +82,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <nav aria-label="Sections">
     <ul>
       {{- if .Forged}}<li><a href="#forged">Forged second key</a></li>{{end}}
+      {{- if .Chain}}<li><a href="#chain">Kill chain</a></li>{{end}}
       <li><a href="#doomsday">Doomsday list</a></li>
       <li><a href="#paths">Path cards</a></li>
       <li><a href="#coverage">Four Eyes coverage</a></li>
@@ -105,6 +106,18 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <p>{{.Detail}}</p>
   </div>
   {{- end}}
+</section>
+{{- end}}
+
+{{- with .Chain}}
+<section id="chain" aria-labelledby="chain-h">
+  <h2 id="chain-h">Kill chain</h2>
+  <p>How an attacker would use the top identity, <a href="#{{.Anchor}}">{{.Principal}}</a>, step by step. Each step names the findings that show it.</p>
+  <ol class="chain">
+  {{- range .Steps}}
+    <li><strong>{{.Title}}</strong>{{if not .Advice}} <span class="{{if .Held}}good{{else}}bad{{end}}">{{if .Held}}a control holds{{else}}open{{end}}</span>{{end}}<br>{{.Text}}{{with .Findings}} <span class="muted">({{range $i, $id := .}}{{if $i}}, {{end}}<a href="{{docURL $id}}">{{$id}}</a>{{end}})</span>{{end}}</li>
+  {{- end}}
+  </ol>
 </section>
 {{- end}}
 
