@@ -89,9 +89,36 @@
       "items": { "$ref": "#/$defs/collectorStatus" }
     },
     "warnings": { "type": "array", "items": { "type": "string" } },
+    "accepted": {
+      "type": "array",
+      "description": "Findings an accepted-risks file matched. They are not in findings or summary counts. Absent when no file was given.",
+      "items": { "$ref": "#/$defs/acceptedFinding" }
+    },
     "notice": { "const": "Read-only. No changes were made to your tenant." }
   },
   "$defs": {
+    "acceptedFinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding", "acceptance"],
+      "properties": {
+        "finding": { "$ref": "#/$defs/finding" },
+        "acceptance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["finding", "principal", "reason", "owner", "expires"],
+          "properties": {
+            "finding": { "type": "string", "pattern": "^EXM-[RF]-[0-9]{3}$" },
+            "principal": { "type": "string", "minLength": 1 },
+            "target": { "type": "string" },
+            "capability": { "type": "string" },
+            "reason": { "type": "string", "minLength": 1 },
+            "owner": { "type": "string", "minLength": 1 },
+            "expires": { "type": "string", "format": "date" }
+          }
+        }
+      }
+    },
     "fleet": {
       "type": "object",
       "additionalProperties": false,

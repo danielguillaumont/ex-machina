@@ -197,6 +197,7 @@ and target). Checked by uploading twice on this repository, 2026-12-03
 | `threshold` | CLI default (10) | EXM-R-001 fleet share in percent |
 | `maa-exclusions` | | Path to `maa-exclusions.yaml` in the repository |
 | `agents` | | Path to `agents.yaml` in the repository |
+| `accepted-risks` | | Path to an accepted-risks file in the repository. Matching findings are listed apart and do not count towards `fail-on` ([`accepted-risks.md`](accepted-risks.md)) |
 | `formats` | `sarif,html` | Report files to write. `md` is added when `step-summary` is true |
 | `previous-snapshot` | | Earlier snapshot of the same tenant. The diff goes to the job summary |
 | `step-summary` | `true` | Put the Markdown report and the diff in the job summary |

@@ -32,7 +32,9 @@ type jsonReport struct {
 	Coverage   []findings.CoverageRow     `json:"coverage"`
 	Collection []findings.CollectorStatus `json:"collection"`
 	Warnings   []string                   `json:"warnings"`
-	Notice     string                     `json:"notice"`
+	// Accepted is absent when no accepted-risks file was given.
+	Accepted []AcceptedFinding `json:"accepted,omitempty"`
+	Notice   string            `json:"notice"`
 }
 
 type jsonTool struct {
@@ -67,6 +69,7 @@ func JSON(w io.Writer, r *Report) error {
 		Coverage:   nonNil(a.Coverage),
 		Collection: nonNil(a.Collection),
 		Warnings:   nonNil(a.Warnings),
+		Accepted:   r.Accepted,
 		Notice:     ReadOnlyFooter,
 	}
 	for _, s := range a.BySeverity() {

@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/spf13/cobra"
 
@@ -20,7 +21,7 @@ import (
 )
 
 func newReportCmd(opts *globalOptions) *cobra.Command {
-	var format, out, failOn string
+	var format, out, failOn, acceptedPath string
 	var experimental bool
 	cmd := &cobra.Command{
 		Use:   "report <snapshot.exm.db>",
@@ -46,8 +47,15 @@ Exit codes: 0 no findings at or above --fail-on; 1 findings at or above it;
 					return err
 				}
 			}
+			accepted, err := loadAccepted(acceptedPath)
+			if err != nil {
+				return err
+			}
 			r, err := loadReport(cmd.Context(), opts, args[0], cmd.Flags().Changed("threshold"))
 			if err != nil {
+				return err
+			}
+			if err := applyAccepted(opts, r, accepted); err != nil {
 				return err
 			}
 			hint := "Each finding ID has a page: https://github.com/danielguillaumont/ex-machina/tree/main/docs/findings"
@@ -60,7 +68,44 @@ Exit codes: 0 no findings at or above --fail-on; 1 findings at or above it;
 	cmd.Flags().StringVar(&format, "format", "terminal", "output format: "+strings.Join(report.Formats, "|"))
 	cmd.Flags().StringVar(&out, "out", "", "output path (default: stdout)")
 	addFailOnFlags(cmd, &failOn, &experimental, "a finding")
+	addAcceptedFlag(cmd, &acceptedPath)
 	return cmd
+}
+
+// addAcceptedFlag adds --accepted-risks.
+func addAcceptedFlag(cmd *cobra.Command, path *string) {
+	cmd.Flags().StringVar(path, "accepted-risks", "", "YAML file of accepted risks: matching findings are listed apart and do not count towards --fail-on (docs/accepted-risks.md)")
+}
+
+// loadAccepted reads an accepted-risks file, or returns nil for "".
+func loadAccepted(path string) ([]report.Acceptance, error) {
+	if path == "" {
+		return nil, nil
+	}
+	list, err := report.LoadAcceptances(path)
+	if err == nil {
+		err = report.CheckExpiry(list, time.Now())
+	}
+	if err != nil {
+		return nil, withCode(exitUsage, err)
+	}
+	return list, nil
+}
+
+// applyAccepted moves accepted findings out of r, and prints a warning for
+// each expired or unused acceptance.
+func applyAccepted(opts *globalOptions, r *report.Report, list []report.Acceptance) error {
+	if list == nil {
+		return nil
+	}
+	before := len(r.Analysis.Warnings)
+	if err := r.Accept(list, time.Now()); err != nil {
+		return withCode(exitUsage, err)
+	}
+	for _, w := range r.Analysis.Warnings[before:] {
+		_, _ = fmt.Fprintf(opts.stderr, "warning: %s\n", report.TerminalSafe(w))
+	}
+	return nil
 }
 
 // addFailOnFlags adds --fail-on and --fail-on-experimental. what is "a

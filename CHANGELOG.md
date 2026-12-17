@@ -7,6 +7,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Added
+
+- Accepted risks (`--accepted-risks` on `report` and `stryker-test`, `accepted-risks` Action input). Each entry names a finding and principal (or `*`), a reason, an owner and an expiry at most a year away. Matching findings move to an "Accepted risks" section in every format and do not count towards `--fail-on`. SARIF keeps them as results with an external, accepted suppression. Expired or unused entries give warnings, and unknown fields are refused. The stored analysis is unchanged (ADR-022, docs/accepted-risks.md). JSON report: optional `accepted` (schema v1 stays compatible).
+
 ### Fixed
 
 - Release workflow: the provenance check now names and counts every file it verifies, and fails if the count differs from `checksums.txt`. `gh attestation verify` prints nothing on success without a terminal, so the v1.0.0 log could not show which files were checked. All 14 files of v1.0.0 verify (checked by hand, 2026-12-03).
