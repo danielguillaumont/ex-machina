@@ -7,6 +7,11 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Added
+
+- Metamorphic tests, which need no answer key. Reach: shuffling the collected lists changes nothing; a principal that holds nothing changes nobody else; adding a role, app permission, owner or membership never lowers reach or lengthens a shortest path, and removing one never raises reach (60 random changes per fixture per relation, with a check that enough of them had an effect). Findings: an added MAA policy of any type never adds EXM-R-001 or raises a score.
+- Scoring sensitivity test: ±20% random changes to the weights, 200 runs per fixture. The top 3 never change, and the largest lead overturned is 3.0 points. docs/methodology.md, "Sensitivity".
+
 ### Fixed
 
 - Release workflow: the provenance check now names and counts every file it verifies, and fails if the count differs from `checksums.txt`. `gh attestation verify` prints nothing on success without a terminal, so the v1.0.0 log could not show which files were checked. All 14 files of v1.0.0 verify (checked by hand, 2026-12-03).

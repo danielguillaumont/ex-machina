@@ -350,6 +350,22 @@ network; they replay generated Graph JSON. Two checks enforce this:
   network attempt fails too. Run it yourself with
   `scripts/offline-test.sh` (needs sudo).
 
+The answer keys are written by hand, so they only catch the mistakes their
+author thought of. Metamorphic tests need no expected values
+(`internal/reach/metamorphic_test.go`, `internal/findings/metamorphic_test.go`):
+
+- shuffling every collected list changes nothing;
+- adding a principal that holds nothing changes nobody else's result;
+- adding a role, permission, owner or membership never lowers anyone's
+  reach or lengthens their shortest path, and removing one never raises it;
+- adding an MAA policy never adds an EXM-R-001 finding or raises a score;
+- ±20% changes to the scoring weights never change the top 3
+  ([methodology §5](docs/methodology.md#sensitivity)).
+
+Each relation runs on every BlueBook fixture with fixed random seeds. A
+check that too few of the random changes had any effect stops a relation
+from passing without testing anything.
+
 CI writes statement coverage per package to the job summary
 (`go test ./... -coverprofile=coverage.out` locally).
 
