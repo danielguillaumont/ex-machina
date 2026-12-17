@@ -302,6 +302,7 @@ exmachina analyze tenant.exm.db            # run Reach and Four Eyes
 exmachina report tenant.exm.db --format terminal|json|md|html|sarif
 exmachina export opengraph tenant.exm.db   # BloodHound OpenGraph
 exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
+exmachina plan tenant.exm.db               # fewest changes that remove unprotected reach, each proved
 exmachina stryker-test                     # collect + analyze + report in one shot
 exmachina fixtures verify --all            # check the BlueBook answer keys
 ```
@@ -328,6 +329,13 @@ findings, and principals whose reach or brake changed. Use `--format
 terminal|json|md`; the JSON follows
 [`schemas/diff.v1.json`](schemas/diff.v1.json). With `--fail-on`, exit 1
 means a *new* finding at or above that severity.
+
+`exmachina plan <snapshot>` proposes the fewest changes it can find that stop
+any identity from wiping, retiring or deleting devices without MAA. For
+example, it can add an MAA policy, remove an exclusion, or make a standing
+admin PIM-eligible. It proves each step by re-running the full analysis on a
+changed copy of the snapshot, and `--changes` measures your own change list.
+See [`docs/fix-planner.md`](docs/fix-planner.md).
 
 To run it weekly from GitHub with OIDC sign-in (no stored secret), use the
 [GitHub Action](docs/github-action.md).
