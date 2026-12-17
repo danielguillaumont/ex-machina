@@ -311,6 +311,7 @@ exmachina analyze tenant.exm.db            # run Reach and Four Eyes
 exmachina report tenant.exm.db --format terminal|json|md|html|sarif
 exmachina export opengraph tenant.exm.db   # BloodHound OpenGraph
 exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
+exmachina trend week*.exm.db               # how the headline numbers moved over many snapshots
 exmachina plan tenant.exm.db               # fewest changes that remove unprotected reach, each proved
 exmachina stryker-test                     # collect + analyze + report in one shot
 exmachina mcp tenant.exm.db                # serve the findings to an AI assistant (MCP, read-only)
@@ -340,6 +341,15 @@ findings, and principals whose reach or brake changed. Use `--format
 terminal|json|md`; the JSON follows
 [`schemas/diff.v1.json`](schemas/diff.v1.json). With `--fail-on`, exit 1
 means a *new* finding at or above that severity.
+
+`exmachina trend a.exm.db b.exm.db c.exm.db` puts two or more snapshots of
+one tenant in collection order and shows, for each: devices, principals with
+reach, the widest reach, unprotected principals (EXM-R-001), forgeable second
+keys (EXM-F-016) and findings by severity. The terminal format adds a
+sparkline per row. The JSON follows
+[`schemas/trend.v1.json`](schemas/trend.v1.json). With `--fail-on-rise high`,
+exit 1 means the newest snapshot has more high or critical findings than the
+oldest. Snapshots from different tenants are refused.
 
 `exmachina plan <snapshot>` proposes the fewest changes it can find that stop
 any identity from wiping, retiring or deleting devices without MAA. For

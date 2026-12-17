@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danielguillaumont/ex-machina/schemas/trend.v1.json",
+  "title": "Ex Machina trend, version 1",
+  "description": "Output of `exmachina trend --format json`: headline numbers for two or more analyzed snapshots of one tenant, oldest first. Breaking changes mean a new version and a new schema file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "version", "points"],
+  "properties": {
+    "$schema": { "const": "https://github.com/danielguillaumont/ex-machina/schemas/trend.v1.json" },
+    "version": { "const": 1 },
+    "points": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/point" }
+    }
+  },
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot", "hash", "collectedAt", "devices", "personal", "reach", "widest", "unprotected", "forgedKey", "findings", "bySeverity"],
+      "properties": {
+        "snapshot": { "type": "string", "description": "Snapshot file name." },
+        "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the snapshot's content." },
+        "collectedAt": { "type": "string", "format": "date-time" },
+        "devices": { "$ref": "#/$defs/count", "description": "Managed devices in the fleet." },
+        "personal": { "$ref": "#/$defs/count", "description": "Personally owned devices in the fleet." },
+        "reach": { "$ref": "#/$defs/count", "description": "Principals that can reach at least one device." },
+        "widest": { "$ref": "#/$defs/count", "description": "Most devices one principal can reach." },
+        "unprotected": { "$ref": "#/$defs/count", "description": "Principals with an EXM-R-001 finding." },
+        "forgedKey": { "$ref": "#/$defs/count", "description": "EXM-F-016 findings." },
+        "findings": { "$ref": "#/$defs/count" },
+        "bySeverity": {
+          "type": "object",
+          "propertyNames": { "enum": ["critical", "high", "medium", "low"] },
+          "additionalProperties": { "$ref": "#/$defs/count" }
+        },
+        "partial": { "const": true, "description": "Present when the collection was partial." }
+      }
+    }
+  }
+}
