@@ -206,7 +206,7 @@ func (t *termWriter) doomsday(rows []findings.Rank, top int) {
 			key = t.paint(key, ansiRed)
 		}
 		t.printf("  %3d %5.1f  %-34s %7d %8d  %s %s  %s\n", i+1, r.Score, clip(r.Principal, 34), r.Devices, r.Personal,
-			brake, key, capList(r.Capabilities, 2))
+			brake, key, capList(shortCaps(r.Capabilities), 2))
 		t.printf("%s", wrap(fmt.Sprintf("top path: %s %d devices via %s", r.Best.Capability, r.Best.Devices, PathText(r.Best, ASCIIArrow)),
 			"             ", "               "))
 	}
@@ -262,12 +262,35 @@ func wrap(s, first, rest string) string {
 	return b.String()
 }
 
-// capList joins the first n capabilities and counts the rest.
+// shortCaps names capabilities briefly for the narrow CAN column.
+func shortCaps(caps []string) []string {
+	short := map[string]string{"run_platform_script": "script", "run_remediation": "remediate",
+		"run_shell_script": "shell", "deploy_app": "app", "change_rbac": "rbac"}
+	out := make([]string, len(caps))
+	for i, c := range caps {
+		if s, ok := short[c]; ok {
+			c = s
+		}
+		out[i] = c
+	}
+	return out
+}
+
+// capListWidth is the widest the joined names may get before the rest are
+// counted instead, so a row fits the terminal.
+const capListWidth = 20
+
+// capList joins up to n capabilities, fewer when the names are long, and
+// counts the rest. The first is always shown.
 func capList(caps []string, n int) string {
-	if len(caps) <= n {
+	k := min(n, len(caps))
+	for k > 1 && len(strings.Join(caps[:k], ", ")) > capListWidth {
+		k--
+	}
+	if k == len(caps) {
 		return strings.Join(caps, ", ")
 	}
-	return fmt.Sprintf("%s +%d", strings.Join(caps[:n], ", "), len(caps)-n)
+	return fmt.Sprintf("%s +%d", strings.Join(caps[:k], ", "), len(caps)-k)
 }
 
 // clip shortens s to n runes, ending in "...".

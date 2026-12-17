@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-small.exm.db` |
-| Content hash | `2028f692a5eef1061ff84103c652a0ac4636cd5aad6015f063669c9360058d58` |
+| Content hash | `1782825f8b41b646c5b6a68f2102ac94ddb522cffa3d76e1efb9128c017d101b` |
 | Collected | 2026-12-01T00:00:00Z |
 | Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, groups, oauth_grants, users |
 | Fleet | 300 devices, 20 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 38 (critical 15, high 22, medium 1, low 0) |
+| Findings | 43 (critical 15, high 27, medium 1, low 0) |
 
 ## Doomsday list
 
@@ -20,13 +20,14 @@ Every principal that can reach a managed device, by its highest path score. Brak
 | # | Score | Principal | Devices | Personal | Brake | 2nd key | Capabilities | Top path |
 |---:|---:|---|---:|---:|---|---|---|---|
 | 1 | 100.0 | BlueBook Autopatch | 300 | 20 | none | - | wipe, retire, run_remediation | wipe: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph |
-| 2 | 90.0 | kyoko@bluebook.test | 300 | 20 | none | - | wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac | wipe: kyoko@bluebook.test → HasEntraRole → Intune Administrator |
-| 3 | 90.0 | nathan@bluebook.test | 300 | 20 | none | - | wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac | wipe: nathan@bluebook.test → HasEntraRole → Global Administrator |
-| 4 | 86.7 | caleb@bluebook.test | 300 | 20 | none | - | wipe, retire, run_remediation | wipe: caleb@bluebook.test → OwnerOf → BlueBook Autopatch, then caleb@bluebook.test → CanBecome (owner adds a credential) → BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph |
-| 5 | 80.0 | ava@bluebook.test | 300 | 20 | none | - | wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac | wipe: ava@bluebook.test → EligibleForEntraRole → Intune Administrator |
-| 6 | 78.5 | jay@bluebook.test | 95 | 5 | none | - | wipe, retire | wipe: jay@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2 |
-| 7 | 78.5 | lena@bluebook.test | 95 | 5 | none | - | wipe, retire | wipe: lena@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2 |
-| 8 | 77.7 | sam@bluebook.test | 95 | 5 | none | - | wipe, retire | wipe: sam@bluebook.test → CanAddMember (add_group_member (Groups Administrator)) → Helpdesk-L2, then sam@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2 |
+| 2 | 100.0 | BlueBook Packaging | 300 | 20 | none | - | run_platform_script, deploy_app | run_platform_script: BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph |
+| 3 | 90.0 | kyoko@bluebook.test | 300 | 20 | none | - | wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac | wipe: kyoko@bluebook.test → HasEntraRole → Intune Administrator |
+| 4 | 90.0 | nathan@bluebook.test | 300 | 20 | none | - | wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac | wipe: nathan@bluebook.test → HasEntraRole → Global Administrator |
+| 5 | 86.7 | caleb@bluebook.test | 300 | 20 | none | - | wipe, retire, run_remediation | wipe: caleb@bluebook.test → OwnerOf → BlueBook Autopatch, then caleb@bluebook.test → CanBecome (owner adds a credential) → BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph |
+| 6 | 80.0 | ava@bluebook.test | 300 | 20 | none | - | wipe, retire, delete, run_platform_script, run_remediation, run_shell_script, deploy_app, change_rbac | wipe: ava@bluebook.test → EligibleForEntraRole → Intune Administrator |
+| 7 | 78.5 | jay@bluebook.test | 95 | 5 | none | - | wipe, retire | wipe: jay@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2 |
+| 8 | 78.5 | lena@bluebook.test | 95 | 5 | none | - | wipe, retire | wipe: lena@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2 |
+| 9 | 77.7 | sam@bluebook.test | 95 | 5 | none | - | wipe, retire | wipe: sam@bluebook.test → CanAddMember (add_group_member (Groups Administrator)) → Helpdesk-L2, then sam@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2 |
 
 ## Four Eyes coverage
 
@@ -37,10 +38,10 @@ Multi Admin Approval access policies per capability. `unproven` gets no protecti
 | wipe | none | 6 | - | - | - |
 | retire | none | 6 | - | - | - |
 | delete | none | 3 | - | - | - |
-| Windows platform scripts | none | 3 | - | - | - |
+| Windows platform scripts | none | 4 | - | - | - |
 | Remediations | none | 4 | - | - | - |
 | macOS shell scripts | none | 3 | - | - | - |
-| apps | none | 3 | - | - | - |
+| apps | none | 4 | - | - | - |
 | Intune RBAC | none | 3 | - | - | - |
 
 ## Findings
@@ -92,13 +93,13 @@ Severity **high**, 3 findings. [What it is and how to fix it](https://github.com
 
 Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md).
 
-- No Multi Admin Approval access policy covers scripts. 4 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
+- No Multi Admin Approval access policy covers scripts. 5 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
 
 ### EXM-F-003: No MAA policy covers apps
 
 Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md).
 
-- No Multi Admin Approval access policy covers deploy_app. 3 principals can deploy apps without a second administrator's approval.
+- No Multi Admin Approval access policy covers deploy_app. 4 principals can deploy apps without a second administrator's approval.
 
 ### EXM-F-004: No MAA policy covers Intune RBAC role changes
 
@@ -163,6 +164,23 @@ Severity **high**, 2 findings. [What it is and how to fix it](https://github.com
 
 - kyoko@bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
 - nathan@bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.
+
+### EXM-R-010: Can run code on a Tier 0 admin's device
+
+Severity **high**, 5 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md).
+
+- BlueBook Autopatch can run scripts on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test's signed-in session and with it the role.
+  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+- BlueBook Autopatch can run scripts on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test's signed-in session and with it the role.
+  - Path: BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
+- BlueBook Packaging can run scripts and deploy apps on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test's signed-in session and with it the role.
+  - Path: BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph
+  - 1 more path in the JSON report.
+- BlueBook Packaging can run scripts and deploy apps on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test's signed-in session and with it the role.
+  - Path: BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph
+  - 1 more path in the JSON report.
+- BlueBook Packaging can deploy apps to BB-0251, the primary device of kyoko@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take kyoko@bluebook.test's signed-in session and with it the role.
+  - Path: BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph
 
 ### EXM-F-005: No MAA policy protects MAA policy changes themselves
 

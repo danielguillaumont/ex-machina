@@ -263,6 +263,31 @@
                   "reach"
                 ]
               }
+            },
+            {
+              "id": "EXM-R-010",
+              "shortDescription": {
+                "text": "Can run code on a Tier 0 admin's device"
+              },
+              "fullDescription": {
+                "text": "Can run code on a Tier 0 admin's device"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md",
+              "help": {
+                "text": "EXM-R-010: Can run code on a Tier 0 admin's device. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md",
+                "markdown": "**EXM-R-010**: Can run code on a Tier 0 admin's device\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach"
+                ]
+              }
             }
           ]
         }
@@ -997,7 +1022,7 @@
           "ruleId": "EXM-F-002",
           "level": "error",
           "message": {
-            "text": "No Multi Admin Approval access policy covers scripts. 4 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
+            "text": "No Multi Admin Approval access policy covers scripts. 5 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
           },
           "locations": [
             {
@@ -1026,7 +1051,7 @@
           "ruleId": "EXM-F-003",
           "level": "error",
           "message": {
-            "text": "No Multi Admin Approval access policy covers deploy_app. 3 principals can deploy apps without a second administrator's approval."
+            "text": "No Multi Admin Approval access policy covers deploy_app. 4 principals can deploy apps without a second administrator's approval."
           },
           "locations": [
             {
@@ -1739,6 +1764,216 @@
           }
         },
         {
+          "ruleId": "EXM-R-010",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch can run scripts on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test's signed-in session and with it the role."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "99df6ccb4b134362cc54b3f7850a2b53"
+          },
+          "properties": {
+            "devices": 1,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "role": "Global Administrator",
+            "score": 100,
+            "severity": "high",
+            "target": "nathan@bluebook.test"
+          }
+        },
+        {
+          "ruleId": "EXM-R-010",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch can run scripts on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test's signed-in session and with it the role."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c95275dec5d69475b0402d221eddb554"
+          },
+          "properties": {
+            "devices": 1,
+            "path": "BlueBook Autopatch -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "role": "Intune Administrator",
+            "score": 100,
+            "severity": "high",
+            "target": "ava@bluebook.test"
+          }
+        },
+        {
+          "ruleId": "EXM-R-010",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Packaging can run scripts and deploy apps on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test's signed-in session and with it the role."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Packaging",
+                  "fullyQualifiedName": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e48ed8e8bc32511a63e9dbfe82c2275b"
+          },
+          "properties": {
+            "devices": 1,
+            "path": "BlueBook Packaging -HasAppPermission (DeviceManagementConfiguration.ReadWrite.All)-> Microsoft Graph",
+            "principal": "BlueBook Packaging",
+            "principalKind": "ServicePrincipal",
+            "role": "Global Administrator",
+            "score": 100,
+            "severity": "high",
+            "target": "nathan@bluebook.test"
+          }
+        },
+        {
+          "ruleId": "EXM-R-010",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Packaging can run scripts and deploy apps on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test's signed-in session and with it the role."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Packaging",
+                  "fullyQualifiedName": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8f153fbae4ebd041bfba3ec972d6ec03"
+          },
+          "properties": {
+            "devices": 1,
+            "path": "BlueBook Packaging -HasAppPermission (DeviceManagementConfiguration.ReadWrite.All)-> Microsoft Graph",
+            "principal": "BlueBook Packaging",
+            "principalKind": "ServicePrincipal",
+            "role": "Intune Administrator",
+            "score": 100,
+            "severity": "high",
+            "target": "ava@bluebook.test"
+          }
+        },
+        {
+          "ruleId": "EXM-R-010",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Packaging can deploy apps to BB-0251, the primary device of kyoko@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take kyoko@bluebook.test's signed-in session and with it the role."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Packaging",
+                  "fullyQualifiedName": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef004210c0a64bf1dc6c16e3bcfaa128"
+          },
+          "properties": {
+            "devices": 1,
+            "path": "BlueBook Packaging -HasAppPermission (DeviceManagementConfiguration.ReadWrite.All)-> Microsoft Graph",
+            "principal": "BlueBook Packaging",
+            "principalKind": "ServicePrincipal",
+            "role": "Intune Administrator",
+            "score": 100,
+            "severity": "high",
+            "target": "kyoko@bluebook.test"
+          }
+        },
+        {
           "ruleId": "EXM-F-005",
           "level": "warning",
           "message": {
@@ -1775,7 +2010,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-small.exm.db",
-        "snapshotHash": "2028f692a5eef1061ff84103c652a0ac4636cd5aad6015f063669c9360058d58",
+        "snapshotHash": "1782825f8b41b646c5b6a68f2102ac94ddb522cffa3d76e1efb9128c017d101b",
         "threshold": 10
       }
     }

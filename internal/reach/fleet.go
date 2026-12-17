@@ -161,3 +161,10 @@ func (f *Fleet) ForAssignment(a store.IntuneRoleAssignment) Set {
 	}
 	return scope.Intersect(tagged)
 }
+
+// PrimaryDevices returns the indexes of the devices whose primary user is
+// userID, in index order.
+func (f *Fleet) PrimaryDevices(userID string) []int { return f.byUser[userID] }
+
+// Device returns the device at index i.
+func (f *Fleet) Device(i int) store.ManagedDevice { return f.devices[i] }

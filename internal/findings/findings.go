@@ -29,6 +29,7 @@ const (
 	ReachAgent         = "EXM-R-007"
 	ReachTokenWrite    = "EXM-R-008" //nolint:gosec // a finding ID, not a credential
 	ReachAdminMFA      = "EXM-R-009"
+	ReachTier0Device   = "EXM-R-010"
 )
 
 // Finding is one reported risk. Principal, Capability, Role and Target
@@ -97,6 +98,7 @@ func Reach(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog, opts O
 		d.personal(p)
 		d.standingAdmin(p)
 		d.agent(p)
+		d.tier0Device(p)
 	}
 	d.broadScope()
 	d.tokenWrite()
@@ -131,8 +133,11 @@ type deriver struct {
 	agents map[string]string
 	// ca is built on first use, and only when Conditional Access was
 	// collected.
-	ca  *condaccess.Index
-	out []Finding
+	ca *condaccess.Index
+	// tier0 maps Tier 0 admins to their roles (EXM-R-010), built on first
+	// use.
+	tier0 map[string][]string
+	out   []Finding
 }
 
 func (d *deriver) add(id string, f Finding) {

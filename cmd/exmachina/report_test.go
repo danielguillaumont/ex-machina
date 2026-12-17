@@ -26,7 +26,7 @@ func TestReportTerminal(t *testing.T) {
 	if code != exitOK {
 		t.Fatalf("report: exit %d: %s", code, stderr)
 	}
-	for _, want := range []string{"DOOMSDAY LIST  top 8 of 8 principals", "FOUR EYES COVERAGE", "FINDINGS  38 (critical 15",
+	for _, want := range []string{"DOOMSDAY LIST  top 9 of 9 principals", "FOUR EYES COVERAGE", "FINDINGS  43 (critical 15",
 		"Each finding ID has a page", readOnlyFooter} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout has no %q:\n%s", want, stdout)
@@ -99,7 +99,7 @@ func TestReportFailOn(t *testing.T) {
 	}{
 		{"none", exitOK, ""},
 		{"critical", exitFindings, "15 findings at or above critical (--fail-on)"},
-		{"low", exitFindings, "38 findings at or above low"},
+		{"low", exitFindings, "43 findings at or above low"},
 		{"info", exitUsage, `--fail-on "info"`},
 	}
 	for _, tt := range tests {
@@ -222,7 +222,7 @@ func TestReportJSON(t *testing.T) {
 	if err := json.Unmarshal([]byte(stdout), &r); err != nil {
 		t.Fatalf("stdout is not JSON: %v\n%s", err, stdout)
 	}
-	if r.Version != 1 || r.Snapshot.Name != "small.exm.db" || len(r.Findings) != 38 || r.Notice != readOnlyFooter {
+	if r.Version != 1 || r.Snapshot.Name != "small.exm.db" || len(r.Findings) != 43 || r.Notice != readOnlyFooter {
 		t.Errorf("report = %+v", r)
 	}
 	// The API versions come from the snapshot's collector status records.

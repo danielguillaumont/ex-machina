@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-small.exm.db",
-    "hash": "2028f692a5eef1061ff84103c652a0ac4636cd5aad6015f063669c9360058d58",
+    "hash": "1782825f8b41b646c5b6a68f2102ac94ddb522cffa3d76e1efb9128c017d101b",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-small",
     "tenantId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
@@ -79,10 +79,10 @@
     "personal": 20
   },
   "summary": {
-    "findings": 38,
+    "findings": 43,
     "bySeverity": {
       "critical": 15,
-      "high": 22,
+      "high": 27,
       "low": 0,
       "medium": 1
     },
@@ -690,7 +690,7 @@
       "severity": "high",
       "principal": "",
       "principalKind": "Tenant",
-      "detail": "No Multi Admin Approval access policy covers scripts. 4 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
+      "detail": "No Multi Admin Approval access policy covers scripts. 5 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
     },
     {
       "id": "EXM-F-003",
@@ -699,7 +699,7 @@
       "principal": "",
       "principalKind": "Tenant",
       "capability": "deploy_app",
-      "detail": "No Multi Admin Approval access policy covers deploy_app. 3 principals can deploy apps without a second administrator's approval."
+      "detail": "No Multi Admin Approval access policy covers deploy_app. 4 principals can deploy apps without a second administrator's approval."
     },
     {
       "id": "EXM-F-004",
@@ -2017,6 +2017,228 @@
       "detail": "nathan@bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit."
     },
     {
+      "id": "EXM-R-010",
+      "title": "Can run code on a Tier 0 admin's device",
+      "severity": "high",
+      "principal": "BlueBook Autopatch",
+      "principalId": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+      "principalKind": "ServicePrincipal",
+      "role": "Global Administrator",
+      "target": "nathan@bluebook.test",
+      "devices": 1,
+      "score": 100,
+      "detail": "BlueBook Autopatch can run scripts on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test's signed-in session and with it the role.",
+      "paths": [
+        {
+          "capability": "run_remediation",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+              "fromName": "BlueBook Autopatch",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-010",
+      "title": "Can run code on a Tier 0 admin's device",
+      "severity": "high",
+      "principal": "BlueBook Autopatch",
+      "principalId": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+      "principalKind": "ServicePrincipal",
+      "role": "Intune Administrator",
+      "target": "ava@bluebook.test",
+      "devices": 1,
+      "score": 100,
+      "detail": "BlueBook Autopatch can run scripts on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test's signed-in session and with it the role.",
+      "paths": [
+        {
+          "capability": "run_remediation",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "a3fc9c24-ce08-502a-b767-41f53ba0d591",
+              "fromName": "BlueBook Autopatch",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-010",
+      "title": "Can run code on a Tier 0 admin's device",
+      "severity": "high",
+      "principal": "BlueBook Packaging",
+      "principalId": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+      "principalKind": "ServicePrincipal",
+      "role": "Global Administrator",
+      "target": "nathan@bluebook.test",
+      "devices": 1,
+      "score": 100,
+      "detail": "BlueBook Packaging can run scripts and deploy apps on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test's signed-in session and with it the role.",
+      "paths": [
+        {
+          "capability": "deploy_app",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+              "fromName": "BlueBook Packaging",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementConfiguration.ReadWrite.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        },
+        {
+          "capability": "run_platform_script",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+              "fromName": "BlueBook Packaging",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementConfiguration.ReadWrite.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-010",
+      "title": "Can run code on a Tier 0 admin's device",
+      "severity": "high",
+      "principal": "BlueBook Packaging",
+      "principalId": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+      "principalKind": "ServicePrincipal",
+      "role": "Intune Administrator",
+      "target": "ava@bluebook.test",
+      "devices": 1,
+      "score": 100,
+      "detail": "BlueBook Packaging can run scripts and deploy apps on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test's signed-in session and with it the role.",
+      "paths": [
+        {
+          "capability": "deploy_app",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+              "fromName": "BlueBook Packaging",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementConfiguration.ReadWrite.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        },
+        {
+          "capability": "run_platform_script",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+              "fromName": "BlueBook Packaging",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementConfiguration.ReadWrite.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-010",
+      "title": "Can run code on a Tier 0 admin's device",
+      "severity": "high",
+      "principal": "BlueBook Packaging",
+      "principalId": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+      "principalKind": "ServicePrincipal",
+      "role": "Intune Administrator",
+      "target": "kyoko@bluebook.test",
+      "devices": 1,
+      "score": 100,
+      "detail": "BlueBook Packaging can deploy apps to BB-0251, the primary device of kyoko@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take kyoko@bluebook.test's signed-in session and with it the role.",
+      "paths": [
+        {
+          "capability": "deploy_app",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+              "fromName": "BlueBook Packaging",
+              "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementConfiguration.ReadWrite.All"
+            }
+          ],
+          "devices": 300,
+          "personal": 20,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 100
+        }
+      ]
+    },
+    {
       "id": "EXM-F-005",
       "title": "No MAA policy protects MAA policy changes themselves",
       "severity": "medium",
@@ -2049,6 +2271,40 @@
             "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
             "toName": "Microsoft Graph",
             "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+          }
+        ],
+        "devices": 300,
+        "personal": 20,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": false,
+        "standing": true,
+        "protectedBy": [],
+        "score": 100
+      }
+    },
+    {
+      "principal": "BlueBook Packaging",
+      "principalId": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+      "principalKind": "ServicePrincipal",
+      "score": 100,
+      "devices": 300,
+      "personal": 20,
+      "capabilities": [
+        "run_platform_script",
+        "deploy_app"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "run_platform_script",
+        "steps": [
+          {
+            "kind": "HasAppPermission",
+            "from": "e0fc25a7-7afc-517f-8206-41a19c4a11ad",
+            "fromName": "BlueBook Packaging",
+            "to": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9",
+            "toName": "Microsoft Graph",
+            "via": "DeviceManagementConfiguration.ReadWrite.All"
           }
         ],
         "devices": 300,
@@ -2390,7 +2646,7 @@
       "label": "Windows platform scripts",
       "status": "none",
       "policies": [],
-      "holders": 3
+      "holders": 4
     },
     {
       "capability": "run_remediation",
@@ -2411,7 +2667,7 @@
       "label": "apps",
       "status": "none",
       "policies": [],
-      "holders": 3
+      "holders": 4
     },
     {
       "capability": "change_rbac",

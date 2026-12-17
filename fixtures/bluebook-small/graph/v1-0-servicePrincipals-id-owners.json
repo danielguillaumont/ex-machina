@@ -26,6 +26,18 @@
   {
     "request": {
       "method": "GET",
+      "url": "/v1.0/servicePrincipals/e0fc25a7-7afc-517f-8206-41a19c4a11ad/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
       "url": "/v1.0/servicePrincipals/468fb903-b31a-54f5-8cff-1b9a84445723/owners?$select=id"
     },
     "response": {
