@@ -9,9 +9,16 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- README "Limitations": no live-tenant run yet, unpublished Intune action strings (V-008), modelled scoping (V-011, V-012), worst-case approver takeover without Conditional Access (V-025), modelled Four Eyes, user-supplied MAA exclusions (V-017).
+- README badges: CI, release, Go Reference, OpenSSF Scorecard, licence.
+- `CONTRIBUTING.md`, and issue forms for wrong results and documentation corrections.
+- OpenSSF Scorecard workflow (`.github/workflows/scorecard.yml`), weekly and on every push to main.
 - Catalog check (V-008). Every analysis counts the tenant's Intune role definitions that use each action string in `catalogs/intune_actions.yaml`. If built-in role definitions exist but none uses a wipe, retire or delete string, the run warns and exits 3, instead of under-reporting reach through Intune roles. The JSON report has the result under `catalogCheck` (optional, so `report.v1.json` stays compatible). See docs/methodology.md, "Catalog check".
 
 ### Fixed
+
+- README status line: names v1.0.0, not the release candidate.
+- BUILD_PLAN.md: removed two links to private pages that visitors cannot open.
 
 - Release workflow: the provenance check now names and counts every file it verifies, and fails if the count differs from `checksums.txt`. `gh attestation verify` prints nothing on success without a terminal, so the v1.0.0 log could not show which files were checked. All 14 files of v1.0.0 verify (checked by hand, 2026-12-03).
 - README, "Check build provenance": says what `gh attestation verify` prints, instead of a success message it shows only in a terminal.

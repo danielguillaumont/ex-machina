@@ -1,0 +1,24 @@
+name: Comparison or documentation correction
+description: A row in the README comparison, or a claim about Microsoft behaviour, is wrong or out of date.
+labels: [docs]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File and section, for example "README.md, How it compares, Maester column".
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What it says, and what is true
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the documentation, release notes or code that shows it, with the date you read it.
+    validations:
+      required: true
