@@ -345,7 +345,14 @@ of your Intune role definitions use each string in
 has built-in Intune roles but none of them uses the catalog's wipe, retire or
 delete strings, the strings are probably wrong for your tenant. The run then
 prints a warning and exits 3 instead of reporting less reach than there is.
-The JSON report has the counts under `catalogCheck`. Each finding is explained in [`docs/findings/`](docs/findings/README.md).
+The JSON report has the counts under `catalogCheck`.
+
+To accept a known risk, such as a break-glass account, list it in a file
+and pass `--accepted-risks <file>` to `report` or `stryker-test`. Each entry
+names the finding and principal, a reason, an owner and an expiry date at
+most a year away. Accepted findings are listed apart, do not count towards
+`--fail-on`, and are marked suppressed in SARIF. When an entry expires, the
+finding is reported again. See [`docs/accepted-risks.md`](docs/accepted-risks.md). Each finding is explained in [`docs/findings/`](docs/findings/README.md).
 
 The permissions to grant are listed in [`docs/permissions.md`](docs/permissions.md).
 

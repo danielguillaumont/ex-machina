@@ -14,6 +14,7 @@ is a Session (see `BUILD_PLAN.md`).
 - `CONTRIBUTING.md`, and issue forms for wrong results and documentation corrections.
 - OpenSSF Scorecard workflow (`.github/workflows/scorecard.yml`), weekly and on every push to main.
 - Catalog check (V-008). Every analysis counts the tenant's Intune role definitions that use each action string in `catalogs/intune_actions.yaml`. If built-in role definitions exist but none uses a wipe, retire or delete string, the run warns and exits 3, instead of under-reporting reach through Intune roles. The JSON report has the result under `catalogCheck` (optional, so `report.v1.json` stays compatible). See docs/methodology.md, "Catalog check".
+- Accepted risks (`--accepted-risks` on `report` and `stryker-test`, `accepted-risks` Action input). Each entry names a finding and principal (or `*`), a reason, an owner and an expiry at most a year away. Matching findings move to an "Accepted risks" section in every format and do not count towards `--fail-on`. SARIF keeps them as results with an external, accepted suppression. Expired or unused entries give warnings, and unknown fields are refused. The stored analysis is unchanged (ADR-022, docs/accepted-risks.md). JSON report: optional `accepted` (schema v1 stays compatible).
 
 ### Fixed
 

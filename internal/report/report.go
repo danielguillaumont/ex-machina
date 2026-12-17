@@ -98,6 +98,9 @@ func (s Snapshot) APIVersionSummary() string {
 type Report struct {
 	Snapshot Snapshot
 	Analysis *findings.Analysis
+	// Accepted holds the findings that an accepted-risks file matched
+	// (Accept). They are not in Analysis.Findings.
+	Accepted []AcceptedFinding
 }
 
 // Findings returns the findings in report order: EXM-F-016 first (a
