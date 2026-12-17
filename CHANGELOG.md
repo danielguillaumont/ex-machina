@@ -12,6 +12,7 @@ is a Session (see `BUILD_PLAN.md`).
 - Fix planner engine (`internal/plan`, ADR-025). It chooses changes greedily, one at a time: add an MAA policy, remove an MAA exclusion, an app permission or an Intune role assignment, or make a standing role PIM-eligible. It proves each step by re-running the full analysis on a changed copy of the snapshot. It never imports the Graph client. The command that uses it comes in the next change.
 - Fix planner engine (`internal/plan`, ADR-025). It chooses changes greedily, one at a time: add an MAA policy, remove an MAA exclusion, an app permission or an Intune role assignment, or make a standing role PIM-eligible. It proves each step by re-running the full analysis on a changed copy of the snapshot. It never imports the Graph client.
 - `exmachina plan`: a fix planner (ADR-025, docs/fix-planner.md). It proposes the fewest changes it can find that remove unprotected destructive reach: add an MAA policy, remove an MAA exclusion, an app permission or an Intune role assignment, or make a standing role PIM-eligible. It proves each step by re-running the full analysis. `--changes` measures a hand-written change list (what-if). It is offline and read-only.
+- README, "How this was built": how the AI-assisted process works and how its output is checked.
 - README "Limitations": no live-tenant run yet, unpublished Intune action strings (V-008), modelled scoping (V-011, V-012), worst-case approver takeover without Conditional Access (V-025), modelled Four Eyes, user-supplied MAA exclusions (V-017).
 - README badges: CI, release, Go Reference, OpenSSF Scorecard, licence.
 - `CONTRIBUTING.md`, and issue forms for wrong results and documentation corrections.
@@ -33,7 +34,6 @@ is a Session (see `BUILD_PLAN.md`).
 
 - README status line: names v1.0.0, not the release candidate.
 - BUILD_PLAN.md: removed two links to private pages that visitors cannot open.
-
 - Release workflow: the provenance check now names and counts every file it verifies, and fails if the count differs from `checksums.txt`. `gh attestation verify` prints nothing on success without a terminal, so the v1.0.0 log could not show which files were checked. All 14 files of v1.0.0 verify (checked by hand, 2026-12-03).
 - README, "Check build provenance": says what `gh attestation verify` prints, instead of a success message it shows only in a terminal.
 
