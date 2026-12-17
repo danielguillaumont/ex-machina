@@ -30,7 +30,8 @@ type chainStep struct {
 
 // Finding IDs that describe each step.
 var (
-	getInIDs  = []string{findings.ReachStandingAdmin, findings.ReachAppOnly, findings.ReachAgent, findings.ReachEscalation, "EXM-R-009", "EXM-R-010"}
+	getInIDs = []string{findings.ReachStandingAdmin, findings.ReachAppOnly, findings.ReachAgent, findings.ReachEscalation,
+		findings.ReachAdminMFA, findings.ReachTier0Device, findings.ReachPipeline, findings.ReachPIMNoApproval, findings.ReachDormant}
 	reachIDs  = []string{findings.ReachUnprotected, findings.ReachPersonal}
 	secondIDs = []string{findings.FourEyesForgedKey}
 )

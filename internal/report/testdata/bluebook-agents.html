@@ -54,6 +54,15 @@ ol.steps { margin: 6px 0; padding-left: 22px; }
 ul.findings { padding-left: 20px; }
 ul.findings li { margin: 6px 0; }
 .muted { color: var(--muted); }
+.graph-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+svg.graph { display: block; font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+svg.graph .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg.graph .node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+svg.graph .node text { fill: var(--fg); }
+svg.graph .node-principal rect { stroke: var(--link); stroke-width: 2; }
+svg.graph .node-sink rect { stroke: var(--crit); stroke-width: 2; }
+svg.graph .node-sink text { fill: var(--crit); font-weight: 600; }
+svg.graph a:focus-visible rect { stroke: var(--link); stroke-width: 4; }
 footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); }
 </style>
 </head>
@@ -79,7 +88,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <li><span class="n">5</span> principals can reach devices</li>
   </ul>
   <nav aria-label="Sections">
-    <ul><li><a href="#chain">Kill chain</a></li>
+    <ul><li><a href="#chain">Kill chain</a></li><li><a href="#graph">Attack graph</a></li>
       <li><a href="#doomsday">Doomsday list</a></li>
       <li><a href="#paths">Path cards</a></li>
       <li><a href="#coverage">Four Eyes coverage</a></li>
@@ -97,6 +106,37 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <li><strong>Get past the second key</strong> <span class="bad">open</span><br>Nothing: no Multi Admin Approval policy applies to its top path, so each request runs at once.</li>
     <li><strong>Stop it</strong><br>exmachina plan lists the fewest changes that remove unprotected reach and proves each one. exmachina detections writes an alert for bulk actions by this identity (EXM-D-001).</li>
   </ol>
+</section>
+<section id="graph" aria-labelledby="graph-h">
+  <h2 id="graph-h">Attack graph</h2>
+  <p>The best path of the top 5 principals, from the identity on the left through groups, roles and permissions to the device action on the right. The same paths are listed as text in the path cards. Select an identity to open its path card. Hover a node or edge for its full name.</p>
+  <div class="graph-wrap">
+  <svg class="graph" width="884" height="250" viewBox="0 0 884 250" role="img" aria-labelledby="graph-t graph-d">
+    <title id="graph-t">Attack graph of the top doomsday paths</title>
+    <desc id="graph-d">The best path of the top 5 principals, from the identity on the left through groups, roles and permissions to the device action on the right. The same paths are listed as text in the path cards.</desc>
+    <path class="edge" d="M184 29 C198 29 198 101 212 101"><title>BlueBook Copilot Connector HasAppPermission Microsoft Graph (DeviceManagementManagedDevices.PrivilegedOperations.All)</title></path>
+    <path class="edge" d="M384 101 C498 101 498 173 612 173"><title>retire: 40 devices (10 personal)</title></path>
+    <path class="edge" d="M184 77 C198 77 198 101 212 101"><title>BlueBook Fleet Agent HasAppPermission Microsoft Graph (DeviceManagementManagedDevices.ReadWrite.All)</title></path>
+    <path class="edge" d="M384 101 C498 101 498 77 612 77"><title>delete: 40 devices (10 personal)</title></path>
+    <path class="edge" d="M184 125 C198 125 198 101 212 101"><title>BlueBook MCP Automation HasAppPermission Microsoft Graph (DeviceManagementManagedDevices.PrivilegedOperations.All)</title></path>
+    <path class="edge" d="M384 101 C498 101 498 125 612 125"><title>wipe: 40 devices (10 personal)</title></path>
+    <path class="edge" d="M184 173 C198 173 198 101 212 101"><title>BlueBook Patch Agent HasAppPermission Microsoft Graph (DeviceManagementManagedDevices.PrivilegedOperations.All)</title></path>
+    <path class="edge" d="M184 221 C198 221 198 149 212 149"><title>ivy@agents.bluebook.test MemberOf Ops-Agents</title></path>
+    <path class="edge" d="M384 149 C398 149 398 125 412 125"><title>Ops-Agents HasIntuneRole BlueBook Kiosk Retire</title></path>
+    <path class="edge" d="M584 125 C598 125 598 173 612 173"><title>retire: 10 devices (0 personal)</title></path><a href="#p-7fd167d7-f5e7-5b69-a0e3-6588a38ef151">
+    <g class="node node-principal"><title>BlueBook Copilot Connector</title><rect x="12" y="12" width="172" height="34" rx="6"/><text x="12" y="12" dx="10" dy="22">BlueBook Copilot Conne…</text></g></a><a href="#p-31bd0575-8820-56cf-9473-2659b92a3d74">
+    <g class="node node-principal"><title>BlueBook Fleet Agent</title><rect x="12" y="60" width="172" height="34" rx="6"/><text x="12" y="60" dx="10" dy="22">BlueBook Fleet Agent</text></g></a><a href="#p-cafb5a11-5710-5e99-9806-e9a8794321a9">
+    <g class="node node-principal"><title>BlueBook MCP Automation</title><rect x="12" y="108" width="172" height="34" rx="6"/><text x="12" y="108" dx="10" dy="22">BlueBook MCP Automation</text></g></a><a href="#p-ba921e7d-9744-5e4f-8040-ef4ba0b9dd91">
+    <g class="node node-principal"><title>BlueBook Patch Agent</title><rect x="12" y="156" width="172" height="34" rx="6"/><text x="12" y="156" dx="10" dy="22">BlueBook Patch Agent</text></g></a><a href="#p-faa590e2-6823-532d-ae10-f7c5e950dbce">
+    <g class="node node-principal"><title>ivy@agents.bluebook.test</title><rect x="12" y="204" width="172" height="34" rx="6"/><text x="12" y="204" dx="10" dy="22">ivy@agents.bluebook.te…</text></g></a>
+    <g class="node node-step"><title>Microsoft Graph</title><rect x="212" y="84" width="172" height="34" rx="6"/><text x="212" y="84" dx="10" dy="22">Microsoft Graph</text></g>
+    <g class="node node-step"><title>Ops-Agents</title><rect x="212" y="132" width="172" height="34" rx="6"/><text x="212" y="132" dx="10" dy="22">Ops-Agents</text></g>
+    <g class="node node-step"><title>BlueBook Kiosk Retire</title><rect x="412" y="108" width="172" height="34" rx="6"/><text x="412" y="108" dx="10" dy="22">BlueBook Kiosk Retire</text></g>
+    <g class="node node-sink"><title>delete · 40 devices</title><rect x="612" y="60" width="260" height="34" rx="6"/><text x="612" y="60" dx="10" dy="22">delete · 40 devices</text></g>
+    <g class="node node-sink"><title>wipe · 40 devices</title><rect x="612" y="108" width="260" height="34" rx="6"/><text x="612" y="108" dx="10" dy="22">wipe · 40 devices</text></g>
+    <g class="node node-sink"><title>retire · 40 devices</title><rect x="612" y="156" width="260" height="34" rx="6"/><text x="612" y="156" dx="10" dy="22">retire · 40 devices</text></g>
+  </svg>
+  </div>
 </section>
 
 <section id="doomsday" aria-labelledby="doomsday-h">

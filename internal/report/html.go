@@ -39,6 +39,7 @@ type htmlView struct {
 	Cards       []htmlCard
 	Personal    []findings.Finding
 	Chain       *killChain
+	Graph       *attackGraph
 	Partial     bool
 	Methodology string
 	Footer      string
@@ -75,6 +76,7 @@ func HTML(w io.Writer, r *Report) error {
 		top := r.Analysis.Doomsday[0]
 		v.Chain = newKillChain(top, byPrincipal[top.PrincipalID], r.Analysis.Fleet.Devices)
 	}
+	v.Graph = newAttackGraph(r.Analysis.Doomsday)
 	return htmlPage.Execute(w, v)
 }
 

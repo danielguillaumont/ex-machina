@@ -54,6 +54,15 @@ ol.steps { margin: 6px 0; padding-left: 22px; }
 ul.findings { padding-left: 20px; }
 ul.findings li { margin: 6px 0; }
 .muted { color: var(--muted); }
+.graph-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+svg.graph { display: block; font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+svg.graph .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg.graph .node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+svg.graph .node text { fill: var(--fg); }
+svg.graph .node-principal rect { stroke: var(--link); stroke-width: 2; }
+svg.graph .node-sink rect { stroke: var(--crit); stroke-width: 2; }
+svg.graph .node-sink text { fill: var(--crit); font-weight: 600; }
+svg.graph a:focus-visible rect { stroke: var(--link); stroke-width: 4; }
 footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); }
 </style>
 </head>
@@ -83,6 +92,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <ul>
       {{- if .Forged}}<li><a href="#forged">Forged second key</a></li>{{end}}
       {{- if .Chain}}<li><a href="#chain">Kill chain</a></li>{{end}}
+      {{- if .Graph}}<li><a href="#graph">Attack graph</a></li>{{end}}
       <li><a href="#doomsday">Doomsday list</a></li>
       <li><a href="#paths">Path cards</a></li>
       <li><a href="#coverage">Four Eyes coverage</a></li>
@@ -118,6 +128,27 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <li><strong>{{.Title}}</strong>{{if not .Advice}} <span class="{{if .Held}}good{{else}}bad{{end}}">{{if .Held}}a control holds{{else}}open{{end}}</span>{{end}}<br>{{.Text}}{{with .Findings}} <span class="muted">({{range $i, $id := .}}{{if $i}}, {{end}}<a href="{{docURL $id}}">{{$id}}</a>{{end}})</span>{{end}}</li>
   {{- end}}
   </ol>
+</section>
+{{- end}}
+
+{{- with .Graph}}
+<section id="graph" aria-labelledby="graph-h">
+  <h2 id="graph-h">Attack graph</h2>
+  <p>{{.Desc}} Select an identity to open its path card. Hover a node or edge for its full name.</p>
+  <div class="graph-wrap">
+  <svg class="graph" width="{{.Width}}" height="{{.Height}}" viewBox="0 0 {{.Width}} {{.Height}}" role="img" aria-labelledby="graph-t graph-d">
+    <title id="graph-t">Attack graph of the top doomsday paths</title>
+    <desc id="graph-d">{{.Desc}}</desc>
+    {{- range .Edges}}
+    <path class="edge" d="{{.D}}"><title>{{.Title}}</title></path>
+    {{- end}}
+    {{- range .Nodes}}
+    {{- if .Href}}<a href="{{.Href}}">{{end}}
+    <g class="node node-{{.Kind}}"><title>{{.Title}}</title><rect x="{{.X}}" y="{{.Y}}" width="{{.W}}" height="{{.H}}" rx="6"/><text x="{{.X}}" y="{{.Y}}" dx="10" dy="22">{{.Label}}</text></g>
+    {{- if .Href}}</a>{{end}}
+    {{- end}}
+  </svg>
+  </div>
 </section>
 {{- end}}
 
