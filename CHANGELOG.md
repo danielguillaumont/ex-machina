@@ -19,6 +19,7 @@ is a Session (see `BUILD_PLAN.md`).
 - Scoring sensitivity test: ±20% random changes to the weights, 200 runs per fixture. The top 3 never change, and the largest lead overturned is 3.0 points. docs/methodology.md, "Sensitivity".
 - `exmachina mcp <snapshot>`: a read-only Model Context Protocol server over stdio, so an assistant can query a snapshot's findings. Tools: `summary`, `list_findings`, `who_can`, `principal`, all annotated read-only and closed-world. It answers from the snapshot only; a test fails if `internal/mcpserver` links the Graph client, credentials or collectors. Its instructions tell the client that tenant names are data, not instructions. Uses the official Go SDK v1.9.1 (ADR-023, docs/mcp.md).
 - Optional `conditional_access` collector (ADR-024). It reads Conditional Access policies with `Policy.Read.All` and keeps the parts that decide whether a policy requires MFA. Any other condition is kept by name. The analysis that uses it comes in the next change.
+- Conditional Access context for approver takeover (EXM-F-017, ADR-024). Each password-only takeover names the enabled policies that require MFA for the approvers on every sign-in, and how many of them have a method registered. Severity is unchanged until a lab test. New verify items V-029 and V-030.
 - `bluebook-forged-key` has one Conditional Access policy that counts and three decoys that do not (report-only, location-based, MFA or compliant device).
 
 ### Changed
