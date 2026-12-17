@@ -1,0 +1,1075 @@
+{
+  "$schema": "https://github.com/danielguillaumont/ex-machina/schemas/report.v1.json",
+  "version": 1,
+  "tool": {
+    "name": "exmachina",
+    "version": "v0.0.0-test",
+    "informationUri": "https://github.com/danielguillaumont/ex-machina",
+    "methodology": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md"
+  },
+  "snapshot": {
+    "name": "bluebook-stryker.exm.db",
+    "hash": "8df4cb336d3f7f5e24971176a3f6620b00ca772efc9dca6532db8905e787b52b",
+    "collectedAt": "2026-12-01T00:00:00Z",
+    "source": "replay:fixtures/bluebook-stryker",
+    "tenantId": "0ee626fd-3041-58b8-8f4a-57e7971dadc1",
+    "apiVersions": [
+      {
+        "collector": "agent_identities",
+        "version": "v1.0"
+      },
+      {
+        "collector": "apps",
+        "version": "v1.0"
+      },
+      {
+        "collector": "auth_methods",
+        "version": "v1.0"
+      },
+      {
+        "collector": "conditional_access",
+        "version": "v1.0"
+      },
+      {
+        "collector": "devices",
+        "version": "beta"
+      },
+      {
+        "collector": "entra_devices",
+        "version": "v1.0"
+      },
+      {
+        "collector": "entra_pim",
+        "version": "v1.0"
+      },
+      {
+        "collector": "entra_roles",
+        "version": "v1.0"
+      },
+      {
+        "collector": "groups",
+        "version": "v1.0"
+      },
+      {
+        "collector": "intune_rbac",
+        "version": "beta"
+      },
+      {
+        "collector": "maa",
+        "version": "beta"
+      },
+      {
+        "collector": "oauth_grants",
+        "version": "v1.0"
+      },
+      {
+        "collector": "scope_tags",
+        "version": "beta"
+      },
+      {
+        "collector": "users",
+        "version": "v1.0"
+      }
+    ]
+  },
+  "analyzedAt": "2026-12-01T00:00:00Z",
+  "threshold": 10,
+  "fleet": {
+    "devices": 800,
+    "personal": 120
+  },
+  "summary": {
+    "findings": 18,
+    "bySeverity": {
+      "critical": 8,
+      "high": 9,
+      "low": 0,
+      "medium": 1
+    },
+    "partial": false
+  },
+  "findings": [
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "ga@stryker.bluebook.test",
+      "principalId": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+      "principalKind": "User",
+      "capability": "delete",
+      "devices": 800,
+      "personal": 120,
+      "score": 80,
+      "detail": "ga@stryker.bluebook.test can delete 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers delete.",
+      "paths": [
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+              "toName": "Global Administrator",
+              "via": "Global Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "ga@stryker.bluebook.test",
+      "principalId": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+      "principalKind": "User",
+      "capability": "retire",
+      "devices": 800,
+      "personal": 120,
+      "score": 80,
+      "detail": "ga@stryker.bluebook.test can retire 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+              "toName": "Global Administrator",
+              "via": "Global Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "ga@stryker.bluebook.test",
+      "principalId": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+      "principalKind": "User",
+      "capability": "wipe",
+      "devices": 800,
+      "personal": 120,
+      "score": 80,
+      "detail": "ga@stryker.bluebook.test can wipe 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+              "toName": "Global Administrator",
+              "via": "Global Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "hd1@stryker.bluebook.test",
+      "principalId": "7b5a3880-5b3b-5d91-a2bd-45171fb8271d",
+      "principalKind": "User",
+      "capability": "wipe",
+      "devices": 200,
+      "personal": 0,
+      "score": 63.2,
+      "detail": "hd1@stryker.bluebook.test can wipe 200 of 800 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "7b5a3880-5b3b-5d91-a2bd-45171fb8271d",
+              "fromName": "hd1@stryker.bluebook.test",
+              "to": "2cbcc492-6314-56f1-a725-19cde2af4e0e",
+              "toName": "Helpdesk-NA"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "2cbcc492-6314-56f1-a725-19cde2af4e0e",
+              "fromName": "Helpdesk-NA",
+              "to": "intunerole.820f64f9-342d-5b49-b4f1-c82cc1de43d4",
+              "toName": "Stryker Helpdesk",
+              "via": "Stryker Helpdesk"
+            }
+          ],
+          "devices": 200,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 63.2
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "hd2@stryker.bluebook.test",
+      "principalId": "803bec0f-a82c-5b9a-8a27-de23cbc9fe5e",
+      "principalKind": "User",
+      "capability": "wipe",
+      "devices": 200,
+      "personal": 0,
+      "score": 63.2,
+      "detail": "hd2@stryker.bluebook.test can wipe 200 of 800 devices (25%), 0 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "MemberOf",
+              "from": "803bec0f-a82c-5b9a-8a27-de23cbc9fe5e",
+              "fromName": "hd2@stryker.bluebook.test",
+              "to": "2cbcc492-6314-56f1-a725-19cde2af4e0e",
+              "toName": "Helpdesk-NA"
+            },
+            {
+              "kind": "HasIntuneRole",
+              "from": "2cbcc492-6314-56f1-a725-19cde2af4e0e",
+              "fromName": "Helpdesk-NA",
+              "to": "intunerole.820f64f9-342d-5b49-b4f1-c82cc1de43d4",
+              "toName": "Stryker Helpdesk",
+              "via": "Stryker Helpdesk"
+            }
+          ],
+          "devices": 200,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 63.2
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "it-admin@stryker.bluebook.test",
+      "principalId": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+      "principalKind": "User",
+      "capability": "delete",
+      "devices": 800,
+      "personal": 120,
+      "score": 90,
+      "detail": "it-admin@stryker.bluebook.test can delete 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers delete.",
+      "paths": [
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "HasEntraRole",
+              "from": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "fromName": "it-admin@stryker.bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 90
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "it-admin@stryker.bluebook.test",
+      "principalId": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+      "principalKind": "User",
+      "capability": "retire",
+      "devices": 800,
+      "personal": 120,
+      "score": 90,
+      "detail": "it-admin@stryker.bluebook.test can retire 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers retire.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasEntraRole",
+              "from": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "fromName": "it-admin@stryker.bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 90
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-001",
+      "title": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection",
+      "severity": "critical",
+      "principal": "it-admin@stryker.bluebook.test",
+      "principalId": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+      "principalKind": "User",
+      "capability": "wipe",
+      "devices": 800,
+      "personal": 120,
+      "score": 90,
+      "detail": "it-admin@stryker.bluebook.test can wipe 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers wipe.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasEntraRole",
+              "from": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "fromName": "it-admin@stryker.bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 90
+        }
+      ]
+    },
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "delete",
+      "detail": "No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "retire",
+      "detail": "No Multi Admin Approval access policy covers retire. 2 principals can retire devices without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "wipe",
+      "detail": "No Multi Admin Approval access policy covers wipe. 4 principals can wipe devices without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-002",
+      "title": "No MAA policy covers scripts",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "detail": "No Multi Admin Approval access policy covers scripts. 2 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-003",
+      "title": "No MAA policy covers apps",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "deploy_app",
+      "detail": "No Multi Admin Approval access policy covers deploy_app. 2 principals can deploy apps without a second administrator's approval."
+    },
+    {
+      "id": "EXM-F-004",
+      "title": "No MAA policy covers Intune RBAC role changes",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "change_rbac",
+      "detail": "No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator's approval."
+    },
+    {
+      "id": "EXM-R-004",
+      "title": "Personal devices fall inside a destructive blast radius",
+      "severity": "high",
+      "principal": "ga@stryker.bluebook.test",
+      "principalId": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+      "principalKind": "User",
+      "devices": 800,
+      "personal": 120,
+      "score": 80,
+      "detail": "ga@stryker.bluebook.test can wipe, retire or delete 120 personal devices (of 800 devices in reach). Personal devices hold employees' own data.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+              "toName": "Global Administrator",
+              "via": "Global Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        },
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "CanBecome",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "toName": "it-admin@stryker.bluebook.test",
+              "via": "reset_any_auth_method (Global Administrator)"
+            },
+            {
+              "kind": "HasEntraRole",
+              "from": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "fromName": "it-admin@stryker.bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 1,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 77.5
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+              "toName": "Global Administrator",
+              "via": "Global Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "CanBecome",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "toName": "it-admin@stryker.bluebook.test",
+              "via": "reset_any_auth_method (Global Administrator)"
+            },
+            {
+              "kind": "HasEntraRole",
+              "from": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "fromName": "it-admin@stryker.bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 1,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 77.5
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "CanGrant",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "grant.entra-role",
+              "toName": "any Entra role",
+              "via": "grant_entra_role (Global Administrator)"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 1,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        },
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "EligibleForEntraRole",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+              "toName": "Global Administrator",
+              "via": "Global Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        },
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "CanBecome",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "toName": "it-admin@stryker.bluebook.test",
+              "via": "reset_any_auth_method (Global Administrator)"
+            },
+            {
+              "kind": "HasEntraRole",
+              "from": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "fromName": "it-admin@stryker.bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 1,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 77.5
+        },
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "CanGrant",
+              "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+              "fromName": "ga@stryker.bluebook.test",
+              "to": "grant.entra-role",
+              "toName": "any Entra role",
+              "via": "grant_entra_role (Global Administrator)"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 1,
+          "requiresPIMActivation": true,
+          "requiresHumanSignIn": true,
+          "standing": false,
+          "protectedBy": [],
+          "score": 80
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-004",
+      "title": "Personal devices fall inside a destructive blast radius",
+      "severity": "high",
+      "principal": "it-admin@stryker.bluebook.test",
+      "principalId": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+      "principalKind": "User",
+      "devices": 800,
+      "personal": 120,
+      "score": 90,
+      "detail": "it-admin@stryker.bluebook.test can wipe, retire or delete 120 personal devices (of 800 devices in reach). Personal devices hold employees' own data.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasEntraRole",
+              "from": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "fromName": "it-admin@stryker.bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 90
+        },
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasEntraRole",
+              "from": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "fromName": "it-admin@stryker.bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 90
+        },
+        {
+          "capability": "delete",
+          "steps": [
+            {
+              "kind": "HasEntraRole",
+              "from": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+              "fromName": "it-admin@stryker.bluebook.test",
+              "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+              "toName": "Intune Administrator",
+              "via": "Intune Administrator"
+            }
+          ],
+          "devices": 800,
+          "personal": 120,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": true,
+          "standing": true,
+          "protectedBy": [],
+          "score": 90
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-005",
+      "title": "Standing (non-PIM) Global Admin / Intune Admin assignments",
+      "severity": "high",
+      "principal": "it-admin@stryker.bluebook.test",
+      "principalId": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+      "principalKind": "User",
+      "role": "Intune Administrator",
+      "detail": "it-admin@stryker.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit."
+    },
+    {
+      "id": "EXM-F-005",
+      "title": "No MAA policy protects MAA policy changes themselves",
+      "severity": "medium",
+      "principal": "",
+      "principalKind": "Tenant",
+      "detail": "The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists."
+    }
+  ],
+  "doomsday": [
+    {
+      "principal": "it-admin@stryker.bluebook.test",
+      "principalId": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+      "principalKind": "User",
+      "score": 90,
+      "devices": 800,
+      "personal": 120,
+      "capabilities": [
+        "wipe",
+        "retire",
+        "delete",
+        "run_platform_script",
+        "run_remediation",
+        "run_shell_script",
+        "deploy_app",
+        "change_rbac"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "HasEntraRole",
+            "from": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+            "fromName": "it-admin@stryker.bluebook.test",
+            "to": "entrarole.3a2c62db-5318-420d-8d74-23affee5d9d5",
+            "toName": "Intune Administrator",
+            "via": "Intune Administrator"
+          }
+        ],
+        "devices": 800,
+        "personal": 120,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 90
+      }
+    },
+    {
+      "principal": "ga@stryker.bluebook.test",
+      "principalId": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+      "principalKind": "User",
+      "score": 80,
+      "devices": 800,
+      "personal": 120,
+      "capabilities": [
+        "wipe",
+        "retire",
+        "delete",
+        "run_platform_script",
+        "run_remediation",
+        "run_shell_script",
+        "deploy_app",
+        "change_rbac"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "EligibleForEntraRole",
+            "from": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+            "fromName": "ga@stryker.bluebook.test",
+            "to": "entrarole.62e90394-69f5-4237-9190-012177145e10",
+            "toName": "Global Administrator",
+            "via": "Global Administrator"
+          }
+        ],
+        "devices": 800,
+        "personal": 120,
+        "hops": 0,
+        "requiresPIMActivation": true,
+        "requiresHumanSignIn": true,
+        "standing": false,
+        "protectedBy": [],
+        "score": 80
+      }
+    },
+    {
+      "principal": "hd1@stryker.bluebook.test",
+      "principalId": "7b5a3880-5b3b-5d91-a2bd-45171fb8271d",
+      "principalKind": "User",
+      "score": 63.2,
+      "devices": 200,
+      "personal": 0,
+      "capabilities": [
+        "wipe"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "MemberOf",
+            "from": "7b5a3880-5b3b-5d91-a2bd-45171fb8271d",
+            "fromName": "hd1@stryker.bluebook.test",
+            "to": "2cbcc492-6314-56f1-a725-19cde2af4e0e",
+            "toName": "Helpdesk-NA"
+          },
+          {
+            "kind": "HasIntuneRole",
+            "from": "2cbcc492-6314-56f1-a725-19cde2af4e0e",
+            "fromName": "Helpdesk-NA",
+            "to": "intunerole.820f64f9-342d-5b49-b4f1-c82cc1de43d4",
+            "toName": "Stryker Helpdesk",
+            "via": "Stryker Helpdesk"
+          }
+        ],
+        "devices": 200,
+        "personal": 0,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 63.2
+      }
+    },
+    {
+      "principal": "hd2@stryker.bluebook.test",
+      "principalId": "803bec0f-a82c-5b9a-8a27-de23cbc9fe5e",
+      "principalKind": "User",
+      "score": 63.2,
+      "devices": 200,
+      "personal": 0,
+      "capabilities": [
+        "wipe"
+      ],
+      "brake": "none",
+      "best": {
+        "capability": "wipe",
+        "steps": [
+          {
+            "kind": "MemberOf",
+            "from": "803bec0f-a82c-5b9a-8a27-de23cbc9fe5e",
+            "fromName": "hd2@stryker.bluebook.test",
+            "to": "2cbcc492-6314-56f1-a725-19cde2af4e0e",
+            "toName": "Helpdesk-NA"
+          },
+          {
+            "kind": "HasIntuneRole",
+            "from": "2cbcc492-6314-56f1-a725-19cde2af4e0e",
+            "fromName": "Helpdesk-NA",
+            "to": "intunerole.820f64f9-342d-5b49-b4f1-c82cc1de43d4",
+            "toName": "Stryker Helpdesk",
+            "via": "Stryker Helpdesk"
+          }
+        ],
+        "devices": 200,
+        "personal": 0,
+        "hops": 0,
+        "requiresPIMActivation": false,
+        "requiresHumanSignIn": true,
+        "standing": true,
+        "protectedBy": [],
+        "score": 63.2
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "capability": "wipe",
+      "label": "wipe",
+      "status": "none",
+      "policies": [],
+      "holders": 4
+    },
+    {
+      "capability": "retire",
+      "label": "retire",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "delete",
+      "label": "delete",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "run_platform_script",
+      "label": "Windows platform scripts",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "run_remediation",
+      "label": "Remediations",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "run_shell_script",
+      "label": "macOS shell scripts",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "deploy_app",
+      "label": "apps",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "change_rbac",
+      "label": "Intune RBAC",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    }
+  ],
+  "collection": [],
+  "warnings": [],
+  "catalogCheck": {
+    "status": "partial",
+    "roleDefinitions": 1,
+    "builtIn": 0,
+    "strings": [
+      {
+        "action": "Microsoft.Intune_DeviceConfigurations_Assign",
+        "uses": [
+          "run_platform_script",
+          "run_remediation",
+          "run_shell_script"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_DeviceConfigurations_Create",
+        "uses": [
+          "run_platform_script",
+          "run_remediation",
+          "run_shell_script"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_ManagedDevices_Delete",
+        "uses": [
+          "delete"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MobileApps_Assign",
+        "uses": [
+          "deploy_app"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MobileApps_Create",
+        "uses": [
+          "deploy_app"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MultiAdminApproval_DeleteAccessPolicy",
+        "uses": [
+          "manage_maa"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MultiAdminApproval_UpdateAccessPolicy",
+        "uses": [
+          "manage_maa"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_RemoteTasks_OnDemandProactiveRemediation",
+        "uses": [
+          "run_remediation"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_RemoteTasks_Retire",
+        "uses": [
+          "retire"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_RemoteTasks_Wipe",
+        "uses": [
+          "wipe"
+        ],
+        "definitions": 1
+      },
+      {
+        "action": "Microsoft.Intune_Roles_Assign",
+        "uses": [
+          "change_rbac",
+          "grant_intune_role"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_Roles_Create",
+        "uses": [
+          "change_rbac"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_Roles_Update",
+        "uses": [
+          "change_rbac"
+        ],
+        "definitions": 0
+      }
+    ]
+  },
+  "notice": "Read-only. No changes were made to your tenant."
+}

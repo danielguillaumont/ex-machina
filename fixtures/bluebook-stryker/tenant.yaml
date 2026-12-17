@@ -1,0 +1,115 @@
+# bluebook-stryker: the publicly reported Stryker wiper case (11 Mar 2026)
+# as a BlueBook tenant, at 1:100 scale. See docs/stryker-replay.md.
+#
+# What was reported (glueckkanja, 20 Mar 2026, citing BleepingComputer and
+# CISA): one compromised administrator account with Intune access issued
+# remote wipes; about 80,000 devices were wiped between 05:00 and 08:00 UTC;
+# no custom malware. Handala claimed more than 200,000 devices.
+#
+# What is NOT reported, and is assumed here (each assumption is the
+# worst case the public reporting allows, and is labelled):
+#   A1  the account held Intune Administrator as a standing assignment;
+#   A2  no Multi Admin Approval policy covered wipe (CISA's advice afterwards
+#       was to require one);
+#   A3  15% of the fleet was personal (BYOD); the share is not reported;
+#   A4  a scoped helpdesk role existed alongside (a common pattern, and a
+#       decoy that must not reach the whole fleet).
+#
+# Device layout (1:100: 800 devices for about 80,000):
+#   ST-0001..0600  company, Windows
+#   ST-0601..0680  company, macOS
+#   ST-0681..0800  personal, iOS (A3)
+#   Region-NA:     ST-0001..0200 (helpdesk scope)
+#
+# All names, IDs and domains are fictional.
+
+name: bluebook-stryker
+domain: stryker.bluebook.test
+page_size: 200
+pim: true
+
+token:
+  principal: exmachina-reader
+  app_only: true
+  permissions:
+    - Directory.Read.All
+    - RoleManagement.Read.Directory
+    - Application.Read.All
+    - DeviceManagementRBAC.Read.All
+    - DeviceManagementManagedDevices.Read.All
+    - DeviceManagementConfiguration.Read.All
+
+users:
+  # The compromised account (A1).
+  - { key: it-admin, name: IT Admin }
+  # A Global Administrator who uses PIM.
+  - { key: ga, name: Global Admin }
+  - { key: hd1, name: Helpdesk One }
+  - { key: hd2, name: Helpdesk Two }
+  - { key: "staff{001..036}", name: "Staff {}" }
+
+groups:
+  - key: helpdesk-na
+    name: Helpdesk-NA
+    members: [hd1, hd2]
+  - key: region-na
+    name: Region-NA
+    devices: ["ST-{0001..0200}"]
+
+apps:
+  - key: graph
+    name: Microsoft Graph
+    app_id: 00000003-0000-0000-c000-000000000000
+    app_roles:
+      - Directory.Read.All
+      - RoleManagement.Read.Directory
+      - Application.Read.All
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+      - DeviceManagementConfiguration.Read.All
+  - key: exmachina-reader
+    name: exmachina-reader
+    registration: true
+    permissions:
+      - Directory.Read.All
+      - RoleManagement.Read.Directory
+      - Application.Read.All
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+      - DeviceManagementConfiguration.Read.All
+    key_credentials: 1
+
+# Built-in role template IDs from
+# https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference
+entra_roles:
+  - { key: global-admin, name: Global Administrator, template_id: 62e90394-69f5-4237-9190-012177145e10 }
+  - { key: intune-admin, name: Intune Administrator, template_id: 3a2c62db-5318-420d-8d74-23affee5d9d5 }
+
+entra_assignments:
+  - { principal: it-admin, role: intune-admin }
+  - { principal: ga, role: global-admin, eligible: true }
+
+# Intune resource action strings are community-sourced (V-008).
+intune_roles:
+  - key: helpdesk-role
+    name: Stryker Helpdesk
+    actions:
+      - Microsoft.Intune_RemoteTasks_Wipe
+      - Microsoft.Intune_ManagedDevices_Read
+
+intune_assignments:
+  - key: helpdesk-na
+    name: Helpdesk - NA
+    role: helpdesk-role
+    members: [helpdesk-na]
+    scope_groups: [region-na]
+
+scope_tags:
+  - { key: default, id: "0", name: Default, builtin: true }
+
+devices:
+  - { names: "ST-{0001..0600}", owner: company, os: Windows, tags: [default] }
+  - { names: "ST-{0601..0680}", owner: company, os: macOS, tags: [default] }
+  - { names: "ST-{0681..0800}", owner: personal, os: iOS, tags: [default], enrollment: userEnrollment }
+
+maa_policies: []

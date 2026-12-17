@@ -79,7 +79,7 @@ the identities they name change. See docs/detections.md.`,
 			for _, s := range skipped {
 				ew.printf("skipped %s\n", s)
 			}
-			ew.printf("wrote %d rules to %s\n", len(rules), out)
+			ew.printf("wrote %d %s to %s\n", len(rules), plural(len(rules), "rule", "rules"), out)
 			return ew.err
 		},
 	}

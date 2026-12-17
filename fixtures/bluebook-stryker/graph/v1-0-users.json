@@ -1,0 +1,335 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/users?$select=id,userPrincipalName,displayName,accountEnabled,userType,onPremisesSyncEnabled\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "accountEnabled": true,
+            "displayName": "IT Admin",
+            "id": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "it-admin@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Global Admin",
+            "id": "44c6f6a5-87e7-5b91-afc9-b689213a9c1e",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "ga@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Helpdesk One",
+            "id": "7b5a3880-5b3b-5d91-a2bd-45171fb8271d",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "hd1@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Helpdesk Two",
+            "id": "803bec0f-a82c-5b9a-8a27-de23cbc9fe5e",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "hd2@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 001",
+            "id": "156467cd-c388-59b1-a871-de2584480252",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff001@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 002",
+            "id": "aa5511ab-ded7-5f13-b952-84d3f92632a6",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff002@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 003",
+            "id": "c1c4c949-7702-5d79-be98-4fe147cde229",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff003@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 004",
+            "id": "0565882a-41ff-5049-939a-748f6439dad1",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff004@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 005",
+            "id": "1165bb1f-9839-512e-a268-ca58aff93fe3",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff005@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 006",
+            "id": "f1b57fd7-229a-522b-9e18-9886bc6c839e",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff006@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 007",
+            "id": "b232c30d-088e-54be-b005-96a32726563e",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff007@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 008",
+            "id": "14e762da-3a16-51a9-84ab-acbb867c327e",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff008@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 009",
+            "id": "ac96853b-887a-5a0c-9f92-5f7b02c66729",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff009@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 010",
+            "id": "b7ec2142-83bb-527a-929c-a66cd43949fd",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff010@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 011",
+            "id": "1bf2d349-7fde-5aa5-8e57-fc3007130765",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff011@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 012",
+            "id": "ebd91746-e1c6-5e88-8413-224b2fb6b0a4",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff012@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 013",
+            "id": "a0fcf6ef-06e6-526f-868a-8970a4be1b84",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff013@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 014",
+            "id": "f2b60726-b2f3-50d1-9b09-88ce3b4e45e4",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff014@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 015",
+            "id": "2f31f2b5-08d0-5f9d-b79c-340c66a53ad7",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff015@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 016",
+            "id": "cb585d70-a120-5e42-a458-c2d19429db3f",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff016@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 017",
+            "id": "45f1205c-30bf-5ae4-a986-e2461dedd453",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff017@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 018",
+            "id": "247ff3c5-73df-55b5-830d-a71431331f93",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff018@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 019",
+            "id": "3804226b-a470-5e68-8f0d-df4188f9cae3",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff019@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 020",
+            "id": "44f5c041-2e5b-5ccf-90f3-440c87aad92d",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff020@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 021",
+            "id": "3608a277-d363-5121-822d-ae8de0fe030f",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff021@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 022",
+            "id": "fe03eae5-7d8a-5d97-ab26-eba4b497210e",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff022@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 023",
+            "id": "459cb604-4c51-5379-9873-8456a93f83f2",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff023@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 024",
+            "id": "5c2edf2e-63e9-5804-87d3-5046953449c2",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff024@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 025",
+            "id": "d164174c-9c97-5818-983b-d94c95049b6a",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff025@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 026",
+            "id": "8a2fc790-5101-57fe-a22d-e6dc108499da",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff026@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 027",
+            "id": "ff18ce0b-bac9-5389-80f7-5e1fda8a6ebf",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff027@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 028",
+            "id": "a7aa2a02-5510-541b-8a1b-af5493e30b19",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff028@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 029",
+            "id": "6a84efd5-a127-539d-aa70-1909cb8902e2",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff029@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 030",
+            "id": "6a68d0db-8da4-5e6a-ba09-e4036dc1a2d0",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff030@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 031",
+            "id": "a8c51269-5c86-59d7-9172-7ede8ccc9170",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff031@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 032",
+            "id": "239e2ab3-8421-5ef4-b784-d8d606927160",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff032@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 033",
+            "id": "3ce9f031-ef60-5f8e-b539-dc2ae7172faf",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff033@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 034",
+            "id": "8b4c48e0-7f55-552c-8141-a3bdd93e22fb",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff034@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 035",
+            "id": "3cebeaa4-c3ca-5b63-9eb1-cbde2de494c6",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff035@stryker.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Staff 036",
+            "id": "6b4b1525-e97d-5519-b1ef-cf8c2cf24bef",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "staff036@stryker.bluebook.test",
+            "userType": "Member"
+          }
+        ]
+      }
+    }
+  }
+]
