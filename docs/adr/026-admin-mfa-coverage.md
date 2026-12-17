@@ -30,5 +30,5 @@ enough.
 - Tenants without `Policy.Read.All` see no change.
 - The finding is modelled. Whether a gap is reachable in practice (V-029,
   V-030) needs the lab run.
-- Wording and severity are public. They need the repo owner's sign-off
-  before release.
+- Wording and severity are public. The repo owner left them to this ADR's
+  reasoning and approved it (2026-12-17).
