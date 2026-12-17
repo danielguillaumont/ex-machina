@@ -303,6 +303,7 @@ exmachina report tenant.exm.db --format terminal|json|md|html|sarif
 exmachina export opengraph tenant.exm.db   # BloodHound OpenGraph
 exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
 exmachina stryker-test                     # collect + analyze + report in one shot
+exmachina mcp tenant.exm.db                # serve the findings to an AI assistant (MCP, read-only)
 exmachina fixtures verify --all            # check the BlueBook answer keys
 ```
 
@@ -328,6 +329,11 @@ findings, and principals whose reach or brake changed. Use `--format
 terminal|json|md`; the JSON follows
 [`schemas/diff.v1.json`](schemas/diff.v1.json). With `--fail-on`, exit 1
 means a *new* finding at or above that severity.
+
+`exmachina mcp <snapshot>` lets an assistant such as Claude or Copilot ask
+who can wipe your fleet and by which path. It answers from the snapshot
+over stdio and never contacts a tenant. Tools and client setup are in
+[`docs/mcp.md`](docs/mcp.md).
 
 To run it weekly from GitHub with OIDC sign-in (no stored secret), use the
 [GitHub Action](docs/github-action.md).
