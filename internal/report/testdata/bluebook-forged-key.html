@@ -54,6 +54,15 @@ ol.steps { margin: 6px 0; padding-left: 22px; }
 ul.findings { padding-left: 20px; }
 ul.findings li { margin: 6px 0; }
 .muted { color: var(--muted); }
+.graph-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+svg.graph { display: block; font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+svg.graph .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg.graph .node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+svg.graph .node text { fill: var(--fg); }
+svg.graph .node-principal rect { stroke: var(--link); stroke-width: 2; }
+svg.graph .node-sink rect { stroke: var(--crit); stroke-width: 2; }
+svg.graph .node-sink text { fill: var(--crit); font-weight: 600; }
+svg.graph a:focus-visible rect { stroke: var(--link); stroke-width: 4; }
 footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); }
 </style>
 </head>
@@ -79,7 +88,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <li><span class="n">3</span> principals can reach devices</li>
   </ul>
   <nav aria-label="Sections">
-    <ul><li><a href="#forged">Forged second key</a></li><li><a href="#chain">Kill chain</a></li>
+    <ul><li><a href="#forged">Forged second key</a></li><li><a href="#chain">Kill chain</a></li><li><a href="#graph">Attack graph</a></li>
       <li><a href="#doomsday">Doomsday list</a></li>
       <li><a href="#paths">Path cards</a></li>
       <li><a href="#coverage">Four Eyes coverage</a></li>
@@ -108,6 +117,32 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <li><strong>Get past the second key</strong> <span class="bad">open</span><br>Nothing: no Multi Admin Approval policy applies to its top path, so each request runs at once. It can add members to an approver group.</li>
     <li><strong>Stop it</strong><br>exmachina plan lists the fewest changes that remove unprotected reach and proves each one. exmachina detections writes an alert for bulk actions by this identity (EXM-D-001).</li>
   </ol>
+</section>
+<section id="graph" aria-labelledby="graph-h">
+  <h2 id="graph-h">Attack graph</h2>
+  <p>The best path of the top 3 principals, from the identity on the left through groups, roles and permissions to the device action on the right. The same paths are listed as text in the path cards. Select an identity to open its path card. Hover a node or edge for its full name.</p>
+  <div class="graph-wrap">
+  <svg class="graph" width="884" height="154" viewBox="0 0 884 154" role="img" aria-labelledby="graph-t graph-d">
+    <title id="graph-t">Attack graph of the top doomsday paths</title>
+    <desc id="graph-d">The best path of the top 3 principals, from the identity on the left through groups, roles and permissions to the device action on the right. The same paths are listed as text in the path cards.</desc>
+    <path class="edge" d="M184 29 C198 29 198 29 212 29"><title>BlueBook Autopatch HasAppPermission Microsoft Graph (DeviceManagementManagedDevices.PrivilegedOperations.All)</title></path>
+    <path class="edge" d="M384 29 C498 29 498 53 612 53"><title>wipe: 100 devices (10 personal)</title></path>
+    <path class="edge" d="M184 77 C198 77 198 77 212 77"><title>nathan@forged.bluebook.test HasEntraRole Global Administrator</title></path>
+    <path class="edge" d="M384 77 C498 77 498 101 612 101"><title>retire: 100 devices (10 personal)</title></path>
+    <path class="edge" d="M184 125 C198 125 198 125 212 125"><title>hal@forged.bluebook.test MemberOf Ops-Wipe</title></path>
+    <path class="edge" d="M384 125 C398 125 398 77 412 77"><title>Ops-Wipe HasIntuneRole BlueBook Remote Wipe</title></path>
+    <path class="edge" d="M584 77 C598 77 598 101 612 101"><title>retire: 40 devices (0 personal)</title></path><a href="#p-4414524b-3132-539b-8101-ac8a64b67aae">
+    <g class="node node-principal"><title>BlueBook Autopatch</title><rect x="12" y="12" width="172" height="34" rx="6"/><text x="12" y="12" dx="10" dy="22">BlueBook Autopatch</text></g></a><a href="#p-e812fccf-59d0-53f6-9cbb-6d6506247e36">
+    <g class="node node-principal"><title>nathan@forged.bluebook.test</title><rect x="12" y="60" width="172" height="34" rx="6"/><text x="12" y="60" dx="10" dy="22">nathan@forged.bluebook…</text></g></a><a href="#p-b8ad1cf7-88f0-5744-be74-0bde477366ab">
+    <g class="node node-principal"><title>hal@forged.bluebook.test</title><rect x="12" y="108" width="172" height="34" rx="6"/><text x="12" y="108" dx="10" dy="22">hal@forged.bluebook.te…</text></g></a>
+    <g class="node node-step"><title>Microsoft Graph</title><rect x="212" y="12" width="172" height="34" rx="6"/><text x="212" y="12" dx="10" dy="22">Microsoft Graph</text></g>
+    <g class="node node-step"><title>Global Administrator</title><rect x="212" y="60" width="172" height="34" rx="6"/><text x="212" y="60" dx="10" dy="22">Global Administrator</text></g>
+    <g class="node node-step"><title>Ops-Wipe</title><rect x="212" y="108" width="172" height="34" rx="6"/><text x="212" y="108" dx="10" dy="22">Ops-Wipe</text></g>
+    <g class="node node-step"><title>BlueBook Remote Wipe</title><rect x="412" y="60" width="172" height="34" rx="6"/><text x="412" y="60" dx="10" dy="22">BlueBook Remote Wipe</text></g>
+    <g class="node node-sink"><title>wipe · 100 devices</title><rect x="612" y="36" width="260" height="34" rx="6"/><text x="612" y="36" dx="10" dy="22">wipe · 100 devices</text></g>
+    <g class="node node-sink"><title>retire · 100 devices</title><rect x="612" y="84" width="260" height="34" rx="6"/><text x="612" y="84" dx="10" dy="22">retire · 100 devices</text></g>
+  </svg>
+  </div>
 </section>
 
 <section id="doomsday" aria-labelledby="doomsday-h">

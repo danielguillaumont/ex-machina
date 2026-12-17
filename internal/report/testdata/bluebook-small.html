@@ -54,6 +54,15 @@ ol.steps { margin: 6px 0; padding-left: 22px; }
 ul.findings { padding-left: 20px; }
 ul.findings li { margin: 6px 0; }
 .muted { color: var(--muted); }
+.graph-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+svg.graph { display: block; font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+svg.graph .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg.graph .node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+svg.graph .node text { fill: var(--fg); }
+svg.graph .node-principal rect { stroke: var(--link); stroke-width: 2; }
+svg.graph .node-sink rect { stroke: var(--crit); stroke-width: 2; }
+svg.graph .node-sink text { fill: var(--crit); font-weight: 600; }
+svg.graph a:focus-visible rect { stroke: var(--link); stroke-width: 4; }
 footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); }
 </style>
 </head>
@@ -79,7 +88,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <li><span class="n">9</span> principals can reach devices</li>
   </ul>
   <nav aria-label="Sections">
-    <ul><li><a href="#chain">Kill chain</a></li>
+    <ul><li><a href="#chain">Kill chain</a></li><li><a href="#graph">Attack graph</a></li>
       <li><a href="#doomsday">Doomsday list</a></li>
       <li><a href="#paths">Path cards</a></li>
       <li><a href="#coverage">Four Eyes coverage</a></li>
@@ -92,11 +101,52 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <h2 id="chain-h">Kill chain</h2>
   <p>How an attacker would use the top identity, <a href="#p-a3fc9c24-ce08-502a-b767-41f53ba0d591">BlueBook Autopatch</a>, step by step. Each step names the findings that show it.</p>
   <ol class="chain">
-    <li><strong>Get in</strong> <span class="bad">open</span><br>Steal a secret or certificate of BlueBook Autopatch. No sign-in, MFA or PIM stands in the way of an app. <span class="muted">(<a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a>, <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a>)</span></li>
+    <li><strong>Get in</strong> <span class="bad">open</span><br>Steal a secret or certificate of BlueBook Autopatch. No sign-in, MFA or PIM stands in the way of an app. <span class="muted">(<a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md">EXM-R-011</a>, <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">EXM-R-002</a>, <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">EXM-R-010</a>)</span></li>
     <li><strong>Reach the fleet</strong> <span class="bad">open</span><br>It can act on 300 of 300 devices (100%), 20 of them personal, with: wipe, retire, run_remediation. <span class="muted">(<a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a>, <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a>)</span></li>
     <li><strong>Get past the second key</strong> <span class="bad">open</span><br>Nothing: no Multi Admin Approval policy applies to its top path, so each request runs at once.</li>
     <li><strong>Stop it</strong><br>exmachina plan lists the fewest changes that remove unprotected reach and proves each one. exmachina detections writes an alert for bulk actions by this identity (EXM-D-001).</li>
   </ol>
+</section>
+<section id="graph" aria-labelledby="graph-h">
+  <h2 id="graph-h">Attack graph</h2>
+  <p>The best path of the top 8 principals, from the identity on the left through groups, roles and permissions to the device action on the right. The same paths are listed as text in the path cards. Select an identity to open its path card. Hover a node or edge for its full name.</p>
+  <div class="graph-wrap">
+  <svg class="graph" width="1084" height="346" viewBox="0 0 1084 346" role="img" aria-labelledby="graph-t graph-d">
+    <title id="graph-t">Attack graph of the top doomsday paths</title>
+    <desc id="graph-d">The best path of the top 8 principals, from the identity on the left through groups, roles and permissions to the device action on the right. The same paths are listed as text in the path cards.</desc>
+    <path class="edge" d="M584 149 C598 149 598 173 612 173"><title>BlueBook Autopatch HasAppPermission Microsoft Graph (DeviceManagementManagedDevices.PrivilegedOperations.All)</title></path>
+    <path class="edge" d="M784 173 C798 173 798 149 812 149"><title>wipe: 300 devices (20 personal)</title></path>
+    <path class="edge" d="M184 29 C398 29 398 173 612 173"><title>BlueBook Packaging HasAppPermission Microsoft Graph (DeviceManagementConfiguration.ReadWrite.All)</title></path>
+    <path class="edge" d="M784 173 C798 173 798 197 812 197"><title>run_platform_script: 300 devices (20 personal)</title></path>
+    <path class="edge" d="M184 77 C198 77 198 149 212 149"><title>kyoko@bluebook.test HasEntraRole Intune Administrator</title></path>
+    <path class="edge" d="M384 149 C598 149 598 149 812 149"><title>wipe: 300 devices (20 personal)</title></path>
+    <path class="edge" d="M184 125 C198 125 198 101 212 101"><title>nathan@bluebook.test HasEntraRole Global Administrator</title></path>
+    <path class="edge" d="M384 101 C598 101 598 149 812 149"><title>wipe: 300 devices (20 personal)</title></path>
+    <path class="edge" d="M184 173 C198 173 198 197 212 197"><title>caleb@bluebook.test OwnerOf BlueBook Autopatch</title></path>
+    <path class="edge" d="M384 197 C398 197 398 149 412 149"><title>caleb@bluebook.test CanBecome BlueBook Autopatch (owner adds a credential)</title></path>
+    <path class="edge" d="M184 221 C198 221 198 149 212 149"><title>ava@bluebook.test EligibleForEntraRole Intune Administrator</title></path>
+    <path class="edge" d="M184 269 C198 269 198 245 212 245"><title>jay@bluebook.test MemberOf Helpdesk-L2</title></path>
+    <path class="edge" d="M384 245 C398 245 398 197 412 197"><title>Helpdesk-L2 HasIntuneRole BlueBook Helpdesk L2</title></path>
+    <path class="edge" d="M584 197 C698 197 698 149 812 149"><title>wipe: 95 devices (5 personal)</title></path>
+    <path class="edge" d="M184 317 C198 317 198 245 212 245"><title>lena@bluebook.test MemberOf Helpdesk-L2</title></path><a href="#p-e0fc25a7-7afc-517f-8206-41a19c4a11ad">
+    <g class="node node-principal"><title>BlueBook Packaging</title><rect x="12" y="12" width="172" height="34" rx="6"/><text x="12" y="12" dx="10" dy="22">BlueBook Packaging</text></g></a><a href="#p-3718805e-9064-5e78-8b08-0a6634c74ecb">
+    <g class="node node-principal"><title>kyoko@bluebook.test</title><rect x="12" y="60" width="172" height="34" rx="6"/><text x="12" y="60" dx="10" dy="22">kyoko@bluebook.test</text></g></a><a href="#p-8241dae2-982b-56d7-bf91-177bff3ac947">
+    <g class="node node-principal"><title>nathan@bluebook.test</title><rect x="12" y="108" width="172" height="34" rx="6"/><text x="12" y="108" dx="10" dy="22">nathan@bluebook.test</text></g></a><a href="#p-609fe33c-82d1-5049-a02a-8404d4ffb79d">
+    <g class="node node-principal"><title>caleb@bluebook.test</title><rect x="12" y="156" width="172" height="34" rx="6"/><text x="12" y="156" dx="10" dy="22">caleb@bluebook.test</text></g></a><a href="#p-ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b">
+    <g class="node node-principal"><title>ava@bluebook.test</title><rect x="12" y="204" width="172" height="34" rx="6"/><text x="12" y="204" dx="10" dy="22">ava@bluebook.test</text></g></a><a href="#p-4983b2c7-1e0d-5151-91b3-9bcc4d4d2afc">
+    <g class="node node-principal"><title>jay@bluebook.test</title><rect x="12" y="252" width="172" height="34" rx="6"/><text x="12" y="252" dx="10" dy="22">jay@bluebook.test</text></g></a><a href="#p-1e8246fe-7dcc-5eb3-8e0c-772e4ee52781">
+    <g class="node node-principal"><title>lena@bluebook.test</title><rect x="12" y="300" width="172" height="34" rx="6"/><text x="12" y="300" dx="10" dy="22">lena@bluebook.test</text></g></a>
+    <g class="node node-step"><title>Global Administrator</title><rect x="212" y="84" width="172" height="34" rx="6"/><text x="212" y="84" dx="10" dy="22">Global Administrator</text></g>
+    <g class="node node-step"><title>Intune Administrator</title><rect x="212" y="132" width="172" height="34" rx="6"/><text x="212" y="132" dx="10" dy="22">Intune Administrator</text></g>
+    <g class="node node-step"><title>BlueBook Autopatch</title><rect x="212" y="180" width="172" height="34" rx="6"/><text x="212" y="180" dx="10" dy="22">BlueBook Autopatch</text></g>
+    <g class="node node-step"><title>Helpdesk-L2</title><rect x="212" y="228" width="172" height="34" rx="6"/><text x="212" y="228" dx="10" dy="22">Helpdesk-L2</text></g><a href="#p-a3fc9c24-ce08-502a-b767-41f53ba0d591">
+    <g class="node node-principal"><title>BlueBook Autopatch</title><rect x="412" y="132" width="172" height="34" rx="6"/><text x="412" y="132" dx="10" dy="22">BlueBook Autopatch</text></g></a>
+    <g class="node node-step"><title>BlueBook Helpdesk L2</title><rect x="412" y="180" width="172" height="34" rx="6"/><text x="412" y="180" dx="10" dy="22">BlueBook Helpdesk L2</text></g>
+    <g class="node node-step"><title>Microsoft Graph</title><rect x="612" y="156" width="172" height="34" rx="6"/><text x="612" y="156" dx="10" dy="22">Microsoft Graph</text></g>
+    <g class="node node-sink"><title>wipe · 300 devices</title><rect x="812" y="132" width="260" height="34" rx="6"/><text x="812" y="132" dx="10" dy="22">wipe · 300 devices</text></g>
+    <g class="node node-sink"><title>run_platform_script · 300 devices</title><rect x="812" y="180" width="260" height="34" rx="6"/><text x="812" y="180" dx="10" dy="22">run_platform_script · 300 devices</text></g>
+  </svg>
+  </div>
 </section>
 
 <section id="doomsday" aria-labelledby="doomsday-h">

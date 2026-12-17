@@ -54,6 +54,15 @@ ol.steps { margin: 6px 0; padding-left: 22px; }
 ul.findings { padding-left: 20px; }
 ul.findings li { margin: 6px 0; }
 .muted { color: var(--muted); }
+.graph-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+svg.graph { display: block; font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+svg.graph .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg.graph .node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+svg.graph .node text { fill: var(--fg); }
+svg.graph .node-principal rect { stroke: var(--link); stroke-width: 2; }
+svg.graph .node-sink rect { stroke: var(--crit); stroke-width: 2; }
+svg.graph .node-sink text { fill: var(--crit); font-weight: 600; }
+svg.graph a:focus-visible rect { stroke: var(--link); stroke-width: 4; }
 footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); }
 </style>
 </head>
@@ -79,7 +88,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <li><span class="n">8</span> principals can reach devices</li>
   </ul>
   <nav aria-label="Sections">
-    <ul><li><a href="#chain">Kill chain</a></li>
+    <ul><li><a href="#chain">Kill chain</a></li><li><a href="#graph">Attack graph</a></li>
       <li><a href="#doomsday">Doomsday list</a></li>
       <li><a href="#paths">Path cards</a></li>
       <li><a href="#coverage">Four Eyes coverage</a></li>
@@ -97,6 +106,54 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     <li><strong>Get past the second key</strong> <span class="bad">open</span><br>Nothing: no Multi Admin Approval policy applies to its top path, so each request runs at once.</li>
     <li><strong>Stop it</strong><br>exmachina plan lists the fewest changes that remove unprotected reach and proves each one. exmachina detections writes an alert for bulk actions by this identity (EXM-D-001).</li>
   </ol>
+</section>
+<section id="graph" aria-labelledby="graph-h">
+  <h2 id="graph-h">Attack graph</h2>
+  <p>The best path of the top 8 principals, from the identity on the left through groups, roles and permissions to the device action on the right. The same paths are listed as text in the path cards. Select an identity to open its path card. Hover a node or edge for its full name.</p>
+  <div class="graph-wrap">
+  <svg class="graph" width="884" height="394" viewBox="0 0 884 394" role="img" aria-labelledby="graph-t graph-d">
+    <title id="graph-t">Attack graph of the top doomsday paths</title>
+    <desc id="graph-d">The best path of the top 8 principals, from the identity on the left through groups, roles and permissions to the device action on the right. The same paths are listed as text in the path cards.</desc>
+    <path class="edge" d="M184 29 C198 29 198 29 212 29"><title>exmachina-reader HasAppPermission Microsoft Graph (DeviceManagementManagedDevices.PrivilegedOperations.All)</title></path>
+    <path class="edge" d="M384 29 C498 29 498 173 612 173"><title>wipe: 120 devices (20 personal)</title></path>
+    <path class="edge" d="M184 77 C198 77 198 77 212 77"><title>gary@scoped.bluebook.test MemberOf Ops-Global</title></path>
+    <path class="edge" d="M384 77 C398 77 398 173 412 173"><title>Ops-Global HasIntuneRole BlueBook Device Delete</title></path>
+    <path class="edge" d="M584 173 C598 173 598 221 612 221"><title>delete: 120 devices (20 personal)</title></path>
+    <path class="edge" d="M184 125 C198 125 198 125 212 125"><title>olivia@scoped.bluebook.test MemberOf Ops-North</title></path>
+    <path class="edge" d="M384 125 C398 125 398 221 412 221"><title>Ops-North HasIntuneRole BlueBook Remote Wipe</title></path>
+    <path class="edge" d="M584 221 C598 221 598 173 612 173"><title>wipe: 45 devices (5 personal)</title></path>
+    <path class="edge" d="M184 173 C198 173 198 173 212 173"><title>nora@scoped.bluebook.test MemberOf Ops-South-AllDevices</title></path>
+    <path class="edge" d="M384 173 C398 173 398 221 412 221"><title>Ops-South-AllDevices HasIntuneRole BlueBook Remote Wipe</title></path>
+    <path class="edge" d="M184 221 C198 221 198 221 212 221"><title>sven@scoped.bluebook.test MemberOf Ops-South</title></path>
+    <path class="edge" d="M384 221 C398 221 398 221 412 221"><title>Ops-South HasIntuneRole BlueBook Remote Wipe</title></path>
+    <path class="edge" d="M184 269 C198 269 198 269 212 269"><title>fred@scoped.bluebook.test MemberOf Ops-Field</title></path>
+    <path class="edge" d="M384 269 C398 269 398 221 412 221"><title>Ops-Field HasIntuneRole BlueBook Remote Wipe</title></path>
+    <path class="edge" d="M184 317 C198 317 198 317 212 317"><title>lars@scoped.bluebook.test MemberOf Ops-Licensed</title></path>
+    <path class="edge" d="M384 317 C398 317 398 221 412 221"><title>Ops-Licensed HasIntuneRole BlueBook Remote Wipe</title></path>
+    <path class="edge" d="M184 365 C198 365 198 365 212 365"><title>nina@scoped.bluebook.test MemberOf Ops-Nested</title></path>
+    <path class="edge" d="M384 365 C398 365 398 221 412 221"><title>Ops-Nested HasIntuneRole BlueBook Remote Wipe</title></path><a href="#p-f52fb25c-d2a6-5f5b-a594-f9fbfb37d62e">
+    <g class="node node-principal"><title>exmachina-reader</title><rect x="12" y="12" width="172" height="34" rx="6"/><text x="12" y="12" dx="10" dy="22">exmachina-reader</text></g></a><a href="#p-42391804-a888-5f37-a18f-1541cd1ae9fe">
+    <g class="node node-principal"><title>gary@scoped.bluebook.test</title><rect x="12" y="60" width="172" height="34" rx="6"/><text x="12" y="60" dx="10" dy="22">gary@scoped.bluebook.t…</text></g></a><a href="#p-026fb6eb-b7fc-5f21-9f30-420708fb5ad8">
+    <g class="node node-principal"><title>olivia@scoped.bluebook.test</title><rect x="12" y="108" width="172" height="34" rx="6"/><text x="12" y="108" dx="10" dy="22">olivia@scoped.bluebook…</text></g></a><a href="#p-bf16078c-b3dc-5c18-90ac-7a9618e67c26">
+    <g class="node node-principal"><title>nora@scoped.bluebook.test</title><rect x="12" y="156" width="172" height="34" rx="6"/><text x="12" y="156" dx="10" dy="22">nora@scoped.bluebook.t…</text></g></a><a href="#p-0f3d8c7a-8cc0-5953-ac9c-b537af116e3b">
+    <g class="node node-principal"><title>sven@scoped.bluebook.test</title><rect x="12" y="204" width="172" height="34" rx="6"/><text x="12" y="204" dx="10" dy="22">sven@scoped.bluebook.t…</text></g></a><a href="#p-d94b1a7c-47f8-552e-b52b-3d695ca853b0">
+    <g class="node node-principal"><title>fred@scoped.bluebook.test</title><rect x="12" y="252" width="172" height="34" rx="6"/><text x="12" y="252" dx="10" dy="22">fred@scoped.bluebook.t…</text></g></a><a href="#p-5e1a76f8-8c2e-5be1-9924-8e15dd0051eb">
+    <g class="node node-principal"><title>lars@scoped.bluebook.test</title><rect x="12" y="300" width="172" height="34" rx="6"/><text x="12" y="300" dx="10" dy="22">lars@scoped.bluebook.t…</text></g></a><a href="#p-1533e1f6-3b0b-59ba-9da5-2619eed493f8">
+    <g class="node node-principal"><title>nina@scoped.bluebook.test</title><rect x="12" y="348" width="172" height="34" rx="6"/><text x="12" y="348" dx="10" dy="22">nina@scoped.bluebook.t…</text></g></a>
+    <g class="node node-step"><title>Microsoft Graph</title><rect x="212" y="12" width="172" height="34" rx="6"/><text x="212" y="12" dx="10" dy="22">Microsoft Graph</text></g>
+    <g class="node node-step"><title>Ops-Global</title><rect x="212" y="60" width="172" height="34" rx="6"/><text x="212" y="60" dx="10" dy="22">Ops-Global</text></g>
+    <g class="node node-step"><title>Ops-North</title><rect x="212" y="108" width="172" height="34" rx="6"/><text x="212" y="108" dx="10" dy="22">Ops-North</text></g>
+    <g class="node node-step"><title>Ops-South-AllDevices</title><rect x="212" y="156" width="172" height="34" rx="6"/><text x="212" y="156" dx="10" dy="22">Ops-South-AllDevices</text></g>
+    <g class="node node-step"><title>Ops-South</title><rect x="212" y="204" width="172" height="34" rx="6"/><text x="212" y="204" dx="10" dy="22">Ops-South</text></g>
+    <g class="node node-step"><title>Ops-Field</title><rect x="212" y="252" width="172" height="34" rx="6"/><text x="212" y="252" dx="10" dy="22">Ops-Field</text></g>
+    <g class="node node-step"><title>Ops-Licensed</title><rect x="212" y="300" width="172" height="34" rx="6"/><text x="212" y="300" dx="10" dy="22">Ops-Licensed</text></g>
+    <g class="node node-step"><title>Ops-Nested</title><rect x="212" y="348" width="172" height="34" rx="6"/><text x="212" y="348" dx="10" dy="22">Ops-Nested</text></g>
+    <g class="node node-step"><title>BlueBook Device Delete</title><rect x="412" y="156" width="172" height="34" rx="6"/><text x="412" y="156" dx="10" dy="22">BlueBook Device Delete</text></g>
+    <g class="node node-step"><title>BlueBook Remote Wipe</title><rect x="412" y="204" width="172" height="34" rx="6"/><text x="412" y="204" dx="10" dy="22">BlueBook Remote Wipe</text></g>
+    <g class="node node-sink"><title>wipe · 120 devices</title><rect x="612" y="156" width="260" height="34" rx="6"/><text x="612" y="156" dx="10" dy="22">wipe · 120 devices</text></g>
+    <g class="node node-sink"><title>delete · 120 devices</title><rect x="612" y="204" width="260" height="34" rx="6"/><text x="612" y="204" dx="10" dy="22">delete · 120 devices</text></g>
+  </svg>
+  </div>
 </section>
 
 <section id="doomsday" aria-labelledby="doomsday-h">
