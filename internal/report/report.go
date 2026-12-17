@@ -153,6 +153,14 @@ func (r *Report) Partial() bool {
 	return false
 }
 
+// CatalogMismatch reports whether the catalog check failed: the catalog's
+// Intune remote-task strings match none of the tenant's role definitions, so
+// reach through Intune roles is under-reported (V-008).
+func (r *Report) CatalogMismatch() bool {
+	c := r.Analysis.CatalogCheck
+	return c != nil && c.Status == findings.CatalogCheckFail
+}
+
 // SeverityRank orders severities, most severe first. Unknown severities
 // sort last.
 func SeverityRank(s string) int {

@@ -89,6 +89,7 @@
       "items": { "$ref": "#/$defs/collectorStatus" }
     },
     "warnings": { "type": "array", "items": { "type": "string" } },
+    "catalogCheck": { "$ref": "#/$defs/catalogCheck" },
     "accepted": {
       "type": "array",
       "description": "Findings an accepted-risks file matched. They are not in findings or summary counts. Absent when no file was given.",
@@ -97,6 +98,30 @@
     "notice": { "const": "Read-only. No changes were made to your tenant." }
   },
   "$defs": {
+    "catalogCheck": {
+      "type": "object",
+      "description": "Compares the catalog's Intune action strings with the tenant's role definitions (V-008). Absent when an older build stored the analysis.",
+      "additionalProperties": false,
+      "required": ["status", "roleDefinitions", "builtIn", "strings"],
+      "properties": {
+        "status": { "enum": ["ok", "partial", "fail", "skipped"] },
+        "roleDefinitions": { "type": "integer", "minimum": 0 },
+        "builtIn": { "type": "integer", "minimum": 0 },
+        "strings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["action", "uses", "definitions"],
+            "properties": {
+              "action": { "type": "string" },
+              "uses": { "type": "array", "items": { "type": "string" } },
+              "definitions": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
     "acceptedFinding": {
       "type": "object",
       "additionalProperties": false,

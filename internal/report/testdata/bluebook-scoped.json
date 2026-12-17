@@ -1410,5 +1410,108 @@
   ],
   "collection": [],
   "warnings": [],
+  "catalogCheck": {
+    "status": "partial",
+    "roleDefinitions": 2,
+    "builtIn": 0,
+    "strings": [
+      {
+        "action": "Microsoft.Intune_DeviceConfigurations_Assign",
+        "uses": [
+          "run_platform_script",
+          "run_remediation",
+          "run_shell_script"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_DeviceConfigurations_Create",
+        "uses": [
+          "run_platform_script",
+          "run_remediation",
+          "run_shell_script"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_ManagedDevices_Delete",
+        "uses": [
+          "delete"
+        ],
+        "definitions": 1
+      },
+      {
+        "action": "Microsoft.Intune_MobileApps_Assign",
+        "uses": [
+          "deploy_app"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MobileApps_Create",
+        "uses": [
+          "deploy_app"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MultiAdminApproval_DeleteAccessPolicy",
+        "uses": [
+          "manage_maa"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MultiAdminApproval_UpdateAccessPolicy",
+        "uses": [
+          "manage_maa"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_RemoteTasks_OnDemandProactiveRemediation",
+        "uses": [
+          "run_remediation"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_RemoteTasks_Retire",
+        "uses": [
+          "retire"
+        ],
+        "definitions": 1
+      },
+      {
+        "action": "Microsoft.Intune_RemoteTasks_Wipe",
+        "uses": [
+          "wipe"
+        ],
+        "definitions": 1
+      },
+      {
+        "action": "Microsoft.Intune_Roles_Assign",
+        "uses": [
+          "change_rbac",
+          "grant_intune_role"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_Roles_Create",
+        "uses": [
+          "change_rbac"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_Roles_Update",
+        "uses": [
+          "change_rbac"
+        ],
+        "definitions": 0
+      }
+    ]
+  },
   "notice": "Read-only. No changes were made to your tenant."
 }

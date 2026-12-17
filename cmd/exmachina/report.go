@@ -246,6 +246,9 @@ func reportExit(opts *globalOptions, r *report.Report, p report.FailPolicy) erro
 	if r.Partial() {
 		return withCode(exitPartial, errors.New("partial collection: the report is missing data (see Collection)"))
 	}
+	if r.CatalogMismatch() {
+		return withCode(exitPartial, errors.New("catalog check failed: Intune role reach is under-reported (see Warnings and V-008)"))
+	}
 	n, skipped := r.AtOrAbove(p)
 	skippedNote(opts, skipped, p)
 	if n > 0 {

@@ -32,6 +32,10 @@ type Analysis struct {
 	// Collection lists collectors that failed or were skipped.
 	Collection []CollectorStatus `json:"collection,omitempty"`
 	Warnings   []string          `json:"warnings,omitempty"`
+	// CatalogCheck compares the catalog's Intune action strings with the
+	// tenant's role definitions (V-008). Nil in analyses stored by older
+	// builds.
+	CatalogCheck *CatalogCheck `json:"catalogCheck,omitempty"`
 }
 
 // Fleet sizes the managed device fleet.
@@ -56,6 +60,11 @@ func Analyze(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *Analysis
 		Fleet:     Fleet{Devices: res.Fleet.Size(), Personal: res.Fleet.PersonalSize()},
 		Findings:  fs,
 		Warnings:  append(slices.Clone(res.Warnings), fe.Warnings...),
+	}
+	var warn string
+	a.CatalogCheck, warn = checkCatalog(snap.IntuneRoleDefinitions, cat.IntuneRules)
+	if warn != "" {
+		a.Warnings = append(a.Warnings, warn)
 	}
 	overview(snap, res, fe, a)
 	return a

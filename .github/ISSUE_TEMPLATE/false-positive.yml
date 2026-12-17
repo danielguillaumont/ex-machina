@@ -1,0 +1,50 @@
+name: Wrong result (false positive or missed path)
+description: A finding that should not be there, or a path Ex Machina missed.
+labels: [accuracy]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Wrong results are the most useful reports this project gets.
+        **Do not paste tenant data**: no names, UPNs, IDs, domains or `.exm.db` files.
+        Describe the shape instead ("a user in a group that owns an app with X").
+  - type: input
+    id: finding
+    attributes:
+      label: Finding ID
+      description: For example EXM-R-001 or EXM-F-017. Leave empty for a missed path.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - The finding is reported, but the path does not work in my tenant
+        - A path that works in my tenant is not reported
+        - The device count is wrong
+        - The severity or wording is misleading
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: Shape of the tenant
+      description: Roles, groups, scope tags, MAA policies and permissions involved, with no real names or IDs.
+    validations:
+      required: true
+  - type: input
+    id: verify
+    attributes:
+      label: Related verify item, if you know it
+      description: The V-### entry in docs/verify-list.md the finding page names.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: How you checked it, for example a Microsoft Learn page or a lab test.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `exmachina --version`.
+    validations:
+      required: true

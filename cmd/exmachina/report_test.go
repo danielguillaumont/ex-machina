@@ -371,3 +371,34 @@ func TestStrykerTestAcceptedRisks(t *testing.T) {
 		t.Error("a snapshot was collected before the file was refused")
 	}
 }
+
+// A tenant whose built-in Intune roles use none of the catalog's remote-task
+// strings exits 3 with a warning, instead of reporting a clean tenant (V-008).
+func TestStrykerTestCatalogMismatch(t *testing.T) {
+	dir, out := copyFixture(t), t.TempDir()
+	path := filepath.Join(dir, "graph", "beta-deviceManagement-roleDefinitions.json")
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := strings.NewReplacer(
+		"Microsoft.Intune_RemoteTasks_", "Microsoft.Intune_Renamed_",
+		"Microsoft.Intune_ManagedDevices_Delete", "Microsoft.Intune_Renamed_Delete",
+		`"isBuiltIn": false`, `"isBuiltIn": true`,
+	).Replace(string(raw))
+	if err := os.WriteFile(path, []byte(s), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, stdout, stderr := runCLI(t, "stryker-test", "--replay", dir, "--out", filepath.Join(out, "c.exm.db"), "--report-dir", out)
+	if code != exitPartial {
+		t.Fatalf("exit %d, want %d: %s", code, exitPartial, stderr)
+	}
+	for _, want := range []string{"catalog check failed", "V-008"} {
+		if !strings.Contains(stderr, want) {
+			t.Errorf("stderr has no %q:\n%s", want, stderr)
+		}
+	}
+	if !strings.Contains(stdout, readOnlyFooter) {
+		t.Errorf("stdout has no report:\n%s", stdout)
+	}
+}
