@@ -108,6 +108,13 @@ func Terminal(w io.Writer, r *Report, o TerminalOptions) error {
 	for _, s := range r.ByID() {
 		t.idLine(s, s.Count)
 	}
+	if len(r.Accepted) > 0 {
+		t.heading(fmt.Sprintf("ACCEPTED RISKS  %d (not counted above)", len(r.Accepted)))
+		for _, x := range r.Accepted {
+			t.printf("  %s  %s  until %s, owner %s\n", x.Finding.ID, TerminalSafe(x.Finding.Principal), TerminalSafe(x.Acceptance.Expires), TerminalSafe(x.Acceptance.Owner))
+			t.printf("%s", wrap(TerminalSafe(x.Acceptance.Reason), "    ", "    "))
+		}
+	}
 
 	if len(a.Collection) > 0 {
 		t.heading("COLLECTION")

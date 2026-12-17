@@ -10,7 +10,7 @@ const (
 	exitOK       = 0 // no findings at or above --fail-on
 	exitFindings = 1 // findings at or above --fail-on
 	exitUsage    = 2 // usage or auth error
-	exitPartial  = 3 // partial collection: some collectors failed
+	exitPartial  = 3 // partial collection (some collectors failed), or the catalog check failed
 )
 
 // exitError carries a process exit code alongside an error.
