@@ -129,7 +129,12 @@ must_find:
   - { id: EXM-F-017, principal: nathan@forged.bluebook.test, target: App-Approvers }
   - { id: EXM-F-017, principal: hal@forged.bluebook.test, target: MAA-Approvers }
   - { id: EXM-F-017, principal: uma@forged.bluebook.test, target: MAA-Approvers }
-  - { id: EXM-F-017, principal: pia@forged.bluebook.test, target: MAA-Approvers }
+  # Conditional Access: only "Require MFA for MAA approvers" counts (ADR-024).
+  # The report-only, location and MFA-or-compliant-device policies do not.
+  - id: EXM-F-017
+    principal: pia@forged.bluebook.test
+    target: MAA-Approvers
+    detail: 'pia@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. Conditional Access requires MFA at every sign-in for this approver (Require MFA for MAA approvers), who has an MFA method registered. A new password alone may then not be enough. The severity is unchanged because this is modelled, not tested (V-025).'
   - { id: EXM-F-017, principal: hana@forged.bluebook.test, target: MAA-Approvers }
   - { id: EXM-F-017, principal: ben@forged.bluebook.test, target: MAA-Approvers }
 

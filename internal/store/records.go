@@ -210,6 +210,36 @@ type AuthMethods struct {
 	MethodsRegistered []string `db:"methods_registered"`
 }
 
+// ConditionalAccessPolicy is the part of an Entra Conditional Access policy
+// that decides whether it requires MFA for a user (ADR-024). Conditions
+// other than users, applications and client app types are not kept, only
+// named in OtherConditions, because any of them makes the policy partial.
+type ConditionalAccessPolicy struct {
+	ID          string `db:"id,pk"`
+	DisplayName string `db:"display_name"`
+	// State is enabled, disabled or enabledForReportingButNotEnforced.
+	State               string   `db:"state"`
+	IncludeUsers        []string `db:"include_users"`
+	ExcludeUsers        []string `db:"exclude_users"`
+	IncludeGroups       []string `db:"include_groups"`
+	ExcludeGroups       []string `db:"exclude_groups"`
+	IncludeRoles        []string `db:"include_roles"`
+	ExcludeRoles        []string `db:"exclude_roles"`
+	IncludeApplications []string `db:"include_applications"`
+	ExcludeApplications []string `db:"exclude_applications"`
+	IncludeUserActions  []string `db:"include_user_actions"`
+	ClientAppTypes      []string `db:"client_app_types"`
+	// OtherConditions names the other conditions that are set, such as
+	// locations or signInRiskLevels.
+	OtherConditions []string `db:"other_conditions"`
+	// Operator is AND or OR across BuiltInControls and AuthStrength.
+	Operator        string   `db:"operator"`
+	BuiltInControls []string `db:"built_in_controls"`
+	// AuthStrength is the display name of the required authentication
+	// strength, or empty.
+	AuthStrength string `db:"auth_strength"`
+}
+
 // AgentDeclaration marks a principal as agent-like from a user-supplied
 // agents.yaml allowlist.
 type AgentDeclaration struct {

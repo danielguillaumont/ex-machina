@@ -209,3 +209,46 @@ func TestScriptChannels(t *testing.T) {
 		t.Errorf("EXM-F-007 with every channel covered: %s", f.Detail)
 	}
 }
+
+func TestTakeoverMFA(t *testing.T) {
+	x := foureyes.Takeover{Approvers: []string{"a", "b"}}
+	cases := []struct {
+		name     string
+		ca, auth bool
+		covered  []string
+		reg      []string
+		want     []string
+		notWant  []string
+	}{
+		{name: "not collected", want: []string{"are not collected (V-025)"}},
+		{name: "none cover", ca: true, want: []string{"No enabled Conditional Access policy", "counted as a takeover"}},
+		{name: "some", ca: true, covered: []string{"a"}, want: []string{"for 1 of these 2 approvers (P)", "severity is unchanged"}, notWant: []string{"registered"}},
+		{name: "all, registered", ca: true, auth: true, covered: []string{"a", "b"}, reg: []string{"a", "b"},
+			want: []string{"for all 2 of these approvers", "2 of whom have an MFA method registered"}, notWant: []string{"V-030"}},
+		{name: "all, one unregistered", ca: true, auth: true, covered: []string{"a", "b"}, reg: []string{"a"},
+			want: []string{"1 of whom", "asked to register one at sign-in (V-030)"}},
+	}
+	for _, c := range cases {
+		fe := &foureyes.Result{ConditionalAccessCollected: c.ca, AuthMethodsCollected: c.auth}
+		x.MFACovered, x.MFARegistered, x.MFAPolicies = c.covered, c.reg, nil
+		if c.covered != nil {
+			x.MFAPolicies = []string{"P"}
+		}
+		got := takeoverMFA(fe, x)
+		for _, w := range c.want {
+			if !strings.Contains(got, w) {
+				t.Errorf("%s: %q lacks %q", c.name, got, w)
+			}
+		}
+		for _, w := range c.notWant {
+			if strings.Contains(got, w) {
+				t.Errorf("%s: %q has %q", c.name, got, w)
+			}
+		}
+	}
+	one := foureyes.Takeover{Approvers: []string{"a"}, MFACovered: []string{"a"}, MFAPolicies: []string{"P"}}
+	got := takeoverMFA(&foureyes.Result{ConditionalAccessCollected: true, AuthMethodsCollected: true}, one)
+	if !strings.Contains(got, "for this approver (P), who has no MFA method registered") {
+		t.Errorf("single approver: %q", got)
+	}
+}

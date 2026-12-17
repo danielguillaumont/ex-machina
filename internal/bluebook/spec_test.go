@@ -73,6 +73,10 @@ func TestResolveRejectsBadSpecs(t *testing.T) {
 		"non-assignable":   base + "users:\n  - {key: u}\ngroups:\n  - {key: g}\nentra_roles:\n  - {key: r, name: R, template_id: 00000000-0000-0000-0000-000000000001}\nentra_assignments:\n  - {principal: g, role: r}\n",
 		"unknown tag":      base + "devices:\n  - {names: D-1, tags: [nope]}\n",
 		"owners no reg":    base + "users:\n  - {key: u}\n  - {key: x}\n",
+		"ca condition":     base + "conditional_access:\n  - {key: p, users: [All], other: [weather]}\n",
+		"ca unknown user":  base + "conditional_access:\n  - {key: p, users: [nobody]}\n",
+		"ca group as user": base + "groups:\n  - {key: g}\nconditional_access:\n  - {key: p, users: [g]}\n",
+		"ca unknown role":  base + "conditional_access:\n  - {key: p, roles: [nope]}\n",
 	}
 	cases["owners no reg"] = base + "  - {key: x, app_owners: [graph]}\n"
 	for name, body := range cases {

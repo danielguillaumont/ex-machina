@@ -183,6 +183,49 @@ func TestOpenRejectsOtherSchemaVersion(t *testing.T) {
 	}
 }
 
+// A snapshot written before a table existed still opens: the table reads as
+// empty and the hash matches the one it was sealed with.
+func TestOpenReadsOlderSchema(t *testing.T) {
+	ctx := context.Background()
+	path := tempPath(t)
+	s, err := Create(ctx, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Insert(ctx, User{ID: "u1", DisplayName: "Caleb"}); err != nil {
+		t.Fatal(err)
+	}
+	// Make the file look like a version 1 snapshot.
+	if _, err := s.db.ExecContext(ctx, `DROP TABLE conditional_access_policies`); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.SetMeta(ctx, MetaSchemaVersion, "1"); err != nil {
+		t.Fatal(err)
+	}
+	v1 := &Snapshot{Schema: 1, Users: []User{{ID: "u1", DisplayName: "Caleb"}}}
+	v2 := &Snapshot{Users: v1.Users}
+	if v1.Hash() == v2.Hash() {
+		t.Fatal("version 1 and 2 hashes are equal; the version is not hashed")
+	}
+	_ = s.Close()
+
+	o, err := Open(ctx, path)
+	if err != nil {
+		t.Fatalf("open version 1: %v", err)
+	}
+	defer o.Close()
+	snap, err := o.Load(ctx)
+	if err != nil {
+		t.Fatalf("load version 1: %v", err)
+	}
+	if snap.Schema != 1 || len(snap.Users) != 1 || snap.ConditionalAccess != nil {
+		t.Errorf("snap = %+v", snap)
+	}
+	if got := snap.Hash(); got != v1.Hash() {
+		t.Errorf("hash = %s, want the version 1 hash %s", got, v1.Hash())
+	}
+}
+
 func TestOpenRejectsNonSnapshot(t *testing.T) {
 	path := tempPath(t)
 	if err := os.WriteFile(path, []byte("not sqlite"), 0o600); err != nil {
@@ -222,8 +265,9 @@ func TestInsertErrors(t *testing.T) {
 
 func TestSchemaCoversEveryTable(t *testing.T) {
 	counts := sampleSnapshot().Counts()
-	if len(counts) != reflect.TypeFor[Snapshot]().NumField() {
-		t.Errorf("Counts has %d tables, Snapshot has %d fields", len(counts), reflect.TypeFor[Snapshot]().NumField())
+	// Every field but Schema is a table.
+	if fields := reflect.TypeFor[Snapshot]().NumField() - 1; len(counts) != fields {
+		t.Errorf("Counts has %d tables, Snapshot has %d table fields", len(counts), fields)
 	}
 	if counts["users"] != 2 || counts["maa_policies"] != 0 {
 		t.Errorf("counts = %v", counts)

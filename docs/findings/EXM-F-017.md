@@ -51,10 +51,14 @@ credential reset looks like routine helpdesk work.
   whether a PIM-eligible role protects its holder (V-024).
   "Restricted management" administrative units are not collected, so
   their protection is not counted.
-- **A password reset counts as a takeover.** Conditional Access and MFA
-  enforcement are not collected, so Ex Machina cannot show that a new
-  password alone fails to sign in (V-025). The detail says when a finding
-  rests on this.
+- **A password reset counts as a takeover.** Ex Machina cannot show that a
+  new password alone fails to sign in (V-025). The detail says when a
+  finding rests on this. When `Policy.Read.All` is granted, the detail also
+  names the Conditional Access policies that require MFA for those
+  approvers and how many of them have a method registered (ADR-024). The
+  severity stays the same until a lab test shows what MFA stops. An
+  approver with no method registered may be asked to register one with
+  only the new password (V-030).
 - **App permissions reach every user, and administrative-unit-scoped roles
   reach every approver** (V-026).
 - **Eligible actors are reported.** The detail says "after activating the
@@ -77,5 +81,6 @@ credential reset looks like routine helpdesk work.
 
 - Microsoft Learn, "Privileged roles and permissions in Microsoft Entra ID", "Who can reset passwords" (ms.date 2026-06-05), read 2026-12-01: <https://learn.microsoft.com/entra/identity/role-based-access-control/privileged-roles-permissions#who-can-reset-passwords>
 - Microsoft Learn, "Use Microsoft Entra groups to manage role assignments" (ms.date 2026-03-16): <https://learn.microsoft.com/entra/identity/role-based-access-control/groups-concept>
+- Microsoft Learn, Graph v1.0 `conditionalAccessPolicy` and `conditionalAccessUsers` resources, read 2026-12-17: <https://learn.microsoft.com/graph/api/resources/conditionalaccessusers?view=graph-rest-1.0>
 - Microsoft Learn, "Use Multi Admin Approval in Intune": <https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval>
 - `docs/research/permissions.md` §6; `docs/verify-list.md` V-024, V-025, V-026

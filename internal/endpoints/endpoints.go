@@ -207,6 +207,13 @@ var UserRegistrationDetails = Endpoint{
 	Source: "https://learn.microsoft.com/graph/api/authenticationmethodsroot-list-userregistrationdetails?view=graph-rest-1.0",
 }
 
+// ConditionalAccessPolicies lists Conditional Access policies. Optional: it
+// needs Policy.Read.All. Used only to annotate approver takeover (ADR-024).
+var ConditionalAccessPolicies = Endpoint{
+	Version: V1, Path: "/identity/conditionalAccess/policies",
+	Source: "https://learn.microsoft.com/graph/api/conditionalaccessroot-list-policies?view=graph-rest-1.0",
+}
+
 // All lists every endpoint, for documentation and tests.
 func All() []Endpoint {
 	return []Endpoint{
@@ -215,6 +222,6 @@ func All() []Endpoint {
 		Applications, ApplicationOwners, OAuth2PermissionGrants, Devices,
 		EntraRoleDefinitions, EntraRoleAssignments, EntraRoleAssignmentInstances, EntraRoleEligibilityInstances,
 		IntuneRoleDefinitions, IntuneRoleDefinitionAssignments, IntuneRoleAssignments, IntuneScopeTags,
-		ManagedDevices, MAAPolicies, UserRegistrationDetails,
+		ManagedDevices, MAAPolicies, UserRegistrationDetails, ConditionalAccessPolicies,
 	}
 }

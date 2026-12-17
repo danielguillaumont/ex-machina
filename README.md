@@ -304,6 +304,7 @@ exmachina export opengraph tenant.exm.db   # BloodHound OpenGraph
 exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
 exmachina plan tenant.exm.db               # fewest changes that remove unprotected reach, each proved
 exmachina stryker-test                     # collect + analyze + report in one shot
+exmachina mcp tenant.exm.db                # serve the findings to an AI assistant (MCP, read-only)
 exmachina fixtures verify --all            # check the BlueBook answer keys
 ```
 
@@ -336,6 +337,11 @@ example, it can add an MAA policy, remove an exclusion, or make a standing
 admin PIM-eligible. It proves each step by re-running the full analysis on a
 changed copy of the snapshot, and `--changes` measures your own change list.
 See [`docs/fix-planner.md`](docs/fix-planner.md).
+
+`exmachina mcp <snapshot>` lets an assistant such as Claude or Copilot ask
+who can wipe your fleet and by which path. It answers from the snapshot
+over stdio and never contacts a tenant. Tools and client setup are in
+[`docs/mcp.md`](docs/mcp.md).
 
 To run it weekly from GitHub with OIDC sign-in (no stored secret), use the
 [GitHub Action](docs/github-action.md).
