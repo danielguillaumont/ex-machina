@@ -66,7 +66,7 @@ A collector cannot call an endpoint of another version (`run.use` in
 | `oauth_grants` | `/oauth2PermissionGrants` | v1.0 | `Directory.Read.All` |
 | `entra_pim` | `/roleManagement/directory/roleAssignmentScheduleInstances` | v1.0 | `RoleAssignmentSchedule.Read.Directory` (or `RoleManagement.Read.Directory`) |
 | `entra_pim` | `/roleManagement/directory/roleEligibilityScheduleInstances` | v1.0 | `RoleEligibilitySchedule.Read.Directory` (or `RoleManagement.Read.Directory`) |
-| `entra_roles` | `/roleManagement/directory/roleDefinitions` | v1.0 | `RoleManagement.Read.Directory` |
+| `entra_roles` | `/roleManagement/directory/roleDefinitions` (with `rolePermissions`, for custom roles) | v1.0 | `RoleManagement.Read.Directory` |
 | `entra_roles` | `/roleManagement/directory/roleAssignments` | v1.0 | `RoleManagement.Read.Directory` |
 | `intune_rbac` | `/deviceManagement/roleDefinitions` | beta | `DeviceManagementRBAC.Read.All` |
 | `intune_rbac` | `/deviceManagement/roleDefinitions/{id}/roleAssignments` | beta | `DeviceManagementRBAC.Read.All` |

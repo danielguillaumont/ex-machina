@@ -12,19 +12,52 @@
             "displayName": "Global Administrator",
             "id": "62e90394-69f5-4237-9190-012177145e10",
             "isBuiltIn": true,
+            "rolePermissions": [],
             "templateId": "62e90394-69f5-4237-9190-012177145e10"
           },
           {
             "displayName": "Intune Administrator",
             "id": "3a2c62db-5318-420d-8d74-23affee5d9d5",
             "isBuiltIn": true,
+            "rolePermissions": [],
             "templateId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
           },
           {
             "displayName": "Groups Administrator",
             "id": "fdd7a751-b60b-444a-984c-02652fe8fa1c",
             "isBuiltIn": true,
+            "rolePermissions": [],
             "templateId": "fdd7a751-b60b-444a-984c-02652fe8fa1c"
+          },
+          {
+            "displayName": "Cloud Device Administrator",
+            "id": "7698a772-787b-4ac8-901f-60d6b08affd2",
+            "isBuiltIn": true,
+            "rolePermissions": [],
+            "templateId": "7698a772-787b-4ac8-901f-60d6b08affd2"
+          },
+          {
+            "displayName": "Global Reader",
+            "id": "f2ef992c-3afb-46b9-b7cf-a126ee74c451",
+            "isBuiltIn": true,
+            "rolePermissions": [],
+            "templateId": "f2ef992c-3afb-46b9-b7cf-a126ee74c451"
+          },
+          {
+            "displayName": "BlueBook Device Support",
+            "id": "ee94357f-1302-5a20-b2a4-f6804ca80518",
+            "isBuiltIn": false,
+            "rolePermissions": [
+              {
+                "allowedResourceActions": [
+                  "microsoft.directory/devices/standard/read",
+                  "microsoft.directory/deviceLocalCredentials/standard/read",
+                  "microsoft.directory/deviceLocalCredentials/password/read"
+                ],
+                "condition": null
+              }
+            ],
+            "templateId": "ee94357f-1302-5a20-b2a4-f6804ca80518"
           }
         ]
       }

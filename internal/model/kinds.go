@@ -7,6 +7,8 @@
 // are added by the reach and foureyes packages. See BUILD_PLAN.md §1.7.
 package model
 
+import "github.com/danielguillaumont/ex-machina/internal/store"
+
 // NodeKind is the kind of a node.
 type NodeKind string
 
@@ -148,3 +150,15 @@ func (c Capability) EdgeKind() EdgeKind {
 
 // Valid reports whether c is a known capability.
 func (c Capability) Valid() bool { return c.EdgeKind() != "" }
+
+// SPKind is the node kind of a service principal: an agent identity, a
+// managed identity or a plain service principal.
+func SPKind(sp store.ServicePrincipal) NodeKind {
+	switch {
+	case sp.ODataType == ODataAgentIdentity || sp.ServicePrincipalType == SPTypeServiceIdentity:
+		return KindAgentIdentity
+	case sp.ServicePrincipalType == SPTypeManagedIdentity:
+		return KindManagedIdentity
+	}
+	return KindServicePrincipal
+}

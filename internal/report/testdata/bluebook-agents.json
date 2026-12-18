@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-agents.exm.db",
-    "hash": "b12de44cd4fdd9521969b2c11728a3049b01103a88ef23bd24fd8138e9c37099",
+    "hash": "b1ac5736a6e6f1565e8cd1d105fc83359248b2c6b484240de436f81cd6c1f8b0",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-agents",
     "tenantId": "3694622b-d5c1-5932-8bd5-c189f8d87e65",

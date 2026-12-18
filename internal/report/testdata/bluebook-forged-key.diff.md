@@ -4,7 +4,7 @@
 |---|---|---|
 | Snapshot | `bluebook-forged-key.exm.db` | `bluebook-forged-key-next.exm.db` |
 | Collected | 2026-12-01T00:00:00Z | 2026-12-08T00:00:00Z |
-| Content hash | `2aa33a2daf2f` | `b871f64b3ead` |
+| Content hash | `61ba864901b8` | `1268c27e8d06` |
 
 EXM-R-001 threshold: 10% of the fleet.
 
@@ -16,10 +16,10 @@ EXM-R-001 threshold: 10% of the fleet.
 | personal devices | 10 | 10 | 0 |
 | principals that reach a device | 3 | 4 | +1 |
 | widest reach (devices) | 100 | 104 | +4 |
-| findings | 43 | 40 | -3 |
+| findings | 46 | 43 | -3 |
 | critical | 20 | 16 | -4 |
-| high | 20 | 21 | +1 |
-| medium | 3 | 3 | 0 |
+| high | 21 | 22 | +1 |
+| medium | 5 | 5 | 0 |
 | low | 0 | 0 | 0 |
 
 ## Principals (4 changed)
@@ -33,7 +33,7 @@ EXM-R-001 threshold: 10% of the fleet.
 
 ## Findings
 
-2 new, 5 resolved, 12 changed.
+3 new, 6 resolved, 14 changed.
 
 ### New
 
@@ -41,6 +41,7 @@ EXM-R-001 threshold: 10% of the fleet.
 |---|---|---|---|
 | critical | [EXM-F-017](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md) | zed@forged.bluebook.test / MAA-Approvers | zed@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Retire needs approval, Scripts need approval, Wipe needs approval. Conditional Access requires MFA at every sign-in for this approver (Require MFA for MAA approvers), who has an MFA method registered. A new password alone may then not be enough. The severity is unchanged because this is modelled, not tested (V-025). |
 | high | [EXM-R-009](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md) | zed@forged.bluebook.test | zed@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: "Admins need MFA or a compliant device" can be satisfied without MFA; "Require MFA for all users (report-only)" is report-only; "Require MFA off trusted networks" has other conditions (locations). |
+| medium | [EXM-R-014](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md) | zed@forged.bluebook.test / Helpdesk Administrator | zed@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 94 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply. |
 
 ### Resolved
 
@@ -51,6 +52,7 @@ EXM-R-001 threshold: 10% of the fleet.
 | critical | [EXM-R-001](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md) | hal@forged.bluebook.test / retire |
 | critical | [EXM-R-001](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md) | nathan@forged.bluebook.test / retire |
 | high | [EXM-F-001](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md) | retire |
+| medium | [EXM-R-014](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md) | pia@forged.bluebook.test / Helpdesk Administrator |
 
 ### Changed
 
@@ -68,6 +70,8 @@ EXM-R-001 threshold: 10% of the fleet.
 | high | [EXM-R-004](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md) | BlueBook Autopatch | devices 100 → 104 |
 | high | [EXM-R-004](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md) | nathan@forged.bluebook.test | devices 100 → 104 |
 | high | [EXM-R-009](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md) | hal@forged.bluebook.test | severity critical → high |
+| high | [EXM-R-014](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md) | BlueBook Autopatch / Intune Administrator | devices 90 → 94 |
+| medium | [EXM-R-014](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md) | hana@forged.bluebook.test / Helpdesk Administrator | devices 90 → 94 |
 
 ## Four Eyes coverage
 

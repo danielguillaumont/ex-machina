@@ -474,6 +474,33 @@
                   "mitre-attack/T1110"
                 ]
               }
+            },
+            {
+              "id": "EXM-R-014",
+              "shortDescription": {
+                "text": "Can read Windows LAPS passwords or BitLocker recovery keys"
+              },
+              "fullDescription": {
+                "text": "Can read Windows LAPS passwords or BitLocker recovery keys"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md",
+              "help": {
+                "text": "EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md",
+                "markdown": "**EXM-R-014**: Can read Windows LAPS passwords or BitLocker recovery keys\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach",
+                  "mitre-attack/T1555",
+                  "mitre-attack/T1078.003"
+                ]
+              }
             }
           ]
         }
@@ -2029,6 +2056,45 @@
           }
         },
         {
+          "ruleId": "EXM-R-014",
+          "level": "error",
+          "message": {
+            "text": "BlueBook Autopatch can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "BlueBook Autopatch",
+                  "fullyQualifiedName": "4414524b-3132-539b-8101-ac8a64b67aae",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8f46dd80b5ea4e345cea66587b570a07"
+          },
+          "properties": {
+            "devices": 90,
+            "principal": "BlueBook Autopatch",
+            "principalKind": "ServicePrincipal",
+            "role": "Intune Administrator",
+            "severity": "high"
+          }
+        },
+        {
           "ruleId": "EXM-F-011",
           "level": "warning",
           "message": {
@@ -2125,6 +2191,84 @@
             "severity": "medium",
             "target": "App-Approvers"
           }
+        },
+        {
+          "ruleId": "EXM-R-014",
+          "level": "warning",
+          "message": {
+            "text": "hana@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "hana@forged.bluebook.test",
+                  "fullyQualifiedName": "95318dc2-5a4c-5b26-9fec-23c8b8f8be3c",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b06b86ba2773876088c99b15d3261fc4"
+          },
+          "properties": {
+            "devices": 90,
+            "principal": "hana@forged.bluebook.test",
+            "principalKind": "User",
+            "role": "Helpdesk Administrator",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "EXM-R-014",
+          "level": "warning",
+          "message": {
+            "text": "pia@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "pia@forged.bluebook.test",
+                  "fullyQualifiedName": "ac381b48-f0dd-5eeb-9115-69a4538e251a",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a0c666b94b19870ed20c3857b6f96ed4"
+          },
+          "properties": {
+            "devices": 90,
+            "principal": "pia@forged.bluebook.test",
+            "principalKind": "User",
+            "role": "Helpdesk Administrator",
+            "severity": "medium"
+          }
         }
       ],
       "properties": {
@@ -2134,7 +2278,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-forged-key.exm.db",
-        "snapshotHash": "2aa33a2daf2fdf596a51c7785062bf96861aebbf0c40fef77a7626f1d895a654",
+        "snapshotHash": "61ba864901b8302093fd236b47287a1e082d6108fac6253bca4894b78d088e76",
         "threshold": 10
       }
     }

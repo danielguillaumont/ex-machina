@@ -79,7 +79,8 @@
             "EXM-R-001",
             "EXM-R-002",
             "EXM-R-004",
-            "EXM-R-005"
+            "EXM-R-005",
+            "EXM-R-014"
           ],
           "exmpersonal": 10,
           "exmscore": 100,
@@ -334,7 +335,8 @@
           "enabled": true,
           "entraid": "95318DC2-5A4C-5B26-9FEC-23C8B8F8BE3C",
           "exmfindings": [
-            "EXM-F-017"
+            "EXM-F-017",
+            "EXM-R-014"
           ],
           "name": "HANA@FORGED.BLUEBOOK.TEST",
           "userprincipalname": "hana@forged.bluebook.test",
@@ -379,7 +381,8 @@
           "enabled": true,
           "entraid": "AC381B48-F0DD-5EEB-9115-69A4538E251A",
           "exmfindings": [
-            "EXM-F-017"
+            "EXM-F-017",
+            "EXM-R-014"
           ],
           "name": "PIA@FORGED.BLUEBOOK.TEST",
           "userprincipalname": "pia@forged.bluebook.test",

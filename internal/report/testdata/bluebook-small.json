@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-small.exm.db",
-    "hash": "877e1ae08d90006996ef29153290d4e33849863d233bdf2880a7ef432da5acc3",
+    "hash": "69f27596f93d94238025adc8a08bf8ad62017f756d6aa509e1969d7f78162abd",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-small",
     "tenantId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
@@ -91,12 +91,12 @@
     "personal": 20
   },
   "summary": {
-    "findings": 48,
+    "findings": 54,
     "bySeverity": {
       "critical": 17,
-      "high": 27,
+      "high": 29,
       "low": 0,
-      "medium": 4
+      "medium": 8
     },
     "partial": false
   },
@@ -2469,6 +2469,28 @@
       ]
     },
     {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "high",
+      "principal": "kyoko@bluebook.test",
+      "principalId": "3718805e-9064-5e78-8b08-0a6634c74ecb",
+      "principalKind": "User",
+      "role": "Intune Administrator",
+      "devices": 250,
+      "detail": "kyoko@bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+    },
+    {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "high",
+      "principal": "mia@bluebook.test",
+      "principalId": "afaaa69b-6c8b-59fc-b22a-e55c38ec86ca",
+      "principalKind": "User",
+      "role": "BlueBook Device Support",
+      "devices": 250,
+      "detail": "mia@bluebook.test can read Windows LAPS passwords through BlueBook Device Support, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+    },
+    {
       "id": "EXM-F-005",
       "title": "No MAA policy protects MAA policy changes themselves",
       "severity": "medium",
@@ -2650,6 +2672,50 @@
           "score": 78.5
         }
       ]
+    },
+    {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "medium",
+      "principal": "BlueBook Recovery Portal",
+      "principalId": "cb1984c1-14b3-5241-a57c-02a7a55438cf",
+      "principalKind": "ServicePrincipal",
+      "role": "BitlockerKey.Read.All",
+      "devices": 250,
+      "detail": "BlueBook Recovery Portal can read BitLocker recovery keys through BitlockerKey.Read.All, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+    },
+    {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "medium",
+      "principal": "audrey@bluebook.test",
+      "principalId": "7d12b66c-a8b9-579f-bb93-bb8ae0de260d",
+      "principalKind": "User",
+      "role": "Global Reader",
+      "devices": 250,
+      "detail": "audrey@bluebook.test can read BitLocker recovery keys through Global Reader, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+    },
+    {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "medium",
+      "principal": "ava@bluebook.test",
+      "principalId": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
+      "principalKind": "User",
+      "role": "Intune Administrator",
+      "devices": 250,
+      "detail": "ava@bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator (eligible), for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+    },
+    {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "medium",
+      "principal": "omar@bluebook.test",
+      "principalId": "0d380e45-e652-5e4c-9173-0105db878e54",
+      "principalKind": "User",
+      "role": "Cloud Device Administrator",
+      "devices": 250,
+      "detail": "omar@bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Cloud Device Administrator (eligible), for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
     }
   ],
   "doomsday": [
@@ -3207,6 +3273,22 @@
         "count": 7
       },
       {
+        "id": "T1078.003",
+        "name": "Valid Accounts: Local Accounts",
+        "tactics": [
+          "stealth",
+          "persistence",
+          "privilege-escalation",
+          "initial-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/003/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-014"
+        ],
+        "count": 6
+      },
+      {
         "id": "T1078.004",
         "name": "Valid Accounts: Cloud Accounts",
         "tactics": [
@@ -3323,6 +3405,19 @@
           "EXM-R-011"
         ],
         "count": 4
+      },
+      {
+        "id": "T1555",
+        "name": "Credentials from Password Stores",
+        "tactics": [
+          "credential-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1555/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-014"
+        ],
+        "count": 6
       },
       {
         "id": "T1561",

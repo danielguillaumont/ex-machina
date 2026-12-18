@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Techniques an attacker could use because of the 48 findings in bluebook-small.exm.db (collected 2026-12-01T00:00:00Z). Score: 4 critical, 3 high, 2 medium, 1 low, from the most severe finding. Mapping: ATT&CK 20.1, catalogs/attack.yaml. Read-only analysis; no technique was observed.",
+  "description": "Techniques an attacker could use because of the 54 findings in bluebook-small.exm.db (collected 2026-12-01T00:00:00Z). Score: 4 critical, 3 high, 2 medium, 1 low, from the most severe finding. Mapping: ATT&CK 20.1, catalogs/attack.yaml. Read-only analysis; no technique was observed.",
   "techniques": [
     {
       "techniqueID": "T1072",
@@ -26,6 +26,19 @@
         {
           "label": "EXM-R-010",
           "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078.003",
+      "score": 3,
+      "color": "#e8710a",
+      "comment": "6 findings: EXM-R-014",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-R-014",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md"
         }
       ]
     },
@@ -162,6 +175,19 @@
         {
           "label": "EXM-R-011",
           "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1555",
+      "score": 3,
+      "color": "#e8710a",
+      "comment": "6 findings: EXM-R-014",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-R-014",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md"
         }
       ]
     },

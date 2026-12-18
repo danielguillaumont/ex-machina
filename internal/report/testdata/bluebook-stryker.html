@@ -74,15 +74,15 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <p class="tagline">When your defense turns on you.</p>
   <dl class="facts">
     <dt>Snapshot</dt><dd class="mono">bluebook-stryker.exm.db</dd>
-    <dt>Content hash</dt><dd class="mono">b7f4269bd1a8698fc7077e0703a98bf988bb1e4c24d568db18b694db5282d4b4</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users</dd>
+    <dt>Content hash</dt><dd class="mono">6dc906ee120c835766a8e192ef1eb0f4ecdaef61a46697cdd64b64d2dfd9cb3d</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users</dd>
     <dt>Fleet</dt><dd>800 devices, 120 personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
   </dl>
   <ul class="tiles" aria-label="Findings by severity">
-    <li><span class="n">18</span> findings</li>
+    <li><span class="n">19</span> findings</li>
     <li><span class="n sev-critical">8</span> critical</li>
-    <li><span class="n sev-high">9</span> high</li>
+    <li><span class="n sev-high">10</span> high</li>
     <li><span class="n sev-medium">1</span> medium</li>
     <li><span class="n sev-low">0</span> low</li>
     <li><span class="n">4</span> principals can reach devices</li>
@@ -191,7 +191,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <h2 id="paths-h">Path cards</h2>
   <p class="muted">One card per principal: its top path step by step, and every finding about it.</p>
   <details id="p-caf8eba7-7edc-55ad-9330-d9730b902ee2">
-    <summary><h3>it-admin@stryker.bluebook.test</h3> <span class="muted">score 90.0, 800 devices, 5 findings</span></summary>
+    <summary><h3>it-admin@stryker.bluebook.test</h3> <span class="muted">score 90.0, 800 devices, 6 findings</span></summary>
     <p>Top path: <strong>wipe</strong> on 800 devices (120 personal), no MAA policy.</p>
     <ol class="steps">
       <li><span class="mono">it-admin@stryker.bluebook.test</span> <strong>HasEntraRole</strong> <span class="mono">Intune Administrator</span></li>
@@ -202,6 +202,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><span class="sev sev-critical">critical</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">EXM-R-001</a> it-admin@stryker.bluebook.test can wipe 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers wipe.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">EXM-R-004</a> it-admin@stryker.bluebook.test can wipe, retire or delete 120 personal devices (of 800 devices in reach). Personal devices hold employees&#39; own data.</li>
       <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md">EXM-R-005</a> it-admin@stryker.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.</li>
+      <li><span class="sev sev-high">high</span> <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md">EXM-R-014</a> it-admin@stryker.bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 600 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.</li>
     </ul>
   </details>
   <details id="p-44c6f6a5-87e7-5b91-afc9-b689213a9c1e">
@@ -388,6 +389,13 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md">What EXM-R-014 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1555/">T1555 Credentials from Password Stores</a>, <a href="https://attack.mitre.org/techniques/T1078/003/">T1078.003 Valid Accounts: Local Accounts</a></p>
+    <ul class="findings">
+      <li>it-admin@stryker.bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 600 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.</li>
+    </ul>
+  </details>
+  <details>
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-005: No MAA policy protects MAA policy changes themselves</h3> <span class="muted">(1)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md">What EXM-F-005 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1484/">T1484 Domain or Tenant Policy Modification</a>, <a href="https://attack.mitre.org/techniques/T1685/">T1685 Disable or Modify Tools</a></p>
     <ul class="findings">
@@ -397,7 +405,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
 </section>
 
 <footer>
-  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">b7f4269bd1a8698fc7077e0703a98bf988bb1e4c24d568db18b694db5282d4b4</span>.</p>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">6dc906ee120c835766a8e192ef1eb0f4ecdaef61a46697cdd64b64d2dfd9cb3d</span>.</p>
   <p><strong>Read-only. No changes were made to your tenant.</strong></p>
 </footer>
 </main>

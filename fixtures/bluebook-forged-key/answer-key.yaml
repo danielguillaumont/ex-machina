@@ -147,6 +147,12 @@ must_find:
   - { id: EXM-F-017, principal: hana@forged.bluebook.test, target: MAA-Approvers }
   - { id: EXM-F-017, principal: ben@forged.bluebook.test, target: MAA-Approvers }
 
+  # EXM-R-014: Helpdesk Administrators read BitLocker keys; Autopatch holds
+  # Intune Administrator, which also reads LAPS passwords (90 Windows devices).
+  - { id: EXM-R-014, principal: BlueBook Autopatch, role: Intune Administrator, devices: 90 }
+  - { id: EXM-R-014, principal: hana@forged.bluebook.test, role: Helpdesk Administrator, devices: 90 }
+  - { id: EXM-R-014, principal: pia@forged.bluebook.test, role: Helpdesk Administrator, devices: 90 }
+
 must_not_find:
   # carl is in a role-assignable group: only Privileged Authentication and
   # Global Administrators can reset him. Groups Administrators reset nobody.

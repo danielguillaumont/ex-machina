@@ -118,6 +118,22 @@ must_find:
     detail: "jay@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and last signed in on 2026-05-01: 214 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed."
   - { id: EXM-R-013, principal: lena@bluebook.test, devices: 95, personal: 5 }
 
+  # EXM-R-014: who can read Windows LAPS passwords or BitLocker recovery
+  # keys (250 Windows devices). nathan (Global Administrator) is left out:
+  # EXM-R-005 covers him. High: kyoko and mia read LAPS passwords without
+  # PIM. Medium: ava and omar only after activation; audrey (Global Reader)
+  # and the recovery app read BitLocker keys only.
+  - id: EXM-R-014
+    principal: mia@bluebook.test
+    role: BlueBook Device Support
+    devices: 250
+    detail: "mia@bluebook.test can read Windows LAPS passwords through BlueBook Device Support, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+  - { id: EXM-R-014, principal: kyoko@bluebook.test, role: Intune Administrator, devices: 250 }
+  - { id: EXM-R-014, principal: ava@bluebook.test, role: Intune Administrator, devices: 250 }
+  - { id: EXM-R-014, principal: omar@bluebook.test, role: Cloud Device Administrator, devices: 250 }
+  - { id: EXM-R-014, principal: audrey@bluebook.test, role: Global Reader, devices: 250 }
+  - { id: EXM-R-014, principal: BlueBook Recovery Portal, role: BitlockerKey.Read.All, devices: 250 }
+
 must_not_find:
   # ava has not signed in for 150 days, but the reach is PIM-eligible only.
   - { id: EXM-R-013, principal: ava@bluebook.test }
@@ -145,3 +161,9 @@ must_not_find:
   - { id: EXM-R-005, principal: ava@bluebook.test, role: Intune Administrator }
   # Ex Machina's own token is read-only.
   - { id: EXM-R-008, principal: exmachina-reader }
+  # Global Administrators are left out of EXM-R-014 (EXM-R-005 covers them).
+  - { id: EXM-R-014, principal: nathan@bluebook.test }
+  # BitlockerKey.ReadBasic.All returns key metadata, not keys.
+  - { id: EXM-R-014, principal: BlueBook Inventory }
+  # Cloud Device Administrator scoped to an administrative unit is not counted.
+  - { id: EXM-R-014, principal: staff001@bluebook.test }

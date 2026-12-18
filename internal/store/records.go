@@ -293,6 +293,15 @@ type SignInActivity struct {
 	DaysIdle int `db:"days_idle"`
 }
 
+// EntraRolePermission is one resource action a custom Entra role
+// definition allows (rolePermissions.allowedResourceActions), such as
+// microsoft.directory/deviceLocalCredentials/password/read. Built-in roles
+// are described by the catalogs instead, so their actions are not stored.
+type EntraRolePermission struct {
+	RoleDefinitionID string `db:"role_definition_id,pk"`
+	Action           string `db:"action,pk"`
+}
+
 // AgentDeclaration marks a principal as agent-like from a user-supplied
 // agents.yaml allowlist.
 type AgentDeclaration struct {

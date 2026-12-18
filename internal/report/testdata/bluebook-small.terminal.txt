@@ -1,5 +1,5 @@
 Ex Machina  When your defense turns on you.
-Snapshot 877e1ae08d90  bluebook-small.exm.db  2026-12-01T00:00:00Z
+Snapshot 69f27596f93d  bluebook-small.exm.db  2026-12-01T00:00:00Z
 Fleet    300 devices, 20 personal. EXM-R-001 threshold 10% of the fleet.
 Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
          conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups,
@@ -49,7 +49,7 @@ FOUR EYES COVERAGE  (Multi Admin Approval access policies)
   apps                       none        4 holders  no access policy
   Intune RBAC                none        3 holders  no access policy
 
-FINDINGS  48 (critical 17, high 27, medium 4, low 0)
+FINDINGS  54 (critical 17, high 29, medium 8, low 0)
   CRITICAL EXM-R-001   15  Principal can wipe / retire / delete >= threshold % of fleet with no M...
   CRITICAL EXM-R-011    1  Outside workload (such as a GitHub Actions workflow) can get a token f...
   CRITICAL EXM-R-012    1  Eligible admin can activate a role that wipes devices with no approval
@@ -62,9 +62,11 @@ FINDINGS  48 (critical 17, high 27, medium 4, low 0)
   HIGH     EXM-R-004    8  Personal devices fall inside a destructive blast radius
   HIGH     EXM-R-005    2  Standing (non-PIM) Global Admin / Intune Admin assignments
   HIGH     EXM-R-010    5  Can run code on a Tier 0 admin's device
+  HIGH     EXM-R-014    2  Can read Windows LAPS passwords or BitLocker recovery keys
   MEDIUM   EXM-F-005    1  No MAA policy protects MAA policy changes themselves
   MEDIUM   EXM-R-011    1  Outside workload (such as a GitHub Actions workflow) can get a token f...
   MEDIUM   EXM-R-013    2  Account that has not signed in for 90 days holds standing power to wip...
+  MEDIUM   EXM-R-014    4  Can read Windows LAPS passwords or BitLocker recovery keys
 
 hint line
 Read-only. No changes were made to your tenant.

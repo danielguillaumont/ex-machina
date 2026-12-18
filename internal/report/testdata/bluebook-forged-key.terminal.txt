@@ -1,5 +1,5 @@
 Ex Machina  When your defense turns on you.
-Snapshot 2aa33a2daf2f  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
+Snapshot 61ba864901b8  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
 Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
 Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
          conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups,
@@ -52,7 +52,7 @@ FOUR EYES COVERAGE  (Multi Admin Approval access policies)
   apps                       covered     2 holders  Apps need approval
   Intune RBAC                none        2 holders  no access policy
 
-FINDINGS  43 (critical 20, high 20, medium 3, low 0)
+FINDINGS  46 (critical 20, high 21, medium 5, low 0)
   CRITICAL EXM-F-016    2  A destructive principal and its forgery path both exist: the combined ...
   CRITICAL EXM-F-012    3  A principal can create a new account and make it an approver (for exam...
   CRITICAL EXM-F-017    7  Approver takeover: a principal can reset an approver's credentials
@@ -67,9 +67,11 @@ FINDINGS  43 (critical 20, high 20, medium 3, low 0)
   HIGH     EXM-R-002    3  App-only identity holds a destructive capability (no human sign-in nee...
   HIGH     EXM-R-004    2  Personal devices fall inside a destructive blast radius
   HIGH     EXM-R-005    2  Standing (non-PIM) Global Admin / Intune Admin assignments
+  HIGH     EXM-R-014    1  Can read Windows LAPS passwords or BitLocker recovery keys
   MEDIUM   EXM-F-011    1  Approver group is not role-assignable (`isAssignableToRole = false`), ...
   MEDIUM   EXM-F-013    1  A principal is PIM-eligible for a role that grants approver membership...
   MEDIUM   EXM-F-015    1  Approver group has fewer than 2 enabled human members (operational and...
+  MEDIUM   EXM-R-014    2  Can read Windows LAPS passwords or BitLocker recovery keys
 
 hint line
 Read-only. No changes were made to your tenant.

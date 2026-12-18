@@ -77,6 +77,44 @@
           },
           {
             "accountEnabled": true,
+            "appId": "31440a28-fd23-569e-8da4-53dfccd1407f",
+            "appOwnerOrganizationId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
+            "displayName": "BlueBook Recovery Portal",
+            "id": "cb1984c1-14b3-5241-a57c-02a7a55438cf",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": [],
+            "servicePrincipalType": "Application"
+          },
+          {
+            "accountEnabled": true,
+            "appId": "b327dd62-da9d-5096-a279-fff4950c7dcb",
+            "appOwnerOrganizationId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
+            "displayName": "BlueBook Inventory",
+            "id": "776d2461-5cb2-5d4c-8eb8-1e59d7ec19be",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": [],
+            "servicePrincipalType": "Application"
+          },
+          {
+            "accountEnabled": true,
             "appId": "de4387d6-83cc-50cd-9946-0579559391d0",
             "appOwnerOrganizationId": "f4dc362f-e858-5ed4-a2bc-a5bba9493d04",
             "displayName": "exmachina-reader",

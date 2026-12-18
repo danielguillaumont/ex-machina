@@ -302,10 +302,11 @@ func collectEntraPIM(ctx context.Context, r *run) (int, error) {
 
 func collectEntraRoles(ctx context.Context, r *run) (int, error) {
 	type definition struct {
-		ID          string `json:"id"`
-		TemplateID  string `json:"templateId"`
-		DisplayName string `json:"displayName"`
-		IsBuiltIn   bool   `json:"isBuiltIn"`
+		ID              string               `json:"id"`
+		TemplateID      string               `json:"templateId"`
+		DisplayName     string               `json:"displayName"`
+		IsBuiltIn       bool                 `json:"isBuiltIn"`
+		RolePermissions []rolePermissionJSON `json:"rolePermissions"`
 	}
 	type assignment struct {
 		ID               string `json:"id"`
@@ -315,7 +316,11 @@ func collectEntraRoles(ctx context.Context, r *run) (int, error) {
 	}
 	b := r.buffer(ctx)
 	err := list(ctx, r, endpoints.EntraRoleDefinitions, func(d definition) error {
-		return b.add(store.EntraRoleDefinition{ID: d.ID, TemplateID: d.TemplateID, DisplayName: d.DisplayName, IsBuiltIn: d.IsBuiltIn})
+		recs := []any{store.EntraRoleDefinition{ID: d.ID, TemplateID: d.TemplateID, DisplayName: d.DisplayName, IsBuiltIn: d.IsBuiltIn}}
+		if !d.IsBuiltIn {
+			recs = append(recs, customRolePermissions(d.ID, d.RolePermissions)...)
+		}
+		return b.add(recs...)
 	})
 	if err != nil {
 		return b.n, finish(b, err)
@@ -329,4 +334,32 @@ func collectEntraRoles(ctx context.Context, r *run) (int, error) {
 		return b.add(rec)
 	})
 	return b.n, finish(b, err)
+}
+
+// rolePermissionJSON is a unifiedRolePermission.
+type rolePermissionJSON struct {
+	AllowedResourceActions []string `json:"allowedResourceActions"`
+	Condition              *string  `json:"condition"`
+}
+
+// customRolePermissions returns one record per distinct resource action of
+// a custom Entra role. Graph says conditions are not supported for custom
+// roles; a permission that has one anyway is left out rather than counted
+// without it.
+func customRolePermissions(roleID string, perms []rolePermissionJSON) []any {
+	seen := map[string]bool{}
+	var out []any
+	for _, p := range perms {
+		if p.Condition != nil && *p.Condition != "" {
+			continue
+		}
+		for _, a := range p.AllowedResourceActions {
+			if a == "" || seen[a] {
+				continue
+			}
+			seen[a] = true
+			out = append(out, store.EntraRolePermission{RoleDefinitionID: roleID, Action: a})
+		}
+	}
+	return out
 }

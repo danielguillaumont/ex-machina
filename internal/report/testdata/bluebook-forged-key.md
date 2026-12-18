@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-forged-key.exm.db` |
-| Content hash | `2aa33a2daf2fdf596a51c7785062bf96861aebbf0c40fef77a7626f1d895a654` |
+| Content hash | `61ba864901b8302093fd236b47287a1e082d6108fac6253bca4894b78d088e76` |
 | Collected | 2026-12-01T00:00:00Z |
 | Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
 | Fleet | 100 devices, 10 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 43 (critical 20, high 20, medium 3, low 0) |
+| Findings | 46 (critical 20, high 21, medium 5, low 0) |
 
 ## The second key can be forged
 
@@ -174,6 +174,14 @@ Severity **high**, 2 findings. [What it is and how to fix it](https://github.com
 - BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
 - nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.
 
+### EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys
+
+Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md).
+
+- BlueBook Autopatch can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- hana@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- pia@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+
 ### EXM-F-011: Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership
 
 Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-011.md).
@@ -191,6 +199,14 @@ Severity **medium**, 1 finding. [What it is and how to fix it](https://github.co
 Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-015.md).
 
 - The approver group App-Approvers has 1 enabled human approver among its direct members. An approver can't approve their own request, so requests for Apps need approval can stall, and whoever adds the next member decides who approves.
+
+### EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys
+
+Severity **medium**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md).
+
+- BlueBook Autopatch can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- hana@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- pia@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
 
 ---
 

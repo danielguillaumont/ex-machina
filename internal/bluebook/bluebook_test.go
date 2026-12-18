@@ -150,8 +150,8 @@ func TestReplayServesFixture(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(users) != 50 {
-		t.Errorf("users = %d, want 50", len(users))
+	if len(users) != 52 {
+		t.Errorf("users = %d, want 52", len(users))
 	}
 	devices, err := graphhttp.GetAll[idOnly](ctx, c, endpoints.ManagedDevices.URL(""))
 	if err != nil {
@@ -280,6 +280,12 @@ func TestAnswerKeysNameRealPrincipals(t *testing.T) {
 			}
 			for _, r := range tn.IntuneRoles {
 				roles[r.Name] = true
+			}
+			// EXM-R-014 names the app permission that grants an app its access.
+			for _, a := range tn.Apps {
+				for _, p := range a.Permissions {
+					roles[p] = true
+				}
 			}
 			personal := 0
 			for _, d := range tn.Devices {

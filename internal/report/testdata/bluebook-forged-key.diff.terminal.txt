@@ -1,6 +1,6 @@
 EX MACHINA DIFF  When your defense turns on you.
-  old  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z  2aa33a2daf2f
-  new  bluebook-forged-key-next.exm.db  2026-12-08T00:00:00Z  b871f64b3ead
+  old  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z  61ba864901b8
+  new  bluebook-forged-key-next.exm.db  2026-12-08T00:00:00Z  1268c27e8d06
   EXM-R-001 threshold 10% of the fleet
 
 BLAST RADIUS                            old      new   change
@@ -8,10 +8,10 @@ BLAST RADIUS                            old      new   change
   personal devices                       10       10        0
   principals that reach a device          3        4       +1
   widest reach (devices)                100      104       +4
-  findings                               43       40       -3
+  findings                               46       43       -3
     critical                             20       16       -4
-    high                                 20       21       +1
-    medium                                3        3        0
+    high                                 21       22       +1
+    medium                                5        5        0
     low                                   0        0        0
 
 PRINCIPALS  4 changed
@@ -20,7 +20,7 @@ PRINCIPALS  4 changed
   ~ nathan@forged.bluebook.test          changed  100 -> 104 devices
   ~ hal@forged.bluebook.test             changed  40 -> 40 devices, brake none -> forgeable
 
-FINDINGS  2 new, 5 resolved, 12 changed
+FINDINGS  3 new, 6 resolved, 14 changed
   NEW
   CRITICAL EXM-F-017 zed@forged.bluebook.test / MAA-Approvers
                      zed@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in
@@ -37,12 +37,17 @@ FINDINGS  2 new, 5 resolved, 12 changed
                      apply but leave a gap: "Admins need MFA or a compliant device" can be satisfied
                      without MFA; "Require MFA for all users (report-only)" is report-only; "Require
                      MFA off trusted networks" has other conditions (locations).
+  MEDIUM   EXM-R-014 zed@forged.bluebook.test / Helpdesk Administrator
+                     zed@forged.bluebook.test can read BitLocker recovery keys through Helpdesk
+                     Administrator, for up to 94 Windows devices. Reading them is a Microsoft Entra
+                     action, so Intune RBAC scope and Multi Admin Approval do not apply.
   RESOLVED
   CRITICAL EXM-F-017 pia@forged.bluebook.test / MAA-Approvers
   CRITICAL EXM-R-001 BlueBook Autopatch / retire
   CRITICAL EXM-R-001 hal@forged.bluebook.test / retire
   CRITICAL EXM-R-001 nathan@forged.bluebook.test / retire
   HIGH     EXM-F-001 retire
+  MEDIUM   EXM-R-014 pia@forged.bluebook.test / Helpdesk Administrator
   CHANGED
   CRITICAL EXM-F-016 nathan@forged.bluebook.test: devices 100 -> 104
   CRITICAL EXM-R-001 BlueBook Autopatch / delete: devices 100 -> 104
@@ -56,6 +61,8 @@ FINDINGS  2 new, 5 resolved, 12 changed
   HIGH     EXM-R-004 BlueBook Autopatch: devices 100 -> 104
   HIGH     EXM-R-004 nathan@forged.bluebook.test: devices 100 -> 104
   HIGH     EXM-R-009 hal@forged.bluebook.test: severity critical -> high
+  HIGH     EXM-R-014 BlueBook Autopatch / Intune Administrator: devices 90 -> 94
+  MEDIUM   EXM-R-014 hana@forged.bluebook.test / Helpdesk Administrator: devices 90 -> 94
 
 FOUR EYES COVERAGE  1 changed
   retire                     none -> covered

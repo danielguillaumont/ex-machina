@@ -74,6 +74,22 @@
           },
           {
             "accountEnabled": true,
+            "displayName": "Mia Chen",
+            "id": "afaaa69b-6c8b-59fc-b22a-e55c38ec86ca",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "mia@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Omar Haddad",
+            "id": "0d380e45-e652-5e4c-9173-0105db878e54",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "omar@bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
             "displayName": "Staff 001",
             "id": "6b9fb141-c737-513b-8533-9cc691e625dc",
             "onPremisesSyncEnabled": null,
@@ -508,6 +524,30 @@
           {
             "createdDateTime": "2025-10-27T00:00:00Z",
             "id": "7d12b66c-a8b9-579f-bb93-bb8ae0de260d",
+            "signInActivity": {
+              "lastNonInteractiveSignInDateTime": null,
+              "lastNonInteractiveSignInRequestId": null,
+              "lastSignInDateTime": "2026-11-30T00:00:00Z",
+              "lastSignInRequestId": null,
+              "lastSuccessfulSignInDateTime": "2026-11-30T00:00:00Z",
+              "lastSuccessfulSignInRequestId": null
+            }
+          },
+          {
+            "createdDateTime": "2025-10-27T00:00:00Z",
+            "id": "afaaa69b-6c8b-59fc-b22a-e55c38ec86ca",
+            "signInActivity": {
+              "lastNonInteractiveSignInDateTime": null,
+              "lastNonInteractiveSignInRequestId": null,
+              "lastSignInDateTime": "2026-11-30T00:00:00Z",
+              "lastSignInRequestId": null,
+              "lastSuccessfulSignInDateTime": "2026-11-30T00:00:00Z",
+              "lastSuccessfulSignInRequestId": null
+            }
+          },
+          {
+            "createdDateTime": "2025-10-27T00:00:00Z",
+            "id": "0d380e45-e652-5e4c-9173-0105db878e54",
             "signInActivity": {
               "lastNonInteractiveSignInDateTime": null,
               "lastNonInteractiveSignInRequestId": null,

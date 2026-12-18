@@ -179,6 +179,33 @@
             "id": "77dda4f5-1d17-5d3f-9b5f-a0032247341f",
             "isEnabled": true,
             "value": "User.Create"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "DeviceLocalCredential.Read.All",
+            "id": "701376c3-6fe1-523e-9768-facbb0310af4",
+            "isEnabled": true,
+            "value": "DeviceLocalCredential.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "BitlockerKey.Read.All",
+            "id": "e6de881b-6a30-5ec5-983b-5ee048d48d4c",
+            "isEnabled": true,
+            "value": "BitlockerKey.Read.All"
+          },
+          {
+            "allowedMemberTypes": [
+              "Application"
+            ],
+            "displayName": "BitlockerKey.ReadBasic.All",
+            "id": "4ba15b5f-c528-5244-b0e3-63088dd7238a",
+            "isEnabled": true,
+            "value": "BitlockerKey.ReadBasic.All"
           }
         ],
         "displayName": "Microsoft Graph",

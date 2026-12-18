@@ -102,6 +102,7 @@ type App struct {
 type EntraRole struct {
 	Key, ID, Name, TemplateID string
 	BuiltIn                   bool
+	Actions                   []string // custom roles only
 }
 
 // EntraAssignment is a resolved directory role assignment.
@@ -505,7 +506,10 @@ func (g *Group) resolveTransitive(byID map[string]*Group, visiting map[string]bo
 
 func (t *Tenant) entraRoles() error {
 	for _, rs := range t.Spec.EntraRoles {
-		r := &EntraRole{Key: rs.Key, Name: rs.Name, TemplateID: rs.TemplateID, BuiltIn: !rs.Custom}
+		if len(rs.Actions) > 0 && !rs.Custom {
+			return fmt.Errorf("entra role %s: actions are for custom roles", rs.Key)
+		}
+		r := &EntraRole{Key: rs.Key, Name: rs.Name, TemplateID: rs.TemplateID, BuiltIn: !rs.Custom, Actions: rs.Actions}
 		// Built-in role definitions use their template ID as their ID
 		// (docs/research/graph-endpoints.md §3a example).
 		r.ID = rs.TemplateID

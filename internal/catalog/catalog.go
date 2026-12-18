@@ -155,6 +155,9 @@ type Catalog struct {
 	CredentialReset CredentialReset
 	// Attack is the ATT&CK data findings map to (attack.yaml).
 	Attack Attack
+	// DeviceSecrets says who can read LAPS passwords and BitLocker keys
+	// (device_secrets.yaml, EXM-R-014), in catalog order.
+	DeviceSecrets []DeviceSecret
 }
 
 // AuthMethod is a phishing-resistant authentication method, by its Graph
@@ -184,6 +187,7 @@ func Load(fsys fs.FS) (*Catalog, error) {
 		{"findings.yaml", c.loadFindings},
 		{"auth_methods.yaml", c.loadAuthMethods},
 		{"credential_reset.yaml", c.loadCredentialReset},
+		{"device_secrets.yaml", c.loadDeviceSecrets},
 	}
 	for _, s := range steps {
 		raw, err := fs.ReadFile(fsys, s.file)

@@ -25,6 +25,24 @@
             "id": "c7d3e278-5454-567e-88a8-ffd4ffdfd6d7",
             "principalId": "bc198316-0611-58c3-afa0-90db7a383e73",
             "roleDefinitionId": "fdd7a751-b60b-444a-984c-02652fe8fa1c"
+          },
+          {
+            "directoryScopeId": "/",
+            "id": "1062f38f-da85-5566-8f7b-104616c2de99",
+            "principalId": "afaaa69b-6c8b-59fc-b22a-e55c38ec86ca",
+            "roleDefinitionId": "ee94357f-1302-5a20-b2a4-f6804ca80518"
+          },
+          {
+            "directoryScopeId": "/",
+            "id": "d4f3e612-fbea-5cff-b011-64b79e85787a",
+            "principalId": "7d12b66c-a8b9-579f-bb93-bb8ae0de260d",
+            "roleDefinitionId": "f2ef992c-3afb-46b9-b7cf-a126ee74c451"
+          },
+          {
+            "directoryScopeId": "/administrativeUnits/7d1c2e9a-0b5f-4c4e-9a51-3f2b8e6d0a11",
+            "id": "d7d61199-4f0e-5ee6-9078-a37494bcb412",
+            "principalId": "6b9fb141-c737-513b-8533-9cc691e625dc",
+            "roleDefinitionId": "7698a772-787b-4ac8-901f-60d6b08affd2"
           }
         ]
       }

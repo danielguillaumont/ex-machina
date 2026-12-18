@@ -50,6 +50,30 @@
   {
     "request": {
       "method": "GET",
+      "url": "/v1.0/servicePrincipals/cb1984c1-14b3-5241-a57c-02a7a55438cf/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals/776d2461-5cb2-5d4c-8eb8-1e59d7ec19be/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
       "url": "/v1.0/servicePrincipals/da595146-e538-51dd-9677-62889a89883c/owners?$select=id"
     },
     "response": {

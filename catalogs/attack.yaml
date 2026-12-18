@@ -14,6 +14,11 @@ techniques:
     tactics: [execution, lateral-movement]
     source: https://attack.mitre.org/techniques/T1072/
     verified: 2026-12-18
+  - id: T1078.003
+    name: "Valid Accounts: Local Accounts"
+    tactics: [stealth, persistence, privilege-escalation, initial-access]
+    source: https://attack.mitre.org/techniques/T1078/003/
+    verified: 2026-12-18
   - id: T1078.004
     name: "Valid Accounts: Cloud Accounts"
     tactics: [stealth, persistence, privilege-escalation, initial-access]
@@ -83,6 +88,11 @@ techniques:
     name: "Use Alternate Authentication Material: Application Access Token"
     tactics: [lateral-movement]
     source: https://attack.mitre.org/techniques/T1550/001/
+    verified: 2026-12-18
+  - id: T1555
+    name: "Credentials from Password Stores"
+    tactics: [credential-access]
+    source: https://attack.mitre.org/techniques/T1555/
     verified: 2026-12-18
   - id: T1556.006
     name: "Modify Authentication Process: Multi-Factor Authentication"

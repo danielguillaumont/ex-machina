@@ -43,6 +43,30 @@
   {
     "request": {
       "method": "GET",
+      "url": "/v1.0/applications/9d6d83e8-3d95-54ed-aa8e-e30582f8a1f9/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications/b03fece4-8fa3-5763-a91e-a1a53cb233cd/owners?$select=id"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
       "url": "/v1.0/applications/74121e97-5b54-54ec-8372-c89cb4ac4c33/owners?$select=id"
     },
     "response": {
