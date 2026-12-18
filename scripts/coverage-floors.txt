@@ -1,0 +1,19 @@
+# Minimum statement coverage, checked by scripts/coverage-gate.sh in CI.
+# Set about 1.5 points below the measured value on 2026-12-18, so that a
+# small refactor passes but a new untested package or path does not.
+# Raise a floor when coverage rises; never lower one without a reason in
+# the pull request.
+#
+# package (or "total")          floor %
+total                            90.0
+internal/graphhttp               91.0   # the read-only guard lives here
+internal/reach                   96.5
+internal/foureyes                97.0
+internal/findings                94.0
+internal/report                  93.5
+internal/collect                 87.5
+internal/store                   81.0
+internal/catalog                 82.0
+internal/opengraph               95.0
+internal/plan                    88.0
+internal/detect                  95.0

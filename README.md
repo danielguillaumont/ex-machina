@@ -436,6 +436,7 @@ go run ./cmd/exmachina fixtures generate --all   # after editing a fixtures/*/te
 go run ./cmd/exmachina fixtures verify --all     # answer keys; CI fails on any miss or extra finding
 go run ./cmd/exmachina fixtures evaluate --all --out docs/evaluation.md  # after any finding or fixture change
 goreleaser release --snapshot --clean --skip=sign  # optional: release dry run into dist/ (CI runs it too)
+scripts/coverage-gate.sh coverage.out  # after go test ./... -coverprofile=coverage.out; CI fails below scripts/coverage-floors.txt
 scripts/fuzz.sh 1m   # fuzz every parser of untrusted input for 1 minute each (CI: 10s each)
 ```
 
@@ -479,7 +480,10 @@ check that too few of the random changes had any effect stops a relation
 from passing without testing anything.
 
 CI writes statement coverage per package to the job summary
-(`go test ./... -coverprofile=coverage.out` locally).
+(`go test ./... -coverprofile=coverage.out` locally). Total coverage is
+91.4% (2026-12-18). The build fails if it drops below 90%, or if a core
+package such as the read-only HTTP client or the reach engine drops below
+its floor in [`scripts/coverage-floors.txt`](scripts/coverage-floors.txt).
 
 ### How this was built
 
