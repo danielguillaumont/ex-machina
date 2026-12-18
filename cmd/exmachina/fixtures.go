@@ -106,7 +106,40 @@ must be a new or empty directory.`,
 	large.Flags().IntVar(&scale.Regions, "regions", scale.Regions, "regions (each with staff, devices, helpdesk and a scope tag)")
 	_ = large.MarkFlagRequired("out")
 
-	fx.AddCommand(verify, generate, large)
+	var evalAll bool
+	var evalOut string
+	evaluate := &cobra.Command{
+		Use:   "evaluate [name]",
+		Short: "Score analysis against the answer keys and write docs/evaluation.md",
+		Long: `Evaluate runs what verify runs, then counts, per fixture and per finding
+ID: planted findings reported or missed, extra findings, traps
+(must-not-find entries) reported, and pinned counts and wording that match.
+It writes the result as Markdown. The page has no timestamps, so it changes
+only when results or answer keys do; a test fails when docs/evaluation.md
+is stale. Exit 1 when any fixture does not match its answer key.`,
+		Args: cobra.MaximumNArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			dirs, err := fixtureDirs(root, args, evalAll)
+			if err != nil {
+				return withCode(exitUsage, err)
+			}
+			ev, failed, err := evaluateFixtures(cmd.Context(), opts, dirs)
+			if err != nil {
+				return err
+			}
+			if err := writeOutput(evalOut, ev.Markdown); err != nil {
+				return err
+			}
+			if failed > 0 {
+				return withCode(exitFindings, fmt.Errorf("%d of %d fixtures do not match their answer keys; run fixtures verify for details", failed, len(dirs)))
+			}
+			return nil
+		},
+	}
+	evaluate.Flags().BoolVar(&evalAll, "all", false, "evaluate every fixture under --root")
+	evaluate.Flags().StringVar(&evalOut, "out", "", "output path (default: stdout)")
+
+	fx.AddCommand(verify, generate, large, evaluate)
 	return fx
 }
 

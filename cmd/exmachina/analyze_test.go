@@ -142,3 +142,23 @@ func TestVerifyFailsOnWrongAnswerKey(t *testing.T) {
 		}
 	}
 }
+
+// TestEvaluationDocIsCurrent fails when docs/evaluation.md no longer
+// matches what the fixtures give.
+func TestEvaluationDocIsCurrent(t *testing.T) {
+	out := filepath.Join(t.TempDir(), "evaluation.md")
+	if code, _, stderr := runCLI(t, "fixtures", "evaluate", "--all", "--root", filepath.Join("..", "..", "fixtures"), "--out", out); code != exitOK {
+		t.Fatalf("evaluate: exit %d: %s", code, stderr)
+	}
+	got, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, err := os.ReadFile(filepath.Join("..", "..", "docs", "evaluation.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != string(want) {
+		t.Error("docs/evaluation.md is stale; run: go run ./cmd/exmachina fixtures evaluate --all --out docs/evaluation.md")
+	}
+}
