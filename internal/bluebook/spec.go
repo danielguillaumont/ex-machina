@@ -142,6 +142,8 @@ type EntraRoleSpec struct {
 	Name       string `yaml:"name"`
 	TemplateID string `yaml:"template_id"` // documented built-in template ID
 	Custom     bool   `yaml:"custom"`
+	// Actions are a custom role's resource actions (rolePermissions).
+	Actions []string `yaml:"actions"`
 }
 
 // EntraAssignmentSpec assigns a directory role.

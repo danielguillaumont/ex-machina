@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-small.exm.db` |
-| Content hash | `877e1ae08d90006996ef29153290d4e33849863d233bdf2880a7ef432da5acc3` |
+| Content hash | `69f27596f93d94238025adc8a08bf8ad62017f756d6aa509e1969d7f78162abd` |
 | Collected | 2026-12-01T00:00:00Z |
 | Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
 | Fleet | 300 devices, 20 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 48 (critical 17, high 27, medium 4, low 0) |
+| Findings | 54 (critical 17, high 29, medium 8, low 0) |
 
 ## Doomsday list
 
@@ -200,6 +200,17 @@ Severity **high**, 5 findings. [What it is and how to fix it](https://github.com
 - BlueBook Packaging can deploy apps to BB-0251, the primary device of kyoko@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take kyoko@bluebook.test's signed-in session and with it the role.
   - Path: BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph
 
+### EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys
+
+Severity **high**, 2 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md).
+
+- kyoko@bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- mia@bluebook.test can read Windows LAPS passwords through BlueBook Device Support, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- BlueBook Recovery Portal can read BitLocker recovery keys through BitlockerKey.Read.All, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- audrey@bluebook.test can read BitLocker recovery keys through Global Reader, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- ava@bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator (eligible), for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- omar@bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Cloud Device Administrator (eligible), for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+
 ### EXM-F-005: No MAA policy protects MAA policy changes themselves
 
 Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md).
@@ -226,6 +237,17 @@ Severity **medium**, 2 findings. [What it is and how to fix it](https://github.c
 - lena@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and has never signed in (created 2026-08-03): 120 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.
   - Path: lena@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2
   - 1 more path in the JSON report.
+
+### EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys
+
+Severity **medium**, 4 findings. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md).
+
+- kyoko@bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- mia@bluebook.test can read Windows LAPS passwords through BlueBook Device Support, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- BlueBook Recovery Portal can read BitLocker recovery keys through BitlockerKey.Read.All, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- audrey@bluebook.test can read BitLocker recovery keys through Global Reader, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- ava@bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator (eligible), for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+- omar@bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Cloud Device Administrator (eligible), for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
 
 ---
 

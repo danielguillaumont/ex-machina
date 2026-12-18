@@ -77,6 +77,12 @@ findings:
     severity: medium
     attack: [T1078.004]
 
+  - id: EXM-R-014
+    title: Can read Windows LAPS passwords or BitLocker recovery keys
+    severity: high
+    attack: [T1555, T1078.003]
+    # Medium when only BitLocker keys, or LAPS only after PIM activation.
+
   # Four Eyes (BUILD_PLAN.md §1.10). Modelled in Session 1 (ADR-008).
   - id: EXM-F-001
     title: No MAA policy covers device wipe / retire / delete

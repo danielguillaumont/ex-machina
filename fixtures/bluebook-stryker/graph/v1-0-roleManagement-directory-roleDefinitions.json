@@ -12,12 +12,14 @@
             "displayName": "Global Administrator",
             "id": "62e90394-69f5-4237-9190-012177145e10",
             "isBuiltIn": true,
+            "rolePermissions": [],
             "templateId": "62e90394-69f5-4237-9190-012177145e10"
           },
           {
             "displayName": "Intune Administrator",
             "id": "3a2c62db-5318-420d-8d74-23affee5d9d5",
             "isBuiltIn": true,
+            "rolePermissions": [],
             "templateId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
           }
         ]

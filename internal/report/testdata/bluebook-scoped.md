@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-scoped.exm.db` |
-| Content hash | `f193daaf8812d8cfb467e66d0d9ad076874e9c56771e77033f9f2fd12a10c9de` |
+| Content hash | `70fb8f05035961bfa7b4923412ab65e81d8fdaed9e7a94916f9e6109e89f8ead` |
 | Collected | 2026-12-01T00:00:00Z |
 | Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
 | Fleet | 120 devices, 20 personal |

@@ -125,17 +125,26 @@ func TestFixtureEntraRolesAreCatalogued(t *testing.T) {
 			if !r.BuiltIn {
 				continue
 			}
-			// A role is listed for Reach (entra_roles.yaml) or for
-			// credential reset only (credential_reset.yaml, EXM-F-017).
+			// A role is listed for Reach (entra_roles.yaml), for
+			// credential reset (credential_reset.yaml, EXM-F-017) or for
+			// device secrets (device_secrets.yaml, EXM-R-014).
 			name := ""
 			if cr, ok := c.EntraRoles[r.TemplateID]; ok {
 				name = cr.Name
 			} else if rr, ok := c.CredentialReset.Roles[r.TemplateID]; ok {
 				name = rr.Name
+			} else {
+				for _, s := range c.DeviceSecrets {
+					for _, sr := range s.Roles {
+						if sr.TemplateID == r.TemplateID {
+							name = sr.Name
+						}
+					}
+				}
 			}
 			switch {
 			case name == "":
-				t.Errorf("%s: %s (%s) is in neither entra_roles.yaml nor credential_reset.yaml", dir, r.Name, r.TemplateID)
+				t.Errorf("%s: %s (%s) is in no catalog of Entra roles", dir, r.Name, r.TemplateID)
 			case name != r.Name:
 				t.Errorf("%s: template %s is %q in the fixture, %q in the catalog", dir, r.TemplateID, r.Name, name)
 			}
@@ -183,6 +192,21 @@ func TestAttackMapping(t *testing.T) {
 	}
 }
 
+// TestDeviceSecrets pins the role lists the Entra permissions reference
+// gives (read 2026-12-18).
+func TestDeviceSecrets(t *testing.T) {
+	c := mustDefault(t)
+	want := map[string]int{SecretLAPSPassword: 3, SecretBitLockerKey: 7}
+	for _, s := range c.DeviceSecrets {
+		if len(s.Roles) != want[s.Secret] {
+			t.Errorf("%s: %d roles, want %d", s.Secret, len(s.Roles), want[s.Secret])
+		}
+	}
+	if c.DeviceSecrets[0].AppPermission != "DeviceLocalCredential.Read.All" || c.DeviceSecrets[1].AppPermission != "BitlockerKey.Read.All" {
+		t.Errorf("permissions: %+v", c.DeviceSecrets)
+	}
+}
+
 func TestUnverifiedListsNullEntries(t *testing.T) {
 	u := mustDefault(t).Unverified()
 	joined := strings.Join(u, "\n")
@@ -226,6 +250,9 @@ func TestLoadRejects(t *testing.T) {
 		"weights sum":       {"scoring.yaml", "version: 1\nweights: {blast_share: 0.5, personal: 0.5, no_brake: 0.5, standing: 0, app_only: 0, closeness: 0}\n"},
 		"bad severity":      {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-001, title: t, severity: apocalyptic}\n"},
 		"unknown role":      {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-005, title: t, severity: high, attack: [T1485], roles: [00000000-0000-0000-0000-000000000000]}\n"},
+		"unknown secret":    {"device_secrets.yaml", "version: 1\nsecrets:\n  - {secret: wifi_key, label: l, impact: i, directory_action: microsoft.directory/x, app_permission: A.Read.All, roles: [{template_id: 62e90394-69f5-4237-9190-012177145e10, name: GA}], source: s, verified: null}\n"},
+		"secret role id":    {"device_secrets.yaml", "version: 1\nsecrets:\n  - {secret: laps_password, label: l, impact: i, directory_action: microsoft.directory/x, app_permission: A.Read.All, roles: [{template_id: ga, name: GA}], source: s, verified: null}\n"},
+		"one secret":        {"device_secrets.yaml", "version: 1\nsecrets:\n  - {secret: laps_password, label: l, impact: i, directory_action: microsoft.directory/x, app_permission: A.Read.All, roles: [{template_id: 62e90394-69f5-4237-9190-012177145e10, name: GA}], source: s, verified: null}\n"},
 		"no technique":      {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-001, title: t, severity: high}\n"},
 		"unknown technique": {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-001, title: t, severity: high, attack: [T9999]}\n"},
 		"bad technique id":  {"attack.yaml", "version: 1\nattack_version: \"20.1\"\ndomain: enterprise-attack\ntechniques:\n  - {id: TA0040, name: Impact, tactics: [impact], source: s, verified: null}\n"},

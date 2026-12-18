@@ -14,6 +14,13 @@
             "id": "58ed9cff-37b7-5e9e-a519-7eb96fe1dc8e",
             "principalId": "ffe72d85-13e8-52dd-ba58-6ed2a0ce1a2b",
             "roleDefinitionId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
+          },
+          {
+            "directoryScopeId": "/",
+            "endDateTime": null,
+            "id": "59d301b7-79b2-5a1d-aed8-024ea0a501db",
+            "principalId": "0d380e45-e652-5e4c-9173-0105db878e54",
+            "roleDefinitionId": "7698a772-787b-4ac8-901f-60d6b08affd2"
           }
         ]
       }

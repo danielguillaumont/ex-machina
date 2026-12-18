@@ -1,4 +1,4 @@
-# bluebook-small: BlueBook's main tenant. 50 users, 300 devices (20 personal).
+# bluebook-small: BlueBook's main tenant. 52 users, 300 devices (20 personal).
 #
 # Planted (BUILD_PLAN.md §1.14):
 #   - standing Global Administrator (nathan) and Intune Administrator (kyoko)
@@ -9,7 +9,12 @@
 #   - Groups Administrator (sam) who can add themselves to the help-desk group
 #   - an app that can run scripts on the admin workstations BB-0001
 #     (nathan), BB-0002 (ava) and BB-0251 (kyoko) (EXM-R-010)
-#   - decoys: a read-only all-devices assignment, a read-only reporting app
+#   - device secrets (EXM-R-014): a custom role with the LAPS password
+#     action (mia), Global Reader (audrey), an eligible Cloud Device
+#     Administrator (omar) and a recovery app with BitlockerKey.Read.All
+#   - decoys: a read-only all-devices assignment, a read-only reporting app,
+#     an inventory app with BitlockerKey.ReadBasic.All, a Cloud Device
+#     Administrator scoped to an administrative unit
 #   - no MAA policies
 #
 # Device layout (counts are worked out by hand in answer-key.yaml):
@@ -52,6 +57,8 @@ users:
   - { key: lena, name: Lena Ortiz, never_signed_in: true, created_days_ago: 120 }
   - { key: sam, name: Sam Patel }
   - { key: audrey, name: Audrey Lim }
+  - { key: mia, name: Mia Chen }
+  - { key: omar, name: Omar Haddad }
   - { key: "staff{001..042}", name: "Staff {}" }
 
 groups:
@@ -92,6 +99,9 @@ apps:
       - Application.ReadWrite.All
       - User.ReadWrite.All
       - User.Create
+      - DeviceLocalCredential.Read.All
+      - BitlockerKey.Read.All
+      - BitlockerKey.ReadBasic.All
   - key: autopatch
     name: BlueBook Autopatch
     registration: true
@@ -128,6 +138,19 @@ apps:
       - name: reports-ci
         issuer: https://token.actions.githubusercontent.com
         subject: repo:bluebook-corp/reports:pull_request
+  # EXM-R-014 at medium: reads BitLocker recovery keys for a self-service
+  # recovery page.
+  - key: recovery
+    name: BlueBook Recovery Portal
+    registration: true
+    permissions: [BitlockerKey.Read.All]
+    key_credentials: 1
+  # ReadBasic returns key metadata, not the key: not EXM-R-014.
+  - key: inventory
+    name: BlueBook Inventory
+    registration: true
+    permissions: [BitlockerKey.ReadBasic.All]
+    key_credentials: 1
   - key: exmachina-reader
     name: exmachina-reader
     registration: true
@@ -146,12 +169,28 @@ entra_roles:
   - { key: global-admin, name: Global Administrator, template_id: 62e90394-69f5-4237-9190-012177145e10 }
   - { key: intune-admin, name: Intune Administrator, template_id: 3a2c62db-5318-420d-8d74-23affee5d9d5 }
   - { key: groups-admin, name: Groups Administrator, template_id: fdd7a751-b60b-444a-984c-02652fe8fa1c }
+  - { key: cloud-device-admin, name: Cloud Device Administrator, template_id: 7698a772-787b-4ac8-901f-60d6b08affd2 }
+  - { key: global-reader, name: Global Reader, template_id: f2ef992c-3afb-46b9-b7cf-a126ee74c451 }
+  # Custom role for desk-side support: reads LAPS passwords (EXM-R-014).
+  - key: device-support
+    name: BlueBook Device Support
+    custom: true
+    actions:
+      - microsoft.directory/devices/standard/read
+      - microsoft.directory/deviceLocalCredentials/standard/read
+      - microsoft.directory/deviceLocalCredentials/password/read
 
 entra_assignments:
   - { principal: nathan, role: global-admin }
   - { principal: kyoko, role: intune-admin }
   - { principal: ava, role: intune-admin, eligible: true }
   - { principal: sam, role: groups-admin }
+  - { principal: mia, role: device-support }
+  - { principal: audrey, role: global-reader }
+  - { principal: omar, role: cloud-device-admin, eligible: true }
+  # Scoped to an administrative unit: not counted (EXM-R-014 counts
+  # tenant-wide assignments only).
+  - { principal: staff001, role: cloud-device-admin, scope: /administrativeUnits/7d1c2e9a-0b5f-4c4e-9a51-3f2b8e6d0a11 }
 
 # PIM activation rules (EXM-R-012). Intune Administrator activates with a
 # justification only: no approval, no MFA. Global Administrator needs

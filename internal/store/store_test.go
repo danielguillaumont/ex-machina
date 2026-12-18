@@ -191,10 +191,11 @@ func TestOpenReadsOlderSchema(t *testing.T) {
 		version int
 		drop    []string
 	}{
-		{1, []string{"conditional_access_policies", "federated_credentials", "pim_role_policies", "sign_in_activity"}},
-		{2, []string{"federated_credentials", "pim_role_policies", "sign_in_activity"}},
-		{3, []string{"pim_role_policies", "sign_in_activity"}},
-		{4, []string{"sign_in_activity"}},
+		{1, []string{"conditional_access_policies", "federated_credentials", "pim_role_policies", "sign_in_activity", "entra_role_permissions"}},
+		{2, []string{"federated_credentials", "pim_role_policies", "sign_in_activity", "entra_role_permissions"}},
+		{3, []string{"pim_role_policies", "sign_in_activity", "entra_role_permissions"}},
+		{4, []string{"sign_in_activity", "entra_role_permissions"}},
+		{5, []string{"entra_role_permissions"}},
 	} {
 		t.Run(strconv.Itoa(tt.version), func(t *testing.T) {
 			ctx := context.Background()
@@ -231,7 +232,7 @@ func TestOpenReadsOlderSchema(t *testing.T) {
 			if err != nil {
 				t.Fatalf("load version %d: %v", tt.version, err)
 			}
-			if snap.Schema != tt.version || len(snap.Users) != 1 || snap.ConditionalAccess != nil || snap.FederatedCredentials != nil || snap.PIMRolePolicies != nil || snap.SignIns != nil {
+			if snap.Schema != tt.version || len(snap.Users) != 1 || snap.ConditionalAccess != nil || snap.FederatedCredentials != nil || snap.PIMRolePolicies != nil || snap.SignIns != nil || snap.EntraRolePermissions != nil {
 				t.Errorf("snap = %+v", snap)
 			}
 			if got := snap.Hash(); got != old.Hash() {

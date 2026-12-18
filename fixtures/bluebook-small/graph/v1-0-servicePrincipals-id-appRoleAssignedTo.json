@@ -39,6 +39,26 @@
             "resourceId": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9"
           },
           {
+            "appRoleId": "e6de881b-6a30-5ec5-983b-5ee048d48d4c",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "08a8b06c-ffd0-51bc-8f37-ffd6e7fc489e",
+            "principalDisplayName": "BlueBook Recovery Portal",
+            "principalId": "cb1984c1-14b3-5241-a57c-02a7a55438cf",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9"
+          },
+          {
+            "appRoleId": "4ba15b5f-c528-5244-b0e3-63088dd7238a",
+            "createdDateTime": "2026-01-01T00:00:00Z",
+            "id": "d66c30ab-ce35-5e26-a75e-adc433cf5395",
+            "principalDisplayName": "BlueBook Inventory",
+            "principalId": "776d2461-5cb2-5d4c-8eb8-1e59d7ec19be",
+            "principalType": "ServicePrincipal",
+            "resourceDisplayName": "Microsoft Graph",
+            "resourceId": "3a4074eb-0bc2-59a2-b3e4-514bb12f15d9"
+          },
+          {
             "appRoleId": "610d2e7e-7031-56b0-8fef-b53335dc1874",
             "createdDateTime": "2026-01-01T00:00:00Z",
             "id": "e6059df4-db74-5fe9-851b-1ea77b9faf22",

@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-stryker.exm.db",
-    "hash": "b7f4269bd1a8698fc7077e0703a98bf988bb1e4c24d568db18b694db5282d4b4",
+    "hash": "6dc906ee120c835766a8e192ef1eb0f4ecdaef61a46697cdd64b64d2dfd9cb3d",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-stryker",
     "tenantId": "0ee626fd-3041-58b8-8f4a-57e7971dadc1",
@@ -91,10 +91,10 @@
     "personal": 120
   },
   "summary": {
-    "findings": 18,
+    "findings": 19,
     "bySeverity": {
       "critical": 8,
-      "high": 9,
+      "high": 10,
       "low": 0,
       "medium": 1
     },
@@ -750,6 +750,17 @@
       "detail": "it-admin@stryker.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit."
     },
     {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "high",
+      "principal": "it-admin@stryker.bluebook.test",
+      "principalId": "caf8eba7-7edc-55ad-9330-d9730b902ee2",
+      "principalKind": "User",
+      "role": "Intune Administrator",
+      "devices": 600,
+      "detail": "it-admin@stryker.bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 600 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+    },
+    {
       "id": "EXM-F-005",
       "title": "No MAA policy protects MAA policy changes themselves",
       "severity": "medium",
@@ -1102,6 +1113,22 @@
         "count": 2
       },
       {
+        "id": "T1078.003",
+        "name": "Valid Accounts: Local Accounts",
+        "tactics": [
+          "stealth",
+          "persistence",
+          "privilege-escalation",
+          "initial-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/003/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-014"
+        ],
+        "count": 1
+      },
+      {
         "id": "T1078.004",
         "name": "Valid Accounts: Cloud Accounts",
         "tactics": [
@@ -1159,6 +1186,19 @@
           "EXM-R-004"
         ],
         "count": 13
+      },
+      {
+        "id": "T1555",
+        "name": "Credentials from Password Stores",
+        "tactics": [
+          "credential-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1555/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-014"
+        ],
+        "count": 1
       },
       {
         "id": "T1561",

@@ -26,7 +26,8 @@ const diffSchemaFile = "../../schemas/diff.v1.json"
 //  2. New hire zed joined Ops-Wipe: a new principal reaching hal's 40
 //     devices.
 //  3. pia's Helpdesk Administrator role moved to zed: pia's EXM-F-017 is
-//     resolved and zed gets a new one (he can reset ana's password).
+//     resolved and zed gets a new one (he can reset ana's password). The
+//     role's BitLocker key access (EXM-R-014) moves the same way.
 //  4. A "Retire needs approval" policy (approvers MAA-Approvers): retire
 //     moves from none to covered, so EXM-F-001 retire and the retire
 //     EXM-R-001 findings are resolved. hal's devices stay at 40, but his
@@ -128,6 +129,7 @@ func TestDiffForgedKeyNextWeek(t *testing.T) {
 	}
 	for _, want := range []struct{ id, principal, capability string }{
 		{"EXM-F-017", "pia@forged.bluebook.test", ""},
+		{"EXM-R-014", "pia@forged.bluebook.test", ""},
 		{"EXM-F-001", "", "retire"},
 		{"EXM-R-001", "nathan@forged.bluebook.test", "retire"},
 		{"EXM-R-001", "hal@forged.bluebook.test", "retire"},
@@ -140,9 +142,10 @@ func TestDiffForgedKeyNextWeek(t *testing.T) {
 		t.Error("nathan's takeover is still there and must not be resolved")
 	}
 	// zed joins Ops-Wipe, and no policy requires MFA for zed on every app.
-	if len(d.NewFindings) != 2 || !has(d.NewFindings, "EXM-F-017", "zed@forged.bluebook.test", "") ||
-		!has(d.NewFindings, "EXM-R-009", "zed@forged.bluebook.test", "") {
-		t.Errorf("new findings: want zed's EXM-F-017 and EXM-R-009, got %+v", d.NewFindings)
+	// zed's Helpdesk Administrator role also reads BitLocker keys.
+	if len(d.NewFindings) != 3 || !has(d.NewFindings, "EXM-F-017", "zed@forged.bluebook.test", "") ||
+		!has(d.NewFindings, "EXM-R-009", "zed@forged.bluebook.test", "") || !has(d.NewFindings, "EXM-R-014", "zed@forged.bluebook.test", "") {
+		t.Errorf("new findings: want zed's EXM-F-017, EXM-R-009 and EXM-R-014, got %+v", d.NewFindings)
 	}
 	changed := false
 	for _, c := range d.ChangedFindings {

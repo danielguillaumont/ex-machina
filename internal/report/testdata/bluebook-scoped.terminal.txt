@@ -1,5 +1,5 @@
 Ex Machina  When your defense turns on you.
-Snapshot f193daaf8812  bluebook-scoped.exm.db  2026-12-01T00:00:00Z
+Snapshot 70fb8f050359  bluebook-scoped.exm.db  2026-12-01T00:00:00Z
 Fleet    120 devices, 20 personal. EXM-R-001 threshold 10% of the fleet.
 Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
          conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups,

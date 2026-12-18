@@ -1,6 +1,8 @@
 package bluebook
 
 import (
+	"slices"
+
 	"github.com/danielguillaumont/ex-machina/internal/store"
 )
 
@@ -99,6 +101,9 @@ func (t *Tenant) Snapshot() *store.Snapshot {
 
 	for _, r := range t.EntraRoles {
 		s.EntraRoleDefinitions = append(s.EntraRoleDefinitions, store.EntraRoleDefinition{ID: r.ID, TemplateID: r.TemplateID, DisplayName: r.Name, IsBuiltIn: r.BuiltIn})
+		for _, a := range slices.Compact(slices.Sorted(slices.Values(r.Actions))) {
+			s.EntraRolePermissions = append(s.EntraRolePermissions, store.EntraRolePermission{RoleDefinitionID: r.ID, Action: a})
+		}
 	}
 	for _, a := range t.EntraAssign {
 		rec := store.EntraRoleAssignment{ID: a.ID, PrincipalID: a.PrincipalID, RoleDefinitionID: a.RoleID, DirectoryScopeID: a.Scope}

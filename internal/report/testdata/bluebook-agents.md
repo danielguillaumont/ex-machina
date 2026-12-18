@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-agents.exm.db` |
-| Content hash | `b12de44cd4fdd9521969b2c11728a3049b01103a88ef23bd24fd8138e9c37099` |
+| Content hash | `b1ac5736a6e6f1565e8cd1d105fc83359248b2c6b484240de436f81cd6c1f8b0` |
 | Collected | 2026-12-01T00:00:00Z |
 | Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
 | Fleet | 40 devices, 10 personal |

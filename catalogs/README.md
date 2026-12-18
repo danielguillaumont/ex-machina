@@ -12,6 +12,7 @@ BlueBook answer keys depend on.
 | `maa_policy_types.yaml` | MAA `policyType` → what it protects |
 | `scoring.yaml` | Reach score weights (BUILD_PLAN §1.9) |
 | `findings.yaml` | Finding IDs, titles, severities and ATT&CK techniques |
+| `device_secrets.yaml` | Who can read Windows LAPS passwords and BitLocker recovery keys: directory action, Graph permission, built-in roles (EXM-R-014) |
 | `attack.yaml` | MITRE ATT&CK techniques findings map to, copied from the STIX bundle (docs/attack.md) |
 | `auth_methods.yaml` | Phishing-resistant authentication methods (EXM-F-014) |
 | `credential_reset.yaml` | Who can reset whose password or authentication methods (EXM-F-017) |

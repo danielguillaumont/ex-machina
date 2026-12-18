@@ -121,15 +121,7 @@ func Analyze(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *Result {
 	return res
 }
 
-func spKind(sp store.ServicePrincipal) model.NodeKind {
-	switch {
-	case sp.ODataType == model.ODataAgentIdentity || sp.ServicePrincipalType == model.SPTypeServiceIdentity:
-		return model.KindAgentIdentity
-	case sp.ServicePrincipalType == model.SPTypeManagedIdentity:
-		return model.KindManagedIdentity
-	}
-	return model.KindServicePrincipal
-}
+func spKind(sp store.ServicePrincipal) model.NodeKind { return model.SPKind(sp) }
 
 type analyzer struct {
 	cat        *catalog.Catalog

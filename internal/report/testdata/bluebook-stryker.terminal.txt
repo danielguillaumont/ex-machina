@@ -1,5 +1,5 @@
 Ex Machina  When your defense turns on you.
-Snapshot b7f4269bd1a8  bluebook-stryker.exm.db  2026-12-01T00:00:00Z
+Snapshot 6dc906ee120c  bluebook-stryker.exm.db  2026-12-01T00:00:00Z
 Fleet    800 devices, 120 personal. EXM-R-001 threshold 10% of the fleet.
 Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
          conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups,
@@ -32,7 +32,7 @@ FOUR EYES COVERAGE  (Multi Admin Approval access policies)
   apps                       none        2 holders  no access policy
   Intune RBAC                none        2 holders  no access policy
 
-FINDINGS  18 (critical 8, high 9, medium 1, low 0)
+FINDINGS  19 (critical 8, high 10, medium 1, low 0)
   CRITICAL EXM-R-001    8  Principal can wipe / retire / delete >= threshold % of fleet with no M...
   HIGH     EXM-F-001    3  No MAA policy covers device wipe / retire / delete
   HIGH     EXM-F-002    1  No MAA policy covers scripts
@@ -40,6 +40,7 @@ FINDINGS  18 (critical 8, high 9, medium 1, low 0)
   HIGH     EXM-F-004    1  No MAA policy covers Intune RBAC role changes
   HIGH     EXM-R-004    2  Personal devices fall inside a destructive blast radius
   HIGH     EXM-R-005    1  Standing (non-PIM) Global Admin / Intune Admin assignments
+  HIGH     EXM-R-014    1  Can read Windows LAPS passwords or BitLocker recovery keys
   MEDIUM   EXM-F-005    1  No MAA policy protects MAA policy changes themselves
 
 hint line

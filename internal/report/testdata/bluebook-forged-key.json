@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "2aa33a2daf2fdf596a51c7785062bf96861aebbf0c40fef77a7626f1d895a654",
+    "hash": "61ba864901b8302093fd236b47287a1e082d6108fac6253bca4894b78d088e76",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -91,12 +91,12 @@
     "personal": 10
   },
   "summary": {
-    "findings": 43,
+    "findings": 46,
     "bySeverity": {
       "critical": 20,
-      "high": 20,
+      "high": 21,
       "low": 0,
-      "medium": 3
+      "medium": 5
     },
     "partial": false
   },
@@ -1242,6 +1242,17 @@
       "detail": "nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit."
     },
     {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "high",
+      "principal": "BlueBook Autopatch",
+      "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+      "principalKind": "ServicePrincipal",
+      "role": "Intune Administrator",
+      "devices": 90,
+      "detail": "BlueBook Autopatch can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+    },
+    {
       "id": "EXM-F-011",
       "title": "Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership",
       "severity": "medium",
@@ -1268,6 +1279,28 @@
       "principalKind": "Group",
       "target": "App-Approvers",
       "detail": "The approver group App-Approvers has 1 enabled human approver among its direct members. An approver can't approve their own request, so requests for Apps need approval can stall, and whoever adds the next member decides who approves."
+    },
+    {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "medium",
+      "principal": "hana@forged.bluebook.test",
+      "principalId": "95318dc2-5a4c-5b26-9fec-23c8b8f8be3c",
+      "principalKind": "User",
+      "role": "Helpdesk Administrator",
+      "devices": 90,
+      "detail": "hana@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+    },
+    {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "medium",
+      "principal": "pia@forged.bluebook.test",
+      "principalId": "ac381b48-f0dd-5eeb-9115-69a4538e251a",
+      "principalKind": "User",
+      "role": "Helpdesk Administrator",
+      "devices": 90,
+      "detail": "pia@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
     }
   ],
   "doomsday": [
@@ -1593,6 +1626,22 @@
         "count": 2
       },
       {
+        "id": "T1078.003",
+        "name": "Valid Accounts: Local Accounts",
+        "tactics": [
+          "stealth",
+          "persistence",
+          "privilege-escalation",
+          "initial-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/003/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-014"
+        ],
+        "count": 3
+      },
+      {
         "id": "T1078.004",
         "name": "Valid Accounts: Cloud Accounts",
         "tactics": [
@@ -1723,6 +1772,19 @@
         "severity": "high",
         "findings": [
           "EXM-R-002"
+        ],
+        "count": 3
+      },
+      {
+        "id": "T1555",
+        "name": "Credentials from Password Stores",
+        "tactics": [
+          "credential-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1555/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-014"
         ],
         "count": 3
       },

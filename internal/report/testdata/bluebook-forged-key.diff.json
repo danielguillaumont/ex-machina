@@ -9,7 +9,7 @@
   },
   "old": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "2aa33a2daf2fdf596a51c7785062bf96861aebbf0c40fef77a7626f1d895a654",
+    "hash": "61ba864901b8302093fd236b47287a1e082d6108fac6253bca4894b78d088e76",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -88,7 +88,7 @@
   },
   "new": {
     "name": "bluebook-forged-key-next.exm.db",
-    "hash": "b871f64b3eadad3de1d5b2f7fb46dcc250bb10d9ceb2711d7d9f04fa63019539",
+    "hash": "1268c27e8d063c00c326ad92bdce2fc1a7a038a8abdc38e98cd6c41b2a3f5c91",
     "collectedAt": "2026-12-08T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -184,8 +184,8 @@
       "new": 104
     },
     "findings": {
-      "old": 43,
-      "new": 40
+      "old": 46,
+      "new": 43
     },
     "bySeverity": {
       "critical": {
@@ -193,23 +193,23 @@
         "new": 16
       },
       "high": {
-        "old": 20,
-        "new": 21
+        "old": 21,
+        "new": 22
       },
       "low": {
         "old": 0,
         "new": 0
       },
       "medium": {
-        "old": 3,
-        "new": 3
+        "old": 5,
+        "new": 5
       }
     }
   },
   "summary": {
-    "newFindings": 2,
-    "resolvedFindings": 5,
-    "changedFindings": 12,
+    "newFindings": 3,
+    "resolvedFindings": 6,
+    "changedFindings": 14,
     "changedPrincipals": 4,
     "changedCoverage": 1,
     "noChange": false
@@ -373,6 +373,17 @@
             "score": 48.4
           }
         ]
+      },
+      {
+        "id": "EXM-R-014",
+        "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+        "severity": "medium",
+        "principal": "zed@forged.bluebook.test",
+        "principalId": "4c1d9c0e-0000-4000-8000-00000000a2ed",
+        "principalKind": "User",
+        "role": "Helpdesk Administrator",
+        "devices": 94,
+        "detail": "zed@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 94 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
       }
     ],
     "resolved": [
@@ -509,6 +520,17 @@
         "principalKind": "Tenant",
         "capability": "retire",
         "detail": "No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator's approval."
+      },
+      {
+        "id": "EXM-R-014",
+        "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+        "severity": "medium",
+        "principal": "pia@forged.bluebook.test",
+        "principalId": "ac381b48-f0dd-5eeb-9115-69a4538e251a",
+        "principalKind": "User",
+        "role": "Helpdesk Administrator",
+        "devices": 90,
+        "detail": "pia@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
       }
     ],
     "changed": [
@@ -1375,6 +1397,40 @@
           "severity": "critical",
           "devices": 40,
           "personal": 0
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-R-014",
+          "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+          "severity": "high",
+          "principal": "BlueBook Autopatch",
+          "principalId": "4414524b-3132-539b-8101-ac8a64b67aae",
+          "principalKind": "ServicePrincipal",
+          "role": "Intune Administrator",
+          "devices": 94,
+          "detail": "BlueBook Autopatch can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 94 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+        },
+        "old": {
+          "severity": "high",
+          "devices": 90
+        }
+      },
+      {
+        "finding": {
+          "id": "EXM-R-014",
+          "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+          "severity": "medium",
+          "principal": "hana@forged.bluebook.test",
+          "principalId": "95318dc2-5a4c-5b26-9fec-23c8b8f8be3c",
+          "principalKind": "User",
+          "role": "Helpdesk Administrator",
+          "devices": 94,
+          "detail": "hana@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 94 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+        },
+        "old": {
+          "severity": "medium",
+          "devices": 90
         }
       }
     ]

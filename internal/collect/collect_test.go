@@ -265,7 +265,7 @@ func TestRetriesThrottledPage(t *testing.T) {
 	throttled := graphhttp.Entry{Request: users.Request, Response: graphhttp.EntryResponse{
 		Status: http.StatusTooManyRequests, Headers: map[string]string{"Retry-After": "1"}, Body: json.RawMessage(errBody)}}
 	snap, _, res := collectInto(t, append(append(rest, throttled), users), Options{})
-	if res.Partial() || len(snap.Users) != 50 {
+	if res.Partial() || len(snap.Users) != 52 {
 		t.Fatalf("partial=%v users=%d", res.Partial(), len(snap.Users))
 	}
 }

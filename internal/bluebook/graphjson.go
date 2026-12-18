@@ -310,7 +310,11 @@ func orDefault(s, d string) string {
 func (w *writer) entraRoles() {
 	defs := make([]obj, 0, len(w.t.EntraRoles))
 	for _, r := range w.t.EntraRoles {
-		defs = append(defs, obj{"id": r.ID, "displayName": r.Name, "templateId": r.TemplateID, "isBuiltIn": r.BuiltIn})
+		perms := []obj{}
+		if len(r.Actions) > 0 {
+			perms = append(perms, obj{"allowedResourceActions": r.Actions, "condition": nil})
+		}
+		defs = append(defs, obj{"id": r.ID, "displayName": r.Name, "templateId": r.TemplateID, "isBuiltIn": r.BuiltIn, "rolePermissions": perms})
 	}
 	w.list(endpoints.EntraRoleDefinitions, "", defs)
 

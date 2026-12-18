@@ -40,6 +40,10 @@ must_find:
   - { id: EXM-F-004, capability: change_rbac }
   - { id: EXM-F-005 }
 
+  # EXM-R-014: the Intune Administrator can also read LAPS passwords and
+  # BitLocker keys, which no MAA policy covers.
+  - { id: EXM-R-014, principal: it-admin@stryker.bluebook.test, role: Intune Administrator, devices: 600 }
+
 must_not_find:
   # The GA uses PIM: no standing assignment.
   - { id: EXM-R-005, principal: ga@stryker.bluebook.test, role: Global Administrator }

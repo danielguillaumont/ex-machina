@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-stryker.exm.db` |
-| Content hash | `b7f4269bd1a8698fc7077e0703a98bf988bb1e4c24d568db18b694db5282d4b4` |
+| Content hash | `6dc906ee120c835766a8e192ef1eb0f4ecdaef61a46697cdd64b64d2dfd9cb3d` |
 | Collected | 2026-12-01T00:00:00Z |
 | Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
 | Fleet | 800 devices, 120 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 18 (critical 8, high 9, medium 1, low 0) |
+| Findings | 19 (critical 8, high 10, medium 1, low 0) |
 
 ## Doomsday list
 
@@ -104,6 +104,12 @@ Severity **high**, 2 findings. [What it is and how to fix it](https://github.com
 Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md).
 
 - it-admin@stryker.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
+
+### EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys
+
+Severity **high**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md).
+
+- it-admin@stryker.bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 600 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
 
 ### EXM-F-005: No MAA policy protects MAA policy changes themselves
 

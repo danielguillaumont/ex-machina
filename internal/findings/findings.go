@@ -33,6 +33,7 @@ const (
 	ReachPipeline      = "EXM-R-011"
 	ReachPIMNoApproval = "EXM-R-012"
 	ReachDormant       = "EXM-R-013"
+	ReachDeviceSecrets = "EXM-R-014" //nolint:gosec // a finding ID, not a credential
 )
 
 // Finding is one reported risk. Principal, Capability, Role and Target
@@ -108,6 +109,7 @@ func Reach(snap *store.Snapshot, res *reach.Result, cat *catalog.Catalog, opts O
 	}
 	d.broadScope()
 	d.tokenWrite()
+	d.deviceSecrets()
 	sort.Slice(d.out, func(i, j int) bool { return less(d.out[i], d.out[j]) })
 	return d.out
 }

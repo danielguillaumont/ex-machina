@@ -24,6 +24,7 @@ generated from the code for review.
 | [EXM-R-011](EXM-R-011.md) | high | Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices |
 | [EXM-R-012](EXM-R-012.md) | high | Eligible admin can activate a role that wipes devices with no approval |
 | [EXM-R-013](EXM-R-013.md) | medium | Account that has not signed in for 90 days holds standing power to wipe devices |
+| [EXM-R-014](EXM-R-014.md) | high | Can read Windows LAPS passwords or BitLocker recovery keys |
 
 ## Four Eyes (can the MAA second key be forged)
 
