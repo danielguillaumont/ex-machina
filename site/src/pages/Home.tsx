@@ -85,7 +85,7 @@ export function Home({ report }: { report: Report | null }) {
               <span className="tile-label">destructive capabilities have no MAA policy at all.</span>
             </li>
           </ul>
-          <p className="muted">Validated on synthetic BlueBook tenants; live-tenant validation is planned for v1.1.</p>
+          <p className="muted">Validated on synthetic BlueBook tenants; live-tenant validation is still to come.</p>
         </section>
       )}
 

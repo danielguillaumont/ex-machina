@@ -7,6 +7,8 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - Coverage gate in CI: `scripts/coverage-gate.sh` fails the build when total statement coverage drops below 90% or a core package drops below its floor in `scripts/coverage-floors.txt` (set about 1.5 points under the 2026-12-18 values: total 91.4%, `internal/graphhttp` 92.7%, `internal/reach` 98.0%, `internal/foureyes` 98.6%). The table goes to the job summary.
