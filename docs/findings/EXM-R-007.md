@@ -5,6 +5,7 @@
 | Severity | medium |
 | Status | derived, **experimental**. Agents are recognized only from Microsoft Entra Agent ID markers or the user's `agents.yaml`. `--fail-on` does not count it unless `--fail-on-experimental` is set. |
 | Since | v1.0 |
+| ATT&CK | [T1078.004](https://attack.mitre.org/techniques/T1078/004/) Valid Accounts: Cloud Accounts, [T1550.001](https://attack.mitre.org/techniques/T1550/001/) Use Alternate Authentication Material: Application Access Token |
 
 ## What it is
 

@@ -5,6 +5,7 @@
 | Severity | medium |
 | Status | modelled |
 | Since | v1.0 |
+| ATT&CK | [T1078.004](https://attack.mitre.org/techniques/T1078/004/) Valid Accounts: Cloud Accounts, [T1098](https://attack.mitre.org/techniques/T1098/) Account Manipulation |
 
 ## What it is
 

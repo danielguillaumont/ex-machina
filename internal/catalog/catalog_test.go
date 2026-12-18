@@ -156,6 +156,33 @@ func TestFindingsCatalog(t *testing.T) {
 	}
 }
 
+// TestAttackMapping checks that every finding maps to ATT&CK and that every
+// cataloged technique is used, so attack.yaml holds no dead entries.
+func TestAttackMapping(t *testing.T) {
+	c := mustDefault(t)
+	used := map[string]bool{}
+	for id, def := range c.Findings {
+		if len(c.AttackFor(id)) != len(def.Attack) || len(def.Attack) == 0 {
+			t.Errorf("%s: attack %v", id, def.Attack)
+		}
+		for _, x := range def.Attack {
+			used[x] = true
+		}
+	}
+	for id := range c.Attack.Techniques {
+		if !used[id] {
+			t.Errorf("technique %s is in attack.yaml but no finding uses it", id)
+		}
+	}
+	wipe := c.AttackFor("EXM-R-001")
+	if len(wipe) == 0 || wipe[0].ID != "T1485" || wipe[0].Name != "Data Destruction" || wipe[0].URL() != "https://attack.mitre.org/techniques/T1485/" {
+		t.Errorf("EXM-R-001 attack = %+v", wipe)
+	}
+	if u := (Technique{ID: "T1078.004"}).URL(); u != "https://attack.mitre.org/techniques/T1078/004/" {
+		t.Errorf("sub-technique URL = %s", u)
+	}
+}
+
 func TestUnverifiedListsNullEntries(t *testing.T) {
 	u := mustDefault(t).Unverified()
 	joined := strings.Join(u, "\n")
@@ -186,22 +213,27 @@ func override(t *testing.T, file, content string) fs.FS {
 func TestLoadRejects(t *testing.T) {
 	const perm = "graph_app_permissions.yaml"
 	cases := map[string]struct{ file, body string }{
-		"missing verified": {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [wipe], source: x}\n"},
-		"missing source":   {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [wipe], verified: null}\n"},
-		"bad date":         {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [wipe], source: x, verified: yes}\n"},
-		"guid permission":  {perm, "version: 1\npermissions:\n  - {permission: 01234567-89ab-cdef-0123-456789abcdef, capabilities: [wipe], source: x, verified: null}\n"},
-		"bad capability":   {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [explode], source: x, verified: null}\n"},
-		"bad power":        {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, powers: [fly], source: x, verified: null}\n"},
-		"grants nothing":   {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, source: x, verified: null}\n"},
-		"unknown key":      {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [wipe], source: x, verified: null, verifed: null}\n"},
-		"bad version":      {perm, "version: 2\npermissions: []\n"},
-		"weight NaN":       {"scoring.yaml", "version: 1\nweights: {blast_share: .nan, personal: 0.5, no_brake: 0.5, standing: 0, app_only: 0, closeness: 0}\n"},
-		"weights sum":      {"scoring.yaml", "version: 1\nweights: {blast_share: 0.5, personal: 0.5, no_brake: 0.5, standing: 0, app_only: 0, closeness: 0}\n"},
-		"bad severity":     {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-001, title: t, severity: apocalyptic}\n"},
-		"unknown role":     {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-005, title: t, severity: high, roles: [00000000-0000-0000-0000-000000000000]}\n"},
-		"rule both":        {"intune_actions.yaml", "version: 1\nrules:\n  - {capability: wipe, power: manage_maa, all_of: [x], source: s, verified: null}\n"},
-		"rule empty":       {"intune_actions.yaml", "version: 1\nrules:\n  - {capability: wipe, all_of: [], source: s, verified: null}\n"},
-		"role no guid":     {"entra_roles.yaml", "version: 1\nroles:\n  - {template_id: ga, name: GA, source: s, verified: null}\n"},
+		"missing verified":  {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [wipe], source: x}\n"},
+		"missing source":    {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [wipe], verified: null}\n"},
+		"bad date":          {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [wipe], source: x, verified: yes}\n"},
+		"guid permission":   {perm, "version: 1\npermissions:\n  - {permission: 01234567-89ab-cdef-0123-456789abcdef, capabilities: [wipe], source: x, verified: null}\n"},
+		"bad capability":    {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [explode], source: x, verified: null}\n"},
+		"bad power":         {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, powers: [fly], source: x, verified: null}\n"},
+		"grants nothing":    {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, source: x, verified: null}\n"},
+		"unknown key":       {perm, "version: 1\npermissions:\n  - {permission: A.ReadWrite.All, capabilities: [wipe], source: x, verified: null, verifed: null}\n"},
+		"bad version":       {perm, "version: 2\npermissions: []\n"},
+		"weight NaN":        {"scoring.yaml", "version: 1\nweights: {blast_share: .nan, personal: 0.5, no_brake: 0.5, standing: 0, app_only: 0, closeness: 0}\n"},
+		"weights sum":       {"scoring.yaml", "version: 1\nweights: {blast_share: 0.5, personal: 0.5, no_brake: 0.5, standing: 0, app_only: 0, closeness: 0}\n"},
+		"bad severity":      {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-001, title: t, severity: apocalyptic}\n"},
+		"unknown role":      {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-005, title: t, severity: high, attack: [T1485], roles: [00000000-0000-0000-0000-000000000000]}\n"},
+		"no technique":      {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-001, title: t, severity: high}\n"},
+		"unknown technique": {"findings.yaml", "version: 1\nfindings:\n  - {id: EXM-R-001, title: t, severity: high, attack: [T9999]}\n"},
+		"bad technique id":  {"attack.yaml", "version: 1\nattack_version: \"20.1\"\ndomain: enterprise-attack\ntechniques:\n  - {id: TA0040, name: Impact, tactics: [impact], source: s, verified: null}\n"},
+		"bad tactic":        {"attack.yaml", "version: 1\nattack_version: \"20.1\"\ndomain: enterprise-attack\ntechniques:\n  - {id: T1485, name: Data Destruction, tactics: [defense-evasion], source: s, verified: null}\n"},
+		"attack no source":  {"attack.yaml", "version: 1\nattack_version: \"20.1\"\ndomain: enterprise-attack\ntechniques:\n  - {id: T1485, name: Data Destruction, tactics: [impact], verified: null}\n"},
+		"rule both":         {"intune_actions.yaml", "version: 1\nrules:\n  - {capability: wipe, power: manage_maa, all_of: [x], source: s, verified: null}\n"},
+		"rule empty":        {"intune_actions.yaml", "version: 1\nrules:\n  - {capability: wipe, all_of: [], source: s, verified: null}\n"},
+		"role no guid":      {"entra_roles.yaml", "version: 1\nroles:\n  - {template_id: ga, name: GA, source: s, verified: null}\n"},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {

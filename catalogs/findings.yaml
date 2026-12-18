@@ -9,18 +9,23 @@ findings:
   - id: EXM-R-001
     title: Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection
     severity: critical
+    attack: [T1485, T1561]
   - id: EXM-R-002
     title: App-only identity holds a destructive capability (no human sign-in needed)
     severity: high
+    attack: [T1078.004, T1550.001, T1485]
   - id: EXM-R-003
     title: "Self-grant escalation: can give itself a destructive capability"
     severity: high
+    attack: [T1098.003, T1098.001]
   - id: EXM-R-004
     title: Personal devices fall inside a destructive blast radius
     severity: high
+    attack: [T1485, T1561]
   - id: EXM-R-005
     title: Standing (non-PIM) Global Admin / Intune Admin assignments
     severity: high
+    attack: [T1078.004]
     # Global Administrator, Intune Administrator (template IDs from
     # entra_roles.yaml).
     roles:
@@ -29,20 +34,25 @@ findings:
   - id: EXM-R-006
     title: Intune role assignment scoped to all devices or all users
     severity: medium
+    attack: [T1072, T1485]
   - id: EXM-R-007
     title: Agent-like identity holds a destructive capability (experimental, labelled)
     severity: medium
+    attack: [T1078.004, T1550.001]
     experimental: true
   - id: EXM-R-008
     title: Ex Machina's own token holds write permissions
     severity: medium
+    attack: [T1528]
   - id: EXM-R-009
     title: Admin who can wipe devices can sign in without MFA to some apps
     # critical when the same user has EXM-R-001 (ADR-026).
     severity: high
+    attack: [T1078.004, T1110]
   - id: EXM-R-010
     title: Can run code on a Tier 0 admin's device
     severity: high
+    attack: [T1072, T1651, T1539]
     # Global Administrator, Intune Administrator, Privileged Role
     # Administrator, Privileged Authentication Administrator (template IDs
     # from entra_roles.yaml).
@@ -56,58 +66,76 @@ findings:
     # medium when every gate is narrow; critical when the same app has
     # EXM-R-001 and a gate is weak (ADR-028).
     severity: high
+    attack: [T1199, T1550.001]
   - id: EXM-R-012
     title: Eligible admin can activate a role that wipes devices with no approval
     # critical when the same principal has EXM-R-001 (ADR-029).
     severity: high
+    attack: [T1078.004]
   - id: EXM-R-013
     title: Account that has not signed in for 90 days holds standing power to wipe devices
     severity: medium
+    attack: [T1078.004]
 
   # Four Eyes (BUILD_PLAN.md §1.10). Modelled in Session 1 (ADR-008).
   - id: EXM-F-001
     title: No MAA policy covers device wipe / retire / delete
     severity: high
+    attack: [T1485, T1561]
   - id: EXM-F-002
     title: No MAA policy covers scripts
     severity: high
+    attack: [T1072, T1651]
   - id: EXM-F-003
     title: No MAA policy covers apps
     severity: high
+    attack: [T1072]
   - id: EXM-F-004
     title: No MAA policy covers Intune RBAC role changes
     severity: high
+    attack: [T1098.003]
   - id: EXM-F-005
     title: No MAA policy protects MAA policy changes themselves
     severity: medium
+    attack: [T1484, T1685]
   - id: EXM-F-006
     title: MAA policy has exclusions (list each excluded object and what it bypasses)
     severity: high
+    attack: [T1485, T1072]
   - id: EXM-F-007
     title: "Script approval gap: some script channels are not proven to be covered"
     severity: high
+    attack: [T1072, T1651]
   - id: EXM-F-010
     title: "A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`"
     severity: high
+    attack: [T1098]
   - id: EXM-F-011
     title: Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership
     severity: medium
+    attack: [T1098]
   - id: EXM-F-012
     title: 'A principal can create a new account and make it an approver (for example Global Admin or User Administrator plus a membership path). This is the "attacker brings their own second key" path'
     severity: critical
+    attack: [T1136.003]
   - id: EXM-F-013
     title: A principal is PIM-eligible for a role that grants approver membership or MAA policy management
     severity: medium
+    attack: [T1078.004, T1098]
   - id: EXM-F-014
     title: Approvers without phishing-resistant MFA registered (when `auth_methods` is available)
     severity: high
+    attack: [T1621, T1111]
   - id: EXM-F-015
     title: Approver group has fewer than 2 enabled human members (operational and safety risk)
     severity: medium
+    attack: [T1531]
   # BUILD_PLAN adds "(top of the report)": reports sort EXM-F-016 first (M6).
   - id: EXM-F-016
     title: 'A destructive principal and its forgery path both exist: the combined finding "this identity can wipe N devices and can also supply its own approval"'
     severity: critical
+    attack: [T1485, T1098]
   - id: EXM-F-017
     title: "Approver takeover: a principal can reset an approver's credentials"
     severity: critical
+    attack: [T1098, T1556.006]

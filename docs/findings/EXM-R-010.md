@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | derived from Intune reach and the device's primary user |
 | Since | Unreleased |
+| ATT&CK | [T1072](https://attack.mitre.org/techniques/T1072/) Software Deployment Tools, [T1651](https://attack.mitre.org/techniques/T1651/) Cloud Administration Command, [T1539](https://attack.mitre.org/techniques/T1539/) Steal Web Session Cookie |
 
 ## What it is
 

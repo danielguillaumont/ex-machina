@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | derived. App-only reach is modelled as every device (V-012) |
 | Since | v1.0 |
+| ATT&CK | [T1078.004](https://attack.mitre.org/techniques/T1078/004/) Valid Accounts: Cloud Accounts, [T1550.001](https://attack.mitre.org/techniques/T1550/001/) Use Alternate Authentication Material: Application Access Token, [T1485](https://attack.mitre.org/techniques/T1485/) Data Destruction |
 
 ## What it is
 

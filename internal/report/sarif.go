@@ -291,5 +291,8 @@ func ruleTags(id string, experimental bool) []string {
 	if experimental {
 		tags = append(tags, "experimental")
 	}
+	for _, t := range attackFor(id) {
+		tags = append(tags, "mitre-attack/"+t.ID)
+	}
 	return tags
 }

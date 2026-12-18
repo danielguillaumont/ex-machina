@@ -337,7 +337,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <h2 id="findings-h">All findings</h2>
   <details>
     <summary><span class="sev sev-critical">critical</span> <h3>EXM-F-016: A destructive principal and its forgery path both exist: the combined finding &#34;this identity can wipe N devices and can also supply its own approval&#34;</h3> <span class="muted">(2)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-016.md">What EXM-F-016 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-016.md">What EXM-F-016 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1098/">T1098 Account Manipulation</a></p>
     <ul class="findings">
       <li>hal@forged.bluebook.test can wipe 40 of 100 devices (0 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy&#39;s approver group is enough, which Microsoft does not document (V-021).<br><span class="muted">Path:</span> <span class="mono">hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe</span></li>
       <li>nathan@forged.bluebook.test can wipe 100 of 100 devices (10 personal) and can also supply its own approval: it can create an account and add it to the approver group. Covered actions: wipe under Wipe needs approval (approvers MAA-Approvers). This assumes one approval from any covering policy&#39;s approver group is enough, which Microsoft does not document (V-021).<br><span class="muted">Path:</span> <span class="mono">nathan@forged.bluebook.test → HasEntraRole → Global Administrator</span></li>
@@ -345,7 +345,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-critical">critical</span> <h3>EXM-F-012: A principal can create a new account and make it an approver (for example Global Admin or User Administrator plus a membership path). This is the &#34;attacker brings their own second key&#34; path</h3> <span class="muted">(3)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-012.md">What EXM-F-012 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-012.md">What EXM-F-012 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1136/003/">T1136.003 Create Account: Cloud Account</a></p>
     <ul class="findings">
       <li>hal@forged.bluebook.test can create a user (create_user through User Administrator) and add it to the approver group MAA-Approvers (add_group_member through User Administrator). That account can approve hal@forged.bluebook.test&#39;s own requests for: Scripts need approval, Wipe needs approval.</li>
       <li>nathan@forged.bluebook.test can create a user (create_user through Global Administrator) and add it to the approver group App-Approvers (add_role_assignable_group_member through Global Administrator). That account can approve nathan@forged.bluebook.test&#39;s own requests for: Apps need approval.</li>
@@ -354,7 +354,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-critical">critical</span> <h3>EXM-F-017: Approver takeover: a principal can reset an approver&#39;s credentials</h3> <span class="muted">(7)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md">What EXM-F-017 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-017.md">What EXM-F-017 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1098/">T1098 Account Manipulation</a>, <a href="https://attack.mitre.org/techniques/T1556/006/">T1556.006 Modify Authentication Process: Multi-Factor Authentication</a></p>
     <ul class="findings">
       <li>ben@forged.bluebook.test can reset the password or authentication methods of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Authentication Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval.</li>
       <li>hal@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as User Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. Conditional Access requires MFA at every sign-in for this approver (Require MFA for MAA approvers), who has an MFA method registered. A new password alone may then not be enough. The severity is unchanged because this is modelled, not tested (V-025).</li>
@@ -367,7 +367,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-001: Principal can wipe / retire / delete &gt;= threshold % of fleet with no MAA protection</h3> <span class="muted">(6)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">What EXM-R-001 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">What EXM-R-001 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1561/">T1561 Disk Wipe</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch can delete 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers delete.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasEntraRole → Intune Administrator</span></li>
       <li>BlueBook Autopatch can retire 100 of 100 devices (100%), 10 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasEntraRole → Intune Administrator</span></li>
@@ -379,7 +379,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-009: Admin who can wipe devices can sign in without MFA to some apps</h3> <span class="muted">(2)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md">What EXM-R-009 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md">What EXM-R-009 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a>, <a href="https://attack.mitre.org/techniques/T1110/">T1110 Brute Force</a></p>
     <ul class="findings">
       <li>hal@forged.bluebook.test can wipe or retire 40 devices (0 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: &#34;Admins need MFA or a compliant device&#34; can be satisfied without MFA; &#34;Require MFA for admins (one app excluded)&#34; excludes 1 app; &#34;Require MFA for all users (report-only)&#34; is report-only; &#34;Require MFA off trusted networks&#34; has other conditions (locations).<br><span class="muted">Path:</span> <span class="mono">hal@forged.bluebook.test → MemberOf → Ops-Wipe → HasIntuneRole → BlueBook Remote Wipe</span></li>
       <li>nathan@forged.bluebook.test can wipe, retire, delete or run scripts on 100 devices (10 personal), and no enabled Conditional Access policy requires MFA for them on every app. A stolen password is enough to sign in to any app that no policy covers. Policies that apply but leave a gap: &#34;Admins need MFA or a compliant device&#34; can be satisfied without MFA; &#34;Require MFA for admins (one app excluded)&#34; excludes 1 app; &#34;Require MFA for all users (report-only)&#34; is report-only; &#34;Require MFA off trusted networks&#34; has other conditions (locations).<br><span class="muted">Path:</span> <span class="mono">nathan@forged.bluebook.test → HasEntraRole → Global Administrator</span></li>
@@ -387,7 +387,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-001: No MAA policy covers device wipe / retire / delete</h3> <span class="muted">(2)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1561/">T1561 Disk Wipe</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator&#39;s approval.</li>
       <li>No Multi Admin Approval access policy covers retire. 3 principals can retire devices without a second administrator&#39;s approval.</li>
@@ -395,28 +395,28 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-004: No MAA policy covers Intune RBAC role changes</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md">What EXM-F-004 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md">What EXM-F-004 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1098/003/">T1098.003 Account Manipulation: Additional Cloud Roles</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-006: MAA policy has exclusions (list each excluded object and what it bypasses)</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-006.md">What EXM-F-006 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-006.md">What EXM-F-006 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1072/">T1072 Software Deployment Tools</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch is excluded from the access policy Wipe needs approval, so its app-only calls bypass approval for wipe. It can wipe 100 devices (10 personal) app-only with no approval.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-007: Script approval gap: some script channels are not proven to be covered</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-007.md">What EXM-F-007 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-007.md">What EXM-F-007 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1072/">T1072 Software Deployment Tools</a>, <a href="https://attack.mitre.org/techniques/T1651/">T1651 Cloud Administration Command</a></p>
     <ul class="findings">
       <li>Script access policies (Scripts need approval) cover Windows platform scripts, as Microsoft documents. Not proven covered: Remediations (coverage unverified, see V-022); macOS shell scripts (not listed: Microsoft says the policy applies to devices that run Windows, see V-022). 2 principals can use these channels without a documented approval step.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-010: A principal outside the approver group can add members to it: group owner, Groups Admin or User Admin (when the group is not role-assignable), or an app with `GroupMember.ReadWrite.All` / `Group.ReadWrite.All`</h3> <span class="muted">(7)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md">What EXM-F-010 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-010.md">What EXM-F-010 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1098/">T1098 Account Manipulation</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch is not an approver but can add members to the approver group MAA-Approvers (add_security_group_member through Intune Administrator). The group approves: Scripts need approval, Wipe needs approval.</li>
       <li>BlueBook Group Sync is not an approver but can add members to the approver group MAA-Approvers (add_group_member through GroupMember.ReadWrite.All). The group approves: Scripts need approval, Wipe needs approval.</li>
@@ -429,14 +429,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-014: Approvers without phishing-resistant MFA registered (when `auth_methods` is available)</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-014.md">What EXM-F-014 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-014.md">What EXM-F-014 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1621/">T1621 Multi-Factor Authentication Request Generation</a>, <a href="https://attack.mitre.org/techniques/T1111/">T1111 Multi-Factor Authentication Interception</a></p>
     <ul class="findings">
       <li>ben@forged.bluebook.test approves for MAA-Approvers but has no phishing-resistant method registered (registered: microsoftAuthenticatorPush, softwareOneTimePasscode). A phished approver is a forged second key.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)</h3> <span class="muted">(3)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">What EXM-R-002 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">What EXM-R-002 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a>, <a href="https://attack.mitre.org/techniques/T1550/001/">T1550.001 Use Alternate Authentication Material: Application Access Token</a>, <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch is an app-only identity. Anyone holding its credentials can delete 100 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasEntraRole → Intune Administrator</span></li>
       <li>BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 100 devices (10 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasEntraRole → Intune Administrator</span></li>
@@ -445,7 +445,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-R-004: Personal devices fall inside a destructive blast radius</h3> <span class="muted">(2)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">What EXM-R-004 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">What EXM-R-004 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1561/">T1561 Disk Wipe</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>nathan@forged.bluebook.test can wipe, retire or delete 10 personal devices (of 100 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">nathan@forged.bluebook.test → HasEntraRole → Global Administrator</span></li>
@@ -453,7 +453,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments</h3> <span class="muted">(2)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md">What EXM-R-005 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md">What EXM-R-005 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.</li>
       <li>nathan@forged.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.</li>
@@ -461,21 +461,21 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-011: Approver group is not role-assignable (`isAssignableToRole = false`), so a wider set of roles can change its membership</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-011.md">What EXM-F-011 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-011.md">What EXM-F-011 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1098/">T1098 Account Manipulation</a></p>
     <ul class="findings">
       <li>The approver group MAA-Approvers is not role-assignable, so Groups Administrators, User Administrators, Intune Administrators and apps with group write permissions can change its members. 7 principals can add members today.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-013: A principal is PIM-eligible for a role that grants approver membership or MAA policy management</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-013.md">What EXM-F-013 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-013.md">What EXM-F-013 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a>, <a href="https://attack.mitre.org/techniques/T1098/">T1098 Account Manipulation</a></p>
     <ul class="findings">
       <li>uma@forged.bluebook.test is PIM-eligible for User Administrator. After activation it can add members to the approver group MAA-Approvers.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-015: Approver group has fewer than 2 enabled human members (operational and safety risk)</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-015.md">What EXM-F-015 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-015.md">What EXM-F-015 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1531/">T1531 Account Access Removal</a></p>
     <ul class="findings">
       <li>The approver group App-Approvers has 1 enabled human approver among its direct members. An approver can&#39;t approve their own request, so requests for Apps need approval can stall, and whoever adds the next member decides who approves.</li>
     </ul>

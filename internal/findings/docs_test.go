@@ -35,6 +35,13 @@ func TestFindingDocs(t *testing.T) {
 		if !strings.Contains(page, "| Severity | "+def.Severity+" |") {
 			t.Errorf("%s.md severity differs from the catalog (%s)", id, def.Severity)
 		}
+		var techs []string
+		for _, x := range mustCatalog(t).AttackFor(id) {
+			techs = append(techs, "["+x.ID+"]("+x.URL()+") "+x.Name)
+		}
+		if row := "| ATT&CK | " + strings.Join(techs, ", ") + " |"; !strings.Contains(page, row) {
+			t.Errorf("%s.md ATT&CK row differs from the catalog; want %q", id, row)
+		}
 		if strings.HasPrefix(id, "EXM-F-") && !strings.Contains(page, "| Status | modelled |") {
 			t.Errorf("%s.md must have status modelled (CLAUDE.md rule 7)", id)
 		}
@@ -50,5 +57,27 @@ func TestFindingDocs(t *testing.T) {
 		if row := "| [" + id + "](" + id + ".md) | " + def.Severity + " | " + def.Title + " |"; !strings.Contains(string(index), row) {
 			t.Errorf("README.md has no row %q", row)
 		}
+	}
+}
+
+// TestAttackDoc checks that docs/attack.md has a row for every finding,
+// listing the catalog's techniques.
+func TestAttackDoc(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("..", "..", "docs", "attack.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := mustCatalog(t)
+	for id := range c.Findings {
+		var techs []string
+		for _, x := range c.AttackFor(id) {
+			techs = append(techs, "["+x.ID+"]("+x.URL()+") "+x.Name)
+		}
+		if row := "| [" + id + "](findings/" + id + ".md) | " + strings.Join(techs, "<br>") + " | "; !strings.Contains(string(raw), row) {
+			t.Errorf("docs/attack.md has no row starting %q", row)
+		}
+	}
+	if !strings.Contains(string(raw), "v"+c.Attack.Version) {
+		t.Errorf("docs/attack.md does not name ATT&CK v%s", c.Attack.Version)
 	}
 }

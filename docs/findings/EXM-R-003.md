@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | derived. Escalation hops are listed in `docs/methodology.md` section 4; `grant_intune_role` is modelled as all devices (V-016) |
 | Since | v1.0 |
+| ATT&CK | [T1098.003](https://attack.mitre.org/techniques/T1098/003/) Account Manipulation: Additional Cloud Roles, [T1098.001](https://attack.mitre.org/techniques/T1098/001/) Account Manipulation: Additional Cloud Credentials |
 
 ## What it is
 

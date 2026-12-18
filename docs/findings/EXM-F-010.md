@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | modelled |
 | Since | v1.0 |
+| ATT&CK | [T1098](https://attack.mitre.org/techniques/T1098/) Account Manipulation |
 
 ## What it is
 

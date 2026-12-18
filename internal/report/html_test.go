@@ -31,7 +31,7 @@ func TestHTMLGolden(t *testing.T) {
 
 // checkSelfContained parses the page and checks that it opens offline: no
 // element loads anything, every link is an in-page anchor that exists or
-// a link to the project's docs, and it ends with the read-only footer.
+// a link to the project's docs or an ATT&CK technique page, and it ends with the read-only footer.
 func checkSelfContained(t *testing.T, page []byte) {
 	t.Helper()
 	doc, err := html.Parse(bytes.NewReader(page))
@@ -76,6 +76,7 @@ func checkSelfContained(t *testing.T, page []byte) {
 				t.Errorf("link to missing anchor %s", h)
 			}
 		case strings.HasPrefix(h, ToolURL+"/"):
+		case strings.HasPrefix(h, "https://attack.mitre.org/techniques/T"):
 		default:
 			t.Errorf("unexpected link %q", h)
 		}

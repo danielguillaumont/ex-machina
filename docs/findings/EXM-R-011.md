@@ -6,6 +6,7 @@
 | Varies | critical when the app also has EXM-R-001; medium when every gate is narrow |
 | Status | derived from Reach and the app's federated identity credentials |
 | Since | Unreleased |
+| ATT&CK | [T1199](https://attack.mitre.org/techniques/T1199/) Trusted Relationship, [T1550.001](https://attack.mitre.org/techniques/T1550/001/) Use Alternate Authentication Material: Application Access Token |
 
 ## What it is
 

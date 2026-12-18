@@ -21,6 +21,7 @@ var htmlTemplate string
 var htmlPage = template.Must(template.New("report").Funcs(template.FuncMap{
 	"path":    func(p findings.Path) string { return PathText(p, mdArrow) },
 	"docURL":  FindingDocURL,
+	"attack":  attackFor,
 	"score":   func(f float64) string { return fmt.Sprintf("%.1f", f) },
 	"percent": percent,
 	"plural":  plural,

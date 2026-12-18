@@ -95,9 +95,36 @@
       "description": "Findings an accepted-risks file matched. They are not in findings or summary counts. Absent when no file was given.",
       "items": { "$ref": "#/$defs/acceptedFinding" }
     },
+    "attack": { "$ref": "#/$defs/attack" },
     "notice": { "const": "Read-only. No changes were made to your tenant." }
   },
   "$defs": {
+    "attack": {
+      "type": "object",
+      "description": "The findings mapped to the MITRE ATT&CK Enterprise techniques an attacker could use because of them (catalogs/attack.yaml, docs/attack.md). Accepted risks are left out. Absent when an older build wrote the report.",
+      "additionalProperties": false,
+      "required": ["version", "techniques"],
+      "properties": {
+        "version": { "type": "string", "description": "ATT&CK release the mapping was copied from." },
+        "techniques": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "tactics", "url", "severity", "findings", "count"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$" },
+              "name": { "type": "string", "minLength": 1 },
+              "tactics": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "url": { "type": "string", "format": "uri" },
+              "severity": { "$ref": "#/$defs/severity", "description": "The most severe finding that maps to the technique." },
+              "findings": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^EXM-[RF]-[0-9]{3}$" } },
+              "count": { "type": "integer", "minimum": 1, "description": "Findings that map to the technique." }
+            }
+          }
+        }
+      }
+    },
     "catalogCheck": {
       "type": "object",
       "description": "Compares the catalog's Intune action strings with the tenant's role definitions (V-008). Absent when an older build stored the analysis.",

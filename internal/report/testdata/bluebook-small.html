@@ -479,7 +479,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <h2 id="findings-h">All findings</h2>
   <details>
     <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-001: Principal can wipe / retire / delete &gt;= threshold % of fleet with no MAA protection</h3> <span class="muted">(15)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">What EXM-R-001 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">What EXM-R-001 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1561/">T1561 Disk Wipe</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch can retire 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>BlueBook Autopatch can wipe 300 of 300 devices (100%), 20 of them personal, and no Multi Admin Approval policy covers wipe.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
@@ -500,7 +500,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-011: Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md">What EXM-R-011 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md">What EXM-R-011 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1199/">T1199 Trusted Relationship</a>, <a href="https://attack.mitre.org/techniques/T1550/001/">T1550.001 Use Alternate Authentication Material: Application Access Token</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;autopatch-ci&#34; admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;packaging-release&#34; admits workflows in bluebook-corp/packaging that use the environment &#34;Production&#34; (GitHub Actions).<br><span class="muted">Path:</span> <span class="mono">BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph</span></li>
@@ -508,14 +508,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-012: Eligible admin can activate a role that wipes devices with no approval</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-012.md">What EXM-R-012 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-012.md">What EXM-R-012 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a></p>
     <ul class="findings">
       <li>ava@bluebook.test is eligible for Intune Administrator and can activate it with no approval, then wipe, retire, delete or run scripts on 300 devices (20 personal). Activation requires a justification, for up to 10 hours. PIM itself asks for no MFA, so only Conditional Access stands between a stolen password and the role.<br><span class="muted">Path:</span> <span class="mono">ava@bluebook.test → EligibleForEntraRole → Intune Administrator</span></li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-001: No MAA policy covers device wipe / retire / delete</h3> <span class="muted">(3)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1561/">T1561 Disk Wipe</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers delete. 3 principals can delete devices without a second administrator&#39;s approval.</li>
       <li>No Multi Admin Approval access policy covers retire. 6 principals can retire devices without a second administrator&#39;s approval.</li>
@@ -524,28 +524,28 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-002: No MAA policy covers scripts</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md">What EXM-F-002 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md">What EXM-F-002 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1072/">T1072 Software Deployment Tools</a>, <a href="https://attack.mitre.org/techniques/T1651/">T1651 Cloud Administration Command</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers scripts. 5 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-003: No MAA policy covers apps</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md">What EXM-F-003 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md">What EXM-F-003 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1072/">T1072 Software Deployment Tools</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers deploy_app. 4 principals can deploy apps without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-004: No MAA policy covers Intune RBAC role changes</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md">What EXM-F-004 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md">What EXM-F-004 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1098/003/">T1098.003 Account Manipulation: Additional Cloud Roles</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers change_rbac. 3 principals can change Intune roles and role assignments without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)</h3> <span class="muted">(2)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">What EXM-R-002 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">What EXM-R-002 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a>, <a href="https://attack.mitre.org/techniques/T1550/001/">T1550.001 Use Alternate Authentication Material: Application Access Token</a>, <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch is an app-only identity. Anyone holding its credentials can retire 300 devices (20 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>BlueBook Autopatch is an app-only identity. Anyone holding its credentials can wipe 300 devices (20 personal) without signing in.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
@@ -553,7 +553,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-R-003: Self-grant escalation: can give itself a destructive capability</h3> <span class="muted">(4)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-003.md">What EXM-R-003 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-003.md">What EXM-R-003 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1098/003/">T1098.003 Account Manipulation: Additional Cloud Roles</a>, <a href="https://attack.mitre.org/techniques/T1098/001/">T1098.001 Account Manipulation: Additional Cloud Credentials</a></p>
     <ul class="findings">
       <li>caleb@bluebook.test can give itself the power to retire 300 devices (20 personal), in 1 step at the shortest. It can retire 0 devices today.<br><span class="muted">Path:</span> <span class="mono">caleb@bluebook.test → OwnerOf → BlueBook Autopatch, then caleb@bluebook.test → CanBecome (owner adds a credential) → BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>caleb@bluebook.test can give itself the power to wipe 300 devices (20 personal), in 1 step at the shortest. It can wipe 0 devices today.<br><span class="muted">Path:</span> <span class="mono">caleb@bluebook.test → OwnerOf → BlueBook Autopatch, then caleb@bluebook.test → CanBecome (owner adds a credential) → BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
@@ -563,7 +563,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-R-004: Personal devices fall inside a destructive blast radius</h3> <span class="muted">(8)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">What EXM-R-004 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">What EXM-R-004 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1561/">T1561 Disk Wipe</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>ava@bluebook.test can wipe, retire or delete 20 personal devices (of 300 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">ava@bluebook.test → EligibleForEntraRole → Intune Administrator</span></li>
@@ -577,7 +577,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments</h3> <span class="muted">(2)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md">What EXM-R-005 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md">What EXM-R-005 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a></p>
     <ul class="findings">
       <li>kyoko@bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.</li>
       <li>nathan@bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.</li>
@@ -585,7 +585,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-R-010: Can run code on a Tier 0 admin&#39;s device</h3> <span class="muted">(5)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">What EXM-R-010 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md">What EXM-R-010 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1072/">T1072 Software Deployment Tools</a>, <a href="https://attack.mitre.org/techniques/T1651/">T1651 Cloud Administration Command</a>, <a href="https://attack.mitre.org/techniques/T1539/">T1539 Steal Web Session Cookie</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch can run scripts on BB-0001, the primary device of nathan@bluebook.test (Global Administrator). Code there runs with full rights on the device, where it can take nathan@bluebook.test&#39;s signed-in session and with it the role.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>BlueBook Autopatch can run scripts on BB-0002, the primary device of ava@bluebook.test (Intune Administrator). Code there runs with full rights on the device, where it can take ava@bluebook.test&#39;s signed-in session and with it the role.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
@@ -596,14 +596,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-005: No MAA policy protects MAA policy changes themselves</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md">What EXM-F-005 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md">What EXM-F-005 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1484/">T1484 Domain or Tenant Policy Modification</a>, <a href="https://attack.mitre.org/techniques/T1685/">T1685 Disable or Modify Tools</a></p>
     <ul class="findings">
       <li>The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-011: Outside workload (such as a GitHub Actions workflow) can get a token for an app that can wipe devices</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md">What EXM-R-011 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md">What EXM-R-011 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1199/">T1199 Trusted Relationship</a>, <a href="https://attack.mitre.org/techniques/T1550/001/">T1550.001 Use Alternate Authentication Material: Application Access Token</a></p>
     <ul class="findings">
       <li>BlueBook Autopatch can wipe, retire or run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;autopatch-ci&#34; admits any workflow that a pull request in bluebook-corp/autopatch starts (GitHub Actions). Weak because a pull request workflow gets the token before any review, and no environment approval applies; the subject uses repository names, so a renamed or recreated repository can match it.<br><span class="muted">Path:</span> <span class="mono">BlueBook Autopatch → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
       <li>BlueBook Packaging can run scripts on 300 devices (20 personal), and it trusts tokens from outside Entra. Whoever can run these workloads gets that reach with no secret to steal. Credential &#34;packaging-release&#34; admits workflows in bluebook-corp/packaging that use the environment &#34;Production&#34; (GitHub Actions).<br><span class="muted">Path:</span> <span class="mono">BlueBook Packaging → HasAppPermission (DeviceManagementConfiguration.ReadWrite.All) → Microsoft Graph</span></li>
@@ -611,7 +611,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-013: Account that has not signed in for 90 days holds standing power to wipe devices</h3> <span class="muted">(2)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-013.md">What EXM-R-013 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-013.md">What EXM-R-013 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a></p>
     <ul class="findings">
       <li>jay@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and last signed in on 2026-05-01: 214 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.<br><span class="muted">Path:</span> <span class="mono">jay@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2</span></li>
       <li>lena@bluebook.test can wipe or retire 95 devices (5 personal) without PIM, and has never signed in (created 2026-08-03): 120 days before collection. Nobody has used the account recently, so removing the reach is unlikely to disrupt work, while the account can still be phished or password-sprayed.<br><span class="muted">Path:</span> <span class="mono">lena@bluebook.test → MemberOf → Helpdesk-L2 → HasIntuneRole → BlueBook Helpdesk L2</span></li>

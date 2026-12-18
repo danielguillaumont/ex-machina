@@ -6,6 +6,7 @@
 | Varies | critical when the same principal has EXM-R-001 |
 | Status | derived from Reach and the role's PIM policy |
 | Since | Unreleased |
+| ATT&CK | [T1078.004](https://attack.mitre.org/techniques/T1078/004/) Valid Accounts: Cloud Accounts |
 
 ## What it is
 

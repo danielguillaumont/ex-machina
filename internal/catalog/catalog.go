@@ -134,6 +134,9 @@ type FindingDef struct {
 	// Roles lists Entra role template IDs the finding is about (EXM-R-005).
 	// Each must be in entra_roles.yaml.
 	Roles []string `yaml:"roles"`
+	// Attack lists the MITRE ATT&CK techniques an attacker can use because
+	// of the finding. Each must be in attack.yaml.
+	Attack []string `yaml:"attack"`
 }
 
 // Catalog is the loaded, validated set of catalogs.
@@ -150,6 +153,8 @@ type Catalog struct {
 	// CredentialReset says who can reset whose credentials
 	// (credential_reset.yaml, EXM-F-017).
 	CredentialReset CredentialReset
+	// Attack is the ATT&CK data findings map to (attack.yaml).
+	Attack Attack
 }
 
 // AuthMethod is a phishing-resistant authentication method, by its Graph
@@ -175,6 +180,7 @@ func Load(fsys fs.FS) (*Catalog, error) {
 		{"entra_roles.yaml", c.loadEntraRoles},
 		{"maa_policy_types.yaml", c.loadMAA},
 		{"scoring.yaml", c.loadScoring},
+		{"attack.yaml", c.loadAttack},
 		{"findings.yaml", c.loadFindings},
 		{"auth_methods.yaml", c.loadAuthMethods},
 		{"credential_reset.yaml", c.loadCredentialReset},
@@ -463,6 +469,14 @@ func (c *Catalog) loadFindings(raw []byte) error {
 		for _, r := range d.Roles {
 			if _, ok := c.EntraRoles[r]; !ok {
 				return fmt.Errorf("finding %s: role %s is not in entra_roles.yaml", d.ID, r)
+			}
+		}
+		if len(d.Attack) == 0 {
+			return fmt.Errorf("finding %s: needs at least one ATT&CK technique (attack:)", d.ID)
+		}
+		for _, t := range d.Attack {
+			if _, ok := c.Attack.Techniques[t]; !ok {
+				return fmt.Errorf("finding %s: technique %s is not in attack.yaml", d.ID, t)
 			}
 		}
 		if _, dup := c.Findings[d.ID]; dup {

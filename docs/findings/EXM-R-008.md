@@ -5,6 +5,7 @@
 | Severity | medium |
 | Status | derived from the token's claims at collection time |
 | Since | v1.0 |
+| ATT&CK | [T1528](https://attack.mitre.org/techniques/T1528/) Steal Application Access Token |
 
 ## What it is
 

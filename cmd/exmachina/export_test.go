@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/danielguillaumont/ex-machina/internal/opengraph"
+	"github.com/danielguillaumont/ex-machina/internal/report"
 )
 
 func TestExportOpenGraph(t *testing.T) {
@@ -57,5 +58,31 @@ func TestExportNoLinksAndRefusals(t *testing.T) {
 		if code, _, _ := runCLI(t, append([]string{"export", "opengraph", path}, args...)...); code != exitUsage {
 			t.Errorf("%v: exit %d, want %d", args, code, exitUsage)
 		}
+	}
+}
+
+func TestExportAttackNavigator(t *testing.T) {
+	path, _ := collected(t)
+	out := filepath.Join(t.TempDir(), "layer.json")
+	code, stdout, stderr := runCLI(t, "export", "attack-navigator", path, "--out", out)
+	if code != exitOK {
+		t.Fatalf("export: exit %d: %s", code, stderr)
+	}
+	raw, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var l report.NavigatorLayer
+	if err := json.Unmarshal(raw, &l); err != nil {
+		t.Fatal(err)
+	}
+	if err := report.CheckNavigatorLayer(&l); err != nil || len(l.Techniques) == 0 {
+		t.Errorf("layer: %v, %d techniques", err, len(l.Techniques))
+	}
+	if !strings.Contains(stdout, "wrote "+out) {
+		t.Errorf("stdout: %s", stdout)
+	}
+	if code, _, _ := runCLI(t, "export", "attack-navigator", path, "--out", filepath.Join(t.TempDir(), "x.exm.db")); code != exitUsage {
+		t.Errorf("snapshot path as --out: exit %d, want %d", code, exitUsage)
 	}
 }
