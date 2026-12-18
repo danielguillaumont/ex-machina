@@ -12,7 +12,7 @@ describe("Roadmap", () => {
     expect(screen.getByText(/Shipped: v1\.0\.0/)).toBeTruthy();
     expect(
       screen.getByText(
-        "Validated on synthetic BlueBook tenants; live-tenant validation is planned for v1.1.",
+        "Validated on synthetic BlueBook tenants; live-tenant validation is still to come.",
       ),
     ).toBeTruthy();
   });

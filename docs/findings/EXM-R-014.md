@@ -5,7 +5,7 @@
 | Severity | high |
 | Varies | medium when the principal reads only BitLocker keys, or LAPS passwords only after PIM activation |
 | Status | derived from Entra role assignments, custom role permissions and Graph app permissions |
-| Since | Unreleased |
+| Since | v1.1 |
 | ATT&CK | [T1555](https://attack.mitre.org/techniques/T1555/) Credentials from Password Stores, [T1078.003](https://attack.mitre.org/techniques/T1078/003/) Valid Accounts: Local Accounts |
 
 ## What it is
