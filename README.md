@@ -310,6 +310,7 @@ exmachina collect --record dir            # also keep the raw Graph responses, t
 exmachina analyze tenant.exm.db            # run Reach and Four Eyes
 exmachina report tenant.exm.db --format terminal|json|md|html|sarif
 exmachina export opengraph tenant.exm.db   # BloodHound OpenGraph
+exmachina export attack-navigator tenant.exm.db  # MITRE ATT&CK Navigator layer
 exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
 exmachina trend week*.exm.db               # how the headline numbers moved over many snapshots
 exmachina plan tenant.exm.db               # fewest changes that remove unprotected reach, each proved
@@ -334,6 +335,14 @@ GitHub code scanning.
 It needs BloodHound CE v8.0.0+ on PostgreSQL. See
 [`docs/bloodhound.md`](docs/bloodhound.md) for upload steps and Cypher
 queries.
+
+Every finding maps to the MITRE ATT&CK Enterprise techniques an attacker
+could use because of it (ATT&CK v20.1). The mapping shows in SARIF tags,
+the JSON and HTML reports, and each finding's page.
+`exmachina export attack-navigator <snapshot>` writes a Navigator layer that
+scores each technique by its most severe finding. See
+[`docs/attack.md`](docs/attack.md) for the mapping and the reason behind
+each row.
 
 `exmachina diff old.exm.db new.exm.db` shows how the blast radius moved
 between two snapshots of one tenant. It lists new, resolved and changed

@@ -36,7 +36,9 @@ type jsonReport struct {
 	CatalogCheck *findings.CatalogCheck `json:"catalogCheck,omitempty"`
 	// Accepted is absent when no accepted-risks file was given.
 	Accepted []AcceptedFinding `json:"accepted,omitempty"`
-	Notice   string            `json:"notice"`
+	// Attack maps the findings to MITRE ATT&CK (catalogs/attack.yaml).
+	Attack *AttackSummary `json:"attack,omitempty"`
+	Notice string         `json:"notice"`
 }
 
 type jsonTool struct {
@@ -73,6 +75,7 @@ func JSON(w io.Writer, r *Report) error {
 		Warnings:     nonNil(a.Warnings),
 		CatalogCheck: a.CatalogCheck,
 		Accepted:     r.Accepted,
+		Attack:       Attack(r),
 		Notice:       ReadOnlyFooter,
 	}
 	for _, s := range a.BySeverity() {

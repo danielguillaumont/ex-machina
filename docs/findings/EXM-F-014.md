@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | modelled |
 | Since | v1.0 |
+| ATT&CK | [T1621](https://attack.mitre.org/techniques/T1621/) Multi-Factor Authentication Request Generation, [T1111](https://attack.mitre.org/techniques/T1111/) Multi-Factor Authentication Interception |
 
 ## What it is
 

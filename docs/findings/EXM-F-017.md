@@ -5,6 +5,7 @@
 | Severity | critical |
 | Status | modelled |
 | Since | v1.0 |
+| ATT&CK | [T1098](https://attack.mitre.org/techniques/T1098/) Account Manipulation, [T1556.006](https://attack.mitre.org/techniques/T1556/006/) Modify Authentication Process: Multi-Factor Authentication |
 
 ## What it is
 

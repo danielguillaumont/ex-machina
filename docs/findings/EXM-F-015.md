@@ -5,6 +5,7 @@
 | Severity | medium |
 | Status | modelled |
 | Since | v1.0 |
+| ATT&CK | [T1531](https://attack.mitre.org/techniques/T1531/) Account Access Removal |
 
 ## What it is
 

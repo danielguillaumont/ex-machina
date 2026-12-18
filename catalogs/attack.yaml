@@ -1,0 +1,111 @@
+# MITRE ATT&CK Enterprise techniques that findings map to (findings.yaml,
+# attack:). Names and tactics are copied from the ATT&CK STIX bundle,
+# version below; a finding lists the techniques an attacker can use because
+# of it (docs/attack.md). Tactic names are ATT&CK short names.
+#
+# Source: https://github.com/mitre-attack/attack-stix-data (enterprise-attack.json)
+
+version: 1
+attack_version: "20.1"
+domain: enterprise-attack
+techniques:
+  - id: T1072
+    name: "Software Deployment Tools"
+    tactics: [execution, lateral-movement]
+    source: https://attack.mitre.org/techniques/T1072/
+    verified: 2026-12-18
+  - id: T1078.004
+    name: "Valid Accounts: Cloud Accounts"
+    tactics: [stealth, persistence, privilege-escalation, initial-access]
+    source: https://attack.mitre.org/techniques/T1078/004/
+    verified: 2026-12-18
+  - id: T1098
+    name: "Account Manipulation"
+    tactics: [persistence, privilege-escalation]
+    source: https://attack.mitre.org/techniques/T1098/
+    verified: 2026-12-18
+  - id: T1098.001
+    name: "Account Manipulation: Additional Cloud Credentials"
+    tactics: [persistence, privilege-escalation]
+    source: https://attack.mitre.org/techniques/T1098/001/
+    verified: 2026-12-18
+  - id: T1098.003
+    name: "Account Manipulation: Additional Cloud Roles"
+    tactics: [persistence, privilege-escalation]
+    source: https://attack.mitre.org/techniques/T1098/003/
+    verified: 2026-12-18
+  - id: T1110
+    name: "Brute Force"
+    tactics: [credential-access]
+    source: https://attack.mitre.org/techniques/T1110/
+    verified: 2026-12-18
+  - id: T1111
+    name: "Multi-Factor Authentication Interception"
+    tactics: [credential-access]
+    source: https://attack.mitre.org/techniques/T1111/
+    verified: 2026-12-18
+  - id: T1136.003
+    name: "Create Account: Cloud Account"
+    tactics: [persistence]
+    source: https://attack.mitre.org/techniques/T1136/003/
+    verified: 2026-12-18
+  - id: T1199
+    name: "Trusted Relationship"
+    tactics: [initial-access]
+    source: https://attack.mitre.org/techniques/T1199/
+    verified: 2026-12-18
+  - id: T1484
+    name: "Domain or Tenant Policy Modification"
+    tactics: [defense-impairment, privilege-escalation]
+    source: https://attack.mitre.org/techniques/T1484/
+    verified: 2026-12-18
+  - id: T1485
+    name: "Data Destruction"
+    tactics: [impact]
+    source: https://attack.mitre.org/techniques/T1485/
+    verified: 2026-12-18
+  - id: T1528
+    name: "Steal Application Access Token"
+    tactics: [credential-access]
+    source: https://attack.mitre.org/techniques/T1528/
+    verified: 2026-12-18
+  - id: T1531
+    name: "Account Access Removal"
+    tactics: [impact]
+    source: https://attack.mitre.org/techniques/T1531/
+    verified: 2026-12-18
+  - id: T1539
+    name: "Steal Web Session Cookie"
+    tactics: [credential-access]
+    source: https://attack.mitre.org/techniques/T1539/
+    verified: 2026-12-18
+  - id: T1550.001
+    name: "Use Alternate Authentication Material: Application Access Token"
+    tactics: [lateral-movement]
+    source: https://attack.mitre.org/techniques/T1550/001/
+    verified: 2026-12-18
+  - id: T1556.006
+    name: "Modify Authentication Process: Multi-Factor Authentication"
+    tactics: [defense-impairment, persistence, credential-access]
+    source: https://attack.mitre.org/techniques/T1556/006/
+    verified: 2026-12-18
+  - id: T1561
+    name: "Disk Wipe"
+    tactics: [impact]
+    source: https://attack.mitre.org/techniques/T1561/
+    verified: 2026-12-18
+  - id: T1621
+    name: "Multi-Factor Authentication Request Generation"
+    tactics: [credential-access]
+    source: https://attack.mitre.org/techniques/T1621/
+    verified: 2026-12-18
+  - id: T1651
+    name: "Cloud Administration Command"
+    tactics: [execution]
+    source: https://attack.mitre.org/techniques/T1651/
+    verified: 2026-12-18
+  - id: T1685
+    name: "Disable or Modify Tools"
+    tactics: [defense-impairment]
+    source: https://attack.mitre.org/techniques/T1685/
+    verified: 2026-12-18

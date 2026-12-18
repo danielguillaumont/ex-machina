@@ -1574,5 +1574,215 @@
       }
     ]
   },
+  "attack": {
+    "version": "20.1",
+    "techniques": [
+      {
+        "id": "T1072",
+        "name": "Software Deployment Tools",
+        "tactics": [
+          "execution",
+          "lateral-movement"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1072/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-006",
+          "EXM-F-007"
+        ],
+        "count": 2
+      },
+      {
+        "id": "T1078.004",
+        "name": "Valid Accounts: Cloud Accounts",
+        "tactics": [
+          "stealth",
+          "persistence",
+          "privilege-escalation",
+          "initial-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/004/",
+        "severity": "critical",
+        "findings": [
+          "EXM-F-013",
+          "EXM-R-002",
+          "EXM-R-005",
+          "EXM-R-009"
+        ],
+        "count": 8
+      },
+      {
+        "id": "T1098",
+        "name": "Account Manipulation",
+        "tactics": [
+          "persistence",
+          "privilege-escalation"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1098/",
+        "severity": "critical",
+        "findings": [
+          "EXM-F-010",
+          "EXM-F-011",
+          "EXM-F-013",
+          "EXM-F-016",
+          "EXM-F-017"
+        ],
+        "count": 18
+      },
+      {
+        "id": "T1098.003",
+        "name": "Account Manipulation: Additional Cloud Roles",
+        "tactics": [
+          "persistence",
+          "privilege-escalation"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1098/003/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-004"
+        ],
+        "count": 1
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "tactics": [
+          "credential-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1110/",
+        "severity": "critical",
+        "findings": [
+          "EXM-R-009"
+        ],
+        "count": 2
+      },
+      {
+        "id": "T1111",
+        "name": "Multi-Factor Authentication Interception",
+        "tactics": [
+          "credential-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1111/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-014"
+        ],
+        "count": 1
+      },
+      {
+        "id": "T1136.003",
+        "name": "Create Account: Cloud Account",
+        "tactics": [
+          "persistence"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1136/003/",
+        "severity": "critical",
+        "findings": [
+          "EXM-F-012"
+        ],
+        "count": 3
+      },
+      {
+        "id": "T1485",
+        "name": "Data Destruction",
+        "tactics": [
+          "impact"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1485/",
+        "severity": "critical",
+        "findings": [
+          "EXM-F-001",
+          "EXM-F-006",
+          "EXM-F-016",
+          "EXM-R-001",
+          "EXM-R-002",
+          "EXM-R-004"
+        ],
+        "count": 16
+      },
+      {
+        "id": "T1531",
+        "name": "Account Access Removal",
+        "tactics": [
+          "impact"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1531/",
+        "severity": "medium",
+        "findings": [
+          "EXM-F-015"
+        ],
+        "count": 1
+      },
+      {
+        "id": "T1550.001",
+        "name": "Use Alternate Authentication Material: Application Access Token",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1550/001/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-002"
+        ],
+        "count": 3
+      },
+      {
+        "id": "T1556.006",
+        "name": "Modify Authentication Process: Multi-Factor Authentication",
+        "tactics": [
+          "defense-impairment",
+          "persistence",
+          "credential-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1556/006/",
+        "severity": "critical",
+        "findings": [
+          "EXM-F-017"
+        ],
+        "count": 7
+      },
+      {
+        "id": "T1561",
+        "name": "Disk Wipe",
+        "tactics": [
+          "impact"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1561/",
+        "severity": "critical",
+        "findings": [
+          "EXM-F-001",
+          "EXM-R-001",
+          "EXM-R-004"
+        ],
+        "count": 10
+      },
+      {
+        "id": "T1621",
+        "name": "Multi-Factor Authentication Request Generation",
+        "tactics": [
+          "credential-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1621/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-014"
+        ],
+        "count": 1
+      },
+      {
+        "id": "T1651",
+        "name": "Cloud Administration Command",
+        "tactics": [
+          "execution"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1651/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-007"
+        ],
+        "count": 1
+      }
+    ]
+  },
   "notice": "Read-only. No changes were made to your tenant."
 }

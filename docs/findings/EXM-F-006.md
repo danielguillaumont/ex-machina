@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | modelled |
 | Since | v1.0 |
+| ATT&CK | [T1485](https://attack.mitre.org/techniques/T1485/) Data Destruction, [T1072](https://attack.mitre.org/techniques/T1072/) Software Deployment Tools |
 
 ## What it is
 

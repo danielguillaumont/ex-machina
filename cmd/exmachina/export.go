@@ -75,8 +75,58 @@ See docs/bloodhound.md for kinds, upload steps and Cypher queries.`,
 	og.Flags().StringVar(&out, "out", "exmachina.opengraph.json", "graph payload path")
 	og.Flags().StringVar(&azLinks, "az-links", "", "AzureHound links payload path (default: --out with .az-links.json)")
 	og.Flags().BoolVar(&noLinks, "no-az-links", false, "do not write the AzureHound links payload")
-	export.AddCommand(og)
+	export.AddCommand(og, newExportAttackCmd(opts))
 	return export
+}
+
+func newExportAttackCmd(opts *globalOptions) *cobra.Command {
+	var out, acceptedPath string
+	cmd := &cobra.Command{
+		Use:   "attack-navigator <snapshot.exm.db>",
+		Short: "Export the findings as a MITRE ATT&CK Navigator layer",
+		Long: `Export writes an ATT&CK Navigator layer (layer format 4.5, enterprise
+domain) for a snapshot. Each technique an attacker could use because of a
+finding is scored by its most severe finding: 4 critical, 3 high, 2 medium,
+1 low. Each comment lists the findings, and each link opens a finding's
+page. Open the file in the Navigator with "Open Existing Layer".
+
+The mapping is catalogs/attack.yaml; docs/attack.md explains it.
+Accepted risks (--accepted-risks) are left out.`,
+		Args: cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if err := checkOutputPath("export", out); err != nil {
+				return err
+			}
+			accepted, err := loadAccepted(acceptedPath)
+			if err != nil {
+				return err
+			}
+			r, err := loadReport(cmd.Context(), opts, args[0], cmd.Flags().Changed("threshold"))
+			if err != nil {
+				return err
+			}
+			if err := applyAccepted(opts, r, accepted); err != nil {
+				return err
+			}
+			l, err := report.AttackNavigatorLayer(r)
+			if err != nil {
+				return err
+			}
+			// A failed check is a bug in the exporter, not in the tenant.
+			if err := report.CheckNavigatorLayer(l); err != nil {
+				return fmt.Errorf("attack-navigator: the layer breaks the layer format: %w", err)
+			}
+			if err := writeOutput(out, func(w io.Writer) error { return report.RenderNavigatorLayer(w, l) }); err != nil {
+				return err
+			}
+			ew := &errWriter{w: opts.stdout}
+			ew.printf("wrote %s (%d techniques, ATT&CK %s)\n", out, len(l.Techniques), l.Versions.Attack)
+			return ew.err
+		},
+	}
+	cmd.Flags().StringVar(&out, "out", "exmachina.attack-layer.json", "layer path")
+	addAcceptedFlag(cmd, &acceptedPath)
+	return cmd
 }
 
 func exportOpenGraph(cmd *cobra.Command, opts *globalOptions, path string) (*opengraph.Result, error) {

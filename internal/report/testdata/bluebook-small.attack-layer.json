@@ -1,0 +1,253 @@
+{
+  "name": "Ex Machina: bluebook-small.exm.db",
+  "versions": {
+    "attack": "20",
+    "navigator": "4.9.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques an attacker could use because of the 48 findings in bluebook-small.exm.db (collected 2026-12-01T00:00:00Z). Score: 4 critical, 3 high, 2 medium, 1 low, from the most severe finding. Mapping: ATT&CK 20.1, catalogs/attack.yaml. Read-only analysis; no technique was observed.",
+  "techniques": [
+    {
+      "techniqueID": "T1072",
+      "score": 3,
+      "color": "#e8710a",
+      "comment": "7 findings: EXM-F-002, EXM-F-003, EXM-R-010",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-F-002",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md"
+        },
+        {
+          "label": "EXM-F-003",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md"
+        },
+        {
+          "label": "EXM-R-010",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078.004",
+      "score": 4,
+      "color": "#b3261e",
+      "comment": "7 findings: EXM-R-002, EXM-R-005, EXM-R-012, EXM-R-013",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-R-002",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md"
+        },
+        {
+          "label": "EXM-R-005",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md"
+        },
+        {
+          "label": "EXM-R-012",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-012.md"
+        },
+        {
+          "label": "EXM-R-013",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-013.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.001",
+      "score": 3,
+      "color": "#e8710a",
+      "comment": "4 findings: EXM-R-003",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-R-003",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-003.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.003",
+      "score": 3,
+      "color": "#e8710a",
+      "comment": "5 findings: EXM-F-004, EXM-R-003",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-F-004",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md"
+        },
+        {
+          "label": "EXM-R-003",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-003.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1199",
+      "score": 4,
+      "color": "#b3261e",
+      "comment": "2 findings: EXM-R-011",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-R-011",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1484",
+      "score": 2,
+      "color": "#f2c037",
+      "comment": "1 finding: EXM-F-005",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-F-005",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1485",
+      "score": 4,
+      "color": "#b3261e",
+      "comment": "28 findings: EXM-F-001, EXM-R-001, EXM-R-002, EXM-R-004",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-F-001",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md"
+        },
+        {
+          "label": "EXM-R-001",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md"
+        },
+        {
+          "label": "EXM-R-002",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md"
+        },
+        {
+          "label": "EXM-R-004",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1539",
+      "score": 3,
+      "color": "#e8710a",
+      "comment": "5 findings: EXM-R-010",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-R-010",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1550.001",
+      "score": 4,
+      "color": "#b3261e",
+      "comment": "4 findings: EXM-R-002, EXM-R-011",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-R-002",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md"
+        },
+        {
+          "label": "EXM-R-011",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-011.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1561",
+      "score": 4,
+      "color": "#b3261e",
+      "comment": "26 findings: EXM-F-001, EXM-R-001, EXM-R-004",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-F-001",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md"
+        },
+        {
+          "label": "EXM-R-001",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md"
+        },
+        {
+          "label": "EXM-R-004",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1651",
+      "score": 3,
+      "color": "#e8710a",
+      "comment": "6 findings: EXM-F-002, EXM-R-010",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-F-002",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md"
+        },
+        {
+          "label": "EXM-R-010",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-010.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685",
+      "score": 2,
+      "color": "#f2c037",
+      "comment": "1 finding: EXM-F-005",
+      "enabled": true,
+      "links": [
+        {
+          "label": "EXM-F-005",
+          "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#b3261e"
+    ],
+    "minValue": 0,
+    "maxValue": 4
+  },
+  "legendItems": [
+    {
+      "label": "critical",
+      "color": "#b3261e"
+    },
+    {
+      "label": "high",
+      "color": "#e8710a"
+    },
+    {
+      "label": "medium",
+      "color": "#f2c037"
+    },
+    {
+      "label": "low",
+      "color": "#8ab4f8"
+    }
+  ],
+  "hideDisabled": false,
+  "links": [
+    {
+      "label": "Ex Machina ATT&CK mapping",
+      "url": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/attack.md"
+    }
+  ]
+}

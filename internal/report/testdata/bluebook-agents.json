@@ -1424,5 +1424,116 @@
       }
     ]
   },
+  "attack": {
+    "version": "20.1",
+    "techniques": [
+      {
+        "id": "T1072",
+        "name": "Software Deployment Tools",
+        "tactics": [
+          "execution",
+          "lateral-movement"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1072/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-002",
+          "EXM-F-003",
+          "EXM-F-006"
+        ],
+        "count": 3
+      },
+      {
+        "id": "T1078.004",
+        "name": "Valid Accounts: Cloud Accounts",
+        "tactics": [
+          "stealth",
+          "persistence",
+          "privilege-escalation",
+          "initial-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/004/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-002",
+          "EXM-R-007"
+        ],
+        "count": 13
+      },
+      {
+        "id": "T1098.003",
+        "name": "Account Manipulation: Additional Cloud Roles",
+        "tactics": [
+          "persistence",
+          "privilege-escalation"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1098/003/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-004"
+        ],
+        "count": 1
+      },
+      {
+        "id": "T1485",
+        "name": "Data Destruction",
+        "tactics": [
+          "impact"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1485/",
+        "severity": "critical",
+        "findings": [
+          "EXM-F-001",
+          "EXM-F-006",
+          "EXM-R-001",
+          "EXM-R-002",
+          "EXM-R-004"
+        ],
+        "count": 20
+      },
+      {
+        "id": "T1550.001",
+        "name": "Use Alternate Authentication Material: Application Access Token",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1550/001/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-002",
+          "EXM-R-007"
+        ],
+        "count": 13
+      },
+      {
+        "id": "T1561",
+        "name": "Disk Wipe",
+        "tactics": [
+          "impact"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1561/",
+        "severity": "critical",
+        "findings": [
+          "EXM-F-001",
+          "EXM-R-001",
+          "EXM-R-004"
+        ],
+        "count": 12
+      },
+      {
+        "id": "T1651",
+        "name": "Cloud Administration Command",
+        "tactics": [
+          "execution"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1651/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-002"
+        ],
+        "count": 1
+      }
+    ]
+  },
   "notice": "Read-only. No changes were made to your tenant."
 }

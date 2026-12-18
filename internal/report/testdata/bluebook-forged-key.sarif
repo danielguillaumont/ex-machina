@@ -31,7 +31,9 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1485",
+                  "mitre-attack/T1561"
                 ]
               }
             },
@@ -57,7 +59,8 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1098.003"
                 ]
               }
             },
@@ -83,7 +86,9 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1485",
+                  "mitre-attack/T1072"
                 ]
               }
             },
@@ -109,7 +114,9 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1072",
+                  "mitre-attack/T1651"
                 ]
               }
             },
@@ -135,7 +142,8 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1098"
                 ]
               }
             },
@@ -161,7 +169,8 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1098"
                 ]
               }
             },
@@ -187,7 +196,8 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1136.003"
                 ]
               }
             },
@@ -213,7 +223,9 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1078.004",
+                  "mitre-attack/T1098"
                 ]
               }
             },
@@ -239,7 +251,9 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1621",
+                  "mitre-attack/T1111"
                 ]
               }
             },
@@ -265,7 +279,8 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1531"
                 ]
               }
             },
@@ -291,7 +306,9 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1485",
+                  "mitre-attack/T1098"
                 ]
               }
             },
@@ -317,7 +334,9 @@
                   "security",
                   "intune",
                   "four-eyes",
-                  "modelled"
+                  "modelled",
+                  "mitre-attack/T1098",
+                  "mitre-attack/T1556.006"
                 ]
               }
             },
@@ -342,7 +361,9 @@
                 "tags": [
                   "security",
                   "intune",
-                  "reach"
+                  "reach",
+                  "mitre-attack/T1485",
+                  "mitre-attack/T1561"
                 ]
               }
             },
@@ -367,7 +388,10 @@
                 "tags": [
                   "security",
                   "intune",
-                  "reach"
+                  "reach",
+                  "mitre-attack/T1078.004",
+                  "mitre-attack/T1550.001",
+                  "mitre-attack/T1485"
                 ]
               }
             },
@@ -392,7 +416,9 @@
                 "tags": [
                   "security",
                   "intune",
-                  "reach"
+                  "reach",
+                  "mitre-attack/T1485",
+                  "mitre-attack/T1561"
                 ]
               }
             },
@@ -417,7 +443,8 @@
                 "tags": [
                   "security",
                   "intune",
-                  "reach"
+                  "reach",
+                  "mitre-attack/T1078.004"
                 ]
               }
             },
@@ -442,7 +469,9 @@
                 "tags": [
                   "security",
                   "intune",
-                  "reach"
+                  "reach",
+                  "mitre-attack/T1078.004",
+                  "mitre-attack/T1110"
                 ]
               }
             }

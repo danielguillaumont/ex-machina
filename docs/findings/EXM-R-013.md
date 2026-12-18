@@ -5,6 +5,7 @@
 | Severity | medium |
 | Status | derived from Reach and user sign-in activity |
 | Since | Unreleased |
+| ATT&CK | [T1078.004](https://attack.mitre.org/techniques/T1078/004/) Valid Accounts: Cloud Accounts |
 
 ## What it is
 

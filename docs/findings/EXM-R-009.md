@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | modelled from Conditional Access configuration; not tested in a lab |
 | Since | Unreleased |
+| ATT&CK | [T1078.004](https://attack.mitre.org/techniques/T1078/004/) Valid Accounts: Cloud Accounts, [T1110](https://attack.mitre.org/techniques/T1110/) Brute Force |
 
 Severity rises to critical when the same user also has
 [EXM-R-001](EXM-R-001.md) (ADR-026).

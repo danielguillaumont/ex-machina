@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | modelled |
 | Since | v1.0 |
+| ATT&CK | [T1098.003](https://attack.mitre.org/techniques/T1098/003/) Account Manipulation: Additional Cloud Roles |
 
 ## What it is
 

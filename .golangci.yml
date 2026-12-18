@@ -25,6 +25,8 @@ linters:
       # (modelled | proven | disproven); keep one spelling everywhere.
       ignore-rules:
         - modelled
+        # MITRE, as in MITRE ATT&CK (mitre-attack tags, attack.mitre.org).
+        - mitre
     nolintlint:
       require-explanation: true
       require-specific: true

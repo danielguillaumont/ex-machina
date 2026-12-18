@@ -11,7 +11,8 @@ BlueBook answer keys depend on.
 | `entra_roles.yaml` | Entra built-in role template ID → capabilities and powers |
 | `maa_policy_types.yaml` | MAA `policyType` → what it protects |
 | `scoring.yaml` | Reach score weights (BUILD_PLAN §1.9) |
-| `findings.yaml` | Finding IDs, titles and severities |
+| `findings.yaml` | Finding IDs, titles, severities and ATT&CK techniques |
+| `attack.yaml` | MITRE ATT&CK techniques findings map to, copied from the STIX bundle (docs/attack.md) |
 | `auth_methods.yaml` | Phishing-resistant authentication methods (EXM-F-014) |
 | `credential_reset.yaml` | Who can reset whose password or authentication methods (EXM-F-017) |
 

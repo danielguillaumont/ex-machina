@@ -5,6 +5,7 @@
 | Severity | medium |
 | Status | derived. `allLicensedUsers` reach is modelled (V-015) |
 | Since | v1.0 |
+| ATT&CK | [T1072](https://attack.mitre.org/techniques/T1072/) Software Deployment Tools, [T1485](https://attack.mitre.org/techniques/T1485/) Data Destruction |
 
 ## What it is
 

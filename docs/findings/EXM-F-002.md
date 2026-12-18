@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | modelled |
 | Since | v1.0 |
+| ATT&CK | [T1072](https://attack.mitre.org/techniques/T1072/) Software Deployment Tools, [T1651](https://attack.mitre.org/techniques/T1651/) Cloud Administration Command |
 
 ## What it is
 

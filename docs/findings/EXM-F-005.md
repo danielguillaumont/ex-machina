@@ -5,6 +5,7 @@
 | Severity | medium |
 | Status | modelled |
 | Since | v1.0 |
+| ATT&CK | [T1484](https://attack.mitre.org/techniques/T1484/) Domain or Tenant Policy Modification, [T1685](https://attack.mitre.org/techniques/T1685/) Disable or Modify Tools |
 
 ## What it is
 

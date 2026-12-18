@@ -245,7 +245,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   {{- range $s := .ByID}}
   <details>
     <summary><span class="sev sev-{{$s.Severity}}">{{$s.Severity}}</span> <h3>{{$s.ID}}: {{$s.Title}}</h3> <span class="muted">({{$s.Count}})</span></summary>
-    <p><a href="{{docURL $s.ID}}">What {{$s.ID}} is and how to fix it</a></p>
+    <p><a href="{{docURL $s.ID}}">What {{$s.ID}} is and how to fix it</a>{{with attack $s.ID}}<br><span class="muted">MITRE ATT&amp;CK:</span> {{range $i, $t := .}}{{if $i}}, {{end}}<a href="{{$t.URL}}">{{$t.ID}} {{$t.Name}}</a>{{end}}{{end}}</p>
     <ul class="findings">
       {{- range $.Ordered}}{{if eq .ID $s.ID}}
       <li>{{.Detail}}{{if .Paths}}<br><span class="muted">Path:</span> <span class="mono">{{path (index .Paths 0)}}</span>{{end}}</li>

@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | derived. Device ownership comes from `managedDeviceOwnerType` |
 | Since | v1.0 |
+| ATT&CK | [T1485](https://attack.mitre.org/techniques/T1485/) Data Destruction, [T1561](https://attack.mitre.org/techniques/T1561/) Disk Wipe |
 
 ## What it is
 

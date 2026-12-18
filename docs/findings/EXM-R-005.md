@@ -5,6 +5,7 @@
 | Severity | high |
 | Status | derived |
 | Since | v1.0 |
+| ATT&CK | [T1078.004](https://attack.mitre.org/techniques/T1078/004/) Valid Accounts: Cloud Accounts |
 
 ## What it is
 

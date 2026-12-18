@@ -5,6 +5,7 @@
 | Severity | critical |
 | Status | derived. Intune device counts use modelled scoping rules (V-011, V-014, V-015); app-only reach is modelled as tenant-wide (V-012) |
 | Since | v1.0 |
+| ATT&CK | [T1485](https://attack.mitre.org/techniques/T1485/) Data Destruction, [T1561](https://attack.mitre.org/techniques/T1561/) Disk Wipe |
 
 ## What it is
 

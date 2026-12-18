@@ -330,7 +330,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <h2 id="findings-h">All findings</h2>
   <details>
     <summary><span class="sev sev-critical">critical</span> <h3>EXM-R-001: Principal can wipe / retire / delete &gt;= threshold % of fleet with no MAA protection</h3> <span class="muted">(8)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">What EXM-R-001 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-001.md">What EXM-R-001 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1561/">T1561 Disk Wipe</a></p>
     <ul class="findings">
       <li>ga@stryker.bluebook.test can delete 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers delete.<br><span class="muted">Path:</span> <span class="mono">ga@stryker.bluebook.test → EligibleForEntraRole → Global Administrator</span></li>
       <li>ga@stryker.bluebook.test can retire 800 of 800 devices (100%), 120 of them personal, and no Multi Admin Approval policy covers retire.<br><span class="muted">Path:</span> <span class="mono">ga@stryker.bluebook.test → EligibleForEntraRole → Global Administrator</span></li>
@@ -344,7 +344,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-001: No MAA policy covers device wipe / retire / delete</h3> <span class="muted">(3)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1561/">T1561 Disk Wipe</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator&#39;s approval.</li>
       <li>No Multi Admin Approval access policy covers retire. 2 principals can retire devices without a second administrator&#39;s approval.</li>
@@ -353,28 +353,28 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-002: No MAA policy covers scripts</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md">What EXM-F-002 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md">What EXM-F-002 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1072/">T1072 Software Deployment Tools</a>, <a href="https://attack.mitre.org/techniques/T1651/">T1651 Cloud Administration Command</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers scripts. 2 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-003: No MAA policy covers apps</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md">What EXM-F-003 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md">What EXM-F-003 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1072/">T1072 Software Deployment Tools</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers deploy_app. 2 principals can deploy apps without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-F-004: No MAA policy covers Intune RBAC role changes</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md">What EXM-F-004 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md">What EXM-F-004 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1098/003/">T1098.003 Account Manipulation: Additional Cloud Roles</a></p>
     <ul class="findings">
       <li>No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator&#39;s approval.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-R-004: Personal devices fall inside a destructive blast radius</h3> <span class="muted">(2)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">What EXM-R-004 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-004.md">What EXM-R-004 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1561/">T1561 Disk Wipe</a></p>
     <ul class="findings">
       <li>ga@stryker.bluebook.test can wipe, retire or delete 120 personal devices (of 800 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">ga@stryker.bluebook.test → EligibleForEntraRole → Global Administrator</span></li>
       <li>it-admin@stryker.bluebook.test can wipe, retire or delete 120 personal devices (of 800 devices in reach). Personal devices hold employees&#39; own data.<br><span class="muted">Path:</span> <span class="mono">it-admin@stryker.bluebook.test → HasEntraRole → Intune Administrator</span></li>
@@ -382,14 +382,14 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </details>
   <details>
     <summary><span class="sev sev-high">high</span> <h3>EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md">What EXM-R-005 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md">What EXM-R-005 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a></p>
     <ul class="findings">
       <li>it-admin@stryker.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.</li>
     </ul>
   </details>
   <details>
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-005: No MAA policy protects MAA policy changes themselves</h3> <span class="muted">(1)</span></summary>
-    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md">What EXM-F-005 is and how to fix it</a></p>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md">What EXM-F-005 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1484/">T1484 Domain or Tenant Policy Modification</a>, <a href="https://attack.mitre.org/techniques/T1685/">T1685 Disable or Modify Tools</a></p>
     <ul class="findings">
       <li>The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists.</li>
     </ul>
