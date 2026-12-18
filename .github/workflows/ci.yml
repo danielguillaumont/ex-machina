@@ -53,6 +53,9 @@ jobs:
             echo
             echo "Total: $(go tool cover -func=coverage.out | tail -1 | awk '{print $NF}')"
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Coverage gate (floors in scripts/coverage-floors.txt)
+        shell: bash
+        run: scripts/coverage-gate.sh coverage.out | tee -a "$GITHUB_STEP_SUMMARY"
       - name: BlueBook answer keys
         run: go run ./cmd/exmachina fixtures verify --all
 
