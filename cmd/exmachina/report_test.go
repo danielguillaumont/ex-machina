@@ -230,7 +230,7 @@ func TestReportJSON(t *testing.T) {
 	for _, v := range r.Snapshot.APIVersions {
 		versions[v.Collector] = v.Version
 	}
-	if len(versions) != 17 || versions["maa"] != "beta" || versions["users"] != "v1.0" {
+	if len(versions) != 18 || versions["maa"] != "beta" || versions["users"] != "v1.0" {
 		t.Errorf("apiVersions = %v", versions)
 	}
 }

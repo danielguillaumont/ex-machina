@@ -50,6 +50,8 @@ type Tenant struct {
 	// AsOf is the replay's collection time (Spec.AsOf).
 	AsOf        time.Time
 	PIMPolicies []store.PIMRolePolicy
+	// MAARequests is the MAA request history (Spec.MAARequests).
+	MAARequests []MAARequest
 
 	refs    map[string]ref // key -> object
 	devices map[string]*Device
@@ -192,7 +194,7 @@ func Resolve(s *Spec) (*Tenant, error) {
 		t.AsOf = at.UTC()
 	}
 	steps := []func() error{t.users, t.groupsShell, t.apps, t.scopeTags, t.devicesAll, t.groupsFill,
-		t.entraRoles, t.intuneRoles, t.maa, t.agents, t.conditionalAccess, t.pimPolicies}
+		t.entraRoles, t.intuneRoles, t.maa, t.agents, t.conditionalAccess, t.pimPolicies, t.maaRequests}
 	for _, step := range steps {
 		if err := step(); err != nil {
 			return nil, err

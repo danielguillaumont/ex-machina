@@ -1,0 +1,290 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/operationApprovalRequests"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Wipe of AG-001 confirmed with its owner",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "expirationDateTime": "2026-12-19T00:01:00Z",
+            "id": "75e6ef10-06ff-51e7-b26a-01c46c2e6c8d",
+            "lastModifiedDateTime": "2026-11-19T00:41:00Z",
+            "requestDateTime": "2026-11-19T00:01:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Wipe of AG-002 confirmed with its owner",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "expirationDateTime": "2026-12-19T00:02:00Z",
+            "id": "158366db-59db-5175-b457-a1c05c9e504a",
+            "lastModifiedDateTime": "2026-11-19T00:42:00Z",
+            "requestDateTime": "2026-11-19T00:02:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Wipe of AG-003 confirmed with its owner",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "expirationDateTime": "2026-12-19T00:03:00Z",
+            "id": "ebe284f7-e233-5833-835a-8cfe9d2f2b67",
+            "lastModifiedDateTime": "2026-11-19T00:43:00Z",
+            "requestDateTime": "2026-11-19T00:03:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Wipe of AG-004 confirmed with its owner",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "expirationDateTime": "2026-12-19T00:04:00Z",
+            "id": "43efe752-3cbc-5a08-9925-d990fa45f725",
+            "lastModifiedDateTime": "2026-11-19T00:44:00Z",
+            "requestDateTime": "2026-11-19T00:04:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Wipe of AG-005 confirmed with its owner",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "expirationDateTime": "2026-12-19T00:05:00Z",
+            "id": "4c611ccf-5ef8-5850-a187-fb3ffa5f2a56",
+            "lastModifiedDateTime": "2026-11-19T00:45:00Z",
+            "requestDateTime": "2026-11-19T00:05:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Wipe of AG-006 confirmed with its owner",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "expirationDateTime": "2026-12-19T00:06:00Z",
+            "id": "ad0ef772-f91e-547a-b5be-74fe287d7ce5",
+            "lastModifiedDateTime": "2026-11-19T00:46:00Z",
+            "requestDateTime": "2026-11-19T00:06:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Wipe of AG-007 confirmed with its owner",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "expirationDateTime": "2026-12-19T00:07:00Z",
+            "id": "e68abd4c-5e8e-5499-a780-618599fd6a3e",
+            "lastModifiedDateTime": "2026-11-19T00:47:00Z",
+            "requestDateTime": "2026-11-19T00:07:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Wipe of AG-008 confirmed with its owner",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "expirationDateTime": "2026-12-19T00:08:00Z",
+            "id": "e5a89d98-300c-5f43-ade7-a641a6115f74",
+            "lastModifiedDateTime": "2026-11-19T00:48:00Z",
+            "requestDateTime": "2026-11-19T00:08:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Wipe of AG-009 confirmed with its owner",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "expirationDateTime": "2026-12-19T00:09:00Z",
+            "id": "8b2e8f76-3fca-5843-ab73-c59cde2076ef",
+            "lastModifiedDateTime": "2026-11-19T00:49:00Z",
+            "requestDateTime": "2026-11-19T00:09:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Wipe of AG-0010 confirmed with its owner",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "expirationDateTime": "2026-12-19T00:10:00Z",
+            "id": "67d06223-5911-5342-aea2-8cf99851409b",
+            "lastModifiedDateTime": "2026-11-19T00:50:00Z",
+            "requestDateTime": "2026-11-19T00:10:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Stolen device report RPT-5",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "26e6f97c-3dec-5e61-b5f5-fb7d033a5bcd"
+              }
+            },
+            "expirationDateTime": "2026-12-25T00:11:00Z",
+            "id": "21c301a6-2992-58b4-8d98-86420f91d06a",
+            "lastModifiedDateTime": "2026-11-25T00:41:00Z",
+            "requestDateTime": "2026-11-25T00:11:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "05e311fb-9a5c-566a-aa0d-64ae6777ce04"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          }
+        ]
+      }
+    }
+  }
+]

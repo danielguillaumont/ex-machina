@@ -341,6 +341,33 @@
               }
             },
             {
+              "id": "EXM-F-018",
+              "shortDescription": {
+                "text": "Rubber-stamp approver: approves Multi Admin Approval requests within minutes or with no real justification"
+              },
+              "fullDescription": {
+                "text": "Rubber-stamp approver: approves Multi Admin Approval requests within minutes or with no real justification"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-018.md",
+              "help": {
+                "text": "EXM-F-018: Rubber-stamp approver: approves Multi Admin Approval requests within minutes or with no real justification. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-018.md",
+                "markdown": "**EXM-F-018**: Rubber-stamp approver: approves Multi Admin Approval requests within minutes or with no real justification\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-018.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled",
+                  "mitre-attack/T1078.004"
+                ]
+              }
+            },
+            {
               "id": "EXM-R-001",
               "shortDescription": {
                 "text": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection"
@@ -2193,6 +2220,43 @@
           }
         },
         {
+          "ruleId": "EXM-F-018",
+          "level": "warning",
+          "message": {
+            "text": "ana@forged.bluebook.test approved 12 Multi Admin Approval requests and rejected 0. The median time from request to decision was 30 seconds, and 12 of 12 approvals had no justification or reused the same text. An attacker's request would likely be approved the same way."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ana@forged.bluebook.test",
+                  "fullyQualifiedName": "ecb29819-1ca2-5125-99d3-b816631aad77",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "875429c75abbd4c5107b1ab82f696993"
+          },
+          "properties": {
+            "principal": "ana@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "medium"
+          }
+        },
+        {
           "ruleId": "EXM-R-014",
           "level": "warning",
           "message": {
@@ -2278,7 +2342,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-forged-key.exm.db",
-        "snapshotHash": "61ba864901b8302093fd236b47287a1e082d6108fac6253bca4894b78d088e76",
+        "snapshotHash": "79cb56d49c54565e57284859141e8d4b3715dd253ccd21ed95f83dc20bb7a8a5",
         "threshold": 10
       }
     }

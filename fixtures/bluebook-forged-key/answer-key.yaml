@@ -153,7 +153,18 @@ must_find:
   - { id: EXM-R-014, principal: hana@forged.bluebook.test, role: Helpdesk Administrator, devices: 90 }
   - { id: EXM-R-014, principal: pia@forged.bluebook.test, role: Helpdesk Administrator, devices: 90 }
 
+  # EXM-F-018: ana approves in 30 seconds with "ok" (maa_requests).
+  - id: EXM-F-018
+    principal: ana@forged.bluebook.test
+    detail: "ana@forged.bluebook.test approved 12 Multi Admin Approval requests and rejected 0. The median time from request to decision was 30 seconds, and 12 of 12 approvals had no justification or reused the same text. An attacker's request would likely be approved the same way."
+
 must_not_find:
+  # ben takes 15 to 50 minutes with a distinct reason each time; carl has
+  # one approval, under the 5 needed to judge.
+  - { id: EXM-F-018, principal: ben@forged.bluebook.test }
+  - { id: EXM-F-018, principal: carl@forged.bluebook.test }
+  # ana made 12 of 18 approvals (67%), under the 80% bar.
+  - { id: EXM-F-019, principal: ana@forged.bluebook.test }
   # carl is in a role-assignable group: only Privileged Authentication and
   # Global Administrators can reset him. Groups Administrators reset nobody.
   - { id: EXM-F-017, principal: hal@forged.bluebook.test, target: App-Approvers }

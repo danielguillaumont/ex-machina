@@ -147,6 +147,13 @@ devices:
 maa_policies:
   - { key: wipe, name: Wipe needs approval, type: deviceWipe, approvers: [wipe-approvers] }
 
+# MAA request history: ben made 10 of 11 approvals (91%), so he carries the
+# second key alone (EXM-F-019). He takes 40 minutes and writes a distinct
+# reason each time, so he is not a rubber stamp (no EXM-F-018).
+maa_requests:
+  - { requestor: ana, approver: ben, decided_after: 2400, justification: "Wipe of AG-00{n} confirmed with its owner", count: 10, days_ago: 12 }
+  - { requestor: ben, approver: ana, decided_after: 1800, justification: Stolen device report RPT-5, days_ago: 6 }
+
 # Exclusions are not in Graph; they render to maa-exclusions.yaml (V-017).
 maa_exclusions:
   - { policy: wipe, app: mcp }

@@ -61,6 +61,7 @@ A collector cannot call an endpoint of another version (`run.use` in
 | `federated_credentials` | `/applications/{id}/federatedIdentityCredentials` | v1.0 | `Application.Read.All` |
 | `pim_policies` | `/policies/roleManagementPolicyAssignments` | v1.0 | `RoleManagementPolicy.Read.Directory` |
 | `sign_ins` | `/users?$select=id,createdDateTime,signInActivity` | v1.0 | `AuditLog.Read.All` (and `User.Read.All`) |
+| `maa_requests` | `/deviceManagement/operationApprovalRequests` | beta | `DeviceManagementRBAC.Read.All` (already needed for `maa`) |
 | `apps` | `/servicePrincipals(appId='00000003-0000-0000-c000-000000000000')` | v1.0 | `Application.Read.All` |
 | `apps` | `/servicePrincipals/{id}/appRoleAssignedTo` | v1.0 | `Application.Read.All` |
 | `oauth_grants` | `/oauth2PermissionGrants` | v1.0 | `Directory.Read.All` |

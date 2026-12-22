@@ -1,9 +1,9 @@
 Ex Machina  When your defense turns on you.
-Snapshot 61ba864901b8  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
+Snapshot 79cb56d49c54  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
 Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
-Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
-         conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups,
-         oauth_grants, pim_policies, sign_ins, users
+Graph    beta: devices, intune_rbac, maa, maa_requests, scope_tags; v1.0: agent_identities, apps,
+         auth_methods, conditional_access, entra_devices, entra_pim, entra_roles,
+         federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users
 
 THE SECOND KEY CAN BE FORGED
   CRITICAL EXM-F-016  hal@forged.bluebook.test
@@ -24,6 +24,7 @@ THE SECOND KEY CAN BE FORGED
   MEDIUM   EXM-F-011    1  Approver group is not role-assignable (`isAssignableToRole = false`), ...
   MEDIUM   EXM-F-013    1  A principal is PIM-eligible for a role that grants approver membership...
   MEDIUM   EXM-F-015    1  Approver group has fewer than 2 enabled human members (operational and...
+  MEDIUM   EXM-F-018    1  Rubber-stamp approver: approves Multi Admin Approval requests within m...
 
 DOOMSDAY LIST  top 3 of 3 principals, by score
     # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN
@@ -52,7 +53,7 @@ FOUR EYES COVERAGE  (Multi Admin Approval access policies)
   apps                       covered     2 holders  Apps need approval
   Intune RBAC                none        2 holders  no access policy
 
-FINDINGS  46 (critical 20, high 21, medium 5, low 0)
+FINDINGS  47 (critical 20, high 21, medium 6, low 0)
   CRITICAL EXM-F-016    2  A destructive principal and its forgery path both exist: the combined ...
   CRITICAL EXM-F-012    3  A principal can create a new account and make it an approver (for exam...
   CRITICAL EXM-F-017    7  Approver takeover: a principal can reset an approver's credentials
@@ -71,6 +72,7 @@ FINDINGS  46 (critical 20, high 21, medium 5, low 0)
   MEDIUM   EXM-F-011    1  Approver group is not role-assignable (`isAssignableToRole = false`), ...
   MEDIUM   EXM-F-013    1  A principal is PIM-eligible for a role that grants approver membership...
   MEDIUM   EXM-F-015    1  Approver group has fewer than 2 enabled human members (operational and...
+  MEDIUM   EXM-F-018    1  Rubber-stamp approver: approves Multi Admin Approval requests within m...
   MEDIUM   EXM-R-014    2  Can read Windows LAPS passwords or BitLocker recovery keys
 
 hint line

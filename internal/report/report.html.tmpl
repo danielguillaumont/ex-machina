@@ -96,6 +96,9 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li><a href="#doomsday">Doomsday list</a></li>
       <li><a href="#paths">Path cards</a></li>
       <li><a href="#coverage">Four Eyes coverage</a></li>
+      {{- if .Analysis.Approvals}}
+      <li><a href="#approvals">Approval history</a></li>
+      {{- end}}
       <li><a href="#personal">Personal devices</a></li>
       <li><a href="#findings">All findings</a></li>
       {{- if .Analysis.Collection}}<li><a href="#collection">Collection</a></li>{{end}}
@@ -224,6 +227,31 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   </table>
   </div>
 </section>
+
+{{- with .Analysis.Approvals}}
+<section id="approvals" aria-labelledby="approvals-h">
+  <h2 id="approvals-h">Approval history</h2>
+  <p>{{.Requests}} Multi Admin Approval {{plural .Requests "request" "requests"}} from {{day .From}} to {{day .To}}: {{.Approved}} approved, {{.Rejected}} rejected, {{.Open}} waiting, {{.Other}} canceled or expired. A second key only helps if the approver checks the request (EXM-F-018, EXM-F-019).</p>
+  <div class="table-wrap">
+  <table>
+    <caption>Each approver's record. Boilerplate means a blank justification or one the approver reused.</caption>
+    <thead><tr><th scope="col">Approver</th><th scope="col" class="num">Approved</th><th scope="col" class="num">Rejected</th><th scope="col" class="num">Share</th><th scope="col" class="num">Median time to decide</th><th scope="col" class="num">Boilerplate</th></tr></thead>
+    <tbody>
+    {{- range .Approvers}}
+    <tr>
+      <th scope="row">{{.Approver}}</th>
+      <td class="num">{{.Approved}}</td>
+      <td class="num">{{.Rejected}}</td>
+      <td class="num">{{share .Share}}</td>
+      <td class="num">{{wait .MedianSeconds}}</td>
+      <td class="num">{{.Boilerplate}}</td>
+    </tr>
+    {{- end}}
+    </tbody>
+  </table>
+  </div>
+</section>
+{{- end}}
 
 <section id="personal" aria-labelledby="personal-h">
   <h2 id="personal-h">Personal-device exposure</h2>

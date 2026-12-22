@@ -145,3 +145,11 @@ findings:
     title: "Approver takeover: a principal can reset an approver's credentials"
     severity: critical
     attack: [T1098, T1556.006]
+  - id: EXM-F-018
+    title: "Rubber-stamp approver: approves Multi Admin Approval requests within minutes or with no real justification"
+    severity: medium
+    attack: [T1078.004]
+  - id: EXM-F-019
+    title: One approver made most of the tenant's Multi Admin Approval approvals
+    severity: medium
+    attack: [T1078.004]

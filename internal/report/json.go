@@ -38,7 +38,9 @@ type jsonReport struct {
 	Accepted []AcceptedFinding `json:"accepted,omitempty"`
 	// Attack maps the findings to MITRE ATT&CK (catalogs/attack.yaml).
 	Attack *AttackSummary `json:"attack,omitempty"`
-	Notice string         `json:"notice"`
+	// Approvals is absent when the MAA request history was not collected.
+	Approvals *findings.ApprovalHistory `json:"approvals,omitempty"`
+	Notice    string                    `json:"notice"`
 }
 
 type jsonTool struct {
@@ -76,6 +78,7 @@ func JSON(w io.Writer, r *Report) error {
 		CatalogCheck: a.CatalogCheck,
 		Accepted:     r.Accepted,
 		Attack:       Attack(r),
+		Approvals:    a.Approvals,
 		Notice:       ReadOnlyFooter,
 	}
 	for _, s := range a.BySeverity() {
