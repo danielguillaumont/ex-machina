@@ -123,6 +123,22 @@ func Rules(snap *store.Snapshot, cat *catalog.Catalog, opts Options) (rules []Ru
 		Table: EntraAudit, OperationContains: "Certificates and secrets management", Operations: []string{"Add service principal credentials"},
 		Targets: t.destroyerApps.ids(), Watching: t.destroyerApps.names(),
 	}, "no app can wipe, retire or delete a device")
+	add(Rule{
+		ID: "EXM-D-007", Name: "Membership change in a group on a path to destroying devices", Severity: "high",
+		Why: "Joining one of these groups gives a path to wipe, retire or delete devices. One alert per group catches every identity that would use it (exmachina tripwires).",
+		// Source: https://learn.microsoft.com/entra/identity/monitoring-health/reference-audit-activities
+		Table: EntraAudit, Operations: []string{"Add member to group"}, Targets: t.pathGroups.ids(), Watching: t.pathGroups.names(),
+	}, "no group is on a path to destroying devices")
+	add(Rule{
+		ID: "EXM-D-008", Name: "Assignment of an Entra role on a path to destroying devices", Severity: "high",
+		Why: "Being given one of these roles, active or eligible, gives a path to wipe, retire or delete devices.",
+		// Source: https://learn.microsoft.com/entra/identity/monitoring-health/reference-audit-activities
+		// TODO(verify): which ID the role carries in TargetResources (role
+		// definition, template or directoryRole object). The rule lists the
+		// definition and template IDs (V-036).
+		Table: EntraAudit, Operations: []string{"Add member to role", "Add eligible member to role", "Add scoped member to role"},
+		Targets: t.pathRoles.ids(), Watching: t.pathRoles.names(),
+	}, "no Entra role is on a path to destroying devices")
 	return rules, skipped
 }
 
@@ -150,10 +166,13 @@ func (n named) names() []string {
 
 type tenant struct {
 	destroyers, destroyerApps, excluded, approverGroups, approvers, caPolicies named
+	// pathGroups and pathRoles are the groups and Entra roles that a path
+	// to wiping, retiring or deleting devices passes through.
+	pathGroups, pathRoles named
 }
 
 func newTenant(snap *store.Snapshot, cat *catalog.Catalog) *tenant {
-	t := &tenant{named{}, named{}, named{}, named{}, named{}, named{}}
+	t := &tenant{named{}, named{}, named{}, named{}, named{}, named{}, named{}, named{}}
 	res := reach.Analyze(snap, cat, reach.Options{})
 	sps := map[string]store.ServicePrincipal{}
 	for _, sp := range snap.ServicePrincipals {
@@ -222,6 +241,33 @@ func newTenant(snap *store.Snapshot, cat *catalog.Catalog) *tenant {
 	}
 	for _, p := range snap.ConditionalAccess {
 		t.caPolicies[p.ID] = p.DisplayName
+	}
+	objs := objects(snap)
+	for _, p := range res.Principals {
+		for c, paths := range p.Paths {
+			if !c.DeviceDestroying() {
+				continue
+			}
+			for _, path := range paths {
+				if path.DeviceCount == 0 {
+					continue
+				}
+				for _, s := range path.Steps {
+					if s.Kind == model.EdgeHasAppPermission {
+						continue
+					}
+					o := objs[s.To]
+					for _, id := range o.ids {
+						switch o.kind {
+						case TripGroup:
+							t.pathGroups[id] = o.name
+						case TripEntraRole:
+							t.pathRoles[id] = o.name
+						}
+					}
+				}
+			}
+		}
 	}
 	return t
 }

@@ -58,13 +58,16 @@ func TestForgedKeyRules(t *testing.T) {
 	for _, r := range rs {
 		byID[r.ID] = r
 	}
-	if len(rs) != 6 || len(skipped) != 0 {
-		t.Fatalf("got %d rules, skipped %v; want all 6", len(rs), skipped)
+	if len(rs) != 8 || len(skipped) != 0 {
+		t.Fatalf("got %d rules, skipped %v; want all 8", len(rs), skipped)
 	}
 	want := map[string][]string{
 		"EXM-D-001": {"BlueBook Autopatch", "hal@forged.bluebook.test", "nathan@forged.bluebook.test"},
 		"EXM-D-002": {"BlueBook Autopatch"},
 		"EXM-D-003": {"App-Approvers", "MAA-Approvers"},
+		// hal wipes through Ops-Wipe; Autopatch and nathan through roles.
+		"EXM-D-007": {"Ops-Wipe"},
+		"EXM-D-008": {"Global Administrator", "Intune Administrator"},
 	}
 	for id, names := range want {
 		got := strings.Join(byID[id].Watching, ", ")
@@ -83,8 +86,8 @@ func TestForgedKeyRules(t *testing.T) {
 
 func TestSkipped(t *testing.T) {
 	_, skipped := Rules(&store.Snapshot{}, mustCatalog(t), Options{})
-	if len(skipped) != 6 {
-		t.Errorf("empty tenant: skipped %v, want all 6", skipped)
+	if len(skipped) != 8 {
+		t.Errorf("empty tenant: skipped %v, want all 8", skipped)
 	}
 }
 

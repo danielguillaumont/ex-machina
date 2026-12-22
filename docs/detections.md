@@ -23,6 +23,8 @@ weekly).
 | EXM-D-004 | `Reset password`, `Admin started password reset`, `Admin registered/updated/deleted security info` | MAA approvers | high |
 | EXM-D-005 | `Update` or `Delete Conditional Access policy` | Every collected Conditional Access policy | medium |
 | EXM-D-006 | `Add service principal credentials`, application "Certificates and secrets management" | Apps that can wipe, retire or delete a device | high |
+| EXM-D-007 | `Add member to group` | Groups that a path to wiping, retiring or deleting devices passes through | high |
+| EXM-D-008 | `Add member to role`, `Add eligible member to role`, `Add scoped member to role` | Entra roles that a path to wiping, retiring or deleting devices passes through | high |
 
 A rule with nothing to watch in your tenant is skipped, and the command says
 why.
@@ -32,6 +34,31 @@ why.
 BleepingComputer and cited by glueckkanja (20 Mar 2026). Splunk's
 "Microsoft Intune Bulk Wipe" fires on 5 wipes by one user within an hour.
 A 5-minute bin on the identities that can do it fires in the first minutes.
+
+## Where to set tripwires
+
+`exmachina tripwires <snapshot>` ranks the objects that paths to wiping,
+retiring or deleting devices pass through: groups, Entra and Intune roles,
+apps someone can take over, and users someone can reset. The first rows are
+where one alert catches the most identities, before any device is touched.
+
+```text
+   1. Intune Administrator (Entra role)
+      catches 2 identities, up to 100 devices. Alerted by: EXM-D-008
+      for example BlueBook Autopatch, nathan@forged.bluebook.test
+   2. BlueBook Remote Wipe (Intune role)
+      catches 2 identities, up to 40 devices. Alerted by: none yet
+      for example hal@forged.bluebook.test, nathan@forged.bluebook.test
+   3. Ops-Wipe (group)
+      catches 2 identities, up to 40 devices. Alerted by: EXM-D-007
+```
+
+"none yet" means Ex Machina has no verified log signal for that object.
+Intune role assignment changes are in IntuneAuditLogs, whose operation
+names are not documented (V-031). EXM-D-004 watches password resets of
+approvers only, so a reset of another user on a path shows as a gap. Use
+`--format md` for a ticket or `--format json` for automation. It is a plan:
+nothing is created in the tenant (ADR-034).
 
 ## Testing a rule before you enable it
 
@@ -62,6 +89,9 @@ the two would not show (V-031).
   in those queries. `delete ManagedDevice` is assumed.
 - **The application credential activity.** Learn writes it with a hyphen;
   logs are reported to use an en dash, so the rule matches the shared text.
+- **The role ID in role assignment events (EXM-D-008).** Learn lists the
+  activities but not which ID the role carries in `TargetResources`. The
+  rule watches both the role definition ID and the template ID (V-036).
 
 The Entra activity names come from Learn's audit activity reference, and
 the AuditLogs columns from the Azure Monitor table reference.
