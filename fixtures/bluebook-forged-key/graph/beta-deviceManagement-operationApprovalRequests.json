@@ -485,12 +485,162 @@
           },
           {
             "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Change CHG-911 reviewed with carl",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "510aa7f8-d583-589d-a6f3-3884eaf84a2b"
+              }
+            },
+            "expirationDateTime": "2026-12-23T00:20:00Z",
+            "id": "77b74770-0781-539e-884d-26beaddce801",
+            "lastModifiedDateTime": "2026-11-23T00:45:00Z",
+            "requestDateTime": "2026-11-23T00:20:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "ac22b93a-c20e-5337-ad57-6ba4a153287a"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Change CHG-912 reviewed with carl",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "510aa7f8-d583-589d-a6f3-3884eaf84a2b"
+              }
+            },
+            "expirationDateTime": "2026-12-23T00:21:00Z",
+            "id": "be3a0db6-78a0-5980-b854-89c5cc3099f3",
+            "lastModifiedDateTime": "2026-11-23T00:46:00Z",
+            "requestDateTime": "2026-11-23T00:21:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "ac22b93a-c20e-5337-ad57-6ba4a153287a"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Change CHG-913 reviewed with carl",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "510aa7f8-d583-589d-a6f3-3884eaf84a2b"
+              }
+            },
+            "expirationDateTime": "2026-12-23T00:22:00Z",
+            "id": "16d8d32d-c27e-53d2-a855-4ad06a3635cf",
+            "lastModifiedDateTime": "2026-11-23T00:47:00Z",
+            "requestDateTime": "2026-11-23T00:22:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "ac22b93a-c20e-5337-ad57-6ba4a153287a"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Change CHG-921 reviewed with ben",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "ac22b93a-c20e-5337-ad57-6ba4a153287a"
+              }
+            },
+            "expirationDateTime": "2026-12-24T00:23:00Z",
+            "id": "ffc5289f-267e-5d11-98f2-6aca2ca64208",
+            "lastModifiedDateTime": "2026-11-24T00:53:00Z",
+            "requestDateTime": "2026-11-24T00:23:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "510aa7f8-d583-589d-a6f3-3884eaf84a2b"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Change CHG-922 reviewed with ben",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "ac22b93a-c20e-5337-ad57-6ba4a153287a"
+              }
+            },
+            "expirationDateTime": "2026-12-24T00:24:00Z",
+            "id": "2392d8ea-2626-5a37-9b51-05156743d9c3",
+            "lastModifiedDateTime": "2026-11-24T00:54:00Z",
+            "requestDateTime": "2026-11-24T00:24:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "510aa7f8-d583-589d-a6f3-3884eaf84a2b"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
+            "approvalJustification": "Change CHG-923 reviewed with ben",
+            "approver": {
+              "user": {
+                "displayName": null,
+                "id": "ac22b93a-c20e-5337-ad57-6ba4a153287a"
+              }
+            },
+            "expirationDateTime": "2026-12-24T00:25:00Z",
+            "id": "336e9699-93d0-5792-b55c-b05a3673cf19",
+            "lastModifiedDateTime": "2026-11-24T00:55:00Z",
+            "requestDateTime": "2026-11-24T00:25:00Z",
+            "requestJustification": "",
+            "requestor": {
+              "user": {
+                "displayName": null,
+                "id": "510aa7f8-d583-589d-a6f3-3884eaf84a2b"
+              }
+            },
+            "requiredOperationApprovalPolicyTypes": [
+              "deviceAction"
+            ],
+            "status": "approved"
+          },
+          {
+            "@odata.type": "#microsoft.graph.operationApprovalRequest",
             "approvalJustification": "",
             "approver": null,
-            "expirationDateTime": "2026-12-30T00:20:00Z",
-            "id": "77b74770-0781-539e-884d-26beaddce801",
-            "lastModifiedDateTime": "2026-11-30T01:20:00Z",
-            "requestDateTime": "2026-11-30T00:20:00Z",
+            "expirationDateTime": "2026-12-30T00:26:00Z",
+            "id": "4f0f2491-e57b-58f8-bbe3-405bce77d625",
+            "lastModifiedDateTime": "2026-11-30T01:26:00Z",
+            "requestDateTime": "2026-11-30T00:26:00Z",
             "requestJustification": "",
             "requestor": {
               "user": {
@@ -507,10 +657,10 @@
             "@odata.type": "#microsoft.graph.operationApprovalRequest",
             "approvalJustification": "",
             "approver": null,
-            "expirationDateTime": "2026-11-21T00:21:00Z",
-            "id": "be3a0db6-78a0-5980-b854-89c5cc3099f3",
-            "lastModifiedDateTime": "2026-10-22T01:21:00Z",
-            "requestDateTime": "2026-10-22T00:21:00Z",
+            "expirationDateTime": "2026-11-21T00:27:00Z",
+            "id": "17db8120-a892-515c-8151-3b0b5319c083",
+            "lastModifiedDateTime": "2026-10-22T01:27:00Z",
+            "requestDateTime": "2026-10-22T00:27:00Z",
             "requestJustification": "",
             "requestor": {
               "user": {

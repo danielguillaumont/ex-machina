@@ -26,12 +26,16 @@ const (
 	// carrierShare: one approver with this share of all approvals or more
 	// carries the second key alone (EXM-F-019).
 	carrierShare = 0.8
+	// pairMinApprovals: two approvers who each approved at least this many
+	// of the other's requests trade approvals (EXM-F-020).
+	pairMinApprovals = 3
 )
 
 // Four Eyes findings from the MAA request history.
 const (
-	FourEyesRubberStamp = "EXM-F-018"
-	FourEyesOneApprover = "EXM-F-019"
+	FourEyesRubberStamp  = "EXM-F-018"
+	FourEyesOneApprover  = "EXM-F-019"
+	FourEyesApprovalPair = "EXM-F-020"
 )
 
 // ApprovalHistory summarizes the tenant's MAA request history. It is nil
@@ -192,6 +196,40 @@ func (d *deriver) approvals(h *ApprovalHistory) {
 	f.Detail = fmt.Sprintf("%s made %d of the tenant's %d Multi Admin Approval approvals (%.0f%%). Whoever takes over that one account holds the second key for almost every request.",
 		f.Principal, top.Approved, h.Approved, 100*top.Share)
 	d.add(FourEyesOneApprover, f)
+}
+
+// approvalPairs is EXM-F-020: two people who each approved at least
+// pairMinApprovals of the other's requests. One finding per pair, on the
+// one whose name sorts first, with the other as the target.
+func (d *deriver) approvalPairs(snap *store.Snapshot) {
+	type key struct{ requestor, approver string }
+	n := map[key]int{}
+	for _, q := range snap.MAARequests {
+		if approved(q.Status) && q.RequestorID != "" && q.ApproverID != "" && q.RequestorID != q.ApproverID {
+			n[key{q.RequestorID, q.ApproverID}]++
+		}
+	}
+	seen := map[key]bool{}
+	for k, ab := range n {
+		ba := n[key{k.approver, k.requestor}]
+		if ab < pairMinApprovals || ba < pairMinApprovals {
+			continue
+		}
+		a, b := k.approver, k.requestor // a approved ab of b's requests
+		if d.name(a) > d.name(b) {
+			a, b, ab, ba = b, a, ba, ab
+		}
+		if seen[key{a, b}] {
+			continue
+		}
+		seen[key{a, b}] = true
+		f := d.principalFinding(a)
+		f.Target = d.name(b)
+		f.Detail = fmt.Sprintf("%s approved %d of %s's Multi Admin Approval requests, and %s approved %d of %s's. "+
+			"The two hold both keys for each other: whoever controls both accounts can request and approve a destructive action with no one else involved.",
+			f.Principal, ab, f.Target, f.Target, ba, f.Principal)
+		d.add(FourEyesApprovalPair, f)
+	}
 }
 
 // seconds prints a count of seconds as "45 seconds", "3 minutes" or "2 hours".

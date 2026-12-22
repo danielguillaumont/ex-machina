@@ -51,7 +51,8 @@ type Finding struct {
 	PrincipalKind string `json:"principalKind,omitempty"`
 	Capability    string `json:"capability,omitempty"`
 	Role          string `json:"role,omitempty"`
-	// Target is the group or MAA policy a Four Eyes finding is about.
+	// Target is the group or MAA policy a Four Eyes finding is about, or
+	// the other approver of a pair (EXM-F-020).
 	Target   string  `json:"target,omitempty"`
 	Devices  *int    `json:"devices,omitempty"`
 	Personal *int    `json:"personal,omitempty"`

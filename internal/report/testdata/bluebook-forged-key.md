@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-forged-key.exm.db` |
-| Content hash | `79cb56d49c54565e57284859141e8d4b3715dd253ccd21ed95f83dc20bb7a8a5` |
+| Content hash | `71e756e328a94d894067fcb332f54e2b1d96e791e2bc9054062489e6adfd2409` |
 | Collected | 2026-12-01T00:00:00Z |
 | Graph API versions | beta: devices, intune_rbac, maa, maa_requests, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
 | Fleet | 100 devices, 10 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 47 (critical 20, high 21, medium 6, low 0) |
+| Findings | 48 (critical 20, high 21, medium 7, low 0) |
 
 ## The second key can be forged
 
@@ -45,13 +45,13 @@ Multi Admin Approval access policies per capability. `unproven` gets no protecti
 
 ## Approval history
 
-21 Multi Admin Approval requests from 2026-10-22 to 2026-11-30: 18 approved, 1 rejected, 1 waiting, 1 canceled or expired.
+27 Multi Admin Approval requests from 2026-10-22 to 2026-11-30: 24 approved, 1 rejected, 1 waiting, 1 canceled or expired.
 
 | Approver | Approved | Rejected | Share | Median time to decide | Boilerplate |
 |---|---:|---:|---:|---:|---:|
-| ana@forged.bluebook.test | 12 | 0 | 67% | 30 s | 12 |
-| ben@forged.bluebook.test | 5 | 1 | 28% | 15 min | 0 |
-| carl@forged.bluebook.test | 1 | 0 | 6% | - | 0 |
+| ana@forged.bluebook.test | 12 | 0 | 50% | 30 s | 12 |
+| ben@forged.bluebook.test | 8 | 1 | 33% | 25 min | 0 |
+| carl@forged.bluebook.test | 4 | 0 | 17% | 30 min | 0 |
 
 ## Findings
 
@@ -215,6 +215,12 @@ Severity **medium**, 1 finding. [What it is and how to fix it](https://github.co
 Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-018.md).
 
 - ana@forged.bluebook.test approved 12 Multi Admin Approval requests and rejected 0. The median time from request to decision was 30 seconds, and 12 of 12 approvals had no justification or reused the same text. An attacker's request would likely be approved the same way.
+
+### EXM-F-020: Two approvers approve each other's Multi Admin Approval requests
+
+Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-020.md).
+
+- ben@forged.bluebook.test approved 3 of carl@forged.bluebook.test's Multi Admin Approval requests, and carl@forged.bluebook.test approved 3 of ben@forged.bluebook.test's. The two hold both keys for each other: whoever controls both accounts can request and approve a destructive action with no one else involved.
 
 ### EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys
 

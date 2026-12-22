@@ -276,3 +276,10 @@ Tenant-wide findings have no principal.
 - **Severity:** medium
 - **Details:**
   - (bluebook-agents) ben@agents.bluebook.test made 10 of the tenant's 11 Multi Admin Approval approvals (91%). Whoever takes over that one account holds the second key for almost every request.
+
+### EXM-F-020
+
+- **Title:** Two approvers approve each other's Multi Admin Approval requests
+- **Severity:** medium
+- **Details:**
+  - (bluebook-forged-key) ben@forged.bluebook.test approved 3 of carl@forged.bluebook.test's Multi Admin Approval requests, and carl@forged.bluebook.test approved 3 of ben@forged.bluebook.test's. The two hold both keys for each other: whoever controls both accounts can request and approve a destructive action with no one else involved.

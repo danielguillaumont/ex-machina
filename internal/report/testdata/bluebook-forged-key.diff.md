@@ -4,7 +4,7 @@
 |---|---|---|
 | Snapshot | `bluebook-forged-key.exm.db` | `bluebook-forged-key-next.exm.db` |
 | Collected | 2026-12-01T00:00:00Z | 2026-12-08T00:00:00Z |
-| Content hash | `79cb56d49c54` | `793a4fbd8a2f` |
+| Content hash | `71e756e328a9` | `436e12a4cdf5` |
 
 EXM-R-001 threshold: 10% of the fleet.
 
@@ -16,10 +16,10 @@ EXM-R-001 threshold: 10% of the fleet.
 | personal devices | 10 | 10 | 0 |
 | principals that reach a device | 3 | 4 | +1 |
 | widest reach (devices) | 100 | 104 | +4 |
-| findings | 47 | 44 | -3 |
+| findings | 48 | 45 | -3 |
 | critical | 20 | 16 | -4 |
 | high | 21 | 22 | +1 |
-| medium | 6 | 6 | 0 |
+| medium | 7 | 7 | 0 |
 | low | 0 | 0 | 0 |
 
 ## Principals (4 changed)

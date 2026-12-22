@@ -368,6 +368,33 @@
               }
             },
             {
+              "id": "EXM-F-020",
+              "shortDescription": {
+                "text": "Two approvers approve each other's Multi Admin Approval requests"
+              },
+              "fullDescription": {
+                "text": "Two approvers approve each other's Multi Admin Approval requests"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-020.md",
+              "help": {
+                "text": "EXM-F-020: Two approvers approve each other's Multi Admin Approval requests. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-020.md",
+                "markdown": "**EXM-F-020**: Two approvers approve each other's Multi Admin Approval requests\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-020.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled",
+                  "mitre-attack/T1078.004"
+                ]
+              }
+            },
+            {
               "id": "EXM-R-001",
               "shortDescription": {
                 "text": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection"
@@ -2257,6 +2284,44 @@
           }
         },
         {
+          "ruleId": "EXM-F-020",
+          "level": "warning",
+          "message": {
+            "text": "ben@forged.bluebook.test approved 3 of carl@forged.bluebook.test's Multi Admin Approval requests, and carl@forged.bluebook.test approved 3 of ben@forged.bluebook.test's. The two hold both keys for each other: whoever controls both accounts can request and approve a destructive action with no one else involved."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ben@forged.bluebook.test",
+                  "fullyQualifiedName": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "65aac466f17772c2c13146e1e223687b"
+          },
+          "properties": {
+            "principal": "ben@forged.bluebook.test",
+            "principalKind": "User",
+            "severity": "medium",
+            "target": "carl@forged.bluebook.test"
+          }
+        },
+        {
           "ruleId": "EXM-R-014",
           "level": "warning",
           "message": {
@@ -2342,7 +2407,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-forged-key.exm.db",
-        "snapshotHash": "79cb56d49c54565e57284859141e8d4b3715dd253ccd21ed95f83dc20bb7a8a5",
+        "snapshotHash": "71e756e328a94d894067fcb332f54e2b1d96e791e2bc9054062489e6adfd2409",
         "threshold": 10
       }
     }

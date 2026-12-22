@@ -67,6 +67,7 @@ func FourEyes(snap *store.Snapshot, res *reach.Result, fe *foureyes.Result, cat 
 	d.forgedKey(fe)
 	d.takeover(fe)
 	d.approvals(approvalHistory(snap, d.name))
+	d.approvalPairs(snap)
 	sort.Slice(d.out, func(i, j int) bool { return less(d.out[i], d.out[j]) })
 	return d.out
 }
