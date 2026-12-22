@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "61ba864901b8302093fd236b47287a1e082d6108fac6253bca4894b78d088e76",
+    "hash": "79cb56d49c54565e57284859141e8d4b3715dd253ccd21ed95f83dc20bb7a8a5",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -63,6 +63,10 @@
         "version": "beta"
       },
       {
+        "collector": "maa_requests",
+        "version": "beta"
+      },
+      {
         "collector": "oauth_grants",
         "version": "v1.0"
       },
@@ -91,12 +95,12 @@
     "personal": 10
   },
   "summary": {
-    "findings": 46,
+    "findings": 47,
     "bySeverity": {
       "critical": 20,
       "high": 21,
       "low": 0,
-      "medium": 5
+      "medium": 6
     },
     "partial": false
   },
@@ -1281,6 +1285,15 @@
       "detail": "The approver group App-Approvers has 1 enabled human approver among its direct members. An approver can't approve their own request, so requests for Apps need approval can stall, and whoever adds the next member decides who approves."
     },
     {
+      "id": "EXM-F-018",
+      "title": "Rubber-stamp approver: approves Multi Admin Approval requests within minutes or with no real justification",
+      "severity": "medium",
+      "principal": "ana@forged.bluebook.test",
+      "principalId": "ecb29819-1ca2-5125-99d3-b816631aad77",
+      "principalKind": "User",
+      "detail": "ana@forged.bluebook.test approved 12 Multi Admin Approval requests and rejected 0. The median time from request to decision was 30 seconds, and 12 of 12 approvals had no justification or reused the same text. An attacker's request would likely be approved the same way."
+    },
+    {
       "id": "EXM-R-014",
       "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
       "severity": "medium",
@@ -1654,11 +1667,12 @@
         "severity": "critical",
         "findings": [
           "EXM-F-013",
+          "EXM-F-018",
           "EXM-R-002",
           "EXM-R-005",
           "EXM-R-009"
         ],
-        "count": 8
+        "count": 9
       },
       {
         "id": "T1098",
@@ -1843,6 +1857,44 @@
           "EXM-F-007"
         ],
         "count": 1
+      }
+    ]
+  },
+  "approvals": {
+    "requests": 21,
+    "approved": 18,
+    "rejected": 1,
+    "open": 1,
+    "other": 1,
+    "from": "2026-10-22T00:21:00Z",
+    "to": "2026-11-30T00:20:00Z",
+    "approvers": [
+      {
+        "approver": "ana@forged.bluebook.test",
+        "approverId": "ecb29819-1ca2-5125-99d3-b816631aad77",
+        "approved": 12,
+        "rejected": 0,
+        "medianSeconds": 30,
+        "boilerplate": 12,
+        "share": 0.6666666666666666
+      },
+      {
+        "approver": "ben@forged.bluebook.test",
+        "approverId": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
+        "approved": 5,
+        "rejected": 1,
+        "medianSeconds": 900,
+        "boilerplate": 0,
+        "share": 0.2777777777777778
+      },
+      {
+        "approver": "carl@forged.bluebook.test",
+        "approverId": "ac22b93a-c20e-5337-ad57-6ba4a153287a",
+        "approved": 1,
+        "rejected": 0,
+        "medianSeconds": -1,
+        "boilerplate": 0,
+        "share": 0.05555555555555555
       }
     ]
   },

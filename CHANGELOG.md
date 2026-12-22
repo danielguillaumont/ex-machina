@@ -7,6 +7,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Added
+
+- Approval history: is the second key a rubber stamp? New optional `maa_requests` collector reads the Multi Admin Approval request history (`GET /beta/deviceManagement/operationApprovalRequests`, `DeviceManagementRBAC.Read.All`, already required) into snapshot schema 7. Justification text is never stored, only its length and a short hash. EXM-F-018 (medium): an approver with 5 or more approvals whose median time to decide is under 2 minutes, or whose approvals are 80% blank or reused text. EXM-F-019 (medium): one approver made 80% or more of 10 or more approvals. The HTML and Markdown reports gain an "Approval history" table per approver, and the JSON report an optional `approvals` section (schema v1 stays compatible). ADR-033, V-035.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added

@@ -81,6 +81,17 @@ func Markdown(w io.Writer, r *Report) error {
 	}
 	t.printf("\n")
 
+	if h := a.Approvals; h != nil {
+		t.printf("## Approval history\n\n")
+		t.printf("%d Multi Admin Approval requests from %s to %s: %d approved, %d rejected, %d waiting, %d canceled or expired.\n\n",
+			h.Requests, strings.SplitN(h.From, "T", 2)[0], strings.SplitN(h.To, "T", 2)[0], h.Approved, h.Rejected, h.Open, h.Other)
+		t.printf("| Approver | Approved | Rejected | Share | Median time to decide | Boilerplate |\n|---|---:|---:|---:|---:|---:|\n")
+		for _, s := range h.Approvers {
+			t.printf("| %s | %d | %d | %.0f%% | %s | %d |\n", mdCell(s.Approver), s.Approved, s.Rejected, 100*s.Share, WaitText(s.MedianSeconds), s.Boilerplate)
+		}
+		t.printf("\n")
+	}
+
 	t.printf("## Findings\n\n")
 	if len(a.Findings) == 0 {
 		t.printf("No findings.\n\n")

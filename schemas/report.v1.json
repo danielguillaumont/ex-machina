@@ -96,9 +96,43 @@
       "items": { "$ref": "#/$defs/acceptedFinding" }
     },
     "attack": { "$ref": "#/$defs/attack" },
+    "approvals": { "$ref": "#/$defs/approvals" },
     "notice": { "const": "Read-only. No changes were made to your tenant." }
   },
   "$defs": {
+    "approvals": {
+      "type": "object",
+      "description": "The Multi Admin Approval request history: who approves, how fast and with what justification (EXM-F-018, EXM-F-019). Absent when it was not collected or is empty.",
+      "additionalProperties": false,
+      "required": ["requests", "approved", "rejected", "open", "other", "from", "to", "approvers"],
+      "properties": {
+        "requests": { "type": "integer", "minimum": 1 },
+        "approved": { "type": "integer", "minimum": 0, "description": "Approved or completed." },
+        "rejected": { "type": "integer", "minimum": 0 },
+        "open": { "type": "integer", "minimum": 0, "description": "Still waiting for approval." },
+        "other": { "type": "integer", "minimum": 0, "description": "Cancelled, expired or unknown." },
+        "from": { "type": "string", "description": "First request time, RFC 3339." },
+        "to": { "type": "string", "description": "Last request time, RFC 3339." },
+        "approvers": {
+          "type": "array",
+          "description": "One row per approver, most approvals first.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["approver", "approverId", "approved", "rejected", "medianSeconds", "boilerplate", "share"],
+            "properties": {
+              "approver": { "type": "string" },
+              "approverId": { "type": "string" },
+              "approved": { "type": "integer", "minimum": 0 },
+              "rejected": { "type": "integer", "minimum": 0 },
+              "medianSeconds": { "type": "integer", "minimum": -1, "description": "Median time from request to decision; -1 when unknown." },
+              "boilerplate": { "type": "integer", "minimum": 0, "description": "Approvals with a blank or repeated justification." },
+              "share": { "type": "number", "minimum": 0, "maximum": 1, "description": "Share of all approvals." }
+            }
+          }
+        }
+      }
+    },
     "attack": {
       "type": "object",
       "description": "The findings mapped to the MITRE ATT&CK Enterprise techniques an attacker could use because of them (catalogs/attack.yaml, docs/attack.md). Accepted risks are left out. Absent when an older build wrote the report.",

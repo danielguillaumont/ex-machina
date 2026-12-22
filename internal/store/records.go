@@ -1,5 +1,11 @@
 package store
 
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"strings"
+)
+
 // Records are the normalized rows of a snapshot. Each struct maps to one table:
 // the `db` tag names the column, and ",pk" marks primary-key columns. Fields
 // may be string, bool, int, int64 or []string ([]string is stored as JSON).
@@ -300,6 +306,38 @@ type SignInActivity struct {
 type EntraRolePermission struct {
 	RoleDefinitionID string `db:"role_definition_id,pk"`
 	Action           string `db:"action,pk"`
+}
+
+// MAAApprovalRequest is one Multi Admin Approval request from the tenant's
+// history (deviceManagement/operationApprovalRequests, beta). Justification
+// text is not stored: only its length and a short hash, so reused
+// boilerplate can be spotted without keeping what people wrote.
+type MAAApprovalRequest struct {
+	ID          string `db:"id,pk"`
+	RequestorID string `db:"requestor_id"` // user or app ID; empty when unknown
+	ApproverID  string `db:"approver_id"`  // user or app ID; empty until decided
+	Status      string `db:"status"`       // operationApprovalRequestStatus value
+	Requested   string `db:"requested"`    // requestDateTime, RFC 3339
+	// DecisionSeconds is lastModifiedDateTime minus requestDateTime, for
+	// approved and rejected requests only (the time the approver took).
+	// -1 otherwise.
+	DecisionSeconds   int    `db:"decision_seconds"`
+	JustificationLen  int    `db:"justification_len"`  // approvalJustification, trimmed
+	JustificationHash string `db:"justification_hash"` // first 16 hex of SHA-256 of the normalized text; empty when blank
+	PolicyTypes       string `db:"policy_types"`       // requiredOperationApprovalPolicyTypes, comma-separated
+}
+
+// JustificationDigest returns the trimmed length of an approval
+// justification and a short hash of its normalized form (lower case, runs
+// of space collapsed), so the same boilerplate typed twice hashes the same.
+// Both are zero for a blank justification.
+func JustificationDigest(s string) (int, string) {
+	norm := strings.Join(strings.Fields(strings.ToLower(s)), " ")
+	if norm == "" {
+		return 0, ""
+	}
+	sum := sha256.Sum256([]byte(norm))
+	return len([]rune(strings.TrimSpace(s))), hex.EncodeToString(sum[:8])
 }
 
 // AgentDeclaration marks a principal as agent-like from a user-supplied

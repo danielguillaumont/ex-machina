@@ -148,6 +148,33 @@
               }
             },
             {
+              "id": "EXM-F-019",
+              "shortDescription": {
+                "text": "One approver made most of the tenant's Multi Admin Approval approvals"
+              },
+              "fullDescription": {
+                "text": "One approver made most of the tenant's Multi Admin Approval approvals"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-019.md",
+              "help": {
+                "text": "EXM-F-019: One approver made most of the tenant's Multi Admin Approval approvals. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-019.md",
+                "markdown": "**EXM-F-019**: One approver made most of the tenant's Multi Admin Approval approvals\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-019.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled",
+                  "mitre-attack/T1078.004"
+                ]
+              }
+            },
+            {
               "id": "EXM-R-001",
               "shortDescription": {
                 "text": "Principal can wipe / retire / delete >= threshold % of fleet with no MAA protection"
@@ -1167,6 +1194,43 @@
           }
         },
         {
+          "ruleId": "EXM-F-019",
+          "level": "warning",
+          "message": {
+            "text": "ben@agents.bluebook.test made 10 of the tenant's 11 Multi Admin Approval approvals (91%). Whoever takes over that one account holds the second key for almost every request."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ben@agents.bluebook.test",
+                  "fullyQualifiedName": "05e311fb-9a5c-566a-aa0d-64ae6777ce04",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6503b42ede6289b309da80b7003d781f"
+          },
+          "properties": {
+            "principal": "ben@agents.bluebook.test",
+            "principalKind": "User",
+            "severity": "medium"
+          }
+        },
+        {
           "ruleId": "EXM-R-007",
           "level": "warning",
           "message": {
@@ -1426,7 +1490,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-agents.exm.db",
-        "snapshotHash": "b1ac5736a6e6f1565e8cd1d105fc83359248b2c6b484240de436f81cd6c1f8b0",
+        "snapshotHash": "1c82e508ad12f1f2d1b53b5cc0680d2e046b01b5b9585102faa996d9468822a2",
         "threshold": 10
       }
     }

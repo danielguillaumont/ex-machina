@@ -9,7 +9,7 @@
   },
   "old": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "61ba864901b8302093fd236b47287a1e082d6108fac6253bca4894b78d088e76",
+    "hash": "79cb56d49c54565e57284859141e8d4b3715dd253ccd21ed95f83dc20bb7a8a5",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -63,6 +63,10 @@
         "version": "beta"
       },
       {
+        "collector": "maa_requests",
+        "version": "beta"
+      },
+      {
         "collector": "oauth_grants",
         "version": "v1.0"
       },
@@ -88,7 +92,7 @@
   },
   "new": {
     "name": "bluebook-forged-key-next.exm.db",
-    "hash": "1268c27e8d063c00c326ad92bdce2fc1a7a038a8abdc38e98cd6c41b2a3f5c91",
+    "hash": "793a4fbd8a2ff4fda1fd06c7bdce87c1368e9af50309adbd008ebac59e6100c0",
     "collectedAt": "2026-12-08T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -142,6 +146,10 @@
         "version": "beta"
       },
       {
+        "collector": "maa_requests",
+        "version": "beta"
+      },
+      {
         "collector": "oauth_grants",
         "version": "v1.0"
       },
@@ -184,8 +192,8 @@
       "new": 104
     },
     "findings": {
-      "old": 46,
-      "new": 43
+      "old": 47,
+      "new": 44
     },
     "bySeverity": {
       "critical": {
@@ -201,8 +209,8 @@
         "new": 0
       },
       "medium": {
-        "old": 5,
-        "new": 5
+        "old": 6,
+        "new": 6
       }
     }
   },

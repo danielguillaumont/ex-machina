@@ -1,9 +1,12 @@
 Ex Machina  When your defense turns on you.
-Snapshot b1ac5736a6e6  bluebook-agents.exm.db  2026-12-01T00:00:00Z
+Snapshot 1c82e508ad12  bluebook-agents.exm.db  2026-12-01T00:00:00Z
 Fleet    40 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
-Graph    beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods,
-         conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups,
-         oauth_grants, pim_policies, sign_ins, users
+Graph    beta: devices, intune_rbac, maa, maa_requests, scope_tags; v1.0: agent_identities, apps,
+         auth_methods, conditional_access, entra_devices, entra_pim, entra_roles,
+         federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users
+
+SECOND-KEY WEAKNESSES
+  MEDIUM   EXM-F-019    1  One approver made most of the tenant's Multi Admin Approval approvals
 
 DOOMSDAY LIST  top 5 of 5 principals, by score
     # SCORE  PRINCIPAL                          DEVICES PERSONAL  BRAKE     2ND KEY  CAN
@@ -36,7 +39,7 @@ FOUR EYES COVERAGE  (Multi Admin Approval access policies)
   apps                       none        0 holders  no access policy
   Intune RBAC                none        0 holders  no access policy
 
-FINDINGS  29 (critical 6, high 17, medium 6, low 0)
+FINDINGS  30 (critical 6, high 17, medium 7, low 0)
   CRITICAL EXM-R-001    6  Principal can wipe / retire / delete >= threshold % of fleet with no M...
   HIGH     EXM-F-001    2  No MAA policy covers device wipe / retire / delete
   HIGH     EXM-F-002    1  No MAA policy covers scripts
@@ -45,6 +48,7 @@ FINDINGS  29 (critical 6, high 17, medium 6, low 0)
   HIGH     EXM-F-006    1  MAA policy has exclusions (list each excluded object and what it bypas...
   HIGH     EXM-R-002    7  App-only identity holds a destructive capability (no human sign-in nee...
   HIGH     EXM-R-004    4  Personal devices fall inside a destructive blast radius
+  MEDIUM   EXM-F-019    1  One approver made most of the tenant's Multi Admin Approval approvals
   MEDIUM   EXM-R-007    6  Agent-like identity holds a destructive capability (experimental, labe...
 
 hint line

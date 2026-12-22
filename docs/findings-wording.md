@@ -262,3 +262,17 @@ Tenant-wide findings have no principal.
   - (bluebook-forged-key) ben@forged.bluebook.test can reset the password or authentication methods of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Authentication Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval.
   - (bluebook-forged-key) hal@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as User Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. Conditional Access requires MFA at every sign-in for this approver (Require MFA for MAA approvers), who has an MFA method registered. A new password alone may then not be enough. The severity is unchanged because this is modelled, not tested (V-025).
   - (bluebook-forged-key) hana@forged.bluebook.test can reset the password of 1 of 2 enabled approvers in MAA-Approvers (ana@forged.bluebook.test), as Helpdesk Administrator. Signed in as one of them, it can approve requests for: Scripts need approval, Wipe needs approval. Conditional Access requires MFA at every sign-in for this approver (Require MFA for MAA approvers), who has an MFA method registered. A new password alone may then not be enough. The severity is unchanged because this is modelled, not tested (V-025).
+
+### EXM-F-018
+
+- **Title:** Rubber-stamp approver: approves Multi Admin Approval requests within minutes or with no real justification
+- **Severity:** medium
+- **Details:**
+  - (bluebook-forged-key) ana@forged.bluebook.test approved 12 Multi Admin Approval requests and rejected 0. The median time from request to decision was 30 seconds, and 12 of 12 approvals had no justification or reused the same text. An attacker's request would likely be approved the same way.
+
+### EXM-F-019
+
+- **Title:** One approver made most of the tenant's Multi Admin Approval approvals
+- **Severity:** medium
+- **Details:**
+  - (bluebook-agents) ben@agents.bluebook.test made 10 of the tenant's 11 Multi Admin Approval approvals (91%). Whoever takes over that one account holds the second key for almost every request.

@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-agents.exm.db` |
-| Content hash | `b1ac5736a6e6f1565e8cd1d105fc83359248b2c6b484240de436f81cd6c1f8b0` |
+| Content hash | `1c82e508ad12f1f2d1b53b5cc0680d2e046b01b5b9585102faa996d9468822a2` |
 | Collected | 2026-12-01T00:00:00Z |
-| Graph API versions | beta: devices, intune_rbac, maa, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
+| Graph API versions | beta: devices, intune_rbac, maa, maa_requests, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
 | Fleet | 40 devices, 10 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 29 (critical 6, high 17, medium 6, low 0) |
+| Findings | 30 (critical 6, high 17, medium 7, low 0) |
 
 ## Doomsday list
 
@@ -39,6 +39,15 @@ Multi Admin Approval access policies per capability. `unproven` gets no protecti
 | macOS shell scripts | none | 0 | - | - | - |
 | apps | none | 0 | - | - | - |
 | Intune RBAC | none | 0 | - | - | - |
+
+## Approval history
+
+11 Multi Admin Approval requests from 2026-11-19 to 2026-11-25: 11 approved, 0 rejected, 0 waiting, 0 canceled or expired.
+
+| Approver | Approved | Rejected | Share | Median time to decide | Boilerplate |
+|---|---:|---:|---:|---:|---:|
+| ben@agents.bluebook.test | 10 | 0 | 91% | 40 min | 0 |
+| ana@agents.bluebook.test | 1 | 0 | 9% | 30 min | 0 |
 
 ## Findings
 
@@ -124,6 +133,12 @@ Severity **high**, 4 findings. [What it is and how to fix it](https://github.com
 - BlueBook Patch Agent can wipe, retire or delete 10 personal devices (of 40 devices in reach). Personal devices hold employees' own data.
   - Path: BlueBook Patch Agent → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph
   - 1 more path in the JSON report.
+
+### EXM-F-019: One approver made most of the tenant's Multi Admin Approval approvals
+
+Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-019.md).
+
+- ben@agents.bluebook.test made 10 of the tenant's 11 Multi Admin Approval approvals (91%). Whoever takes over that one account holds the second key for almost every request.
 
 ### EXM-R-007: Agent-like identity holds a destructive capability (experimental, labelled)
 

@@ -234,6 +234,14 @@ var (
 		Version: Beta, Path: "/deviceManagement/operationApprovalPolicies",
 		Source: "https://learn.microsoft.com/graph/api/intune-rbac-operationapprovalpolicy-list?view=graph-rest-beta",
 	}
+	// MAA request history (DeviceManagementRBAC.Read.All, already needed
+	// for MAAPolicies). TODO(verify): how long Intune keeps requests, and
+	// whether $filter on requestDateTime is supported, are not documented
+	// (V-035). Every request returned is read.
+	MAARequests = Endpoint{
+		Version: Beta, Path: "/deviceManagement/operationApprovalRequests",
+		Source: "https://learn.microsoft.com/graph/api/intune-rbac-operationapprovalrequest-list?view=graph-rest-beta",
+	}
 )
 
 // UserRegistrationDetails is the authentication methods report. Optional:
@@ -258,6 +266,6 @@ func All() []Endpoint {
 		Applications, ApplicationOwners, ApplicationFederatedCredentials, OAuth2PermissionGrants, Devices,
 		EntraRoleDefinitions, EntraRoleAssignments, EntraRoleAssignmentInstances, EntraRoleEligibilityInstances,
 		IntuneRoleDefinitions, IntuneRoleDefinitionAssignments, IntuneRoleAssignments, IntuneScopeTags,
-		ManagedDevices, MAAPolicies, UserRegistrationDetails, ConditionalAccessPolicies, RoleManagementPolicyAssignments,
+		ManagedDevices, MAAPolicies, MAARequests, UserRegistrationDetails, ConditionalAccessPolicies, RoleManagementPolicyAssignments,
 	}
 }

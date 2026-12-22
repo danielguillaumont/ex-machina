@@ -48,6 +48,7 @@ func (t *Tenant) Entries() ([]graphhttp.Entry, error) {
 	w.conditionalAccess()
 	w.pimPolicies()
 	w.signIns()
+	w.maaRequests()
 	return w.out, w.err
 }
 

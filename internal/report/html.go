@@ -28,6 +28,9 @@ var htmlPage = template.Must(template.New("report").Funcs(template.FuncMap{
 	"join":    strings.Join,
 	"inc":     func(i int) int { return i + 1 },
 	"anchor":  anchor,
+	"share":   func(f float64) string { return fmt.Sprintf("%.0f%%", 100*f) },
+	"wait":    WaitText,
+	"day":     func(ts string) string { return strings.SplitN(ts, "T", 2)[0] },
 }).Parse(htmlTemplate))
 
 // htmlView is what the template reads.
@@ -93,6 +96,21 @@ func anchor(id string) string {
 		}
 	}
 	return b.String()
+}
+
+// WaitText prints a decision time in seconds for reports: "45 s",
+// "12 min", "3 h", or "-" when unknown (-1).
+func WaitText(s int) string {
+	switch {
+	case s < 0:
+		return "-"
+	case s < 120:
+		return fmt.Sprintf("%d s", s)
+	case s < 2*3600:
+		return fmt.Sprintf("%d min", s/60)
+	default:
+		return fmt.Sprintf("%d h", s/3600)
+	}
 }
 
 // percent uses the same share format as finding details.

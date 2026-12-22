@@ -59,6 +59,9 @@ type Spec struct {
 	Devices           []DeviceSpec           `yaml:"devices"`
 	DeviceTags        []DeviceTagSpec        `yaml:"device_tags"`
 	MAAPolicies       []MAAPolicySpec        `yaml:"maa_policies"`
+	// MAARequests is the Multi Admin Approval request history. Empty when
+	// not set (a tenant where nobody has asked for approval yet).
+	MAARequests []MAARequestSpec `yaml:"maa_requests"`
 	// MAAExclusions are rendered to maa-exclusions.yaml, the file a tenant
 	// owner writes because Graph does not expose exclusions (V-017).
 	MAAExclusions []MAAExclusionSpec `yaml:"maa_exclusions"`
@@ -207,6 +210,18 @@ type MAAPolicySpec struct {
 	Approvers []string `yaml:"approvers"`
 }
 
+// MAARequestSpec is one or more MAA requests with the same shape.
+type MAARequestSpec struct {
+	Requestor     string `yaml:"requestor"`     // user key
+	Approver      string `yaml:"approver"`      // user key; empty while pending
+	Status        string `yaml:"status"`        // default approved
+	DecidedAfter  int    `yaml:"decided_after"` // seconds from request to decision; default 3600
+	Justification string `yaml:"justification"` // approvalJustification; "{n}" becomes 1, 2, ... within Count
+	Count         int    `yaml:"count"`         // default 1
+	DaysAgo       int    `yaml:"days_ago"`      // before AsOf; default 7
+	PolicyType    string `yaml:"policy_type"`   // default deviceAction
+}
+
 // MAAExclusionSpec excludes an app from an MAA access policy.
 type MAAExclusionSpec struct {
 	Policy string `yaml:"policy"` // MAA policy key
@@ -217,7 +232,7 @@ type MAAExclusionSpec struct {
 // written by application (client) ID and users by UPN, the way a tenant
 // owner would.
 type AgentSpec struct {
-	Principal string `yaml:"principal"` // user or app key
+	Principal string `yaml:"principal"` // user key
 	Note      string `yaml:"note"`
 }
 

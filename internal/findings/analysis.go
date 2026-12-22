@@ -36,6 +36,9 @@ type Analysis struct {
 	// tenant's role definitions (V-008). Nil in analyses stored by older
 	// builds.
 	CatalogCheck *CatalogCheck `json:"catalogCheck,omitempty"`
+	// Approvals summarizes the MAA request history: who approves, how
+	// fast and with what justification. Nil when it was not collected.
+	Approvals *ApprovalHistory `json:"approvals,omitempty"`
 }
 
 // Fleet sizes the managed device fleet.
@@ -67,6 +70,8 @@ func Analyze(snap *store.Snapshot, cat *catalog.Catalog, opts Options) *Analysis
 		a.Warnings = append(a.Warnings, warn)
 	}
 	overview(snap, res, fe, a)
+	nm := &deriver{names: names(snap)}
+	a.Approvals = approvalHistory(snap, nm.name)
 	return a
 }
 

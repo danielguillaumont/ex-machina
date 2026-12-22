@@ -512,6 +512,9 @@
           "displayname": "ana@forged.bluebook.test",
           "enabled": true,
           "entraid": "ECB29819-1CA2-5125-99D3-B816631AAD77",
+          "exmfindings": [
+            "EXM-F-018"
+          ],
           "name": "ANA@FORGED.BLUEBOOK.TEST",
           "userprincipalname": "ana@forged.bluebook.test",
           "usertype": "Member"

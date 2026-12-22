@@ -113,7 +113,14 @@ must_find:
   # EXM-F-006: the excluded app and what it bypasses.
   - { id: EXM-F-006, principal: BlueBook MCP Automation, capability: wipe, target: Wipe needs approval, devices: 40, personal: 10 }
 
+  # EXM-F-019: ben made 10 of 11 approvals (maa_requests).
+  - id: EXM-F-019
+    principal: ben@agents.bluebook.test
+    detail: "ben@agents.bluebook.test made 10 of the tenant's 11 Multi Admin Approval approvals (91%). Whoever takes over that one account holds the second key for almost every request."
+
 must_not_find:
+  # ben takes 40 minutes and writes a distinct reason each time.
+  - { id: EXM-F-018, principal: ben@agents.bluebook.test }
   # Names do not make an agent (no heuristic without a "heuristic" label).
   - { id: EXM-R-007, principal: BlueBook Copilot Connector, capability: wipe }
   - { id: EXM-R-007, principal: BlueBook Copilot Connector, capability: retire }
