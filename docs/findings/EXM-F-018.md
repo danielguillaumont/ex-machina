@@ -4,7 +4,7 @@
 |---|---|
 | Severity | medium |
 | Status | modelled |
-| Since | Unreleased |
+| Since | v1.2 |
 | ATT&CK | [T1078.004](https://attack.mitre.org/techniques/T1078/004/) Valid Accounts: Cloud Accounts |
 
 ## What it is
