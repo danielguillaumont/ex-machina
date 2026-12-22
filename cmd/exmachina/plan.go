@@ -13,6 +13,7 @@ import (
 	"github.com/danielguillaumont/ex-machina/internal/catalog"
 	"github.com/danielguillaumont/ex-machina/internal/plan"
 	"github.com/danielguillaumont/ex-machina/internal/store"
+	"github.com/danielguillaumont/ex-machina/internal/version"
 )
 
 func newPlanCmd(opts *globalOptions) *cobra.Command {
@@ -36,15 +37,15 @@ It works offline and changes nothing: not the tenant, and not the snapshot.`,
 			return runPlan(cmd.Context(), opts, args[0], format, changes, maxSteps)
 		},
 	}
-	cmd.Flags().StringVar(&format, "format", "text", "output format: text|md|json")
+	cmd.Flags().StringVar(&format, "format", "text", "output format: text|md|json|html (html: a self-contained page that steps through the plan)")
 	cmd.Flags().StringVar(&changes, "changes", "", "YAML change list to measure instead of planning (what-if)")
 	cmd.Flags().IntVar(&maxSteps, "max-steps", 10, "most changes to propose")
 	return cmd
 }
 
 func runPlan(ctx context.Context, opts *globalOptions, path, format, changesFile string, maxSteps int) error {
-	if format != "text" && format != "md" && format != "json" {
-		return withCode(exitUsage, fmt.Errorf("--format %q: want text, md or json", format))
+	if format != "text" && format != "md" && format != "json" && format != "html" {
+		return withCode(exitUsage, fmt.Errorf("--format %q: want text, md, json or html", format))
 	}
 	var changes []plan.Change
 	if changesFile != "" {
@@ -101,6 +102,8 @@ func runPlan(ctx context.Context, opts *globalOptions, path, format, changesFile
 		err = enc.Encode(p)
 	case "md":
 		err = p.Markdown(opts.stdout)
+	case "html":
+		err = p.HTML(opts.stdout, version.Version)
 	default:
 		err = p.Text(opts.stdout)
 		if err == nil {

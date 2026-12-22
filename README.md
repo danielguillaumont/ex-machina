@@ -323,6 +323,7 @@ exmachina export attack-navigator tenant.exm.db  # MITRE ATT&CK Navigator layer
 exmachina diff old.exm.db new.exm.db       # blast radius and findings delta
 exmachina trend week*.exm.db               # how the headline numbers moved over many snapshots
 exmachina plan tenant.exm.db               # fewest changes that remove unprotected reach, each proved
+exmachina plan tenant.exm.db --format html > fix.html  # step through the fixes and watch the reach shrink
 exmachina stryker-test                     # collect + analyze + report in one shot
 exmachina mcp tenant.exm.db                # serve the findings to an AI assistant (MCP, read-only)
 exmachina detections tenant.exm.db         # KQL rules naming this tenant's dangerous identities, with test logs
@@ -375,6 +376,8 @@ any identity from wiping, retiring or deleting devices without MAA. For
 example, it can add an MAA policy, remove an exclusion, or make a standing
 admin PIM-eligible. It proves each step by re-running the full analysis on a
 changed copy of the snapshot, and `--changes` measures your own change list.
+`--format html` writes a page where you step through the changes and watch
+the blast radius shrink, with no scripts.
 See [`docs/fix-planner.md`](docs/fix-planner.md).
 
 `exmachina mcp <snapshot>` lets an assistant such as Claude or Copilot ask
