@@ -12,7 +12,7 @@
 
 The image above is a real run on a synthetic tenant. `go test ./internal/report -run TestDemoSVG -update` regenerates it, and the test fails if it goes stale.
 
-> **Status:** `v1.3.0` (22 December 2026) is the current signed release. See
+> **Status:** `v1.3.1` (22 December 2026) is the current signed release. See
 > [`CHANGELOG.md`](CHANGELOG.md) for what has shipped and
 > [`BUILD_PLAN.md`](BUILD_PLAN.md) for scope. Read [Limitations](#limitations)
 > before you rely on a result.
@@ -40,7 +40,7 @@ Ex Machina answers two questions for your tenant:
 ## Quick start
 
 Try it without a tenant. It runs on a synthetic BlueBook fixture, entirely offline.
-Validated on synthetic BlueBook tenants. A first live-tenant run (2026-12-22, no devices enrolled yet) is recorded in [`docs/m11-lab-run.md`](docs/m11-lab-run.md); live validation of device counts is still to come.
+Validated on synthetic BlueBook tenants and, for everything except device counts, on a real lab tenant (two runs on 2026-12-22, 0 devices enrolled; 13 findings, all hand-checked, no false positives). See [`docs/m11-lab-run.md`](docs/m11-lab-run.md) for what was and wasn't validated live.
 
 ```bash
 git clone https://github.com/danielguillaumont/ex-machina && cd ex-machina
@@ -111,10 +111,13 @@ lab evidence. Gaps are tracked in [`docs/verify-list.md`](docs/verify-list.md).
 Read these before you act on a result. Each one is tracked, with how to check
 it, in [`docs/verify-list.md`](docs/verify-list.md).
 
-- **Device counts are not yet checked on a live tenant.** The first live
-  lab run (2026-12-22) had no enrolled devices. It confirmed collection,
-  permissions and the role findings; device counts so far come from
-  synthetic BlueBook tenants ([`docs/m11-lab-run.md`](docs/m11-lab-run.md)).
+- **Device counts are not yet checked on a live tenant.** The live lab
+  runs (2026-12-22) had no enrolled devices. They confirmed collection,
+  permissions, and the role and approval-coverage findings; device counts so
+  far come from synthetic BlueBook tenants. The checks that need Entra ID P1
+  or P2 (PIM, MFA registration, sign-in activity) were skipped on that
+  tenant and are also untested live
+  ([`docs/m11-lab-run.md`](docs/m11-lab-run.md)).
 - **Intune permission strings are not published by Microsoft.** Strings such
   as `Microsoft.Intune_RemoteTasks_Wipe` come from community exports of real
   role definitions (V-008). If one is wrong, the rule that uses it matches
@@ -225,7 +228,7 @@ verifies it and runs it offline:
 
 <!-- readme-check: unix (CI runs this block on Linux and macOS: .github/workflows/readme-check.yml) -->
 ```bash
-VERSION=v1.3.0          # the release to install
+VERSION=v1.3.1          # the release to install
 OS=linux ARCH=amd64     # macOS: OS=darwin. Arm, including Apple silicon: ARCH=arm64
 ARCHIVE=exmachina_${VERSION#v}_${OS}_${ARCH}.tar.gz
 BASE=https://github.com/danielguillaumont/ex-machina/releases/download/${VERSION}
@@ -256,7 +259,7 @@ On Windows, in PowerShell:
 
 <!-- readme-check: windows (CI runs this block on Windows: .github/workflows/readme-check.yml) -->
 ```powershell
-$VERSION = "v1.3.0"   # the release to install
+$VERSION = "v1.3.1"   # the release to install
 $ARCH = "amd64"       # Arm: "arm64"
 $ARCHIVE = "exmachina_$($VERSION.Substring(1))_windows_$ARCH.zip"
 $BASE = "https://github.com/danielguillaumont/ex-machina/releases/download/$VERSION"
@@ -522,9 +525,9 @@ AI output is treated as untrusted until something checks it:
 
 ## Roadmap
 
-Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Session 1 shipped as v1.0.0 on 2026-12-03 v1.1.0 on 2026-12-18, and v1.2.0 and v1.3.0 on 2026-12-22.
+Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Session 1 shipped as v1.0.0 on 2026-12-03 v1.1.0 on 2026-12-18, and v1.2.0, v1.3.0 and v1.3.1 on 2026-12-22.
 
-Validated on synthetic BlueBook tenants ([`docs/evaluation.md`](docs/evaluation.md)). A first live-tenant run on 2026-12-22 had no enrolled devices; it confirmed the collectors and found two bugs, fixed after v1.3.0. Live validation of device counts is still to come: [`docs/m11-lab-run.md`](docs/m11-lab-run.md).
+Validated on synthetic BlueBook tenants ([`docs/evaluation.md`](docs/evaluation.md)). Two live-tenant runs on 2026-12-22 had no enrolled devices. The first found two bugs, fixed in v1.3.1; the second matched the hand-checked list. Live validation of device counts and of the Entra ID P1/P2 checks is still to come: [`docs/m11-lab-run.md`](docs/m11-lab-run.md).
 
 | Version | Theme | What it adds |
 |---|---|---|
@@ -532,7 +535,8 @@ Validated on synthetic BlueBook tenants ([`docs/evaluation.md`](docs/evaluation.
 | v1.1 | Know | ATT&CK mapping, LAPS and BitLocker key readers (EXM-R-014), accuracy page, coverage gate (shipped) |
 | v1.2 | Know | Approval history (EXM-F-018, EXM-F-019), "Fix it live" plan page, tripwires, open your own report on the site (shipped) |
 | v1.3 | Know | Approvers who approve each other (EXM-F-020), rebuild readiness from Autopilot (EXM-R-015), report-only Conditional Access brakes (shipped) |
-| next | Know | Live-tenant validation: a hand-checked run against a lab tenant (M11) |
+| v1.3.1 | Know | Fixes from the first live-tenant run: tenants with no devices (shipped) |
+| next | Know | Live-tenant validation of device counts (M11, with enrolled devices) |
 | v2.0 | Trap | Canary devices that detect a forged approval, detections, approver analytics, a lab range |
 | v3.0 | Stop | Pre-armed brakes, measuring how fast a wipe can be stopped |
 | v4.0 | Recover | Snapshots, drift and rebuild drills |

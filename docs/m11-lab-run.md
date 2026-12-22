@@ -1,8 +1,22 @@
 # M11: the lab tenant run
 
-**Status: in progress.** A first run against a real lab tenant took place on
-2026-12-22 (below). It had no enrolled devices, so the gate is not met yet:
-device counts are still validated only on synthetic BlueBook tenants.
+**Status: partly done.** Two runs against a real lab tenant took place on
+2026-12-22 (below). The tenant had no enrolled devices, so the gate is only
+partly met. Collection, permissions, role and approval findings are validated
+live. Device counts are still validated only on synthetic BlueBook tenants.
+
+## What the live runs validated
+
+| Area | Live result |
+|---|---|
+| Certificate sign-in, token self-audit | Validated: 9 read-only permissions, no EXM-R-008 |
+| Collectors | Validated: 15 of 19 ran; 0 failed |
+| Collectors that need Entra ID P1 or P2 (entra_pim, pim_policies, auth_methods, sign_ins) | **Not validated**: skipped cleanly on Entra ID Free, so EXM-R-009, EXM-R-012 and EXM-R-013 are untested live |
+| Multi Admin Approval coverage (EXM-F-001 to EXM-F-005), with a policy still pending approval | Validated |
+| Standing admins (EXM-R-005), all-devices scope (EXM-R-006), LAPS and BitLocker readers (EXM-R-014) | Validated |
+| App-only identity with a destructive permission (EXM-R-002) | Validated after the fix (second run) |
+| Device counts (EXM-R-001, EXM-R-004, EXM-R-015, device numbers in every finding) | **Not validated**: 0 devices enrolled |
+| Approval history (EXM-F-018 to EXM-F-020) | **Not validated**: no approval requests in the tenant |
 
 ## First run, 2026-12-22 (no devices)
 
@@ -30,15 +44,44 @@ still waiting for a second admin's approval. 0 devices.
 | EXM-R-002 | **Missed** the wipe-capable app, because it reached 0 devices |
 | EXM-F-001 wording | **Misleading:** "0 principals can wipe devices", for the same reason |
 
-Fixed after v1.3.0 (ADR-038): in a tenant with no managed devices, a held
+Fixed in v1.3.1 (ADR-038): in a tenant with no managed devices, a held
 capability still counts, since it reaches every device enrolled later in
 its scope. The collector table also gained a header, because its numbers are
 stored rows (members, role definitions and permissions included), not
 object counts; the run printed 900 rows for `apps` against 2 app
 registrations and 78 service principals.
 
-Still open: enroll 1 to 3 Windows VMs and run again, to check device counts
-(EXM-R-001, EXM-R-004, EXM-R-015) against a hand-checked list.
+## Second run, 2026-12-22 (with the fixes)
+
+The same tenant, unchanged, scanned with a build of `main` at commit 8492605
+(PR #120, ADR-038).
+
+| Check | Result |
+|---|---|
+| Exit codes | auth check, collect and both reports exited 0 |
+| Collectors | 15 ok, 4 skipped, 0 failed; the same four skips as the first run |
+| Findings | 13: 11 high, 2 medium (first run: 11) |
+| EXM-R-002 | Now reported for the wipe-capable app, for wipe and retire, both high. Right |
+| EXM-F-001 wording | "5 principals can wipe devices", with a note that the tenant has no devices yet. Right: Global Administrator, Intune Administrator, two help desk members and the app. Retire also reads 5, and delete reads 2 |
+| Everything else | Unchanged from the first run, and still right |
+
+Verify-list items settled from the recorded responses
+([verify-list.md](verify-list.md)): V-004, V-005 and V-009 are resolved.
+V-008 is narrowed: all 13 Intune catalog strings appear, spelled exactly so,
+in the tenant's built-in role definitions (Help Desk Operator holds
+`Microsoft.Intune_RemoteTasks_Wipe` and `Microsoft.Intune_RemoteTasks_Retire`).
+V-007 is narrowed to device and service principal types, which the tenant
+did not have as members or owners. V-003 stays open, because the recording
+does not keep request headers.
+
+Every finding in both runs was checked by hand against the setup above. The
+second run had no false positives and no misses.
+
+Still open: enroll 1 to 3 Windows devices and run again, to check device
+counts (EXM-R-001, EXM-R-004, EXM-R-015) against a hand-checked list. An
+Azure VM was ruled out: running Windows 11 on Azure requires an eligible
+per-user Windows licence (Microsoft Learn, "Deploy Windows 11 on Azure",
+checked 2026-12-22), which an Intune Plan 1 trial does not include.
 
 M11 runs Ex Machina against a real tenant for the first time. The gate
 (BUILD_PLAN.md): **the findings match a hand-checked list for the lab

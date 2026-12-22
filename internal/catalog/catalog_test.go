@@ -210,8 +210,12 @@ func TestDeviceSecrets(t *testing.T) {
 func TestUnverifiedListsNullEntries(t *testing.T) {
 	u := mustDefault(t).Unverified()
 	joined := strings.Join(u, "\n")
-	if !strings.Contains(joined, "DeviceManagementConfiguration.ReadWrite.All") || !strings.Contains(joined, "Remote tasks / Wipe") {
+	if !strings.Contains(joined, "DeviceManagementConfiguration.ReadWrite.All") || !strings.Contains(joined, "Device configurations / Create + Assign") {
 		t.Errorf("Unverified() = %v", u)
+	}
+	// The wipe string was confirmed in a lab tenant on 2026-12-22 (V-008).
+	if strings.Contains(joined, "Remote tasks / Wipe") {
+		t.Errorf("Unverified() still lists Remote tasks / Wipe: %v", u)
 	}
 }
 
