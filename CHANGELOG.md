@@ -7,6 +7,14 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Added
+
+- `docs/case-study-live-run.md`: the first real-tenant run, the two bugs it found, the fix, and what is still untested live.
+
+### Changed
+
+- README: a "Tested on" note under the status line, and limitations updated for the lab results (Intune permission strings seen in a real tenant; Conditional Access is collected for EXM-F-017's detail). The v2.0 roadmap row no longer lists detections and approver analytics, which shipped in v1.x.
+
 ## [1.3.1] - 2026-12-22
 
 ### Fixed

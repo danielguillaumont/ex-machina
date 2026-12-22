@@ -128,7 +128,7 @@ reach = scope                                     if the assignment has no scope
 
 - An untagged device carries the Default scope tag. "The default scope tag is
   automatically added to all untagged objects that support scope tags." Its
-  ID is taken to be `"0"` (V-009).
+  ID is `"0"`, confirmed in a lab tenant on 2026-12-22 (V-009, resolved).
 - "Admins that have no scope tags essentially have all scope tags", so an
   assignment without tags has no tag filter.
 - Tag matching is *any*: `roleScopeTagIds` "will limit the visibility of any

@@ -16,6 +16,12 @@ The image above is a real run on a synthetic tenant. `go test ./internal/report 
 > [`CHANGELOG.md`](CHANGELOG.md) for what has shipped and
 > [`BUILD_PLAN.md`](BUILD_PLAN.md) for scope. Read [Limitations](#limitations)
 > before you rely on a result.
+>
+> **Tested on:** six synthetic BlueBook tenants with hand-written answer keys
+> ([accuracy](docs/evaluation.md)), and one real lab tenant (two runs on
+> 2026-12-22, 0 devices enrolled; 13 findings, all hand-checked, no false
+> positives). Device counts have not yet been checked on a real tenant.
+> [Case study of the live run](docs/case-study-live-run.md).
 
 ## Why
 
@@ -40,7 +46,6 @@ Ex Machina answers two questions for your tenant:
 ## Quick start
 
 Try it without a tenant. It runs on a synthetic BlueBook fixture, entirely offline.
-Validated on synthetic BlueBook tenants and, for everything except device counts, on a real lab tenant (two runs on 2026-12-22, 0 devices enrolled; 13 findings, all hand-checked, no false positives). See [`docs/m11-lab-run.md`](docs/m11-lab-run.md) for what was and wasn't validated live.
 
 ```bash
 git clone https://github.com/danielguillaumont/ex-machina && cd ex-machina
@@ -119,16 +124,20 @@ it, in [`docs/verify-list.md`](docs/verify-list.md).
   tenant and are also untested live
   ([`docs/m11-lab-run.md`](docs/m11-lab-run.md)).
 - **Intune permission strings are not published by Microsoft.** Strings such
-  as `Microsoft.Intune_RemoteTasks_Wipe` come from community exports of real
-  role definitions (V-008). If one is wrong, the rule that uses it matches
-  nothing, and reach through custom Intune roles is under-reported.
+  as `Microsoft.Intune_RemoteTasks_Wipe` first came from community exports.
+  All 13 in the catalog were then found, spelled exactly so, in a lab
+  tenant's built-in role definitions (2026-12-22). Which permission runs
+  Windows PowerShell platform scripts is still inferred (V-008). Every run
+  also checks the strings against your own tenant (below).
 - **Scoping is modelled.** A device counts as reachable when it is in an
   assignment's scope groups and carries one of its scope tags (V-011).
   Microsoft does not state that intersection for remote actions. App-only
   Graph permissions are counted as reaching every device (V-012).
-- **Approver takeover is the worst case.** Conditional Access is not
-  collected, so EXM-F-017 treats a password reset as enough to take over an
-  approver, even where MFA would stop it (V-025).
+- **Approver takeover is the worst case.** EXM-F-017 treats a password
+  reset as enough to take over an approver, even where MFA would stop it
+  (V-025). With `Policy.Read.All`, the finding names the Conditional Access
+  policies that require MFA for those approvers, but the severity does not
+  change until a lab test shows what MFA stops.
 - **Four Eyes is modelled, not proven.** Its checks follow Microsoft's
   documentation. Lab evidence comes in Session 2.
 - **MAA exclusions come from you.** Microsoft Graph has no property for them,
@@ -497,7 +506,7 @@ from passing without testing anything.
 
 CI writes statement coverage per package to the job summary
 (`go test ./... -coverprofile=coverage.out` locally). Total coverage is
-91.4% (2026-12-18). The build fails if it drops below 90%, or if a core
+91.5% (2026-12-22). The build fails if it drops below 90%, or if a core
 package such as the read-only HTTP client or the reach engine drops below
 its floor in [`scripts/coverage-floors.txt`](scripts/coverage-floors.txt).
 
@@ -525,7 +534,7 @@ AI output is treated as untrusted until something checks it:
 
 ## Roadmap
 
-Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Session 1 shipped as v1.0.0 on 2026-12-03 v1.1.0 on 2026-12-18, and v1.2.0, v1.3.0 and v1.3.1 on 2026-12-22.
+Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Session 1 shipped as v1.0.0 on 2026-12-03, v1.1.0 on 2026-12-18, and v1.2.0, v1.3.0 and v1.3.1 on 2026-12-22.
 
 Validated on synthetic BlueBook tenants ([`docs/evaluation.md`](docs/evaluation.md)). Two live-tenant runs on 2026-12-22 had no enrolled devices. The first found two bugs, fixed in v1.3.1; the second matched the hand-checked list. Live validation of device counts and of the Entra ID P1/P2 checks is still to come: [`docs/m11-lab-run.md`](docs/m11-lab-run.md).
 
@@ -537,7 +546,7 @@ Validated on synthetic BlueBook tenants ([`docs/evaluation.md`](docs/evaluation.
 | v1.3 | Know | Approvers who approve each other (EXM-F-020), rebuild readiness from Autopilot (EXM-R-015), report-only Conditional Access brakes (shipped) |
 | v1.3.1 | Know | Fixes from the first live-tenant run: tenants with no devices (shipped) |
 | next | Know | Live-tenant validation of device counts (M11, with enrolled devices) |
-| v2.0 | Trap | Canary devices that detect a forged approval, detections, approver analytics, a lab range |
+| v2.0 | Trap | Canary devices that detect a forged approval, and a lab range that turns modelled Four Eyes checks into tested ones |
 | v3.0 | Stop | Pre-armed brakes, measuring how fast a wipe can be stopped |
 | v4.0 | Recover | Snapshots, drift and rebuild drills |
 | v5.0 | Beyond Intune | SCCM, Jamf and Kandji collectors, posture over time |
