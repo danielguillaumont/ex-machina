@@ -1,0 +1,14 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/managedDevices?$select=id,deviceName,operatingSystem,managedDeviceOwnerType,roleScopeTagIds,azureADDeviceId,deviceEnrollmentType,userId"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": []
+      }
+    }
+  }
+]

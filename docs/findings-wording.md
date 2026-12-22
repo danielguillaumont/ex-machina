@@ -33,8 +33,8 @@ Tenant-wide findings have no principal.
 - **Severity:** high
 - **Details:**
   - (bluebook-agents) BlueBook Copilot Connector is an app-only identity. Anyone holding its credentials can retire 40 devices (10 personal) without signing in.
+  - (bluebook-empty-fleet) Device Cleanup is an app-only identity that holds retire. The tenant has no managed devices yet, so it reaches none today, but anyone holding its credentials will be able to retire the devices enrolled later in its scope without signing in.
   - (bluebook-forged-key) BlueBook Autopatch is an app-only identity. Anyone holding its credentials can delete 100 devices (10 personal) without signing in.
-  - (bluebook-scoped) exmachina-reader is an app-only identity. Anyone holding its credentials can retire 120 devices (20 personal) without signing in.
 
 ### EXM-R-003
 
@@ -59,18 +59,18 @@ Tenant-wide findings have no principal.
 - **Title:** Standing (non-PIM) Global Admin / Intune Admin assignments
 - **Severity:** high
 - **Details:**
+  - (bluebook-empty-fleet) kyoko@emptyfleet.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
   - (bluebook-forged-key) BlueBook Autopatch holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
   - (bluebook-small) kyoko@bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
-  - (bluebook-stryker) it-admin@stryker.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.
 
 ### EXM-R-006
 
 - **Title:** Intune role assignment scoped to all devices or all users
 - **Severity:** medium
 - **Details:**
+  - (bluebook-empty-fleet) The Intune role assignment Helpdesk - all devices gives Help Desk Operator (wipe, retire) with scope allDevices, which will reach every device enrolled later (the tenant has none today). Scope it to device groups instead.
   - (bluebook-scoped) The Intune role assignment Delete - All devices gives BlueBook Device Delete (delete) with scope allDevices, which reaches 120 devices (20 personal). Scope it to device groups instead.
   - (bluebook-scoped) The Intune role assignment Wipe - All devices South tag gives BlueBook Remote Wipe (wipe, retire) with scope allDevices, which reaches 40 devices (0 personal). Scope it to device groups instead.
-  - (bluebook-scoped) The Intune role assignment Wipe - All licensed users gives BlueBook Remote Wipe (wipe, retire) with scope allLicensedUsers, which reaches 5 devices (5 personal). Scope it to device groups instead.
 
 ### EXM-R-007
 
@@ -136,9 +136,9 @@ Tenant-wide findings have no principal.
 - **Title:** Can read Windows LAPS passwords or BitLocker recovery keys
 - **Severity:** high
 - **Details:**
+  - (bluebook-empty-fleet) kyoko@emptyfleet.bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for every Windows device joined later (the tenant has none today). Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
   - (bluebook-forged-key) BlueBook Autopatch can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
   - (bluebook-small) BlueBook Recovery Portal can read BitLocker recovery keys through BitlockerKey.Read.All, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
-  - (bluebook-stryker) it-admin@stryker.bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 600 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
 
 ### EXM-R-015
 
@@ -155,8 +155,8 @@ Tenant-wide findings have no principal.
 - **Severity:** high
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers delete. 1 principal can delete devices without a second administrator's approval.
+  - (bluebook-empty-fleet) No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope.
   - (bluebook-forged-key) No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator's approval.
-  - (bluebook-small) No Multi Admin Approval access policy covers delete. 3 principals can delete devices without a second administrator's approval.
 
 ### EXM-F-002
 
@@ -164,8 +164,8 @@ Tenant-wide findings have no principal.
 - **Severity:** high
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers scripts. 3 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
+  - (bluebook-empty-fleet) No Multi Admin Approval access policy covers scripts. 3 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope.
   - (bluebook-scoped) No Multi Admin Approval access policy covers scripts. 1 principal can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
-  - (bluebook-small) No Multi Admin Approval access policy covers scripts. 5 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.
 
 ### EXM-F-003
 
@@ -173,8 +173,8 @@ Tenant-wide findings have no principal.
 - **Severity:** high
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers deploy_app. 0 principals can deploy apps without a second administrator's approval.
+  - (bluebook-empty-fleet) No Multi Admin Approval access policy covers deploy_app. 2 principals can deploy apps without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope.
   - (bluebook-small) No Multi Admin Approval access policy covers deploy_app. 4 principals can deploy apps without a second administrator's approval.
-  - (bluebook-stryker) No Multi Admin Approval access policy covers deploy_app. 2 principals can deploy apps without a second administrator's approval.
 
 ### EXM-F-004
 
@@ -182,15 +182,15 @@ Tenant-wide findings have no principal.
 - **Severity:** high
 - **Details:**
   - (bluebook-agents) No Multi Admin Approval access policy covers change_rbac. 0 principals can change Intune roles and role assignments without a second administrator's approval.
+  - (bluebook-empty-fleet) No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope.
   - (bluebook-forged-key) No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator's approval.
-  - (bluebook-small) No Multi Admin Approval access policy covers change_rbac. 3 principals can change Intune roles and role assignments without a second administrator's approval.
 
 ### EXM-F-005
 
 - **Title:** No MAA policy protects MAA policy changes themselves
 - **Severity:** medium
 - **Details:**
-  - (bluebook-scoped) The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists.
+  - (bluebook-empty-fleet) The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists.
 
 ### EXM-F-006
 

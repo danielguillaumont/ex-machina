@@ -40,7 +40,7 @@ Ex Machina answers two questions for your tenant:
 ## Quick start
 
 Try it without a tenant. It runs on a synthetic BlueBook fixture, entirely offline.
-Validated on synthetic BlueBook tenants; live-tenant validation is still to come.
+Validated on synthetic BlueBook tenants. A first live-tenant run (2026-12-22, no devices enrolled yet) is recorded in [`docs/m11-lab-run.md`](docs/m11-lab-run.md); live validation of device counts is still to come.
 
 ```bash
 git clone https://github.com/danielguillaumont/ex-machina && cd ex-machina
@@ -111,9 +111,10 @@ lab evidence. Gaps are tracked in [`docs/verify-list.md`](docs/verify-list.md).
 Read these before you act on a result. Each one is tracked, with how to check
 it, in [`docs/verify-list.md`](docs/verify-list.md).
 
-- **No live tenant yet.** Every result so far comes from synthetic BlueBook
-  tenants. A hand-checked run against a lab tenant is still to come
-  ([`docs/m11-lab-run.md`](docs/m11-lab-run.md)).
+- **Device counts are not yet checked on a live tenant.** The first live
+  lab run (2026-12-22) had no enrolled devices. It confirmed collection,
+  permissions and the role findings; device counts so far come from
+  synthetic BlueBook tenants ([`docs/m11-lab-run.md`](docs/m11-lab-run.md)).
 - **Intune permission strings are not published by Microsoft.** Strings such
   as `Microsoft.Intune_RemoteTasks_Wipe` come from community exports of real
   role definitions (V-008). If one is wrong, the rule that uses it matches
@@ -523,7 +524,7 @@ AI output is treated as untrusted until something checks it:
 
 Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Session 1 shipped as v1.0.0 on 2026-12-03 v1.1.0 on 2026-12-18, and v1.2.0 and v1.3.0 on 2026-12-22.
 
-Validated on synthetic BlueBook tenants ([`docs/evaluation.md`](docs/evaluation.md)); live-tenant validation is still to come. The checklist for that run is [`docs/m11-lab-run.md`](docs/m11-lab-run.md).
+Validated on synthetic BlueBook tenants ([`docs/evaluation.md`](docs/evaluation.md)). A first live-tenant run on 2026-12-22 had no enrolled devices; it confirmed the collectors and found two bugs, fixed after v1.3.0. Live validation of device counts is still to come: [`docs/m11-lab-run.md`](docs/m11-lab-run.md).
 
 | Version | Theme | What it adds |
 |---|---|---|

@@ -1,0 +1,20 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions/c58c7bcc-9535-5c1d-b4af-9260d584d2bc/roleAssignments"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleAssignment",
+            "displayName": "Helpdesk - all devices",
+            "id": "e979e487-f572-5c0c-8b7c-5357c734d73c"
+          }
+        ]
+      }
+    }
+  }
+]

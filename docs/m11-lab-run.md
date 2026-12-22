@@ -1,7 +1,44 @@
 # M11: the lab tenant run
 
-**Status: still to come (planned for v1.1, not yet run as of v1.3.0).** v1.0.0 shipped with this checklist accepted as
-open (repo owner, 2026-12-03). Validated on synthetic BlueBook tenants; live-tenant validation is still to come.
+**Status: in progress.** A first run against a real lab tenant took place on
+2026-12-22 (below). It had no enrolled devices, so the gate is not met yet:
+device counts are still validated only on synthetic BlueBook tenants.
+
+## First run, 2026-12-22 (no devices)
+
+A new Intune Plan 1 trial tenant with Entra ID Free, set up by hand in the
+portals. Ex Machina v1.3.0, app-only certificate sign-in, the nine read-only
+permissions in [permissions.md](permissions.md). No tenant data is stored in
+this repository; the sanitized model of the tenant is
+[`fixtures/bluebook-empty-fleet`](../fixtures/bluebook-empty-fleet/tenant.yaml).
+
+Set up: 6 users (one Global Administrator, one standing Intune
+Administrator, a two-person help desk group with Intune's Help Desk Operator
+role over all devices and users, two approvers), one app holding
+`DeviceManagementManagedDevices.PrivilegedOperations.All` with no
+credentials, and a Multi Admin Approval policy for device wipe that was
+still waiting for a second admin's approval. 0 devices.
+
+| Check | Result |
+|---|---|
+| Sign-in and token self-audit | 9 permissions, all read-only, no EXM-R-008 |
+| Collectors | 15 ok, 4 skipped, 0 failed. Skipped: entra_pim and pim_policies (400 AadPremiumLicenseRequired), auth_methods and sign_ins (403 Authentication_RequestFromNonPremiumTenantOrB2CTenant), as expected without Entra ID P1/P2 |
+| Pending MAA policy | Not treated as a policy: EXM-F-001 (wipe, retire, delete), EXM-F-002..005 reported. Right: a policy waiting for approval protects nothing |
+| EXM-R-005 | Global Administrator and Intune Administrator, both standing. Right |
+| EXM-R-006 | The help desk assignment scoped to all devices. Right |
+| EXM-R-014 | The Intune Administrator can read LAPS passwords and BitLocker keys. Right |
+| EXM-R-002 | **Missed** the wipe-capable app, because it reached 0 devices |
+| EXM-F-001 wording | **Misleading:** "0 principals can wipe devices", for the same reason |
+
+Fixed after v1.3.0 (ADR-038): in a tenant with no managed devices, a held
+capability still counts, since it reaches every device enrolled later in
+its scope. The collector table also gained a header, because its numbers are
+stored rows (members, role definitions and permissions included), not
+object counts; the run printed 900 rows for `apps` against 2 app
+registrations and 78 service principals.
+
+Still open: enroll 1 to 3 Windows VMs and run again, to check device counts
+(EXM-R-001, EXM-R-004, EXM-R-015) against a hand-checked list.
 
 M11 runs Ex Machina against a real tenant for the first time. The gate
 (BUILD_PLAN.md): **the findings match a hand-checked list for the lab

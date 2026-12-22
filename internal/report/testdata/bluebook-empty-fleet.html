@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ex Machina report: bluebook-empty-fleet.exm.db</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1a1a1a; --muted: #555555; --line: #d0d0d0; --panel: #f5f5f5;
+  --crit: #a3001b; --high: #b34000; --med: #7a5c00; --low: #1f5f8b; --ok: #1d6b33; --link: #0b57a4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212; --fg: #ececec; --muted: #b0b0b0; --line: #3a3a3a; --panel: #1e1e1e;
+    --crit: #ff8a95; --high: #ffab70; --med: #f2cc60; --low: #8cc8ff; --ok: #7ee2a0; --link: #8cc8ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; background: var(--bg); padding: 6px 10px; z-index: 1; }
+header { border-bottom: 1px solid var(--line); padding: 24px 0 12px; }
+h1 { margin: 0; font-size: 28px; }
+.tagline { margin: 2px 0 12px; color: var(--muted); }
+h2 { margin: 36px 0 8px; font-size: 21px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h3 { font-size: 16px; margin: 0; display: inline; }
+nav ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+code, .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; }
+.tiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.tiles li { border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; min-width: 110px; background: var(--panel); }
+.tiles .n { display: block; font-size: 24px; font-weight: 700; }
+.sev { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; }
+.sev-critical { color: var(--crit); } .sev-high { color: var(--high); } .sev-medium { color: var(--med); } .sev-low { color: var(--low); }
+.bad { color: var(--crit); font-weight: 600; } .warn { color: var(--med); font-weight: 600; } .good { color: var(--ok); font-weight: 600; }
+.callout { border: 2px solid var(--crit); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.callout.partial { border-color: var(--med); }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+caption { text-align: left; color: var(--muted); padding: 4px 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--panel); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; }
+details { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; padding: 8px 12px; }
+details[open] { background: var(--panel); }
+summary { cursor: pointer; }
+ol.steps { margin: 6px 0; padding-left: 22px; }
+ul.findings { padding-left: 20px; }
+ul.findings li { margin: 6px 0; }
+.muted { color: var(--muted); }
+.graph-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+svg.graph { display: block; font: 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+svg.graph .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg.graph .node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+svg.graph .node text { fill: var(--fg); }
+svg.graph .node-principal rect { stroke: var(--link); stroke-width: 2; }
+svg.graph .node-sink rect { stroke: var(--crit); stroke-width: 2; }
+svg.graph .node-sink text { fill: var(--crit); font-weight: 600; }
+svg.graph a:focus-visible rect { stroke: var(--link); stroke-width: 4; }
+footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<a class="skip" href="#doomsday">Skip to the doomsday list</a>
+<main>
+<header>
+  <h1>Ex Machina report</h1>
+  <p class="tagline">When your defense turns on you.</p>
+  <dl class="facts">
+    <dt>Snapshot</dt><dd class="mono">bluebook-empty-fleet.exm.db</dd>
+    <dt>Content hash</dt><dd class="mono">987de3b518892f88a2a6c6774f10caf50cc3b7194ec7f758b181b648fd91bc0f</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, maa_requests, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, autopilot, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users</dd>
+    <dt>Fleet</dt><dd>0 devices, 0 personal</dd>
+    <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
+    <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
+  </dl>
+  <ul class="tiles" aria-label="Findings by severity">
+    <li><span class="n">13</span> findings</li>
+    <li><span class="n sev-critical">0</span> critical</li>
+    <li><span class="n sev-high">11</span> high</li>
+    <li><span class="n sev-medium">2</span> medium</li>
+    <li><span class="n sev-low">0</span> low</li>
+    <li><span class="n">0</span> principals can reach devices</li>
+  </ul>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#doomsday">Doomsday list</a></li>
+      <li><a href="#paths">Path cards</a></li>
+      <li><a href="#coverage">Four Eyes coverage</a></li>
+      <li><a href="#personal">Personal devices</a></li>
+      <li><a href="#findings">All findings</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="doomsday" aria-labelledby="doomsday-h">
+  <h2 id="doomsday-h">Doomsday list</h2>
+  <p>No principal can reach a managed device.</p>
+</section>
+
+<section id="paths" aria-labelledby="paths-h">
+  <h2 id="paths-h">Path cards</h2>
+  <p class="muted">One card per principal: its top path step by step, and every finding about it.</p>
+</section>
+
+<section id="coverage" aria-labelledby="coverage-h">
+  <h2 id="coverage-h">Four Eyes coverage</h2>
+  <div class="table-wrap">
+  <table>
+    <caption>Multi Admin Approval access policies per capability. <em>Unproven</em> means Microsoft does not document coverage, so it gets no protection credit (EXM-F-007).</caption>
+    <thead><tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col" class="num">Holders</th><th scope="col">Policies</th><th scope="col">Not documented</th><th scope="col">Excluded apps</th></tr></thead>
+    <tbody>
+    <tr>
+      <th scope="row">wipe</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">5</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">retire</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">5</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">delete</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">2</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">Windows platform scripts</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">2</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">Remediations</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">3</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">macOS shell scripts</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">2</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">apps</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">2</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th scope="row">Intune RBAC</th>
+      <td><span class="bad">none</span></td>
+      <td class="num">2</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="personal" aria-labelledby="personal-h">
+  <h2 id="personal-h">Personal-device exposure</h2>
+  <p>The fleet has 0 personal devices of 0. Personal devices hold employees' own data.</p>
+  <p>No principal can wipe, retire or delete a personal device.</p>
+</section>
+
+<section id="findings" aria-labelledby="findings-h">
+  <h2 id="findings-h">All findings</h2>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-F-001: No MAA policy covers device wipe / retire / delete</h3> <span class="muted">(3)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md">What EXM-F-001 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a>, <a href="https://attack.mitre.org/techniques/T1561/">T1561 Disk Wipe</a></p>
+    <ul class="findings">
+      <li>No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator&#39;s approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope.</li>
+      <li>No Multi Admin Approval access policy covers retire. 5 principals can retire devices without a second administrator&#39;s approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope.</li>
+      <li>No Multi Admin Approval access policy covers wipe. 5 principals can wipe devices without a second administrator&#39;s approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-F-002: No MAA policy covers scripts</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md">What EXM-F-002 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1072/">T1072 Software Deployment Tools</a>, <a href="https://attack.mitre.org/techniques/T1651/">T1651 Cloud Administration Command</a></p>
+    <ul class="findings">
+      <li>No Multi Admin Approval access policy covers scripts. 3 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator&#39;s approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-F-003: No MAA policy covers apps</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md">What EXM-F-003 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1072/">T1072 Software Deployment Tools</a></p>
+    <ul class="findings">
+      <li>No Multi Admin Approval access policy covers deploy_app. 2 principals can deploy apps without a second administrator&#39;s approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-F-004: No MAA policy covers Intune RBAC role changes</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md">What EXM-F-004 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1098/003/">T1098.003 Account Manipulation: Additional Cloud Roles</a></p>
+    <ul class="findings">
+      <li>No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator&#39;s approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed)</h3> <span class="muted">(2)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md">What EXM-R-002 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a>, <a href="https://attack.mitre.org/techniques/T1550/001/">T1550.001 Use Alternate Authentication Material: Application Access Token</a>, <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a></p>
+    <ul class="findings">
+      <li>Device Cleanup is an app-only identity that holds retire. The tenant has no managed devices yet, so it reaches none today, but anyone holding its credentials will be able to retire the devices enrolled later in its scope without signing in.<br><span class="muted">Path:</span> <span class="mono">Device Cleanup → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+      <li>Device Cleanup is an app-only identity that holds wipe. The tenant has no managed devices yet, so it reaches none today, but anyone holding its credentials will be able to wipe the devices enrolled later in its scope without signing in.<br><span class="muted">Path:</span> <span class="mono">Device Cleanup → HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All) → Microsoft Graph</span></li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments</h3> <span class="muted">(2)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md">What EXM-R-005 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a></p>
+    <ul class="findings">
+      <li>kyoko@emptyfleet.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit.</li>
+      <li>nathan@emptyfleet.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-high">high</span> <h3>EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md">What EXM-R-014 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1555/">T1555 Credentials from Password Stores</a>, <a href="https://attack.mitre.org/techniques/T1078/003/">T1078.003 Valid Accounts: Local Accounts</a></p>
+    <ul class="findings">
+      <li>kyoko@emptyfleet.bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for every Windows device joined later (the tenant has none today). Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-005: No MAA policy protects MAA policy changes themselves</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md">What EXM-F-005 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1484/">T1484 Domain or Tenant Policy Modification</a>, <a href="https://attack.mitre.org/techniques/T1685/">T1685 Disable or Modify Tools</a></p>
+    <ul class="findings">
+      <li>The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-006: Intune role assignment scoped to all devices or all users</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-006.md">What EXM-R-006 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1072/">T1072 Software Deployment Tools</a>, <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a></p>
+    <ul class="findings">
+      <li>The Intune role assignment Helpdesk - all devices gives Help Desk Operator (wipe, retire) with scope allDevices, which will reach every device enrolled later (the tenant has none today). Scope it to device groups instead.</li>
+    </ul>
+  </details>
+</section>
+
+<footer>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">987de3b518892f88a2a6c6774f10caf50cc3b7194ec7f758b181b648fd91bc0f</span>.</p>
+  <p><strong>Read-only. No changes were made to your tenant.</strong></p>
+</footer>
+</main>
+</body>
+</html>

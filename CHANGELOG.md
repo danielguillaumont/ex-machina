@@ -7,6 +7,15 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Fixed
+
+- A tenant with no managed devices no longer hides risk. EXM-R-002 now reports an app-only identity that holds a destructive capability even when it reaches 0 devices today, and the Multi Admin Approval findings (EXM-F-001, EXM-F-002) count every principal that holds the capability instead of reporting "0 principals". EXM-R-006 and EXM-R-014 say "every device enrolled later" instead of "0 devices". Found by the first live lab run (ADR-038).
+- `collect` prints a header over its table and calls the numbers rows, since they include related records.
+
+### Added
+
+- `fixtures/bluebook-empty-fleet`: a sanitized model of the first live lab tenant (0 devices), with an answer key.
+
 ## [1.3.0] - 2026-12-22
 
 ### Added

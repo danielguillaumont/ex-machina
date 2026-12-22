@@ -1,0 +1,54 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/servicePrincipals?$select=id,appId,displayName,servicePrincipalType,accountEnabled,appOwnerOrganizationId,keyCredentials,passwordCredentials\u0026$top=100"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "accountEnabled": true,
+            "appId": "00000003-0000-0000-c000-000000000000",
+            "appOwnerOrganizationId": "3d15ea0d-5828-5dc5-b459-4a96ae679662",
+            "displayName": "Microsoft Graph",
+            "id": "c290cb99-a6a5-5829-874a-356be15299b2",
+            "keyCredentials": [],
+            "passwordCredentials": [],
+            "servicePrincipalType": "Application"
+          },
+          {
+            "accountEnabled": true,
+            "appId": "df132616-8a0d-5508-9dfc-8946aebc242b",
+            "appOwnerOrganizationId": "ee0c3817-0822-5606-9f49-eaf38a7bc3fe",
+            "displayName": "exmachina-reader",
+            "id": "53ca5450-0428-5dfb-acc8-aa9a02478488",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": [],
+            "servicePrincipalType": "Application"
+          },
+          {
+            "accountEnabled": true,
+            "appId": "4a103b69-3990-5ff7-a5f8-f6f453de80cd",
+            "appOwnerOrganizationId": "ee0c3817-0822-5606-9f49-eaf38a7bc3fe",
+            "displayName": "Device Cleanup",
+            "id": "cc58ca34-aa6c-5c86-acef-686e3d0c9d65",
+            "keyCredentials": [],
+            "passwordCredentials": [],
+            "servicePrincipalType": "Application"
+          }
+        ]
+      }
+    }
+  }
+]

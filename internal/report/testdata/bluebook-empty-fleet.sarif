@@ -1,0 +1,726 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "exmachina",
+          "version": "v0.0.0-test",
+          "informationUri": "https://github.com/danielguillaumont/ex-machina",
+          "rules": [
+            {
+              "id": "EXM-F-001",
+              "shortDescription": {
+                "text": "No MAA policy covers device wipe / retire / delete"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers device wipe / retire / delete"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md",
+              "help": {
+                "text": "EXM-F-001: No MAA policy covers device wipe / retire / delete. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md",
+                "markdown": "**EXM-F-001**: No MAA policy covers device wipe / retire / delete\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-001.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled",
+                  "mitre-attack/T1485",
+                  "mitre-attack/T1561"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-002",
+              "shortDescription": {
+                "text": "No MAA policy covers scripts"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers scripts"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md",
+              "help": {
+                "text": "EXM-F-002: No MAA policy covers scripts. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md",
+                "markdown": "**EXM-F-002**: No MAA policy covers scripts\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-002.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled",
+                  "mitre-attack/T1072",
+                  "mitre-attack/T1651"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-003",
+              "shortDescription": {
+                "text": "No MAA policy covers apps"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers apps"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md",
+              "help": {
+                "text": "EXM-F-003: No MAA policy covers apps. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md",
+                "markdown": "**EXM-F-003**: No MAA policy covers apps\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-003.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled",
+                  "mitre-attack/T1072"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-004",
+              "shortDescription": {
+                "text": "No MAA policy covers Intune RBAC role changes"
+              },
+              "fullDescription": {
+                "text": "No MAA policy covers Intune RBAC role changes"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md",
+              "help": {
+                "text": "EXM-F-004: No MAA policy covers Intune RBAC role changes. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md",
+                "markdown": "**EXM-F-004**: No MAA policy covers Intune RBAC role changes\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-004.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled",
+                  "mitre-attack/T1098.003"
+                ]
+              }
+            },
+            {
+              "id": "EXM-F-005",
+              "shortDescription": {
+                "text": "No MAA policy protects MAA policy changes themselves"
+              },
+              "fullDescription": {
+                "text": "No MAA policy protects MAA policy changes themselves"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md",
+              "help": {
+                "text": "EXM-F-005: No MAA policy protects MAA policy changes themselves. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md",
+                "markdown": "**EXM-F-005**: No MAA policy protects MAA policy changes themselves\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-005.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "four-eyes",
+                  "modelled",
+                  "mitre-attack/T1484",
+                  "mitre-attack/T1685"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-002",
+              "shortDescription": {
+                "text": "App-only identity holds a destructive capability (no human sign-in needed)"
+              },
+              "fullDescription": {
+                "text": "App-only identity holds a destructive capability (no human sign-in needed)"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md",
+              "help": {
+                "text": "EXM-R-002: App-only identity holds a destructive capability (no human sign-in needed). What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md",
+                "markdown": "**EXM-R-002**: App-only identity holds a destructive capability (no human sign-in needed)\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-002.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach",
+                  "mitre-attack/T1078.004",
+                  "mitre-attack/T1550.001",
+                  "mitre-attack/T1485"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-005",
+              "shortDescription": {
+                "text": "Standing (non-PIM) Global Admin / Intune Admin assignments"
+              },
+              "fullDescription": {
+                "text": "Standing (non-PIM) Global Admin / Intune Admin assignments"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md",
+              "help": {
+                "text": "EXM-R-005: Standing (non-PIM) Global Admin / Intune Admin assignments. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md",
+                "markdown": "**EXM-R-005**: Standing (non-PIM) Global Admin / Intune Admin assignments\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-005.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach",
+                  "mitre-attack/T1078.004"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-006",
+              "shortDescription": {
+                "text": "Intune role assignment scoped to all devices or all users"
+              },
+              "fullDescription": {
+                "text": "Intune role assignment scoped to all devices or all users"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-006.md",
+              "help": {
+                "text": "EXM-R-006: Intune role assignment scoped to all devices or all users. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-006.md",
+                "markdown": "**EXM-R-006**: Intune role assignment scoped to all devices or all users\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-006.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach",
+                  "mitre-attack/T1072",
+                  "mitre-attack/T1485"
+                ]
+              }
+            },
+            {
+              "id": "EXM-R-014",
+              "shortDescription": {
+                "text": "Can read Windows LAPS passwords or BitLocker recovery keys"
+              },
+              "fullDescription": {
+                "text": "Can read Windows LAPS passwords or BitLocker recovery keys"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md",
+              "help": {
+                "text": "EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md",
+                "markdown": "**EXM-R-014**: Can read Windows LAPS passwords or BitLocker recovery keys\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach",
+                  "mitre-attack/T1555",
+                  "mitre-attack/T1078.003"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1fe2f2dbf4da6ad427f8c18c4f19683f"
+          },
+          "properties": {
+            "capability": "delete",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers retire. 5 principals can retire devices without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8104c0a1ece0f694c38a90fe07ac5870"
+          },
+          "properties": {
+            "capability": "retire",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-001",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers wipe. 5 principals can wipe devices without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b2c9ec5cc7277039dc1d461681f5e9c5"
+          },
+          "properties": {
+            "capability": "wipe",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-002",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers scripts. 3 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "53a91f82aeafadc0740e8bcc495b9a0e"
+          },
+          "properties": {
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-003",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers deploy_app. 2 principals can deploy apps without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "68e29c4cd4a5a370c82ce112e846bdad"
+          },
+          "properties": {
+            "capability": "deploy_app",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-004",
+          "level": "error",
+          "message": {
+            "text": "No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9335ed19ec32e4eb5af8889127531a17"
+          },
+          "properties": {
+            "capability": "change_rbac",
+            "principalKind": "Tenant",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-002",
+          "level": "error",
+          "message": {
+            "text": "Device Cleanup is an app-only identity that holds retire. The tenant has no managed devices yet, so it reaches none today, but anyone holding its credentials will be able to retire the devices enrolled later in its scope without signing in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Device Cleanup",
+                  "fullyQualifiedName": "cc58ca34-aa6c-5c86-acef-686e3d0c9d65",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f31962115f4786e30315e77838a559c8"
+          },
+          "properties": {
+            "capability": "retire",
+            "devices": 0,
+            "path": "Device Cleanup -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 0,
+            "principal": "Device Cleanup",
+            "principalKind": "ServicePrincipal",
+            "score": 40,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-002",
+          "level": "error",
+          "message": {
+            "text": "Device Cleanup is an app-only identity that holds wipe. The tenant has no managed devices yet, so it reaches none today, but anyone holding its credentials will be able to wipe the devices enrolled later in its scope without signing in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Device Cleanup",
+                  "fullyQualifiedName": "cc58ca34-aa6c-5c86-acef-686e3d0c9d65",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "977ea9621f59e18054b0e2edc22ca40b"
+          },
+          "properties": {
+            "capability": "wipe",
+            "devices": 0,
+            "path": "Device Cleanup -HasAppPermission (DeviceManagementManagedDevices.PrivilegedOperations.All)-> Microsoft Graph",
+            "personal": 0,
+            "principal": "Device Cleanup",
+            "principalKind": "ServicePrincipal",
+            "score": 40,
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-005",
+          "level": "error",
+          "message": {
+            "text": "kyoko@emptyfleet.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kyoko@emptyfleet.bluebook.test",
+                  "fullyQualifiedName": "dbef1f23-b160-5970-b435-9172236b354c",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "00ef6ff05235b8439a00d4ee77d68029"
+          },
+          "properties": {
+            "principal": "kyoko@emptyfleet.bluebook.test",
+            "principalKind": "User",
+            "role": "Intune Administrator",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-005",
+          "level": "error",
+          "message": {
+            "text": "nathan@emptyfleet.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nathan@emptyfleet.bluebook.test",
+                  "fullyQualifiedName": "a2e0e7f5-2d2a-5d00-aeb9-f94ce56f75ea",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "145af26c6fed9856b04e956e1c5f079e"
+          },
+          "properties": {
+            "principal": "nathan@emptyfleet.bluebook.test",
+            "principalKind": "User",
+            "role": "Global Administrator",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-R-014",
+          "level": "error",
+          "message": {
+            "text": "kyoko@emptyfleet.bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for every Windows device joined later (the tenant has none today). Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kyoko@emptyfleet.bluebook.test",
+                  "fullyQualifiedName": "dbef1f23-b160-5970-b435-9172236b354c",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f2eb381a1c18b94683f24275c7cc3e9e"
+          },
+          "properties": {
+            "devices": 0,
+            "principal": "kyoko@emptyfleet.bluebook.test",
+            "principalKind": "User",
+            "role": "Intune Administrator",
+            "severity": "high"
+          }
+        },
+        {
+          "ruleId": "EXM-F-005",
+          "level": "warning",
+          "message": {
+            "text": "The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "605f7c8b161ddc37098d5fb245a692ea"
+          },
+          "properties": {
+            "principalKind": "Tenant",
+            "severity": "medium"
+          }
+        },
+        {
+          "ruleId": "EXM-R-006",
+          "level": "warning",
+          "message": {
+            "text": "The Intune role assignment Helpdesk - all devices gives Help Desk Operator (wipe, retire) with scope allDevices, which will reach every device enrolled later (the tenant has none today). Scope it to device groups instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Helpdesk - all devices",
+                  "fullyQualifiedName": "e979e487-f572-5c0c-8b7c-5357c734d73c",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "75864efd6f6cfcae0972eafc7241b9f5"
+          },
+          "properties": {
+            "devices": 0,
+            "personal": 0,
+            "principal": "Helpdesk - all devices",
+            "principalKind": "IntuneRoleAssignment",
+            "severity": "medium"
+          }
+        }
+      ],
+      "properties": {
+        "fleet": {
+          "devices": 0,
+          "personal": 0
+        },
+        "notice": "Read-only. No changes were made to your tenant.",
+        "snapshot": "bluebook-empty-fleet.exm.db",
+        "snapshotHash": "987de3b518892f88a2a6c6774f10caf50cc3b7194ec7f758b181b648fd91bc0f",
+        "threshold": 10
+      }
+    }
+  ]
+}

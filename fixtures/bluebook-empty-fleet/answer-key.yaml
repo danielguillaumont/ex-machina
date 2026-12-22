@@ -1,0 +1,44 @@
+# Answer key for bluebook-empty-fleet. Worked out by hand from tenant.yaml.
+#
+# Fleet: 0 devices. ADR-038: with no managed devices, a principal that holds
+# a capability still counts, because it reaches every device enrolled later
+# in its scope.
+#
+# wipe/retire holders: nathan (Global Administrator), kyoko (Intune
+#   Administrator), helpdesk and contractor (Help Desk Operator, all
+#   devices), Device Cleanup (PrivilegedOperations.All) = 5
+# delete holders: nathan, kyoko = 2
+# EXM-R-001 needs a share of the fleet, so it cannot fire on 0 devices.
+
+fixture: bluebook-empty-fleet
+threshold: 10
+fleet:
+  devices: 0
+  personal: 0
+
+must_find:
+  - id: EXM-F-001
+    capability: wipe
+    detail: "No Multi Admin Approval access policy covers wipe. 5 principals can wipe devices without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+  - { id: EXM-F-001, capability: retire }
+  - { id: EXM-F-001, capability: delete }
+  - { id: EXM-F-002 }
+  - { id: EXM-F-003, capability: deploy_app }
+  - { id: EXM-F-004, capability: change_rbac }
+  - { id: EXM-F-005 }
+
+  # The live lab run missed these two: the app reached 0 devices.
+  - { id: EXM-R-002, principal: Device Cleanup, capability: wipe, devices: 0, personal: 0 }
+  - { id: EXM-R-002, principal: Device Cleanup, capability: retire, devices: 0, personal: 0 }
+
+  - { id: EXM-R-005, principal: nathan@emptyfleet.bluebook.test, role: Global Administrator }
+  - { id: EXM-R-005, principal: kyoko@emptyfleet.bluebook.test, role: Intune Administrator }
+  - { id: EXM-R-006, principal: Helpdesk - all devices }
+  - { id: EXM-R-014, principal: kyoko@emptyfleet.bluebook.test, role: Intune Administrator }
+
+must_not_find:
+  - { id: EXM-R-001, principal: kyoko@emptyfleet.bluebook.test, capability: wipe, note: no fleet to take a share of }
+  - { id: EXM-R-002, principal: exmachina-reader, capability: wipe, note: the scanner holds read permissions only }
+  - { id: EXM-R-004, principal: kyoko@emptyfleet.bluebook.test, note: no personal devices }
+  - { id: EXM-R-008, principal: exmachina-reader, note: the token holds no write permission }
+  - { id: EXM-R-015, note: no devices to rebuild }
