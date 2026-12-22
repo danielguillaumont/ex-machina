@@ -40,6 +40,11 @@ func TestPlanCommand(t *testing.T) {
 		t.Fatalf("json plan %+v, err %v", p, err)
 	}
 
+	code, stdout, stderr = runCLI(t, "plan", snap, "--format", "html")
+	if code != exitOK || !strings.HasPrefix(stdout, "<!DOCTYPE html>") || !strings.Contains(stdout, "Fix it live") || strings.Contains(stdout, "<script") {
+		t.Fatalf("plan html: exit %d, stderr %s, page starts %.80q", code, stderr, stdout)
+	}
+
 	// What-if with the plan's first change gives the plan's first numbers.
 	changes := filepath.Join(out, "changes.yaml")
 	c := p.Steps[0].Change
@@ -84,7 +89,7 @@ func TestPlanCommandErrors(t *testing.T) {
 			t.Errorf("%s: exit %d, want %d", name, code, exitUsage)
 		}
 	}
-	if code, _, _ := runCLI(t, "plan", snap, "--format", "html"); code != exitUsage {
-		t.Errorf("--format html: exit %d", code)
+	if code, _, _ := runCLI(t, "plan", snap, "--format", "xml"); code != exitUsage {
+		t.Errorf("--format xml: exit %d", code)
 	}
 }

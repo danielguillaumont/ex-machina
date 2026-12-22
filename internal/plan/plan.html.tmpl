@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ex Machina fix plan</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1a1a1a; --muted: #555555; --line: #d0d0d0; --panel: #f5f5f5;
+  --crit: #a3001b; --high: #b34000; --ok: #1d6b33; --link: #0b57a4; --bar: #a3001b; --done: #1d6b33;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212; --fg: #ececec; --muted: #b0b0b0; --line: #3a3a3a; --panel: #1e1e1e;
+    --crit: #ff8a95; --high: #ffab70; --ok: #7ee2a0; --link: #8cc8ff; --bar: #ff8a95; --done: #7ee2a0;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+h2 { margin: 32px 0 8px; font-size: 20px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.muted { color: var(--muted); }
+fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 12px; margin: 16px 0; }
+legend { padding: 0 6px; font-weight: 600; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.stepper > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.steps label { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; background: var(--panel); min-width: 44px; text-align: center; }
+.state { display: none; }
+{{- range $i, $s := .States}}
+#step-{{$i}}:checked ~ .state-{{$i}} { display: block; }
+#step-{{$i}}:checked ~ fieldset label[for="step-{{$i}}"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#step-{{$i}}:focus-visible ~ fieldset label[for="step-{{$i}}"] { outline: 3px solid var(--link); outline-offset: 2px; }
+{{- end}}
+.tiles { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 12px 0; }
+.tiles li { border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; min-width: 140px; background: var(--panel); }
+.tiles strong { display: block; font-size: 26px; }
+.bar { height: 22px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--bar); }
+ol.changes { padding-left: 22px; }
+ol.changes li { margin: 6px 0; }
+ol.changes .applied { color: var(--done); }
+ol.changes .applied::before { content: "applied: "; font-weight: 600; }
+ol.changes .proposed { color: var(--muted); }
+.verdict { border-left: 4px solid var(--ok); padding: 6px 12px; background: var(--panel); }
+.verdict.open { border-left-color: var(--crit); }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--panel); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Fix it live</h1>
+<p class="muted">{{.Plan.Fleet}} managed devices, threshold {{printf "%.0f" .Plan.Threshold}}%. Pick how many of the proposed changes to apply and watch the blast radius shrink. Each state was measured by re-running the full Ex Machina analysis with those changes applied to a copy of the snapshot.</p>
+
+<div class="stepper">
+{{- range $i, $s := .States}}
+<input type="radio" name="step" id="step-{{$i}}" value="{{$i}}"{{if eq $i 0}} checked{{end}}>
+{{- end}}
+<fieldset>
+  <legend>Changes applied (use the arrow keys or click)</legend>
+  <div class="steps">
+  {{- range $i, $s := .States}}
+    <label for="step-{{$i}}">{{if eq $i 0}}None{{else}}{{$i}}{{end}}</label>
+  {{- end}}
+  </div>
+</fieldset>
+
+{{- range $i, $s := .States}}
+<section class="state state-{{$i}}" aria-label="{{if eq $i 0}}Before any change{{else}}After {{$i}} {{if eq $i 1}}change{{else}}changes{{end}}{{end}}">
+  <ul class="tiles">
+    <li><strong>{{$s.Metrics.Unprotected}}</strong> unprotected reach (devices){{if $i}}<br><small class="muted">was {{$.Plan.Before.Unprotected}}</small>{{end}}</li>
+    <li><strong>{{$s.Metrics.Worst}}</strong> devices, worst identity{{if $i}}<br><small class="muted">was {{$.Plan.Before.Worst}}</small>{{end}}</li>
+    <li><strong>{{$s.Metrics.Critical}}</strong> critical findings{{if $i}}<br><small class="muted">was {{$.Plan.Before.Critical}}</small>{{end}}</li>
+    <li><strong>{{$s.Metrics.High}}</strong> high findings{{if $i}}<br><small class="muted">was {{$.Plan.Before.High}}</small>{{end}}</li>
+    <li><strong>{{$s.Metrics.Findings}}</strong> findings in all{{if $i}}<br><small class="muted">was {{$.Plan.Before.Findings}}</small>{{end}}</li>
+  </ul>
+  <div class="bar" role="img" aria-label="{{$s.Percent}}% of the unprotected reach before any change"><span style="width: {{$s.Percent}}%"></span></div>
+  <p class="muted">{{$s.Percent}}% of the unprotected reach before any change.{{if $s.Resolved}} This step resolves: {{join $s.Resolved "; "}}.{{end}}</p>
+  <ol class="changes">
+  {{- range $j, $c := $.Plan.Steps}}
+    <li class="{{if lt $j $i}}applied{{else}}proposed{{end}}">{{$c.Change.Summary}}</li>
+  {{- end}}
+  </ol>
+</section>
+{{- end}}
+</div>
+
+<p class="verdict{{if not .Plan.Done}} open{{end}}">{{.Verdict}}</p>
+
+<h2>Every step</h2>
+<table>
+  <caption class="muted">Unprotected reach is the sum of devices over EXM-R-001 findings: reach to wipe, retire or delete with no Multi Admin Approval.</caption>
+  <thead><tr><th scope="col">Step</th><th scope="col">Change</th><th scope="col" class="num">Unprotected reach</th><th scope="col" class="num">Worst identity</th><th scope="col" class="num">Critical</th><th scope="col" class="num">High</th><th scope="col" class="num">Resolved</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">before</th><td></td><td class="num">{{.Plan.Before.Unprotected}}</td><td class="num">{{.Plan.Before.Worst}}</td><td class="num">{{.Plan.Before.Critical}}</td><td class="num">{{.Plan.Before.High}}</td><td class="num"></td></tr>
+    {{- range $i, $s := .Plan.Steps}}
+    <tr><th scope="row">{{inc $i}}</th><td>{{$s.Change.Summary}}</td><td class="num">{{$s.After.Unprotected}}</td><td class="num">{{$s.After.Worst}}</td><td class="num">{{$s.After.Critical}}</td><td class="num">{{$s.After.High}}</td><td class="num">{{len $s.Resolved}}</td></tr>
+    {{- end}}
+  </tbody>
+</table>
+
+<footer>Generated by Ex Machina {{.Version}}. These are proposals: nothing was changed in the tenant or the snapshot. No scripts, no external resources.</footer>
+</main>
+</body>
+</html>

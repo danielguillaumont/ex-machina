@@ -9,7 +9,20 @@ that change applied. It works offline on a snapshot and changes nothing.
 exmachina plan tenant.exm.db                 # terminal
 exmachina plan tenant.exm.db --format md     # Markdown table, for a ticket
 exmachina plan tenant.exm.db --format json   # for automation
+exmachina plan tenant.exm.db --format html > fix.html   # step through it
 ```
+
+The HTML page is a stepper: pick how many of the proposed changes to apply,
+and it shows the measured state after them (unprotected reach, the worst
+identity, critical and high findings) and what each step resolves. It is
+radio buttons and CSS, with no scripts and nothing loaded from elsewhere, so
+it opens from a file, an email attachment or a ticket.
+
+![The fix plan page after two of five changes, on the bluebook-forged-key fixture](img/fix-it-live.png)
+
+At 100,000 devices the planner takes about two minutes, because it re-runs
+the full analysis for every candidate change at every step. That is why the
+page is made by `plan`, not by every `report`.
 
 ## What it proposes
 

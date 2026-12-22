@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ex Machina fix plan</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1a1a1a; --muted: #555555; --line: #d0d0d0; --panel: #f5f5f5;
+  --crit: #a3001b; --high: #b34000; --ok: #1d6b33; --link: #0b57a4; --bar: #a3001b; --done: #1d6b33;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212; --fg: #ececec; --muted: #b0b0b0; --line: #3a3a3a; --panel: #1e1e1e;
+    --crit: #ff8a95; --high: #ffab70; --ok: #7ee2a0; --link: #8cc8ff; --bar: #ff8a95; --done: #7ee2a0;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+h2 { margin: 32px 0 8px; font-size: 20px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.muted { color: var(--muted); }
+fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 12px; margin: 16px 0; }
+legend { padding: 0 6px; font-weight: 600; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.stepper > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.steps label { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; background: var(--panel); min-width: 44px; text-align: center; }
+.state { display: none; }
+#step-0:checked ~ .state-0 { display: block; }
+#step-0:checked ~ fieldset label[for="step-0"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#step-0:focus-visible ~ fieldset label[for="step-0"] { outline: 3px solid var(--link); outline-offset: 2px; }
+#step-1:checked ~ .state-1 { display: block; }
+#step-1:checked ~ fieldset label[for="step-1"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#step-1:focus-visible ~ fieldset label[for="step-1"] { outline: 3px solid var(--link); outline-offset: 2px; }
+#step-2:checked ~ .state-2 { display: block; }
+#step-2:checked ~ fieldset label[for="step-2"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#step-2:focus-visible ~ fieldset label[for="step-2"] { outline: 3px solid var(--link); outline-offset: 2px; }
+#step-3:checked ~ .state-3 { display: block; }
+#step-3:checked ~ fieldset label[for="step-3"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#step-3:focus-visible ~ fieldset label[for="step-3"] { outline: 3px solid var(--link); outline-offset: 2px; }
+#step-4:checked ~ .state-4 { display: block; }
+#step-4:checked ~ fieldset label[for="step-4"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#step-4:focus-visible ~ fieldset label[for="step-4"] { outline: 3px solid var(--link); outline-offset: 2px; }
+#step-5:checked ~ .state-5 { display: block; }
+#step-5:checked ~ fieldset label[for="step-5"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#step-5:focus-visible ~ fieldset label[for="step-5"] { outline: 3px solid var(--link); outline-offset: 2px; }
+.tiles { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 12px 0; }
+.tiles li { border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; min-width: 140px; background: var(--panel); }
+.tiles strong { display: block; font-size: 26px; }
+.bar { height: 22px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--bar); }
+ol.changes { padding-left: 22px; }
+ol.changes li { margin: 6px 0; }
+ol.changes .applied { color: var(--done); }
+ol.changes .applied::before { content: "applied: "; font-weight: 600; }
+ol.changes .proposed { color: var(--muted); }
+.verdict { border-left: 4px solid var(--ok); padding: 6px 12px; background: var(--panel); }
+.verdict.open { border-left-color: var(--crit); }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--panel); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Fix it live</h1>
+<p class="muted">100 managed devices, threshold 10%. Pick how many of the proposed changes to apply and watch the blast radius shrink. Each state was measured by re-running the full Ex Machina analysis with those changes applied to a copy of the snapshot.</p>
+
+<div class="stepper">
+<input type="radio" name="step" id="step-0" value="0" checked>
+<input type="radio" name="step" id="step-1" value="1">
+<input type="radio" name="step" id="step-2" value="2">
+<input type="radio" name="step" id="step-3" value="3">
+<input type="radio" name="step" id="step-4" value="4">
+<input type="radio" name="step" id="step-5" value="5">
+<fieldset>
+  <legend>Changes applied (use the arrow keys or click)</legend>
+  <div class="steps">
+    <label for="step-0">None</label>
+    <label for="step-1">1</label>
+    <label for="step-2">2</label>
+    <label for="step-3">3</label>
+    <label for="step-4">4</label>
+    <label for="step-5">5</label>
+  </div>
+</fieldset>
+<section class="state state-0" aria-label="Before any change">
+  <ul class="tiles">
+    <li><strong>540</strong> unprotected reach (devices)</li>
+    <li><strong>100</strong> devices, worst identity</li>
+    <li><strong>20</strong> critical findings</li>
+    <li><strong>21</strong> high findings</li>
+    <li><strong>47</strong> findings in all</li>
+  </ul>
+  <div class="bar" role="img" aria-label="100% of the unprotected reach before any change"><span style="width: 100%"></span></div>
+  <p class="muted">100% of the unprotected reach before any change.</p>
+  <ol class="changes">
+    <li class="proposed">Add a Multi Admin Approval access policy of type deviceRetire, approved by MAA-Approvers</li>
+    <li class="proposed">Add a Multi Admin Approval access policy of type deviceDelete, approved by MAA-Approvers</li>
+    <li class="proposed">Remove BlueBook Autopatch from the exclusions of MAA policy &#34;Wipe needs approval&#34;</li>
+    <li class="proposed">Make nathan@forged.bluebook.test&#39;s standing Global Administrator assignment PIM-eligible</li>
+    <li class="proposed">Make hal@forged.bluebook.test&#39;s standing User Administrator assignment PIM-eligible</li>
+  </ol>
+</section>
+<section class="state state-1" aria-label="After 1 change">
+  <ul class="tiles">
+    <li><strong>300</strong> unprotected reach (devices)<br><small class="muted">was 540</small></li>
+    <li><strong>100</strong> devices, worst identity<br><small class="muted">was 100</small></li>
+    <li><strong>16</strong> critical findings<br><small class="muted">was 20</small></li>
+    <li><strong>21</strong> high findings<br><small class="muted">was 21</small></li>
+    <li><strong>43</strong> findings in all<br><small class="muted">was 47</small></li>
+  </ul>
+  <div class="bar" role="img" aria-label="56% of the unprotected reach before any change"><span style="width: 56%"></span></div>
+  <p class="muted">56% of the unprotected reach before any change. This step resolves: EXM-F-001  retire; EXM-R-001 BlueBook Autopatch retire; EXM-R-001 hal@forged.bluebook.test retire; EXM-R-001 nathan@forged.bluebook.test retire.</p>
+  <ol class="changes">
+    <li class="applied">Add a Multi Admin Approval access policy of type deviceRetire, approved by MAA-Approvers</li>
+    <li class="proposed">Add a Multi Admin Approval access policy of type deviceDelete, approved by MAA-Approvers</li>
+    <li class="proposed">Remove BlueBook Autopatch from the exclusions of MAA policy &#34;Wipe needs approval&#34;</li>
+    <li class="proposed">Make nathan@forged.bluebook.test&#39;s standing Global Administrator assignment PIM-eligible</li>
+    <li class="proposed">Make hal@forged.bluebook.test&#39;s standing User Administrator assignment PIM-eligible</li>
+  </ol>
+</section>
+<section class="state state-2" aria-label="After 2 changes">
+  <ul class="tiles">
+    <li><strong>100</strong> unprotected reach (devices)<br><small class="muted">was 540</small></li>
+    <li><strong>100</strong> devices, worst identity<br><small class="muted">was 100</small></li>
+    <li><strong>13</strong> critical findings<br><small class="muted">was 20</small></li>
+    <li><strong>21</strong> high findings<br><small class="muted">was 21</small></li>
+    <li><strong>40</strong> findings in all<br><small class="muted">was 47</small></li>
+  </ul>
+  <div class="bar" role="img" aria-label="19% of the unprotected reach before any change"><span style="width: 19%"></span></div>
+  <p class="muted">19% of the unprotected reach before any change. This step resolves: EXM-F-001  delete; EXM-R-001 BlueBook Autopatch delete; EXM-R-001 nathan@forged.bluebook.test delete.</p>
+  <ol class="changes">
+    <li class="applied">Add a Multi Admin Approval access policy of type deviceRetire, approved by MAA-Approvers</li>
+    <li class="applied">Add a Multi Admin Approval access policy of type deviceDelete, approved by MAA-Approvers</li>
+    <li class="proposed">Remove BlueBook Autopatch from the exclusions of MAA policy &#34;Wipe needs approval&#34;</li>
+    <li class="proposed">Make nathan@forged.bluebook.test&#39;s standing Global Administrator assignment PIM-eligible</li>
+    <li class="proposed">Make hal@forged.bluebook.test&#39;s standing User Administrator assignment PIM-eligible</li>
+  </ol>
+</section>
+<section class="state state-3" aria-label="After 3 changes">
+  <ul class="tiles">
+    <li><strong>0</strong> unprotected reach (devices)<br><small class="muted">was 540</small></li>
+    <li><strong>0</strong> devices, worst identity<br><small class="muted">was 100</small></li>
+    <li><strong>12</strong> critical findings<br><small class="muted">was 20</small></li>
+    <li><strong>20</strong> high findings<br><small class="muted">was 21</small></li>
+    <li><strong>38</strong> findings in all<br><small class="muted">was 47</small></li>
+  </ul>
+  <div class="bar" role="img" aria-label="0% of the unprotected reach before any change"><span style="width: 0%"></span></div>
+  <p class="muted">0% of the unprotected reach before any change. This step resolves: EXM-F-006 BlueBook Autopatch wipe Wipe needs approval; EXM-R-001 BlueBook Autopatch wipe.</p>
+  <ol class="changes">
+    <li class="applied">Add a Multi Admin Approval access policy of type deviceRetire, approved by MAA-Approvers</li>
+    <li class="applied">Add a Multi Admin Approval access policy of type deviceDelete, approved by MAA-Approvers</li>
+    <li class="applied">Remove BlueBook Autopatch from the exclusions of MAA policy &#34;Wipe needs approval&#34;</li>
+    <li class="proposed">Make nathan@forged.bluebook.test&#39;s standing Global Administrator assignment PIM-eligible</li>
+    <li class="proposed">Make hal@forged.bluebook.test&#39;s standing User Administrator assignment PIM-eligible</li>
+  </ol>
+</section>
+<section class="state state-4" aria-label="After 4 changes">
+  <ul class="tiles">
+    <li><strong>0</strong> unprotected reach (devices)<br><small class="muted">was 540</small></li>
+    <li><strong>0</strong> devices, worst identity<br><small class="muted">was 100</small></li>
+    <li><strong>9</strong> critical findings<br><small class="muted">was 20</small></li>
+    <li><strong>17</strong> high findings<br><small class="muted">was 21</small></li>
+    <li><strong>33</strong> findings in all<br><small class="muted">was 47</small></li>
+  </ul>
+  <div class="bar" role="img" aria-label="0% of the unprotected reach before any change"><span style="width: 0%"></span></div>
+  <p class="muted">0% of the unprotected reach before any change. This step resolves: EXM-F-010 nathan@forged.bluebook.test App-Approvers; EXM-F-010 nathan@forged.bluebook.test MAA-Approvers; EXM-F-012 nathan@forged.bluebook.test App-Approvers; EXM-F-012 nathan@forged.bluebook.test MAA-Approvers; EXM-F-016 nathan@forged.bluebook.test; EXM-R-005 nathan@forged.bluebook.test Global Administrator.</p>
+  <ol class="changes">
+    <li class="applied">Add a Multi Admin Approval access policy of type deviceRetire, approved by MAA-Approvers</li>
+    <li class="applied">Add a Multi Admin Approval access policy of type deviceDelete, approved by MAA-Approvers</li>
+    <li class="applied">Remove BlueBook Autopatch from the exclusions of MAA policy &#34;Wipe needs approval&#34;</li>
+    <li class="applied">Make nathan@forged.bluebook.test&#39;s standing Global Administrator assignment PIM-eligible</li>
+    <li class="proposed">Make hal@forged.bluebook.test&#39;s standing User Administrator assignment PIM-eligible</li>
+  </ol>
+</section>
+<section class="state state-5" aria-label="After 5 changes">
+  <ul class="tiles">
+    <li><strong>0</strong> unprotected reach (devices)<br><small class="muted">was 540</small></li>
+    <li><strong>0</strong> devices, worst identity<br><small class="muted">was 100</small></li>
+    <li><strong>7</strong> critical findings<br><small class="muted">was 20</small></li>
+    <li><strong>16</strong> high findings<br><small class="muted">was 21</small></li>
+    <li><strong>31</strong> findings in all<br><small class="muted">was 47</small></li>
+  </ul>
+  <div class="bar" role="img" aria-label="0% of the unprotected reach before any change"><span style="width: 0%"></span></div>
+  <p class="muted">0% of the unprotected reach before any change. This step resolves: EXM-F-010 hal@forged.bluebook.test MAA-Approvers; EXM-F-012 hal@forged.bluebook.test MAA-Approvers; EXM-F-016 hal@forged.bluebook.test.</p>
+  <ol class="changes">
+    <li class="applied">Add a Multi Admin Approval access policy of type deviceRetire, approved by MAA-Approvers</li>
+    <li class="applied">Add a Multi Admin Approval access policy of type deviceDelete, approved by MAA-Approvers</li>
+    <li class="applied">Remove BlueBook Autopatch from the exclusions of MAA policy &#34;Wipe needs approval&#34;</li>
+    <li class="applied">Make nathan@forged.bluebook.test&#39;s standing Global Administrator assignment PIM-eligible</li>
+    <li class="applied">Make hal@forged.bluebook.test&#39;s standing User Administrator assignment PIM-eligible</li>
+  </ol>
+</section>
+</div>
+
+<p class="verdict">After 5 changes, no identity can wipe, retire or delete devices without Multi Admin Approval. These are proposals: nothing was changed.</p>
+
+<h2>Every step</h2>
+<table>
+  <caption class="muted">Unprotected reach is the sum of devices over EXM-R-001 findings: reach to wipe, retire or delete with no Multi Admin Approval.</caption>
+  <thead><tr><th scope="col">Step</th><th scope="col">Change</th><th scope="col" class="num">Unprotected reach</th><th scope="col" class="num">Worst identity</th><th scope="col" class="num">Critical</th><th scope="col" class="num">High</th><th scope="col" class="num">Resolved</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">before</th><td></td><td class="num">540</td><td class="num">100</td><td class="num">20</td><td class="num">21</td><td class="num"></td></tr>
+    <tr><th scope="row">1</th><td>Add a Multi Admin Approval access policy of type deviceRetire, approved by MAA-Approvers</td><td class="num">300</td><td class="num">100</td><td class="num">16</td><td class="num">21</td><td class="num">4</td></tr>
+    <tr><th scope="row">2</th><td>Add a Multi Admin Approval access policy of type deviceDelete, approved by MAA-Approvers</td><td class="num">100</td><td class="num">100</td><td class="num">13</td><td class="num">21</td><td class="num">3</td></tr>
+    <tr><th scope="row">3</th><td>Remove BlueBook Autopatch from the exclusions of MAA policy &#34;Wipe needs approval&#34;</td><td class="num">0</td><td class="num">0</td><td class="num">12</td><td class="num">20</td><td class="num">2</td></tr>
+    <tr><th scope="row">4</th><td>Make nathan@forged.bluebook.test&#39;s standing Global Administrator assignment PIM-eligible</td><td class="num">0</td><td class="num">0</td><td class="num">9</td><td class="num">17</td><td class="num">6</td></tr>
+    <tr><th scope="row">5</th><td>Make hal@forged.bluebook.test&#39;s standing User Administrator assignment PIM-eligible</td><td class="num">0</td><td class="num">0</td><td class="num">7</td><td class="num">16</td><td class="num">3</td></tr>
+  </tbody>
+</table>
+
+<footer>Generated by Ex Machina test. These are proposals: nothing was changed in the tenant or the snapshot. No scripts, no external resources.</footer>
+</main>
+</body>
+</html>
