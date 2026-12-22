@@ -47,7 +47,7 @@ function short(label: string): string {
   return at > 0 ? label.slice(0, at) : label;
 }
 
-export function Explorer({ report }: { report: Report }) {
+export function Explorer({ report, own = null }: { report: Report; own?: string | null }) {
   const g = useMemo(() => buildGraph(report), [report]);
   const { pos, width, height } = useMemo(() => layout(g), [g]);
   const byID = useMemo(() => new Map(g.principals.map((p) => [p.id, p])), [g]);
@@ -62,12 +62,12 @@ export function Explorer({ report }: { report: Report }) {
 
   return (
     <div className="page explorer">
-      <h1>BlueBook explorer</h1>
+      <h1>{own ? "Your tenant" : "BlueBook explorer"}</h1>
       <p className="lede">
-        Every identity in the synthetic BlueBook "forged key" tenant that can harm its{" "}
-        {g.fleet.devices} devices, and how. Pick an identity to light up its paths to the devices
-        and, in red, its ways to supply the MAA second approval itself. Approver groups are on the
-        left, devices on the right.
+        Every identity in {own ? <>your report ({own})</> : <>the synthetic BlueBook "forged key" tenant</>}{" "}
+        that can harm its {g.fleet.devices} devices, and how. Pick an identity to light up its paths
+        to the devices and, in red, its ways to supply the MAA second approval itself. Approver
+        groups are on the left, devices on the right.
       </p>
 
       <div className="explorer-grid">

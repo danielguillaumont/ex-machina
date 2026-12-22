@@ -6,7 +6,7 @@ The project site. Its pages:
 |---|---|
 | `#/` | Home: the tagline, headline numbers and the CLI's own `stryker-test` output |
 | `#/how-it-works` | How it works: the pipeline diagram (Graph, collect, snapshot, analyze, report) and each step |
-| `#/explorer` | BlueBook explorer: a graph of who can reach the devices and who can forge the MAA second key |
+| `#/explorer` | BlueBook explorer: a graph of who can reach the devices and who can forge the MAA second key. "Open your own report" shows a JSON report from disk instead, read in the browser and never uploaded |
 | `#/four-eyes` | Four Eyes: MAA coverage per capability and the forgery matrix |
 | `#/compare` | How Ex Machina compares with Maester, IntuneAccess, BloodHound CE and native MAA, with sources (`src/compare.ts`) |
 | `#/docs/...` | The repository's `docs/` Markdown, rendered at build time |

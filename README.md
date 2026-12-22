@@ -446,7 +446,10 @@ scripts/coverage-gate.sh coverage.out  # after go test ./... -coverprofile=cover
 scripts/fuzz.sh 1m   # fuzz every parser of untrusted input for 1 minute each (CI: 10s each)
 ```
 
-The project site (Vite, React, TypeScript, D3) is in [`site/`](site/README.md):
+The project site (Vite, React, TypeScript, D3) is in [`site/`](site/README.md).
+Its explorer and Four Eyes pages can open your own
+`exmachina report <snapshot> --format json` file. The page reads it in the
+browser: nothing is uploaded, and it is gone when you reload. To build it:
 
 ```bash
 cd site && npm ci
