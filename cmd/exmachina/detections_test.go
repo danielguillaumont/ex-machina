@@ -62,3 +62,50 @@ func TestTripwiresCommand(t *testing.T) {
 		t.Errorf("--format html: exit %d, want %d", code, exitUsage)
 	}
 }
+
+func TestBrakesCommand(t *testing.T) {
+	path, _ := collected(t)
+	if code, _, stderr := runCLI(t, "brakes", path); code != exitUsage || !strings.Contains(stderr, "--break-glass") {
+		t.Errorf("no --break-glass: exit %d: %s", code, stderr)
+	}
+	if code, _, _ := runCLI(t, "brakes", path, "--break-glass", "nobody@bluebook.test"); code != exitUsage {
+		t.Errorf("unknown break-glass: exit %d", code)
+	}
+	dir := filepath.Join(t.TempDir(), "brakes")
+	code, stdout, stderr := runCLI(t, "brakes", path, "--break-glass", "nathan@bluebook.test", "--out", dir)
+	if code != exitOK || !strings.Contains(stdout, "BRAKES") || !strings.Contains(stdout, "kyoko@bluebook.test") ||
+		!strings.Contains(stdout, "Wrote 2 policies") || !strings.Contains(stdout, readOnlyFooter) {
+		t.Fatalf("text: exit %d: %s\n%s", code, stderr, stdout)
+	}
+	for _, f := range []string{"users-brake.json", "apps-brake.json", "README.md"} {
+		b, err := os.ReadFile(filepath.Join(dir, f))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.HasSuffix(f, ".json") {
+			var pol struct {
+				State string `json:"state"`
+			}
+			if err := json.Unmarshal(b, &pol); err != nil || pol.State != "enabledForReportingButNotEnforced" {
+				t.Errorf("%s: %v %+v", f, err, pol)
+			}
+		} else if !strings.HasPrefix(string(b), "# Brakes") || !strings.Contains(string(b), "Review users-brake.json") {
+			t.Errorf("README:\n%s", b)
+		}
+	}
+	code, stdout, _ = runCLI(t, "brakes", path, "--break-glass", "nathan@bluebook.test", "--format", "json")
+	var p struct {
+		Users    []struct{ Name string }  `json:"users"`
+		Policies []struct{ State string } `json:"policies"`
+	}
+	if err := json.Unmarshal([]byte(stdout), &p); code != exitOK || err != nil || len(p.Users) != 6 || len(p.Policies) != 2 {
+		t.Errorf("json: exit %d, err %v, %+v", code, err, p)
+	}
+	code, stdout, _ = runCLI(t, "brakes", path, "--break-glass", "nathan@bluebook.test", "--format", "md")
+	if code != exitOK || !strings.HasPrefix(stdout, "# Brakes") || !strings.Contains(stdout, "--out <dir>") {
+		t.Errorf("md: exit %d:\n%s", code, stdout)
+	}
+	if code, _, _ := runCLI(t, "brakes", path, "--break-glass", "nathan@bluebook.test", "--format", "html"); code != exitUsage {
+		t.Errorf("--format html: exit %d", code)
+	}
+}

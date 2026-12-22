@@ -9,6 +9,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- `exmachina brakes <snapshot> --break-glass <upn|id> [--out dir]`: writes emergency Conditional Access policies, in report-only state, that block every user and app with a path to wiping, retiring or deleting devices. Break-glass accounts are required and excluded from every brake. Identities Conditional Access cannot cover (managed identities, apps from other tenants, agent identities) are listed with what to do instead. Ex Machina only writes the files; it never creates a policy. See docs/brakes.md and ADR-037.
 - EXM-R-015: company-owned Windows devices that some identity can wipe but that have no Windows Autopilot registration, so after a wipe each needs a hands-on rebuild. New optional `autopilot` collector (`GET /deviceManagement/windowsAutopilotDeviceIdentities`, `DeviceManagementServiceConfig.Read.All`). Derived only when the tenant has Autopilot registrations. Snapshot schema 8 (reads 1 to 7). ADR-036.
 - EXM-F-020: two approvers who each approved at least 3 of the other's Multi Admin Approval requests. MAA blocks self-approval, but a standing pair holds both keys for each other. Uses the existing `maa_requests` history; no new permission. ADR-035.
 
