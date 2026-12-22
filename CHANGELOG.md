@@ -10,6 +10,7 @@ is a Session (see `BUILD_PLAN.md`).
 ### Added
 
 - `docs/case-study-live-run.md`: the first real-tenant run, the two bugs it found, the fix, and what is still untested live.
+- Case study: the approved-policy case was not tested live; it points to the synthetic tenant that covers it.
 
 ### Changed
 

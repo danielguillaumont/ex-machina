@@ -112,6 +112,14 @@ Microsoft's APIs ([verify list](verify-list.md)):
   On Entra ID Free these collectors skip with a reason, as designed.
 - **Approval history** (EXM-F-018 to EXM-F-020): the tenant had no approval
   requests.
+- **An active approval policy.** The lab's wipe policy was never approved,
+  so the runs showed only that a pending policy counts as no protection.
+  The other half, where an active wipe policy clears EXM-F-001 for wipe and
+  the Four Eyes checks look at its approvers instead, is tested only on the
+  synthetic `bluebook-forged-key` tenant. That tenant has an active wipe
+  policy, and its answer key requires that EXM-F-001 for wipe is not
+  reported, and that the ways to forge that policy's approval
+  (EXM-F-010, EXM-F-012, EXM-F-016) are.
 - **Four Eyes findings stay `modelled`.** Seeing that a policy is missing is
   not the same as showing in a lab that an attacker can get past one.
 
