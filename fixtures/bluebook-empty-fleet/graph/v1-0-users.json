@@ -1,0 +1,78 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/users?$select=id,userPrincipalName,displayName,accountEnabled,userType,onPremisesSyncEnabled\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "accountEnabled": true,
+            "displayName": "Nathan Bateman",
+            "id": "a2e0e7f5-2d2a-5d00-aeb9-f94ce56f75ea",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "nathan@emptyfleet.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Kyoko Intune",
+            "id": "dbef1f23-b160-5970-b435-9172236b354c",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "kyoko@emptyfleet.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Helpdesk Tech",
+            "id": "f08caa03-ab9c-543f-8cf1-3d3d23d1e767",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "helpdesk@emptyfleet.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Contractor",
+            "id": "e2d3c15d-dd24-58fe-871d-da857077b4b3",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "contractor@emptyfleet.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Approver 1",
+            "id": "4ed65fde-faff-5f5e-9e4c-21ddd0f0ba16",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "approver1@emptyfleet.bluebook.test",
+            "userType": "Member"
+          },
+          {
+            "accountEnabled": true,
+            "displayName": "Approver 2",
+            "id": "9a12f4b7-9811-5ffb-896f-c5ecf43dc570",
+            "onPremisesSyncEnabled": null,
+            "userPrincipalName": "approver2@emptyfleet.bluebook.test",
+            "userType": "Member"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/users?$select=id,createdDateTime,signInActivity\u0026$top=500"
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "Authorization_RequestDenied",
+          "message": "BlueBook fixture: AuditLog.Read.All not granted"
+        }
+      }
+    }
+  }
+]

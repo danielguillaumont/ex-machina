@@ -138,6 +138,10 @@ func (d *deriver) deviceSecrets() {
 			Devices: intp(windows)}
 		f.Detail = fmt.Sprintf("%s can read %s, for up to %d Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.",
 			f.Principal, what, windows)
+		if windows == 0 {
+			f.Detail = fmt.Sprintf("%s can read %s, for every Windows device joined later (the tenant has none today). Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.",
+				f.Principal, what)
+		}
 		d.add(ReachDeviceSecrets, f)
 		d.out[len(d.out)-1].Severity = severity
 	}

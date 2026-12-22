@@ -1,0 +1,41 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/beta/deviceManagement/roleDefinitions"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.deviceAndAppManagementRoleDefinition",
+            "description": "",
+            "displayName": "Help Desk Operator",
+            "id": "c58c7bcc-9535-5c1d-b4af-9260d584d2bc",
+            "isBuiltIn": true,
+            "isBuiltInRoleDefinition": true,
+            "rolePermissions": [
+              {
+                "resourceActions": [
+                  {
+                    "allowedResourceActions": [
+                      "Microsoft.Intune_RemoteTasks_Wipe",
+                      "Microsoft.Intune_RemoteTasks_Retire",
+                      "Microsoft.Intune_ManagedDevices_Read",
+                      "Microsoft.Intune_Organization_Read"
+                    ],
+                    "notAllowedResourceActions": []
+                  }
+                ]
+              }
+            ],
+            "roleScopeTagIds": [
+              "0"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

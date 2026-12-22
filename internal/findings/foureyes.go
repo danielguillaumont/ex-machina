@@ -81,8 +81,8 @@ func (d *deriver) coverage(fe *foureyes.Result) {
 			}
 			holders := d.holders(c)
 			f := Finding{Capability: string(c), PrincipalKind: "Tenant"}
-			f.Detail = fmt.Sprintf("No Multi Admin Approval access policy covers %s. %d %s can %s without a second administrator's approval.",
-				c, holders, plural(holders, "principal", "principals"), action(c))
+			f.Detail = fmt.Sprintf("No Multi Admin Approval access policy covers %s. %d %s can %s without a second administrator's approval.%s",
+				c, holders, plural(holders, "principal", "principals"), action(c), d.emptyFleetNote())
 			d.add(check.id, f)
 		}
 	}
@@ -94,12 +94,15 @@ func (d *deriver) coverage(fe *foureyes.Result) {
 }
 
 // holders counts the principals that directly hold any of caps over at
-// least one device.
+// least one device. In a tenant with no managed devices yet it counts the
+// principals that hold any of caps at all, since each of them reaches every
+// device enrolled later that falls in its scope (ADR-038).
 func (d *deriver) holders(caps ...model.Capability) int {
+	empty := d.res.Fleet.Size() == 0
 	n := 0
 	for _, p := range d.res.Principals {
 		for _, c := range caps {
-			if r := p.Direct[c]; r != nil && r.Devices.Len() > 0 {
+			if r := p.Direct[c]; r != nil && (empty || r.Devices.Len() > 0) {
 				n++
 				break
 			}
@@ -131,8 +134,8 @@ func (d *deriver) scripts(fe *foureyes.Result) {
 	if len(scriptPolicies) == 0 {
 		n := d.holders(model.ScriptChannels...)
 		f := Finding{PrincipalKind: "Tenant"}
-		f.Detail = fmt.Sprintf("No Multi Admin Approval access policy covers scripts. %d %s can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.",
-			n, plural(n, "principal", "principals"))
+		f.Detail = fmt.Sprintf("No Multi Admin Approval access policy covers scripts. %d %s can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval.%s",
+			n, plural(n, "principal", "principals"), d.emptyFleetNote())
 		d.add(FourEyesNoScripts, f)
 		return
 	}
@@ -212,6 +215,14 @@ func action(c model.Capability) string {
 	default:
 		return string(c) + " devices"
 	}
+}
+
+// emptyFleetNote explains holder counts in a tenant with no managed devices.
+func (d *deriver) emptyFleetNote() string {
+	if d.res.Fleet.Size() > 0 {
+		return ""
+	}
+	return " The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
 }
 
 func plural(n int, one, many string) string {

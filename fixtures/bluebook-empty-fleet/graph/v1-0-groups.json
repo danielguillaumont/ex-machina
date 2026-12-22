@@ -1,0 +1,33 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups?$select=id,displayName,isAssignableToRole,securityEnabled,mailEnabled,groupTypes,membershipRule\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "displayName": "Helpdesk",
+            "groupTypes": [],
+            "id": "c0c044bf-6cec-5207-9756-e5346db0fb8e",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          },
+          {
+            "displayName": "MAA Approvers",
+            "groupTypes": [],
+            "id": "1b81a27d-4e22-54ba-82ab-9ce0444834c9",
+            "isAssignableToRole": false,
+            "mailEnabled": false,
+            "membershipRule": null,
+            "securityEnabled": true
+          }
+        ]
+      }
+    }
+  }
+]

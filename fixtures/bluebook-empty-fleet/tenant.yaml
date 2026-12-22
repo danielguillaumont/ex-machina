@@ -1,0 +1,113 @@
+# bluebook-empty-fleet: a new tenant with admins and a wipe-capable app, but
+# no managed devices yet. Modelled on the first live lab run (2026-12-22),
+# sanitized: every name, ID and domain here is fictional.
+#
+# The live run found no app-only finding for an app that holds
+# DeviceManagementManagedDevices.PrivilegedOperations.All, and the Multi
+# Admin Approval findings said "0 principals can wipe", because every reach
+# count was 0 with no devices. ADR-038 changes that for an empty fleet.
+#
+# Planted:
+#   - no Multi Admin Approval policy (the only one is still waiting for a
+#     second admin's approval, so it is not active and Graph does not list it
+#     as a policy)
+#   - standing Global Administrator (nathan) and Intune Administrator (kyoko)
+#   - Help Desk group with a wipe/retire Intune role over all devices and users
+#   - app "Device Cleanup" holds PrivilegedOperations.All, no credentials
+#   - no Entra ID P1/P2: PIM, sign-in and auth-method endpoints refuse
+
+name: bluebook-empty-fleet
+domain: emptyfleet.bluebook.test
+page_size: 50
+pim: false
+
+token:
+  principal: exmachina-reader
+  app_only: true
+  permissions:
+    - Directory.Read.All
+    - Application.Read.All
+    - RoleManagement.Read.Directory
+    - RoleManagementPolicy.Read.Directory
+    - Policy.Read.All
+    - AuditLog.Read.All
+    - DeviceManagementRBAC.Read.All
+    - DeviceManagementManagedDevices.Read.All
+    - DeviceManagementServiceConfig.Read.All
+
+users:
+  - { key: nathan, name: Nathan Bateman }
+  - { key: kyoko, name: Kyoko Intune }
+  - { key: helpdesk, name: Helpdesk Tech }
+  - { key: contractor, name: Contractor }
+  - { key: "approver{1..2}", name: "Approver {}" }
+
+groups:
+  - { key: helpdesk-group, name: Helpdesk, members: [helpdesk, contractor] }
+  - { key: approvers, name: MAA Approvers, members: [approver1, approver2] }
+
+apps:
+  - key: graph
+    name: Microsoft Graph
+    app_id: 00000003-0000-0000-c000-000000000000
+    app_roles:
+      - Directory.Read.All
+      - Application.Read.All
+      - RoleManagement.Read.Directory
+      - RoleManagementPolicy.Read.Directory
+      - Policy.Read.All
+      - AuditLog.Read.All
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+      - DeviceManagementServiceConfig.Read.All
+      - DeviceManagementManagedDevices.PrivilegedOperations.All
+  - key: exmachina-reader
+    name: exmachina-reader
+    registration: true
+    permissions:
+      - Directory.Read.All
+      - Application.Read.All
+      - RoleManagement.Read.Directory
+      - RoleManagementPolicy.Read.Directory
+      - Policy.Read.All
+      - AuditLog.Read.All
+      - DeviceManagementRBAC.Read.All
+      - DeviceManagementManagedDevices.Read.All
+      - DeviceManagementServiceConfig.Read.All
+    key_credentials: 1
+  - key: cleanup
+    name: Device Cleanup
+    registration: true
+    permissions:
+      - DeviceManagementManagedDevices.PrivilegedOperations.All
+
+entra_roles:
+  - { key: global-admin, name: Global Administrator, template_id: 62e90394-69f5-4237-9190-012177145e10 }
+  - { key: intune-admin, name: Intune Administrator, template_id: 3a2c62db-5318-420d-8d74-23affee5d9d5 }
+
+entra_assignments:
+  - { principal: nathan, role: global-admin }
+  - { principal: kyoko, role: intune-admin }
+
+# Intune resource action strings are community-sourced (V-008).
+intune_roles:
+  - key: help-desk
+    name: Help Desk Operator
+    builtin: true
+    actions:
+      - Microsoft.Intune_RemoteTasks_Wipe
+      - Microsoft.Intune_RemoteTasks_Retire
+      - Microsoft.Intune_ManagedDevices_Read
+      - Microsoft.Intune_Organization_Read
+
+intune_assignments:
+  - { key: helpdesk, name: Helpdesk - all devices, role: help-desk, members: [helpdesk-group], scope_type: allDevices }
+
+scope_tags:
+  - { key: default, id: "0", name: Default, builtin: true }
+
+devices: []
+
+maa_policies: []
+
+autopilot: []

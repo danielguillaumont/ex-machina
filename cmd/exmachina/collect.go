@@ -334,6 +334,10 @@ func collectInto(ctx context.Context, opts *globalOptions, src *source, st *stor
 
 func printRuns(w io.Writer, res *collect.Result, out, hash string) error {
 	ew := &errWriter{w: w}
+	// records counts every row a collector stored, related rows included
+	// (group members, role definitions and their permissions, app roles),
+	// so it is larger than the number of objects of that kind.
+	ew.printf("  %-17s %-7s %6s  (%s)\n", "collector", "status", "rows", "api")
 	for _, r := range res.Runs {
 		line := fmt.Sprintf("  %-17s %-7s %6d  (%s)", r.Name, r.Status, r.Items, r.APIVersion)
 		if r.Error != "" {

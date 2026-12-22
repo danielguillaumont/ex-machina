@@ -1,0 +1,44 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/c0c044bf-6cec-5207-9756-e5346db0fb8e/transitiveMembers?$select=id\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "e2d3c15d-dd24-58fe-871d-da857077b4b3"
+          },
+          {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "f08caa03-ab9c-543f-8cf1-3d3d23d1e767"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/groups/1b81a27d-4e22-54ba-82ab-9ce0444834c9/transitiveMembers?$select=id\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "4ed65fde-faff-5f5e-9e4c-21ddd0f0ba16"
+          },
+          {
+            "@odata.type": "#microsoft.graph.user",
+            "id": "9a12f4b7-9811-5ffb-896f-c5ecf43dc570"
+          }
+        ]
+      }
+    }
+  }
+]

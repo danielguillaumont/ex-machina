@@ -1,0 +1,33 @@
+Ex Machina  When your defense turns on you.
+Snapshot 987de3b51889  bluebook-empty-fleet.exm.db  2026-12-01T00:00:00Z
+Fleet    0 devices, 0 personal. EXM-R-001 threshold 10% of the fleet.
+Graph    beta: devices, intune_rbac, maa, maa_requests, scope_tags; v1.0: agent_identities, apps,
+         auth_methods, autopilot, conditional_access, entra_devices, entra_pim, entra_roles,
+         federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users
+
+DOOMSDAY LIST  top 0 of 0 principals, by score
+  No principal can reach a managed device.
+
+FOUR EYES COVERAGE  (Multi Admin Approval access policies)
+  wipe                       none        5 holders  no access policy
+  retire                     none        5 holders  no access policy
+  delete                     none        2 holders  no access policy
+  Windows platform scripts   none        2 holders  no access policy
+  Remediations               none        3 holders  no access policy
+  macOS shell scripts        none        2 holders  no access policy
+  apps                       none        2 holders  no access policy
+  Intune RBAC                none        2 holders  no access policy
+
+FINDINGS  13 (critical 0, high 11, medium 2, low 0)
+  HIGH     EXM-F-001    3  No MAA policy covers device wipe / retire / delete
+  HIGH     EXM-F-002    1  No MAA policy covers scripts
+  HIGH     EXM-F-003    1  No MAA policy covers apps
+  HIGH     EXM-F-004    1  No MAA policy covers Intune RBAC role changes
+  HIGH     EXM-R-002    2  App-only identity holds a destructive capability (no human sign-in nee...
+  HIGH     EXM-R-005    2  Standing (non-PIM) Global Admin / Intune Admin assignments
+  HIGH     EXM-R-014    1  Can read Windows LAPS passwords or BitLocker recovery keys
+  MEDIUM   EXM-F-005    1  No MAA policy protects MAA policy changes themselves
+  MEDIUM   EXM-R-006    1  Intune role assignment scoped to all devices or all users
+
+hint line
+Read-only. No changes were made to your tenant.

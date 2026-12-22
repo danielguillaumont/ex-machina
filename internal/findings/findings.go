@@ -326,7 +326,8 @@ func (d *deriver) appOnly(p *reach.Principal) {
 			continue
 		}
 		n, personal := d.res.Fleet.Count(r.Devices)
-		if n == 0 {
+		empty := d.res.Fleet.Size() == 0
+		if n == 0 && !empty {
 			continue
 		}
 		f := d.forPrincipal(p)
@@ -334,6 +335,12 @@ func (d *deriver) appOnly(p *reach.Principal) {
 		f.Paths, f.Score = d.paths(p, c, direct)
 		f.Detail = fmt.Sprintf("%s is an app-only identity. Anyone holding its credentials can %s %d devices (%d personal) without signing in.",
 			p.Name, c, n, personal)
+		if empty {
+			// A tenant with no managed devices yet: the grant still stands
+			// and reaches every device enrolled later in its scope (ADR-038).
+			f.Detail = fmt.Sprintf("%s is an app-only identity that holds %s. The tenant has no managed devices yet, so it reaches none today, but anyone holding its credentials will be able to %s the devices enrolled later in its scope without signing in.",
+				p.Name, c, c)
+		}
 		d.add(ReachAppOnly, f)
 	}
 }
@@ -438,6 +445,10 @@ func (d *deriver) broadScope() {
 		f := Finding{Principal: name, PrincipalID: a.ID, PrincipalKind: "IntuneRoleAssignment", Devices: intp(n), Personal: intp(personal)}
 		f.Detail = fmt.Sprintf("The Intune role assignment %s gives %s (%s) with scope %s, which reaches %d devices (%d personal). Scope it to device groups instead.",
 			name, def.DisplayName, strings.Join(cs, ", "), a.ScopeType, n, personal)
+		if d.res.Fleet.Size() == 0 {
+			f.Detail = fmt.Sprintf("The Intune role assignment %s gives %s (%s) with scope %s, which will reach every device enrolled later (the tenant has none today). Scope it to device groups instead.",
+				name, def.DisplayName, strings.Join(cs, ", "), a.ScopeType)
+		}
 		d.add(ReachBroadScope, f)
 	}
 }

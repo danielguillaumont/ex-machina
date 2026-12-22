@@ -117,7 +117,9 @@ func TestDirectReachMatchesAnswerKeys(t *testing.T) {
 				if e.ID != "EXM-R-001" || e.Capability == "" || covered[e.Capability] {
 					continue
 				}
-				if d, _ := reach(e.Principal, e.Capability); d >= threshold {
+				// EXM-R-001 never fires on an empty fleet: there is no
+				// share to take (findings.unprotected, ADR-038).
+				if d, _ := reach(e.Principal, e.Capability); d >= threshold && f.key.Fleet.Devices > 0 {
 					t.Errorf("%s %s: direct reach %d meets the threshold %d, but the answer key rules it out", e.Principal, e.Capability, d, threshold)
 				}
 			}

@@ -1,0 +1,38 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/applications?$select=id,appId,displayName,keyCredentials,passwordCredentials\u0026$top=999"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "value": [
+          {
+            "appId": "df132616-8a0d-5508-9dfc-8946aebc242b",
+            "displayName": "exmachina-reader",
+            "id": "b8870698-13aa-59d2-a8d4-2055ce7d0fe4",
+            "keyCredentials": [
+              {
+                "displayName": "key 1",
+                "endDateTime": "2027-01-01T00:00:00Z",
+                "keyId": "af73beb2-ddcd-5ab3-bb05-b2c0cde09bd4",
+                "startDateTime": "2026-01-01T00:00:00Z",
+                "type": "AsymmetricX509Cert",
+                "usage": "Verify"
+              }
+            ],
+            "passwordCredentials": []
+          },
+          {
+            "appId": "4a103b69-3990-5ff7-a5f8-f6f453de80cd",
+            "displayName": "Device Cleanup",
+            "id": "96f7c105-8493-573a-a6b2-e8c3f3d626b0",
+            "keyCredentials": [],
+            "passwordCredentials": []
+          }
+        ]
+      }
+    }
+  }
+]

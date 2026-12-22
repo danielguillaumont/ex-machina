@@ -1,0 +1,615 @@
+{
+  "$schema": "https://github.com/danielguillaumont/ex-machina/schemas/report.v1.json",
+  "version": 1,
+  "tool": {
+    "name": "exmachina",
+    "version": "v0.0.0-test",
+    "informationUri": "https://github.com/danielguillaumont/ex-machina",
+    "methodology": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md"
+  },
+  "snapshot": {
+    "name": "bluebook-empty-fleet.exm.db",
+    "hash": "987de3b518892f88a2a6c6774f10caf50cc3b7194ec7f758b181b648fd91bc0f",
+    "collectedAt": "2026-12-01T00:00:00Z",
+    "source": "replay:fixtures/bluebook-empty-fleet",
+    "tenantId": "ee0c3817-0822-5606-9f49-eaf38a7bc3fe",
+    "apiVersions": [
+      {
+        "collector": "agent_identities",
+        "version": "v1.0"
+      },
+      {
+        "collector": "apps",
+        "version": "v1.0"
+      },
+      {
+        "collector": "auth_methods",
+        "version": "v1.0"
+      },
+      {
+        "collector": "autopilot",
+        "version": "v1.0"
+      },
+      {
+        "collector": "conditional_access",
+        "version": "v1.0"
+      },
+      {
+        "collector": "devices",
+        "version": "beta"
+      },
+      {
+        "collector": "entra_devices",
+        "version": "v1.0"
+      },
+      {
+        "collector": "entra_pim",
+        "version": "v1.0"
+      },
+      {
+        "collector": "entra_roles",
+        "version": "v1.0"
+      },
+      {
+        "collector": "federated_credentials",
+        "version": "v1.0"
+      },
+      {
+        "collector": "groups",
+        "version": "v1.0"
+      },
+      {
+        "collector": "intune_rbac",
+        "version": "beta"
+      },
+      {
+        "collector": "maa",
+        "version": "beta"
+      },
+      {
+        "collector": "maa_requests",
+        "version": "beta"
+      },
+      {
+        "collector": "oauth_grants",
+        "version": "v1.0"
+      },
+      {
+        "collector": "pim_policies",
+        "version": "v1.0"
+      },
+      {
+        "collector": "scope_tags",
+        "version": "beta"
+      },
+      {
+        "collector": "sign_ins",
+        "version": "v1.0"
+      },
+      {
+        "collector": "users",
+        "version": "v1.0"
+      }
+    ]
+  },
+  "analyzedAt": "2026-12-01T00:00:00Z",
+  "threshold": 10,
+  "fleet": {
+    "devices": 0,
+    "personal": 0
+  },
+  "summary": {
+    "findings": 13,
+    "bySeverity": {
+      "critical": 0,
+      "high": 11,
+      "low": 0,
+      "medium": 2
+    },
+    "partial": false
+  },
+  "findings": [
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "delete",
+      "detail": "No Multi Admin Approval access policy covers delete. 2 principals can delete devices without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+    },
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "retire",
+      "detail": "No Multi Admin Approval access policy covers retire. 5 principals can retire devices without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+    },
+    {
+      "id": "EXM-F-001",
+      "title": "No MAA policy covers device wipe / retire / delete",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "wipe",
+      "detail": "No Multi Admin Approval access policy covers wipe. 5 principals can wipe devices without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+    },
+    {
+      "id": "EXM-F-002",
+      "title": "No MAA policy covers scripts",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "detail": "No Multi Admin Approval access policy covers scripts. 3 principals can deploy Windows platform scripts, Remediations or macOS shell scripts without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+    },
+    {
+      "id": "EXM-F-003",
+      "title": "No MAA policy covers apps",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "deploy_app",
+      "detail": "No Multi Admin Approval access policy covers deploy_app. 2 principals can deploy apps without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+    },
+    {
+      "id": "EXM-F-004",
+      "title": "No MAA policy covers Intune RBAC role changes",
+      "severity": "high",
+      "principal": "",
+      "principalKind": "Tenant",
+      "capability": "change_rbac",
+      "detail": "No Multi Admin Approval access policy covers change_rbac. 2 principals can change Intune roles and role assignments without a second administrator's approval. The tenant has no managed devices yet, so this counts every principal that holds the capability: each one reaches the devices enrolled later in its scope."
+    },
+    {
+      "id": "EXM-R-002",
+      "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+      "severity": "high",
+      "principal": "Device Cleanup",
+      "principalId": "cc58ca34-aa6c-5c86-acef-686e3d0c9d65",
+      "principalKind": "ServicePrincipal",
+      "capability": "retire",
+      "devices": 0,
+      "personal": 0,
+      "score": 40,
+      "detail": "Device Cleanup is an app-only identity that holds retire. The tenant has no managed devices yet, so it reaches none today, but anyone holding its credentials will be able to retire the devices enrolled later in its scope without signing in.",
+      "paths": [
+        {
+          "capability": "retire",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "cc58ca34-aa6c-5c86-acef-686e3d0c9d65",
+              "fromName": "Device Cleanup",
+              "to": "c290cb99-a6a5-5829-874a-356be15299b2",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 0,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 40
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-002",
+      "title": "App-only identity holds a destructive capability (no human sign-in needed)",
+      "severity": "high",
+      "principal": "Device Cleanup",
+      "principalId": "cc58ca34-aa6c-5c86-acef-686e3d0c9d65",
+      "principalKind": "ServicePrincipal",
+      "capability": "wipe",
+      "devices": 0,
+      "personal": 0,
+      "score": 40,
+      "detail": "Device Cleanup is an app-only identity that holds wipe. The tenant has no managed devices yet, so it reaches none today, but anyone holding its credentials will be able to wipe the devices enrolled later in its scope without signing in.",
+      "paths": [
+        {
+          "capability": "wipe",
+          "steps": [
+            {
+              "kind": "HasAppPermission",
+              "from": "cc58ca34-aa6c-5c86-acef-686e3d0c9d65",
+              "fromName": "Device Cleanup",
+              "to": "c290cb99-a6a5-5829-874a-356be15299b2",
+              "toName": "Microsoft Graph",
+              "via": "DeviceManagementManagedDevices.PrivilegedOperations.All"
+            }
+          ],
+          "devices": 0,
+          "personal": 0,
+          "hops": 0,
+          "requiresPIMActivation": false,
+          "requiresHumanSignIn": false,
+          "standing": true,
+          "protectedBy": [],
+          "score": 40
+        }
+      ]
+    },
+    {
+      "id": "EXM-R-005",
+      "title": "Standing (non-PIM) Global Admin / Intune Admin assignments",
+      "severity": "high",
+      "principal": "kyoko@emptyfleet.bluebook.test",
+      "principalId": "dbef1f23-b160-5970-b435-9172236b354c",
+      "principalKind": "User",
+      "role": "Intune Administrator",
+      "detail": "kyoko@emptyfleet.bluebook.test holds Intune Administrator permanently. It needs no PIM activation, approval or time limit."
+    },
+    {
+      "id": "EXM-R-005",
+      "title": "Standing (non-PIM) Global Admin / Intune Admin assignments",
+      "severity": "high",
+      "principal": "nathan@emptyfleet.bluebook.test",
+      "principalId": "a2e0e7f5-2d2a-5d00-aeb9-f94ce56f75ea",
+      "principalKind": "User",
+      "role": "Global Administrator",
+      "detail": "nathan@emptyfleet.bluebook.test holds Global Administrator permanently. It needs no PIM activation, approval or time limit."
+    },
+    {
+      "id": "EXM-R-014",
+      "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
+      "severity": "high",
+      "principal": "kyoko@emptyfleet.bluebook.test",
+      "principalId": "dbef1f23-b160-5970-b435-9172236b354c",
+      "principalKind": "User",
+      "role": "Intune Administrator",
+      "devices": 0,
+      "detail": "kyoko@emptyfleet.bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for every Windows device joined later (the tenant has none today). Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply."
+    },
+    {
+      "id": "EXM-F-005",
+      "title": "No MAA policy protects MAA policy changes themselves",
+      "severity": "medium",
+      "principal": "",
+      "principalKind": "Tenant",
+      "detail": "The tenant has no Multi Admin Approval access policy, so nothing protects the creation or change of access policies. Intune protects access policy changes automatically once a policy exists."
+    },
+    {
+      "id": "EXM-R-006",
+      "title": "Intune role assignment scoped to all devices or all users",
+      "severity": "medium",
+      "principal": "Helpdesk - all devices",
+      "principalId": "e979e487-f572-5c0c-8b7c-5357c734d73c",
+      "principalKind": "IntuneRoleAssignment",
+      "devices": 0,
+      "personal": 0,
+      "detail": "The Intune role assignment Helpdesk - all devices gives Help Desk Operator (wipe, retire) with scope allDevices, which will reach every device enrolled later (the tenant has none today). Scope it to device groups instead."
+    }
+  ],
+  "doomsday": [],
+  "coverage": [
+    {
+      "capability": "wipe",
+      "label": "wipe",
+      "status": "none",
+      "policies": [],
+      "holders": 5
+    },
+    {
+      "capability": "retire",
+      "label": "retire",
+      "status": "none",
+      "policies": [],
+      "holders": 5
+    },
+    {
+      "capability": "delete",
+      "label": "delete",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "run_platform_script",
+      "label": "Windows platform scripts",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "run_remediation",
+      "label": "Remediations",
+      "status": "none",
+      "policies": [],
+      "holders": 3
+    },
+    {
+      "capability": "run_shell_script",
+      "label": "macOS shell scripts",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "deploy_app",
+      "label": "apps",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    },
+    {
+      "capability": "change_rbac",
+      "label": "Intune RBAC",
+      "status": "none",
+      "policies": [],
+      "holders": 2
+    }
+  ],
+  "collection": [],
+  "warnings": [],
+  "catalogCheck": {
+    "status": "partial",
+    "roleDefinitions": 1,
+    "builtIn": 1,
+    "strings": [
+      {
+        "action": "Microsoft.Intune_DeviceConfigurations_Assign",
+        "uses": [
+          "run_platform_script",
+          "run_remediation",
+          "run_shell_script"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_DeviceConfigurations_Create",
+        "uses": [
+          "run_platform_script",
+          "run_remediation",
+          "run_shell_script"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_ManagedDevices_Delete",
+        "uses": [
+          "delete"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MobileApps_Assign",
+        "uses": [
+          "deploy_app"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MobileApps_Create",
+        "uses": [
+          "deploy_app"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MultiAdminApproval_DeleteAccessPolicy",
+        "uses": [
+          "manage_maa"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_MultiAdminApproval_UpdateAccessPolicy",
+        "uses": [
+          "manage_maa"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_RemoteTasks_OnDemandProactiveRemediation",
+        "uses": [
+          "run_remediation"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_RemoteTasks_Retire",
+        "uses": [
+          "retire"
+        ],
+        "definitions": 1
+      },
+      {
+        "action": "Microsoft.Intune_RemoteTasks_Wipe",
+        "uses": [
+          "wipe"
+        ],
+        "definitions": 1
+      },
+      {
+        "action": "Microsoft.Intune_Roles_Assign",
+        "uses": [
+          "change_rbac",
+          "grant_intune_role"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_Roles_Create",
+        "uses": [
+          "change_rbac"
+        ],
+        "definitions": 0
+      },
+      {
+        "action": "Microsoft.Intune_Roles_Update",
+        "uses": [
+          "change_rbac"
+        ],
+        "definitions": 0
+      }
+    ]
+  },
+  "attack": {
+    "version": "20.1",
+    "techniques": [
+      {
+        "id": "T1072",
+        "name": "Software Deployment Tools",
+        "tactics": [
+          "execution",
+          "lateral-movement"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1072/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-002",
+          "EXM-F-003",
+          "EXM-R-006"
+        ],
+        "count": 3
+      },
+      {
+        "id": "T1078.003",
+        "name": "Valid Accounts: Local Accounts",
+        "tactics": [
+          "stealth",
+          "persistence",
+          "privilege-escalation",
+          "initial-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/003/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-014"
+        ],
+        "count": 1
+      },
+      {
+        "id": "T1078.004",
+        "name": "Valid Accounts: Cloud Accounts",
+        "tactics": [
+          "stealth",
+          "persistence",
+          "privilege-escalation",
+          "initial-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1078/004/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-002",
+          "EXM-R-005"
+        ],
+        "count": 4
+      },
+      {
+        "id": "T1098.003",
+        "name": "Account Manipulation: Additional Cloud Roles",
+        "tactics": [
+          "persistence",
+          "privilege-escalation"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1098/003/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-004"
+        ],
+        "count": 1
+      },
+      {
+        "id": "T1484",
+        "name": "Domain or Tenant Policy Modification",
+        "tactics": [
+          "defense-impairment",
+          "privilege-escalation"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1484/",
+        "severity": "medium",
+        "findings": [
+          "EXM-F-005"
+        ],
+        "count": 1
+      },
+      {
+        "id": "T1485",
+        "name": "Data Destruction",
+        "tactics": [
+          "impact"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1485/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-001",
+          "EXM-R-002",
+          "EXM-R-006"
+        ],
+        "count": 6
+      },
+      {
+        "id": "T1550.001",
+        "name": "Use Alternate Authentication Material: Application Access Token",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1550/001/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-002"
+        ],
+        "count": 2
+      },
+      {
+        "id": "T1555",
+        "name": "Credentials from Password Stores",
+        "tactics": [
+          "credential-access"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1555/",
+        "severity": "high",
+        "findings": [
+          "EXM-R-014"
+        ],
+        "count": 1
+      },
+      {
+        "id": "T1561",
+        "name": "Disk Wipe",
+        "tactics": [
+          "impact"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1561/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-001"
+        ],
+        "count": 3
+      },
+      {
+        "id": "T1651",
+        "name": "Cloud Administration Command",
+        "tactics": [
+          "execution"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1651/",
+        "severity": "high",
+        "findings": [
+          "EXM-F-002"
+        ],
+        "count": 1
+      },
+      {
+        "id": "T1685",
+        "name": "Disable or Modify Tools",
+        "tactics": [
+          "defense-impairment"
+        ],
+        "url": "https://attack.mitre.org/techniques/T1685/",
+        "severity": "medium",
+        "findings": [
+          "EXM-F-005"
+        ],
+        "count": 1
+      }
+    ]
+  },
+  "notice": "Read-only. No changes were made to your tenant."
+}
