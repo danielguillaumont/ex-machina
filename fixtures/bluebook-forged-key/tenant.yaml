@@ -222,16 +222,21 @@ maa_policies:
   - { key: scripts, name: Scripts need approval, type: script, platform: windows10AndLater, approvers: [maa-approvers] }
   - { key: apps, name: Apps need approval, type: app, approvers: [app-approvers] }
 
-# MAA request history (EXM-F-018, EXM-F-019). 18 approvals: ana 12, ben 5,
-# carl 1. ana decides in 30 seconds with "ok" every time: a rubber stamp.
-# ben takes 15 to 50 minutes and writes a distinct reason each time: not
-# one. Nobody holds 80% of approvals (ana 12/18 = 67%), so no EXM-F-019.
+# MAA request history (EXM-F-018, EXM-F-019, EXM-F-020). 24 approvals:
+# ana 12, ben 8, carl 4. ana decides in 30 seconds with "ok" every time: a
+# rubber stamp. ben takes 15 to 50 minutes and writes a distinct reason each
+# time: not one. Nobody holds 80% of approvals (ana 12/24 = 50%), so no
+# EXM-F-019. ben and carl each approved 3 of the other's requests: they hold
+# both keys for each other (EXM-F-020). ana approves hal's requests but hal
+# approves none of hers: one way, not a pair.
 maa_requests:
   - { requestor: hal, approver: ana, decided_after: 30, justification: ok, count: 12, days_ago: 20 }
   - { requestor: hal, approver: ben, decided_after: 900, justification: "Checked INC-{n} with the device owner", count: 3, days_ago: 15 }
   - { requestor: nathan, approver: ben, decided_after: 3000, justification: "Lost laptop, CHG-77{n}", count: 2, days_ago: 10 }
   - { requestor: hal, approver: carl, status: completed, decided_after: 1200, justification: Approved after call-back, days_ago: 9 }
   - { requestor: hal, approver: ben, status: rejected, decided_after: 600, justification: No ticket, days_ago: 5 }
+  - { requestor: carl, approver: ben, decided_after: 1500, justification: "Change CHG-91{n} reviewed with carl", count: 3, days_ago: 8 }
+  - { requestor: ben, approver: carl, decided_after: 1800, justification: "Change CHG-92{n} reviewed with ben", count: 3, days_ago: 7 }
   - { requestor: hal, status: needsApproval, days_ago: 1 }
   - { requestor: nathan, status: expired, days_ago: 40 }
 

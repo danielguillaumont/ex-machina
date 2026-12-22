@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-forged-key.exm.db",
-    "hash": "79cb56d49c54565e57284859141e8d4b3715dd253ccd21ed95f83dc20bb7a8a5",
+    "hash": "71e756e328a94d894067fcb332f54e2b1d96e791e2bc9054062489e6adfd2409",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-forged-key",
     "tenantId": "7628079b-5fda-5e29-b9f6-f2b4188d2ba2",
@@ -95,12 +95,12 @@
     "personal": 10
   },
   "summary": {
-    "findings": 47,
+    "findings": 48,
     "bySeverity": {
       "critical": 20,
       "high": 21,
       "low": 0,
-      "medium": 6
+      "medium": 7
     },
     "partial": false
   },
@@ -1294,6 +1294,16 @@
       "detail": "ana@forged.bluebook.test approved 12 Multi Admin Approval requests and rejected 0. The median time from request to decision was 30 seconds, and 12 of 12 approvals had no justification or reused the same text. An attacker's request would likely be approved the same way."
     },
     {
+      "id": "EXM-F-020",
+      "title": "Two approvers approve each other's Multi Admin Approval requests",
+      "severity": "medium",
+      "principal": "ben@forged.bluebook.test",
+      "principalId": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
+      "principalKind": "User",
+      "target": "carl@forged.bluebook.test",
+      "detail": "ben@forged.bluebook.test approved 3 of carl@forged.bluebook.test's Multi Admin Approval requests, and carl@forged.bluebook.test approved 3 of ben@forged.bluebook.test's. The two hold both keys for each other: whoever controls both accounts can request and approve a destructive action with no one else involved."
+    },
+    {
       "id": "EXM-R-014",
       "title": "Can read Windows LAPS passwords or BitLocker recovery keys",
       "severity": "medium",
@@ -1668,11 +1678,12 @@
         "findings": [
           "EXM-F-013",
           "EXM-F-018",
+          "EXM-F-020",
           "EXM-R-002",
           "EXM-R-005",
           "EXM-R-009"
         ],
-        "count": 9
+        "count": 10
       },
       {
         "id": "T1098",
@@ -1861,13 +1872,13 @@
     ]
   },
   "approvals": {
-    "requests": 21,
-    "approved": 18,
+    "requests": 27,
+    "approved": 24,
     "rejected": 1,
     "open": 1,
     "other": 1,
-    "from": "2026-10-22T00:21:00Z",
-    "to": "2026-11-30T00:20:00Z",
+    "from": "2026-10-22T00:27:00Z",
+    "to": "2026-11-30T00:26:00Z",
     "approvers": [
       {
         "approver": "ana@forged.bluebook.test",
@@ -1876,25 +1887,25 @@
         "rejected": 0,
         "medianSeconds": 30,
         "boilerplate": 12,
-        "share": 0.6666666666666666
+        "share": 0.5
       },
       {
         "approver": "ben@forged.bluebook.test",
         "approverId": "510aa7f8-d583-589d-a6f3-3884eaf84a2b",
-        "approved": 5,
+        "approved": 8,
         "rejected": 1,
-        "medianSeconds": 900,
+        "medianSeconds": 1500,
         "boilerplate": 0,
-        "share": 0.2777777777777778
+        "share": 0.3333333333333333
       },
       {
         "approver": "carl@forged.bluebook.test",
         "approverId": "ac22b93a-c20e-5337-ad57-6ba4a153287a",
-        "approved": 1,
+        "approved": 4,
         "rejected": 0,
-        "medianSeconds": -1,
+        "medianSeconds": 1800,
         "boilerplate": 0,
-        "share": 0.05555555555555555
+        "share": 0.16666666666666666
       }
     ]
   },

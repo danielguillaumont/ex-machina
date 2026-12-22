@@ -9,7 +9,7 @@
 <text x="16" y="56" xml:space="preserve">$ exmachina stryker-test --replay fixtures/bluebook-forged-key</text>
 <text x="16" y="74" xml:space="preserve"></text>
 <text x="16" y="92" xml:space="preserve"><tspan font-weight="bold">Ex Machina</tspan>  When your defense turns on you.</text>
-<text x="16" y="110" xml:space="preserve">Snapshot 79cb56d49c54  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z</text>
+<text x="16" y="110" xml:space="preserve">Snapshot 71e756e328a9  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z</text>
 <text x="16" y="128" xml:space="preserve">Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.</text>
 <text x="16" y="146" xml:space="preserve">Graph    beta: devices, intune_rbac, maa, maa_requests, scope_tags; v1.0: agent_identities, apps,</text>
 <text x="16" y="164" xml:space="preserve">         auth_methods, conditional_access, entra_devices, entra_pim, entra_roles,</text>

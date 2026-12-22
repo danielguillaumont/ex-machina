@@ -7,6 +7,10 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+### Added
+
+- EXM-F-020: two approvers who each approved at least 3 of the other's Multi Admin Approval requests. MAA blocks self-approval, but a standing pair holds both keys for each other. Uses the existing `maa_requests` history; no new permission. ADR-035.
+
 ## [1.2.0] - 2026-12-22
 
 ### Added

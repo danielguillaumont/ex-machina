@@ -74,16 +74,16 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <p class="tagline">When your defense turns on you.</p>
   <dl class="facts">
     <dt>Snapshot</dt><dd class="mono">bluebook-forged-key.exm.db</dd>
-    <dt>Content hash</dt><dd class="mono">79cb56d49c54565e57284859141e8d4b3715dd253ccd21ed95f83dc20bb7a8a5</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, maa_requests, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users</dd>
+    <dt>Content hash</dt><dd class="mono">71e756e328a94d894067fcb332f54e2b1d96e791e2bc9054062489e6adfd2409</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, maa_requests, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users</dd>
     <dt>Fleet</dt><dd>100 devices, 10 personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
   </dl>
   <ul class="tiles" aria-label="Findings by severity">
-    <li><span class="n">47</span> findings</li>
+    <li><span class="n">48</span> findings</li>
     <li><span class="n sev-critical">20</span> critical</li>
     <li><span class="n sev-high">21</span> high</li>
-    <li><span class="n sev-medium">6</span> medium</li>
+    <li><span class="n sev-medium">7</span> medium</li>
     <li><span class="n sev-low">0</span> low</li>
     <li><span class="n">3</span> principals can reach devices</li>
   </ul>
@@ -327,7 +327,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
 </section>
 <section id="approvals" aria-labelledby="approvals-h">
   <h2 id="approvals-h">Approval history</h2>
-  <p>21 Multi Admin Approval requests from 2026-10-22 to 2026-11-30: 18 approved, 1 rejected, 1 waiting, 1 canceled or expired. A second key only helps if the approver checks the request (EXM-F-018, EXM-F-019).</p>
+  <p>27 Multi Admin Approval requests from 2026-10-22 to 2026-11-30: 24 approved, 1 rejected, 1 waiting, 1 canceled or expired. A second key only helps if the approver checks the request (EXM-F-018, EXM-F-019).</p>
   <div class="table-wrap">
   <table>
     <caption>Each approver's record. Boilerplate means a blank justification or one the approver reused.</caption>
@@ -337,24 +337,24 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <th scope="row">ana@forged.bluebook.test</th>
       <td class="num">12</td>
       <td class="num">0</td>
-      <td class="num">67%</td>
+      <td class="num">50%</td>
       <td class="num">30 s</td>
       <td class="num">12</td>
     </tr>
     <tr>
       <th scope="row">ben@forged.bluebook.test</th>
-      <td class="num">5</td>
+      <td class="num">8</td>
       <td class="num">1</td>
-      <td class="num">28%</td>
-      <td class="num">15 min</td>
+      <td class="num">33%</td>
+      <td class="num">25 min</td>
       <td class="num">0</td>
     </tr>
     <tr>
       <th scope="row">carl@forged.bluebook.test</th>
-      <td class="num">1</td>
+      <td class="num">4</td>
       <td class="num">0</td>
-      <td class="num">6%</td>
-      <td class="num">-</td>
+      <td class="num">17%</td>
+      <td class="num">30 min</td>
       <td class="num">0</td>
     </tr>
     </tbody>
@@ -535,6 +535,13 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
     </ul>
   </details>
   <details>
+    <summary><span class="sev sev-medium">medium</span> <h3>EXM-F-020: Two approvers approve each other&#39;s Multi Admin Approval requests</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-F-020.md">What EXM-F-020 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1078/004/">T1078.004 Valid Accounts: Cloud Accounts</a></p>
+    <ul class="findings">
+      <li>ben@forged.bluebook.test approved 3 of carl@forged.bluebook.test&#39;s Multi Admin Approval requests, and carl@forged.bluebook.test approved 3 of ben@forged.bluebook.test&#39;s. The two hold both keys for each other: whoever controls both accounts can request and approve a destructive action with no one else involved.</li>
+    </ul>
+  </details>
+  <details>
     <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-014: Can read Windows LAPS passwords or BitLocker recovery keys</h3> <span class="muted">(2)</span></summary>
     <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md">What EXM-R-014 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1555/">T1555 Credentials from Password Stores</a>, <a href="https://attack.mitre.org/techniques/T1078/003/">T1078.003 Valid Accounts: Local Accounts</a></p>
     <ul class="findings">
@@ -546,7 +553,7 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
 </section>
 
 <footer>
-  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">79cb56d49c54565e57284859141e8d4b3715dd253ccd21ed95f83dc20bb7a8a5</span>.</p>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">71e756e328a94d894067fcb332f54e2b1d96e791e2bc9054062489e6adfd2409</span>.</p>
   <p><strong>Read-only. No changes were made to your tenant.</strong></p>
 </footer>
 </main>

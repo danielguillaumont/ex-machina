@@ -87,3 +87,52 @@ func TestApprovalHistorySummary(t *testing.T) {
 		}
 	}
 }
+
+// trades builds n approved requests from requestor, approved by approver.
+func trades(requestor, approver string, n int) []store.MAAApprovalRequest {
+	qs := history(approver, "approved", n, 3600, unique)
+	for i := range qs {
+		qs[i].ID = requestor + ">" + qs[i].ID
+		qs[i].RequestorID = requestor
+	}
+	return qs
+}
+
+func TestApprovalPairs(t *testing.T) {
+	for _, tt := range []struct {
+		name string
+		qs   []store.MAAApprovalRequest
+		want string
+	}{
+		{"three each way", append(trades("b", "a", 3), trades("a", "b", 4)...), "a>b: a approved 3 of b's"},
+		{"named first is the principal", append(trades("a", "b", 5), trades("b", "a", 3)...), "a>b: a approved 3 of b's"},
+		{"two one way", append(trades("b", "a", 2), trades("a", "b", 9)...), ""},
+		{"one way only", trades("b", "a", 9), ""},
+		{"rejections do not count", append(trades("b", "a", 3), rejected("a", "b", 3)...), ""},
+		{"none", nil, ""},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			d := &deriver{cat: mustCatalog(t), names: map[string]string{}, res: &reach.Result{}}
+			d.approvalPairs(&store.Snapshot{MAARequests: tt.qs})
+			var got string
+			for _, f := range d.out {
+				if f.ID != FourEyesApprovalPair {
+					t.Fatalf("finding %s", f.ID)
+				}
+				got = f.Principal + ">" + f.Target + ": " + f.Detail
+			}
+			if tt.want == "" && got != "" || !strings.HasPrefix(got, tt.want) {
+				t.Errorf("got %q, want prefix %q", got, tt.want)
+			}
+		})
+	}
+}
+
+// rejected builds n requests from requestor that approver rejected.
+func rejected(requestor, approver string, n int) []store.MAAApprovalRequest {
+	qs := trades(requestor, approver, n)
+	for i := range qs {
+		qs[i].Status = "rejected"
+	}
+	return qs
+}

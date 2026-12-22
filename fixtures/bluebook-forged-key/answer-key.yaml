@@ -158,12 +158,20 @@ must_find:
     principal: ana@forged.bluebook.test
     detail: "ana@forged.bluebook.test approved 12 Multi Admin Approval requests and rejected 0. The median time from request to decision was 30 seconds, and 12 of 12 approvals had no justification or reused the same text. An attacker's request would likely be approved the same way."
 
+  # EXM-F-020: ben and carl each approved 3 of the other's requests.
+  - id: EXM-F-020
+    principal: ben@forged.bluebook.test
+    target: carl@forged.bluebook.test
+    detail: "ben@forged.bluebook.test approved 3 of carl@forged.bluebook.test's Multi Admin Approval requests, and carl@forged.bluebook.test approved 3 of ben@forged.bluebook.test's. The two hold both keys for each other: whoever controls both accounts can request and approve a destructive action with no one else involved."
+
 must_not_find:
+  # ana approves hal's requests, but hal approves none of ana's.
+  - { id: EXM-F-020, principal: ana@forged.bluebook.test }
   # ben takes 15 to 50 minutes with a distinct reason each time; carl has
   # one approval, under the 5 needed to judge.
   - { id: EXM-F-018, principal: ben@forged.bluebook.test }
   - { id: EXM-F-018, principal: carl@forged.bluebook.test }
-  # ana made 12 of 18 approvals (67%), under the 80% bar.
+  # ana made 12 of 24 approvals (50%), under the 80% bar.
   - { id: EXM-F-019, principal: ana@forged.bluebook.test }
   # carl is in a role-assignable group: only Privileged Authentication and
   # Global Administrators can reset him. Groups Administrators reset nobody.

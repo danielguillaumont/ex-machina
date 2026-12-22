@@ -100,6 +100,7 @@ what it is, why it matters, how it is derived, and how to fix it.
 | [EXM-F-017](docs/findings/EXM-F-017.md) | critical | Approver takeover: someone can reset an approver's credentials |
 | [EXM-F-018](docs/findings/EXM-F-018.md) | medium | Rubber-stamp approver: approves requests within minutes or with no real justification |
 | [EXM-F-019](docs/findings/EXM-F-019.md) | medium | One approver made most of the tenant's approvals |
+| [EXM-F-020](docs/findings/EXM-F-020.md) | medium | Two approvers approve each other's requests |
 
 Four Eyes findings are `modelled`: they follow Microsoft's documentation, not
 lab evidence. Gaps are tracked in [`docs/verify-list.md`](docs/verify-list.md).

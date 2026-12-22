@@ -153,3 +153,7 @@ findings:
     title: One approver made most of the tenant's Multi Admin Approval approvals
     severity: medium
     attack: [T1078.004]
+  - id: EXM-F-020
+    title: Two approvers approve each other's Multi Admin Approval requests
+    severity: medium
+    attack: [T1078.004]

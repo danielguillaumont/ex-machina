@@ -100,7 +100,8 @@
           "entraid": "510AA7F8-D583-589D-A6F3-3884EAF84A2B",
           "exmfindings": [
             "EXM-F-014",
-            "EXM-F-017"
+            "EXM-F-017",
+            "EXM-F-020"
           ],
           "name": "BEN@FORGED.BLUEBOOK.TEST",
           "userprincipalname": "ben@forged.bluebook.test",
