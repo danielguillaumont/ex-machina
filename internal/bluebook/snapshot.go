@@ -165,6 +165,7 @@ func (t *Tenant) Snapshot() *store.Snapshot {
 	s.PIMRolePolicies = append(s.PIMRolePolicies, t.PIMPolicies...)
 	s.SignIns = append(s.SignIns, t.signIns()...)
 	s.MAARequests = append(s.MAARequests, t.maaRequestRecords()...)
+	s.AutopilotDevices = append(s.AutopilotDevices, t.autopilotRecords()...)
 	return s
 }
 

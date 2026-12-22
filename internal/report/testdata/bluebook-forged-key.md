@@ -5,13 +5,13 @@
 | | |
 |---|---|
 | Snapshot | `bluebook-forged-key.exm.db` |
-| Content hash | `71e756e328a94d894067fcb332f54e2b1d96e791e2bc9054062489e6adfd2409` |
+| Content hash | `064542a610f17c9872071a96d1ed879485b95a794a24285afa8ada7f04d0b718` |
 | Collected | 2026-12-01T00:00:00Z |
-| Graph API versions | beta: devices, intune_rbac, maa, maa_requests, scope_tags; v1.0: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
+| Graph API versions | beta: devices, intune_rbac, maa, maa_requests, scope_tags; v1.0: agent_identities, apps, auth_methods, autopilot, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users |
 | Fleet | 100 devices, 10 personal |
 | EXM-R-001 threshold | 10% of the fleet |
 | Tool | exmachina v0.0.0-test |
-| Findings | 48 (critical 20, high 21, medium 7, low 0) |
+| Findings | 49 (critical 20, high 21, medium 8, low 0) |
 
 ## The second key can be forged
 
@@ -229,6 +229,12 @@ Severity **medium**, 2 findings. [What it is and how to fix it](https://github.c
 - BlueBook Autopatch can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
 - hana@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
 - pia@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
+
+### EXM-R-015: Company-owned Windows devices that can be wiped have no Autopilot registration
+
+Severity **medium**, 1 finding. [What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-015.md).
+
+- 30 of the 90 company-owned Windows devices that 3 identities can wipe have no Windows Autopilot registration (FK-0061, FK-0062, FK-0063, FK-0064, FK-0065 and 25 more). After a wipe, each needs someone to set it up again by hand; Autopilot devices can set themselves up. The tenant has 60 Autopilot registrations.
 
 ---
 

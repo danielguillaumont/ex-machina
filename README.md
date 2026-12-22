@@ -83,6 +83,7 @@ what it is, why it matters, how it is derived, and how to fix it.
 | [EXM-R-012](docs/findings/EXM-R-012.md) | high | A PIM-eligible admin can activate a role that wipes devices with no approval |
 | [EXM-R-013](docs/findings/EXM-R-013.md) | medium | An account that has not signed in for 90 days still holds standing power to wipe devices |
 | [EXM-R-014](docs/findings/EXM-R-014.md) | high | A user or app can read Windows LAPS passwords or BitLocker recovery keys, which no Intune control covers |
+| [EXM-R-015](docs/findings/EXM-R-015.md) | medium | Company-owned Windows devices that can be wiped have no Autopilot registration, so they cannot set themselves up again |
 | [EXM-F-001](docs/findings/EXM-F-001.md) | high | No MAA policy covers device wipe, retire or delete |
 | [EXM-F-002](docs/findings/EXM-F-002.md) | high | No MAA policy covers scripts |
 | [EXM-F-003](docs/findings/EXM-F-003.md) | high | No MAA policy covers apps |

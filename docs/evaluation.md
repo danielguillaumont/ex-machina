@@ -30,19 +30,19 @@ are what the current code does, not a one-off run.
 
 | | Count | Rate |
 |---|---:|---:|
-| Planted findings reported | 180 of 180 | 100.0% |
+| Planted findings reported | 181 of 181 | 100.0% |
 | Extra findings (false positives) | 0 | |
-| Traps reported (false positives) | 0 of 75 | 0.0% |
-| Pinned counts and wording that match | 121 of 121 | 100.0% |
+| Traps reported (false positives) | 0 of 76 | 0.0% |
+| Pinned counts and wording that match | 122 of 122 | 100.0% |
 
 ## By fixture
 
 | Fixture | Planted | Reported | Missed | Extra | Traps | Traps reported | Pinned OK |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `bluebook-agents` | 30 | 30 | 0 | 0 | 12 | 0 | 25 of 25 |
-| `bluebook-forged-key` | 48 | 48 | 0 | 0 | 32 | 0 | 22 of 22 |
+| `bluebook-forged-key` | 49 | 49 | 0 | 0 | 32 | 0 | 23 of 23 |
 | `bluebook-scoped` | 29 | 29 | 0 | 0 | 11 | 0 | 18 of 18 |
-| `bluebook-small` | 54 | 54 | 0 | 0 | 17 | 0 | 45 of 45 |
+| `bluebook-small` | 54 | 54 | 0 | 0 | 18 | 0 | 45 of 45 |
 | `bluebook-stryker` | 19 | 19 | 0 | 0 | 3 | 0 | 11 of 11 |
 
 ## By finding
@@ -83,8 +83,9 @@ A finding with no planted case is not tested end to end; its row says so.
 | [EXM-R-012](findings/EXM-R-012.md) | 1 | 1 | 1 | 0 | 0 | bluebook-small |
 | [EXM-R-013](findings/EXM-R-013.md) | 2 | 2 | 1 | 0 | 0 | bluebook-small |
 | [EXM-R-014](findings/EXM-R-014.md) | 10 | 10 | 3 | 0 | 0 | bluebook-forged-key, bluebook-small, bluebook-stryker |
+| [EXM-R-015](findings/EXM-R-015.md) | 1 | 1 | 1 | 0 | 0 | bluebook-forged-key, bluebook-small |
 
-One planted case only: EXM-F-007, EXM-F-011, EXM-F-013, EXM-F-014, EXM-F-015, EXM-F-018, EXM-F-019, EXM-F-020, EXM-R-008, EXM-R-012. These are the first places to add fixture cases.
+One planted case only: EXM-F-007, EXM-F-011, EXM-F-013, EXM-F-014, EXM-F-015, EXM-F-018, EXM-F-019, EXM-F-020, EXM-R-008, EXM-R-012, EXM-R-015. These are the first places to add fixture cases.
 
 ## How other tools compare
 

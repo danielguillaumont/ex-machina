@@ -244,6 +244,14 @@ var (
 	}
 )
 
+// AutopilotDevices lists Windows Autopilot device registrations. Optional:
+// it needs DeviceManagementServiceConfig.Read.All. Used to tell which
+// devices at risk could rebuild themselves after a wipe (EXM-R-015).
+var AutopilotDevices = Endpoint{
+	Version: V1, Path: "/deviceManagement/windowsAutopilotDeviceIdentities",
+	Source: "https://learn.microsoft.com/graph/api/intune-enrollment-windowsautopilotdeviceidentity-list?view=graph-rest-1.0",
+}
+
 // UserRegistrationDetails is the authentication methods report. Optional:
 // it needs AuditLog.Read.All and Entra ID P1 or P2.
 var UserRegistrationDetails = Endpoint{
@@ -266,6 +274,6 @@ func All() []Endpoint {
 		Applications, ApplicationOwners, ApplicationFederatedCredentials, OAuth2PermissionGrants, Devices,
 		EntraRoleDefinitions, EntraRoleAssignments, EntraRoleAssignmentInstances, EntraRoleEligibilityInstances,
 		IntuneRoleDefinitions, IntuneRoleDefinitionAssignments, IntuneRoleAssignments, IntuneScopeTags,
-		ManagedDevices, MAAPolicies, MAARequests, UserRegistrationDetails, ConditionalAccessPolicies, RoleManagementPolicyAssignments,
+		ManagedDevices, MAAPolicies, MAARequests, AutopilotDevices, UserRegistrationDetails, ConditionalAccessPolicies, RoleManagementPolicyAssignments,
 	}
 }

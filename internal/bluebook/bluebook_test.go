@@ -297,12 +297,13 @@ func TestAnswerKeysNameRealPrincipals(t *testing.T) {
 				t.Errorf("answer key fleet %d/%d, spec has %d/%d", key.Fleet.Devices, key.Fleet.Personal, len(tn.Devices), personal)
 			}
 			for _, e := range append(append([]Expectation{}, key.MustFind...), key.MustNotFind...) {
-				// Tenant-wide findings (MAA coverage) have no principal.
+				// Tenant-wide findings (MAA coverage, rebuild readiness) have
+				// no principal.
 				if e.Principal != "" && !known[e.Principal] {
 					t.Errorf("%s names unknown principal %q", e.ID, e.Principal)
 				}
-				if e.Principal == "" && e.ID[:5] != "EXM-F" {
-					t.Errorf("%s has no principal; only Four Eyes coverage findings are tenant-wide", e.ID)
+				if e.Principal == "" && e.ID[:5] != "EXM-F" && e.ID != "EXM-R-015" {
+					t.Errorf("%s has no principal; only Four Eyes coverage and EXM-R-015 are tenant-wide", e.ID)
 				}
 				if e.Target != "" && !targets[e.Target] {
 					t.Errorf("%s names unknown target %q", e.ID, e.Target)

@@ -9,6 +9,7 @@ is a Session (see `BUILD_PLAN.md`).
 
 ### Added
 
+- EXM-R-015: company-owned Windows devices that some identity can wipe but that have no Windows Autopilot registration, so after a wipe each needs a hands-on rebuild. New optional `autopilot` collector (`GET /deviceManagement/windowsAutopilotDeviceIdentities`, `DeviceManagementServiceConfig.Read.All`). Derived only when the tenant has Autopilot registrations. Snapshot schema 8 (reads 1 to 7). ADR-036.
 - EXM-F-020: two approvers who each approved at least 3 of the other's Multi Admin Approval requests. MAA blocks self-approval, but a standing pair holds both keys for each other. Uses the existing `maa_requests` history; no new permission. ADR-035.
 
 ## [1.2.0] - 2026-12-22

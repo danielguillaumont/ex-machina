@@ -49,6 +49,7 @@ func (t *Tenant) Entries() ([]graphhttp.Entry, error) {
 	w.pimPolicies()
 	w.signIns()
 	w.maaRequests()
+	w.autopilot()
 	return w.out, w.err
 }
 

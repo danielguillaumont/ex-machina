@@ -237,6 +237,10 @@ scope_tags:
   - { key: default, id: "0", name: Default, builtin: true }
   - { key: eu, name: EU }
 
+# Windows Autopilot (EXM-R-015 trap): every company-owned Windows device
+# is registered, so nothing is missing. macOS and iOS are out of scope.
+autopilot: ["BB-{0001..0250}"]
+
 devices:
   # Admin workstations: primary users are the Tier 0 admins (EXM-R-010).
   - { names: BB-0001, owner: company, os: Windows, tags: [default], user: nathan }

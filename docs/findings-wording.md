@@ -140,6 +140,13 @@ Tenant-wide findings have no principal.
   - (bluebook-small) BlueBook Recovery Portal can read BitLocker recovery keys through BitlockerKey.Read.All, for up to 250 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
   - (bluebook-stryker) it-admin@stryker.bluebook.test can read Windows LAPS passwords and BitLocker recovery keys through Intune Administrator, for up to 600 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.
 
+### EXM-R-015
+
+- **Title:** Company-owned Windows devices that can be wiped have no Autopilot registration
+- **Severity:** medium
+- **Details:**
+  - (bluebook-forged-key) 30 of the 90 company-owned Windows devices that 3 identities can wipe have no Windows Autopilot registration (FK-0061, FK-0062, FK-0063, FK-0064, FK-0065 and 25 more). After a wipe, each needs someone to set it up again by hand; Autopilot devices can set themselves up. The tenant has 60 Autopilot registrations.
+
 ## Four Eyes
 
 ### EXM-F-001

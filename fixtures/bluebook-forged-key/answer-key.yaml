@@ -157,6 +157,10 @@ must_find:
   - id: EXM-F-018
     principal: ana@forged.bluebook.test
     detail: "ana@forged.bluebook.test approved 12 Multi Admin Approval requests and rejected 0. The median time from request to decision was 30 seconds, and 12 of 12 approvals had no justification or reused the same text. An attacker's request would likely be approved the same way."
+  # EXM-R-015: FK-0061 to FK-0090 are company-owned Windows devices that
+  # can be wiped and have no Autopilot registration.
+  - id: EXM-R-015
+    detail: "30 of the 90 company-owned Windows devices that 3 identities can wipe have no Windows Autopilot registration (FK-0061, FK-0062, FK-0063, FK-0064, FK-0065 and 25 more). After a wipe, each needs someone to set it up again by hand; Autopilot devices can set themselves up. The tenant has 60 Autopilot registrations."
 
   # EXM-F-020: ben and carl each approved 3 of the other's requests.
   - id: EXM-F-020

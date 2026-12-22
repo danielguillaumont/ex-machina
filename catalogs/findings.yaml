@@ -82,6 +82,10 @@ findings:
     severity: high
     attack: [T1555, T1078.003]
     # Medium when only BitLocker keys, or LAPS only after PIM activation.
+  - id: EXM-R-015
+    title: Company-owned Windows devices that can be wiped have no Autopilot registration
+    severity: medium
+    attack: [T1485]
 
   # Four Eyes (BUILD_PLAN.md §1.10). Modelled in Session 1 (ADR-008).
   - id: EXM-F-001

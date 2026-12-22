@@ -222,6 +222,11 @@ maa_policies:
   - { key: scripts, name: Scripts need approval, type: script, platform: windows10AndLater, approvers: [maa-approvers] }
   - { key: apps, name: Apps need approval, type: app, approvers: [app-approvers] }
 
+# Windows Autopilot (EXM-R-015). FK-0001 to FK-0060 are registered; the
+# other 30 company-owned Windows devices are not, and several identities
+# can wipe them. The iOS devices are personal and out of scope.
+autopilot: ["FK-{0001..0060}"]
+
 # MAA request history (EXM-F-018, EXM-F-019, EXM-F-020). 24 approvals:
 # ana 12, ben 8, carl 4. ana decides in 30 seconds with "ok" every time: a
 # rubber stamp. ben takes 15 to 50 minutes and writes a distinct reason each

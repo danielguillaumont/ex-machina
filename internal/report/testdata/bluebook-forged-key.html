@@ -74,16 +74,16 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
   <p class="tagline">When your defense turns on you.</p>
   <dl class="facts">
     <dt>Snapshot</dt><dd class="mono">bluebook-forged-key.exm.db</dd>
-    <dt>Content hash</dt><dd class="mono">71e756e328a94d894067fcb332f54e2b1d96e791e2bc9054062489e6adfd2409</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, maa_requests, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users</dd>
+    <dt>Content hash</dt><dd class="mono">064542a610f17c9872071a96d1ed879485b95a794a24285afa8ada7f04d0b718</dd><dt>Collected</dt><dd>2026-12-01T00:00:00Z</dd><dt>Graph API versions</dt><dd><strong>beta</strong>: devices, intune_rbac, maa, maa_requests, scope_tags; <strong>v1.0</strong>: agent_identities, apps, auth_methods, autopilot, conditional_access, entra_devices, entra_pim, entra_roles, federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users</dd>
     <dt>Fleet</dt><dd>100 devices, 10 personal</dd>
     <dt>EXM-R-001 threshold</dt><dd>10% of the fleet</dd>
     <dt>Tool</dt><dd>exmachina v0.0.0-test</dd>
   </dl>
   <ul class="tiles" aria-label="Findings by severity">
-    <li><span class="n">48</span> findings</li>
+    <li><span class="n">49</span> findings</li>
     <li><span class="n sev-critical">20</span> critical</li>
     <li><span class="n sev-high">21</span> high</li>
-    <li><span class="n sev-medium">7</span> medium</li>
+    <li><span class="n sev-medium">8</span> medium</li>
     <li><span class="n sev-low">0</span> low</li>
     <li><span class="n">3</span> principals can reach devices</li>
   </ul>
@@ -550,10 +550,17 @@ footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px;
       <li>pia@forged.bluebook.test can read BitLocker recovery keys through Helpdesk Administrator, for up to 90 Windows devices. Reading them is a Microsoft Entra action, so Intune RBAC scope and Multi Admin Approval do not apply.</li>
     </ul>
   </details>
+  <details>
+    <summary><span class="sev sev-medium">medium</span> <h3>EXM-R-015: Company-owned Windows devices that can be wiped have no Autopilot registration</h3> <span class="muted">(1)</span></summary>
+    <p><a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-015.md">What EXM-R-015 is and how to fix it</a><br><span class="muted">MITRE ATT&amp;CK:</span> <a href="https://attack.mitre.org/techniques/T1485/">T1485 Data Destruction</a></p>
+    <ul class="findings">
+      <li>30 of the 90 company-owned Windows devices that 3 identities can wipe have no Windows Autopilot registration (FK-0061, FK-0062, FK-0063, FK-0064, FK-0065 and 25 more). After a wipe, each needs someone to set it up again by hand; Autopilot devices can set themselves up. The tenant has 60 Autopilot registrations.</li>
+    </ul>
+  </details>
 </section>
 
 <footer>
-  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">71e756e328a94d894067fcb332f54e2b1d96e791e2bc9054062489e6adfd2409</span>.</p>
+  <p>How findings are derived: <a href="https://github.com/danielguillaumont/ex-machina/blob/main/docs/methodology.md">methodology</a>. Snapshot <span class="mono">064542a610f17c9872071a96d1ed879485b95a794a24285afa8ada7f04d0b718</span>.</p>
   <p><strong>Read-only. No changes were made to your tenant.</strong></p>
 </footer>
 </main>
