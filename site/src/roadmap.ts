@@ -17,7 +17,7 @@ export const sessions: Session[] = [
     version: "v1.0",
     name: "Session 1",
     theme: "Know",
-    status: "Shipped: v1.0.0 (3 December 2026), v1.1.0 (18 December 2026) and v1.2.0 (22 December 2026)",
+    status: "Shipped: v1.0.0 (3 December 2026), v1.1.0 (18 December 2026), v1.2.0 and v1.3.0 (22 December 2026)",
     shipped: true,
     note: "Validated on synthetic BlueBook tenants; live-tenant validation is still to come.",
     modules: "Reach (blast radius engine) and Four Eyes (approval-defeat analysis). Read-only.",

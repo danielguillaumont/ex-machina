@@ -1,6 +1,6 @@
 # M11: the lab tenant run
 
-**Status: still to come (planned for v1.1, not yet run as of v1.2.0).** v1.0.0 shipped with this checklist accepted as
+**Status: still to come (planned for v1.1, not yet run as of v1.3.0).** v1.0.0 shipped with this checklist accepted as
 open (repo owner, 2026-12-03). Validated on synthetic BlueBook tenants; live-tenant validation is still to come.
 
 M11 runs Ex Machina against a real tenant for the first time. The gate
