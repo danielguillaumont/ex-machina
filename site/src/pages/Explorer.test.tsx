@@ -42,3 +42,11 @@ describe("Explorer", () => {
     expect(screen.queryByRole("link", { name: "EXM-F-010" })).toBeNull();
   });
 });
+
+describe("Explorer with the visitor's own report", () => {
+  it("names the report instead of BlueBook", () => {
+    render(<Explorer report={report} own="mine.json" />);
+    expect(screen.getByRole("heading", { level: 1, name: "Your tenant" })).toBeTruthy();
+    expect(screen.getByText(/your report \(mine\.json\)/)).toBeTruthy();
+  });
+});

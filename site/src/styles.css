@@ -135,3 +135,8 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; }
 .compare th[scope="row"] { font-weight: 600; min-width: 12rem; }
 .compare td, .compare th { min-width: 10rem; }
 .sources { padding-left: 1.25rem; }
+
+.open-report-bar { padding-bottom: 0; }
+.open-report { border: 1px dashed var(--line); border-radius: 8px; padding: 0.25rem 1rem; background: var(--panel); }
+.open-report button { font: inherit; padding: 0.2rem 0.7rem; border: 1px solid var(--link); border-radius: 6px; background: var(--bg); color: var(--link); cursor: pointer; }
+.open-report input[type="file"] { max-width: 100%; }
