@@ -163,8 +163,8 @@ var (
 		Select: []string{"id", "displayName", "templateId", "isBuiltIn"},
 		Source: "https://learn.microsoft.com/graph/api/rbacapplication-list-roledefinitions?view=graph-rest-1.0",
 	}
-	// TODO(verify): the docs no longer say a $filter is required on this
-	// list, but show no unfiltered example (V-004).
+	// Works without $filter: confirmed in a lab tenant on 2026-12-22 (V-004,
+	// resolved in docs/verify-list.md).
 	EntraRoleAssignments = Endpoint{
 		Version: V1, Path: "/roleManagement/directory/roleAssignments",
 		Select: []string{"id", "principalId", "roleDefinitionId", "directoryScopeId"},
@@ -213,8 +213,8 @@ var (
 	// Every assignment with its beta scope fields (scopeType, scopeMembers,
 	// roleScopeTagIds). Joined to role definitions by ID through
 	// IntuneRoleDefinitionAssignments.
-	// TODO(verify): whether the per-definition list already returns the scope
-	// fields, which would make one of the two calls unnecessary (V-005).
+	// The per-definition list also returns the scope fields (lab tenant,
+	// 2026-12-22; V-005, resolved), so this call could be dropped later.
 	IntuneRoleAssignments = Endpoint{
 		Version: Beta, Path: "/deviceManagement/roleAssignments",
 		Source: "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-list?view=graph-rest-beta",

@@ -7,9 +7,12 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-22
+
 ### Fixed
 
-- A tenant with no managed devices no longer hides risk. EXM-R-002 now reports an app-only identity that holds a destructive capability even when it reaches 0 devices today, and the Multi Admin Approval findings (EXM-F-001, EXM-F-002) count every principal that holds the capability instead of reporting "0 principals". EXM-R-006 and EXM-R-014 say "every device enrolled later" instead of "0 devices". Found by the first live lab run (ADR-038).
+- A tenant with no managed devices no longer hides risk. EXM-R-002 now reports an app-only identity that holds a destructive capability even when it reaches 0 devices today, and the Multi Admin Approval findings (EXM-F-001, EXM-F-002) count every principal that holds the capability instead of reporting "0 principals". EXM-R-006 and EXM-R-014 say "every device enrolled later" instead of "0 devices". Found by the first live lab run (ADR-038), and confirmed fixed by a second run against the same tenant (docs/m11-lab-run.md).
+- Live-tenant evidence for the verify list: V-004 (Entra role assignments list without `$filter`), V-005 (per-definition Intune assignments carry the scope fields) and V-009 (Default scope tag ID `"0"`) are resolved. The 13 Intune `allowedResourceActions` strings in `catalogs/intune_actions.yaml` were all seen in a lab tenant's built-in role definitions and carry `verified: 2026-12-22`, except the inferred PowerShell scripts rule (V-008 narrowed).
 - `collect` prints a header over its table and calls the numbers rows, since they include related records.
 
 ### Added

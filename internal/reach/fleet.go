@@ -18,8 +18,8 @@ const (
 
 // DefaultScopeTagID is the built-in Default scope tag. Intune adds it to
 // every untagged object.
-// TODO(verify): the ID "0" comes from Microsoft's MAA Graph sample and
-// community exports (V-009).
+// Confirmed as "0" with isBuiltIn true in a lab tenant on 2026-12-22 (V-009,
+// resolved in docs/verify-list.md).
 const DefaultScopeTagID = "0"
 
 const ownerPersonal = "personal"
