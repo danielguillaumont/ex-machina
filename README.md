@@ -330,6 +330,7 @@ exmachina stryker-test                     # collect + analyze + report in one s
 exmachina mcp tenant.exm.db                # serve the findings to an AI assistant (MCP, read-only)
 exmachina detections tenant.exm.db         # KQL rules naming this tenant's dangerous identities, with test logs
 exmachina tripwires tenant.exm.db          # where one alert catches the most paths to destroying devices
+exmachina brakes tenant.exm.db --break-glass <upn> --out brakes/  # report-only Conditional Access brakes, written not applied
 exmachina fixtures verify --all            # check the BlueBook answer keys
 exmachina fixtures evaluate --all --out docs/evaluation.md  # accuracy on every fixture, as Markdown
 ```

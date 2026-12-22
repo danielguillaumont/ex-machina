@@ -17,3 +17,4 @@ internal/catalog                 82.0
 internal/opengraph               95.0
 internal/plan                    88.0
 internal/detect                  95.0
+internal/brakes                  89.5   # brake plan: who each policy blocks

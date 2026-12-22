@@ -135,6 +135,7 @@ Session 1 is read-only. It never writes to your tenant.`,
 		newMCPCmd(opts),
 		newDetectionsCmd(opts),
 		newTripwiresCmd(opts),
+		newBrakesCmd(opts),
 		newFixturesCmd(opts),
 		newVersionCmd(opts),
 	)
