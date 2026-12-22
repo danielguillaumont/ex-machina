@@ -7,6 +7,8 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+
 ### Added
 
 - `exmachina tripwires <snapshot>`: ranks the groups, roles, apps and users that paths to wiping, retiring or deleting devices pass through, by identities caught and devices at stake, and names the detection rule that alerts on each (or "none yet"). Text, Markdown or JSON; a plan only. Two new detection rules from verified Entra audit activity names: EXM-D-007 (`Add member to group` on groups on a path) and EXM-D-008 (`Add member to role`, `Add eligible member to role`, `Add scoped member to role` on Entra roles on a path). ADR-034, V-036.

@@ -12,7 +12,7 @@
 
 The image above is a real run on a synthetic tenant. `go test ./internal/report -run TestDemoSVG -update` regenerates it, and the test fails if it goes stale.
 
-> **Status:** `v1.1.0` (18 December 2026) is the current signed release. See
+> **Status:** `v1.2.0` (22 December 2026) is the current signed release. See
 > [`CHANGELOG.md`](CHANGELOG.md) for what has shipped and
 > [`BUILD_PLAN.md`](BUILD_PLAN.md) for scope. Read [Limitations](#limitations)
 > before you rely on a result.
@@ -40,7 +40,7 @@ Ex Machina answers two questions for your tenant:
 ## Quick start
 
 Try it without a tenant. It runs on a synthetic BlueBook fixture, entirely offline.
-Validated on synthetic BlueBook tenants; live-tenant validation is planned for v1.1.
+Validated on synthetic BlueBook tenants; live-tenant validation is still to come.
 
 ```bash
 git clone https://github.com/danielguillaumont/ex-machina && cd ex-machina
@@ -110,7 +110,7 @@ Read these before you act on a result. Each one is tracked, with how to check
 it, in [`docs/verify-list.md`](docs/verify-list.md).
 
 - **No live tenant yet.** Every result so far comes from synthetic BlueBook
-  tenants. A hand-checked run against a lab tenant is planned for v1.1
+  tenants. A hand-checked run against a lab tenant is still to come
   ([`docs/m11-lab-run.md`](docs/m11-lab-run.md)).
 - **Intune permission strings are not published by Microsoft.** Strings such
   as `Microsoft.Intune_RemoteTasks_Wipe` come from community exports of real
@@ -222,7 +222,7 @@ verifies it and runs it offline:
 
 <!-- readme-check: unix (CI runs this block on Linux and macOS: .github/workflows/readme-check.yml) -->
 ```bash
-VERSION=v1.1.0          # the release to install
+VERSION=v1.2.0          # the release to install
 OS=linux ARCH=amd64     # macOS: OS=darwin. Arm, including Apple silicon: ARCH=arm64
 ARCHIVE=exmachina_${VERSION#v}_${OS}_${ARCH}.tar.gz
 BASE=https://github.com/danielguillaumont/ex-machina/releases/download/${VERSION}
@@ -253,7 +253,7 @@ On Windows, in PowerShell:
 
 <!-- readme-check: windows (CI runs this block on Windows: .github/workflows/readme-check.yml) -->
 ```powershell
-$VERSION = "v1.1.0"   # the release to install
+$VERSION = "v1.2.0"   # the release to install
 $ARCH = "amd64"       # Arm: "arm64"
 $ARCHIVE = "exmachina_$($VERSION.Substring(1))_windows_$ARCH.zip"
 $BASE = "https://github.com/danielguillaumont/ex-machina/releases/download/$VERSION"
@@ -518,14 +518,16 @@ AI output is treated as untrusted until something checks it:
 
 ## Roadmap
 
-Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Session 1 shipped as v1.0.0 on 2026-12-03 and v1.1.0 on 2026-12-18.
+Major versions are "Sessions" ([`BUILD_PLAN.md`](BUILD_PLAN.md)). Session 1 shipped as v1.0.0 on 2026-12-03 v1.1.0 on 2026-12-18 and v1.2.0 on 2026-12-22.
 
 Validated on synthetic BlueBook tenants ([`docs/evaluation.md`](docs/evaluation.md)); live-tenant validation is still to come. The checklist for that run is [`docs/m11-lab-run.md`](docs/m11-lab-run.md).
 
 | Version | Theme | What it adds |
 |---|---|---|
 | **v1.0** | **Know** | Reach and Four Eyes: who can destroy what, and whether the second key holds (shipped) |
-| v1.1 | Know | Live-tenant validation: a hand-checked run against a lab tenant (M11) |
+| v1.1 | Know | ATT&CK mapping, LAPS and BitLocker key readers (EXM-R-014), accuracy page, coverage gate (shipped) |
+| v1.2 | Know | Approval history (EXM-F-018, EXM-F-019), "Fix it live" plan page, tripwires, open your own report on the site (shipped) |
+| next | Know | Live-tenant validation: a hand-checked run against a lab tenant (M11) |
 | v2.0 | Trap | Canary devices that detect a forged approval, detections, approver analytics, a lab range |
 | v3.0 | Stop | Pre-armed brakes, measuring how fast a wipe can be stopped |
 | v4.0 | Recover | Snapshots, drift and rebuild drills |
