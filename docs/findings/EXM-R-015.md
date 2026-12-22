@@ -4,7 +4,7 @@
 |---|---|
 | Severity | medium |
 | Status | modelled |
-| Since | Unreleased |
+| Since | v1.3 |
 | ATT&CK | [T1485](https://attack.mitre.org/techniques/T1485/) Data Destruction |
 
 ## What it is

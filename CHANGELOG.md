@@ -7,6 +7,8 @@ is a Session (see `BUILD_PLAN.md`).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-22
+
 ### Added
 
 - `exmachina brakes <snapshot> --break-glass <upn|id> [--out dir]`: writes emergency Conditional Access policies, in report-only state, that block every user and app with a path to wiping, retiring or deleting devices. Break-glass accounts are required and excluded from every brake. Identities Conditional Access cannot cover (managed identities, apps from other tenants, agent identities) are listed with what to do instead. Ex Machina only writes the files; it never creates a policy. See docs/brakes.md and ADR-037.
