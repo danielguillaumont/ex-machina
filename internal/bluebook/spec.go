@@ -62,6 +62,10 @@ type Spec struct {
 	// MAARequests is the Multi Admin Approval request history. Empty when
 	// not set (a tenant where nobody has asked for approval yet).
 	MAARequests []MAARequestSpec `yaml:"maa_requests"`
+	// Autopilot lists the devices registered in Windows Autopilot, by
+	// name (supports "{0001..0060}"). When nil the endpoint returns 403
+	// (DeviceManagementServiceConfig.Read.All not granted).
+	Autopilot []string `yaml:"autopilot"`
 	// MAAExclusions are rendered to maa-exclusions.yaml, the file a tenant
 	// owner writes because Graph does not expose exclusions (V-017).
 	MAAExclusions []MAAExclusionSpec `yaml:"maa_exclusions"`

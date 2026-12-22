@@ -135,6 +135,8 @@ must_find:
   - { id: EXM-R-014, principal: BlueBook Recovery Portal, role: BitlockerKey.Read.All, devices: 250 }
 
 must_not_find:
+  # Every company-owned Windows device is registered in Autopilot.
+  - { id: EXM-R-015 }
   # ava has not signed in for 150 days, but the reach is PIM-eligible only.
   - { id: EXM-R-013, principal: ava@bluebook.test }
   # kyoko holds Intune Administrator standing: PIM approval would not stop that.

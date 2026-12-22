@@ -1,8 +1,8 @@
 Ex Machina  When your defense turns on you.
-Snapshot 216576be5818  bluebook-small.exm.db  2026-12-01T00:00:00Z
+Snapshot 3ae0dc4ffcd7  bluebook-small.exm.db  2026-12-01T00:00:00Z
 Fleet    300 devices, 20 personal. EXM-R-001 threshold 10% of the fleet.
 Graph    beta: devices, intune_rbac, maa, maa_requests, scope_tags; v1.0: agent_identities, apps,
-         auth_methods, conditional_access, entra_devices, entra_pim, entra_roles,
+         auth_methods, autopilot, conditional_access, entra_devices, entra_pim, entra_roles,
          federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users
 
 DOOMSDAY LIST  top 9 of 9 principals, by score

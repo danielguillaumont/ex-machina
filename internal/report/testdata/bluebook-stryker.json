@@ -9,7 +9,7 @@
   },
   "snapshot": {
     "name": "bluebook-stryker.exm.db",
-    "hash": "7c41358b31c9e004b119291257471bf399f123d70784ce807e0e003ce6cfe906",
+    "hash": "1181f5eaa34bbc23507a9ab9ad00791c3749a9b6f4b1ac34f454b1a1cbdd2afc",
     "collectedAt": "2026-12-01T00:00:00Z",
     "source": "replay:fixtures/bluebook-stryker",
     "tenantId": "0ee626fd-3041-58b8-8f4a-57e7971dadc1",
@@ -24,6 +24,10 @@
       },
       {
         "collector": "auth_methods",
+        "version": "v1.0"
+      },
+      {
+        "collector": "autopilot",
         "version": "v1.0"
       },
       {

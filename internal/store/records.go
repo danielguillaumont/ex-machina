@@ -308,6 +308,16 @@ type EntraRolePermission struct {
 	Action           string `db:"action,pk"`
 }
 
+// AutopilotDevice is a Windows Autopilot device registration
+// (deviceManagement/windowsAutopilotDeviceIdentities, v1.0). It links to a
+// managed device by ManagedDeviceID or by AzureADDeviceID.
+type AutopilotDevice struct {
+	ID              string `db:"id,pk"`
+	ManagedDeviceID string `db:"managed_device_id"`
+	AzureADDeviceID string `db:"azure_ad_device_id"`
+	GroupTag        string `db:"group_tag"`
+}
+
 // MAAApprovalRequest is one Multi Admin Approval request from the tenant's
 // history (deviceManagement/operationApprovalRequests, beta). Justification
 // text is not stored: only its length and a short hash, so reused

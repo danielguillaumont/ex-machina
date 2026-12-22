@@ -52,6 +52,9 @@ type Tenant struct {
 	PIMPolicies []store.PIMRolePolicy
 	// MAARequests is the MAA request history (Spec.MAARequests).
 	MAARequests []MAARequest
+	// Autopilot are the devices registered in Windows Autopilot
+	// (Spec.Autopilot).
+	Autopilot []*Device
 
 	refs    map[string]ref // key -> object
 	devices map[string]*Device
@@ -194,7 +197,7 @@ func Resolve(s *Spec) (*Tenant, error) {
 		t.AsOf = at.UTC()
 	}
 	steps := []func() error{t.users, t.groupsShell, t.apps, t.scopeTags, t.devicesAll, t.groupsFill,
-		t.entraRoles, t.intuneRoles, t.maa, t.agents, t.conditionalAccess, t.pimPolicies, t.maaRequests}
+		t.entraRoles, t.intuneRoles, t.maa, t.agents, t.conditionalAccess, t.pimPolicies, t.maaRequests, t.autopilot}
 	for _, step := range steps {
 		if err := step(); err != nil {
 			return nil, err

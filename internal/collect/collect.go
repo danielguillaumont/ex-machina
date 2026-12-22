@@ -101,6 +101,7 @@ var collectors = []collector{
 	{name: "conditional_access", version: endpoints.V1, optional: true, run: collectConditionalAccess},
 	{name: "sign_ins", version: endpoints.V1, optional: true, run: collectSignIns},
 	{name: "maa_requests", version: endpoints.Beta, optional: true, run: collectMAARequests},
+	{name: "autopilot", version: endpoints.V1, optional: true, run: collectAutopilot},
 }
 
 // APIVersions returns every collector with the Graph API version it uses,

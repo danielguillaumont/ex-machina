@@ -4,7 +4,7 @@
 |---|---|---|
 | Snapshot | `bluebook-forged-key.exm.db` | `bluebook-forged-key-next.exm.db` |
 | Collected | 2026-12-01T00:00:00Z | 2026-12-08T00:00:00Z |
-| Content hash | `71e756e328a9` | `436e12a4cdf5` |
+| Content hash | `064542a610f1` | `cdaf089175f4` |
 
 EXM-R-001 threshold: 10% of the fleet.
 
@@ -16,10 +16,10 @@ EXM-R-001 threshold: 10% of the fleet.
 | personal devices | 10 | 10 | 0 |
 | principals that reach a device | 3 | 4 | +1 |
 | widest reach (devices) | 100 | 104 | +4 |
-| findings | 48 | 45 | -3 |
+| findings | 49 | 46 | -3 |
 | critical | 20 | 16 | -4 |
 | high | 21 | 22 | +1 |
-| medium | 7 | 7 | 0 |
+| medium | 8 | 8 | 0 |
 | low | 0 | 0 | 0 |
 
 ## Principals (4 changed)
@@ -33,7 +33,7 @@ EXM-R-001 threshold: 10% of the fleet.
 
 ## Findings
 
-3 new, 6 resolved, 14 changed.
+3 new, 6 resolved, 15 changed.
 
 ### New
 
@@ -72,6 +72,7 @@ EXM-R-001 threshold: 10% of the fleet.
 | high | [EXM-R-009](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-009.md) | hal@forged.bluebook.test | severity critical → high |
 | high | [EXM-R-014](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md) | BlueBook Autopatch / Intune Administrator | devices 90 → 94 |
 | medium | [EXM-R-014](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-014.md) | hana@forged.bluebook.test / Helpdesk Administrator | devices 90 → 94 |
+| medium | [EXM-R-015](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-015.md) |  | devices 30 → 34 |
 
 ## Four Eyes coverage
 

@@ -191,12 +191,13 @@ func TestOpenReadsOlderSchema(t *testing.T) {
 		version int
 		drop    []string
 	}{
-		{1, []string{"conditional_access_policies", "federated_credentials", "pim_role_policies", "sign_in_activity", "entra_role_permissions", "maa_approval_requests"}},
-		{2, []string{"federated_credentials", "pim_role_policies", "sign_in_activity", "entra_role_permissions", "maa_approval_requests"}},
-		{3, []string{"pim_role_policies", "sign_in_activity", "entra_role_permissions", "maa_approval_requests"}},
-		{4, []string{"sign_in_activity", "entra_role_permissions", "maa_approval_requests"}},
-		{5, []string{"entra_role_permissions", "maa_approval_requests"}},
-		{6, []string{"maa_approval_requests"}},
+		{1, []string{"conditional_access_policies", "federated_credentials", "pim_role_policies", "sign_in_activity", "entra_role_permissions", "maa_approval_requests", "autopilot_devices"}},
+		{2, []string{"federated_credentials", "pim_role_policies", "sign_in_activity", "entra_role_permissions", "maa_approval_requests", "autopilot_devices"}},
+		{3, []string{"pim_role_policies", "sign_in_activity", "entra_role_permissions", "maa_approval_requests", "autopilot_devices"}},
+		{4, []string{"sign_in_activity", "entra_role_permissions", "maa_approval_requests", "autopilot_devices"}},
+		{5, []string{"entra_role_permissions", "maa_approval_requests", "autopilot_devices"}},
+		{6, []string{"maa_approval_requests", "autopilot_devices"}},
+		{7, []string{"autopilot_devices"}},
 	} {
 		t.Run(strconv.Itoa(tt.version), func(t *testing.T) {
 			ctx := context.Background()
@@ -233,7 +234,7 @@ func TestOpenReadsOlderSchema(t *testing.T) {
 			if err != nil {
 				t.Fatalf("load version %d: %v", tt.version, err)
 			}
-			if snap.Schema != tt.version || len(snap.Users) != 1 || snap.ConditionalAccess != nil || snap.FederatedCredentials != nil || snap.PIMRolePolicies != nil || snap.SignIns != nil || snap.EntraRolePermissions != nil || snap.MAARequests != nil {
+			if snap.Schema != tt.version || len(snap.Users) != 1 || snap.ConditionalAccess != nil || snap.FederatedCredentials != nil || snap.PIMRolePolicies != nil || snap.SignIns != nil || snap.EntraRolePermissions != nil || snap.MAARequests != nil || snap.AutopilotDevices != nil {
 				t.Errorf("snap = %+v", snap)
 			}
 			if got := snap.Hash(); got != old.Hash() {

@@ -1,0 +1,17 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/v1.0/deviceManagement/windowsAutopilotDeviceIdentities"
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "Authorization_RequestDenied",
+          "message": "BlueBook fixture: DeviceManagementServiceConfig.Read.All not granted"
+        }
+      }
+    }
+  }
+]

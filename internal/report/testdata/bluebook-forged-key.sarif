@@ -555,6 +555,32 @@
                   "mitre-attack/T1078.003"
                 ]
               }
+            },
+            {
+              "id": "EXM-R-015",
+              "shortDescription": {
+                "text": "Company-owned Windows devices that can be wiped have no Autopilot registration"
+              },
+              "fullDescription": {
+                "text": "Company-owned Windows devices that can be wiped have no Autopilot registration"
+              },
+              "helpUri": "https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-015.md",
+              "help": {
+                "text": "EXM-R-015: Company-owned Windows devices that can be wiped have no Autopilot registration. What it is and how to fix it: https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-015.md",
+                "markdown": "**EXM-R-015**: Company-owned Windows devices that can be wiped have no Autopilot registration\n\n[What it is and how to fix it](https://github.com/danielguillaumont/ex-machina/blob/main/docs/findings/EXM-R-015.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "intune",
+                  "reach",
+                  "mitre-attack/T1485"
+                ]
+              }
             }
           ]
         }
@@ -2398,6 +2424,36 @@
             "role": "Helpdesk Administrator",
             "severity": "medium"
           }
+        },
+        {
+          "ruleId": "EXM-R-015",
+          "level": "warning",
+          "message": {
+            "text": "30 of the 90 company-owned Windows devices that 3 identities can wipe have no Windows Autopilot registration (FK-0061, FK-0062, FK-0063, FK-0064, FK-0065 and 25 more). After a wipe, each needs someone to set it up again by hand; Autopilot devices can set themselves up. The tenant has 60 Autopilot registrations."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exmachina/tenant"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c4cb451e0d3259734b88445c2edcc373"
+          },
+          "properties": {
+            "devices": 30,
+            "personal": 0,
+            "severity": "medium"
+          }
         }
       ],
       "properties": {
@@ -2407,7 +2463,7 @@
         },
         "notice": "Read-only. No changes were made to your tenant.",
         "snapshot": "bluebook-forged-key.exm.db",
-        "snapshotHash": "71e756e328a94d894067fcb332f54e2b1d96e791e2bc9054062489e6adfd2409",
+        "snapshotHash": "064542a610f17c9872071a96d1ed879485b95a794a24285afa8ada7f04d0b718",
         "threshold": 10
       }
     }

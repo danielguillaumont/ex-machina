@@ -1,8 +1,8 @@
 Ex Machina  When your defense turns on you.
-Snapshot 71e756e328a9  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
+Snapshot 064542a610f1  bluebook-forged-key.exm.db  2026-12-01T00:00:00Z
 Fleet    100 devices, 10 personal. EXM-R-001 threshold 10% of the fleet.
 Graph    beta: devices, intune_rbac, maa, maa_requests, scope_tags; v1.0: agent_identities, apps,
-         auth_methods, conditional_access, entra_devices, entra_pim, entra_roles,
+         auth_methods, autopilot, conditional_access, entra_devices, entra_pim, entra_roles,
          federated_credentials, groups, oauth_grants, pim_policies, sign_ins, users
 
 THE SECOND KEY CAN BE FORGED
@@ -53,7 +53,7 @@ FOUR EYES COVERAGE  (Multi Admin Approval access policies)
   apps                       covered     2 holders  Apps need approval
   Intune RBAC                none        2 holders  no access policy
 
-FINDINGS  48 (critical 20, high 21, medium 7, low 0)
+FINDINGS  49 (critical 20, high 21, medium 8, low 0)
   CRITICAL EXM-F-016    2  A destructive principal and its forgery path both exist: the combined ...
   CRITICAL EXM-F-012    3  A principal can create a new account and make it an approver (for exam...
   CRITICAL EXM-F-017    7  Approver takeover: a principal can reset an approver's credentials
@@ -75,6 +75,7 @@ FINDINGS  48 (critical 20, high 21, medium 7, low 0)
   MEDIUM   EXM-F-018    1  Rubber-stamp approver: approves Multi Admin Approval requests within m...
   MEDIUM   EXM-F-020    1  Two approvers approve each other's Multi Admin Approval requests
   MEDIUM   EXM-R-014    2  Can read Windows LAPS passwords or BitLocker recovery keys
+  MEDIUM   EXM-R-015    1  Company-owned Windows devices that can be wiped have no Autopilot regi...
 
 hint line
 Read-only. No changes were made to your tenant.
